@@ -1,0 +1,108 @@
+{
+  "id": "paper-4.14-first-exit-mixed-recovery",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Earlier restriction names and the three exit sibling records determine every mixed primitive test, for any restriction-closed set containing the root.",
+  "statement": "Earlier restriction names and the three exit sibling records determine every mixed primitive test, for any restriction-closed set containing the root.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.14-sibling-cut-record-data",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-shape",
+    "paper-3.3-triple-from-restrictions",
+    "paper-3.5-common-terminal-prefix",
+    "paper-4.14-sibling-record-comparisons",
+    "paper-3.7-restriction-value-prefix",
+    "paper-3.7-restriction-value-finite",
+    "paper-3.3-restrict-from-prefix",
+    "paper-3.5-initial-segment-equality",
+    "paper-3.7-restriction-value-nonroot",
+    "paper-3.6-restriction-composition"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "first-exit shape gives triples before k and exit restrictions of length k+1. Equality of all earlier restriction names recovers each earlier triple, so the two starting nodes have identical prefixes through k. The exit restrictions therefore share a sibling fibre, and their records give the same equality and both sibling comparisons with cut nodes. A later restriction cannot be in the cut: restricting it at k would put every exit restriction in the cut, contrary to first exit. This also handles equality of an unchanged outside value. For a prefix test at i, a value of length at most i is nonroot and terminal, so prefix equality reduces to equality. A longer value retains its starting prefix. If i≤k these prefixes agree; if k<i, prefix equality with a cut node would make their restrictions at k equal, contradicting restriction closure and first exit. Initial segments reduce to equality or the root. A finite value at level n+1 is its starting node's n-th restriction with the normalization's choice. For n<k it is a common earlier name; for n=k its sibling record applies; for n>k a cut sibling would have the excluded prefix. An infinite value has no sibling comparison. Equal starting lengths give equal normalized lengths in every case.",
+      "uses": [
+        "paper-4.14-first-exit-shape",
+        "paper-3.3-triple-from-restrictions",
+        "paper-3.5-common-terminal-prefix",
+        "paper-4.14-sibling-record-comparisons",
+        "paper-3.7-restriction-value-prefix",
+        "paper-3.7-restriction-value-finite",
+        "paper-3.3-restrict-from-prefix",
+        "paper-3.5-initial-segment-equality",
+        "paper-3.7-restriction-value-nonroot",
+        "paper-3.6-restriction-composition"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitMixedRecovery",
+  "declaration": "Paper.Tree.firstExit_mixed_tests_of_records",
+  "lean": {
+    "module": "Paper.Tree.FirstExitMixedRecovery",
+    "declaration": "Paper.Tree.firstExit_mixed_tests_of_records",
+    "declarations": [
+      "Paper.Tree.firstExit_mixed_tests_of_records"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} (K : Set I.Node) (hroot : I.root ∈ K) (hclosed : ∀ y ∈ K, ∀ (i : ℕ) (m : Fin 3), y.restrict i m ∈ K) (w w' : I.Node) (hw : w ∉ K) (hw' : w' ∉ K) (hlen : w.length = w'.length) (k : ℕ) (hk : (∃ m : Fin 3, w.restrict k m ∉ K) ∧ ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ K) (hk' : (∃ m : Fin 3, w'.restrict k m ∉ K) ∧ ∀ i < k, ∀ m : Fin 3, w'.restrict i m ∈ K) (hearlier : ∀ i < k, ∀ m : Fin 3, w.restrict i m = w'.restrict i m) (c : Fin 3 → Fin 3) (p : Fin 3 → Option K) (hrec : ∀ m, SiblingCutRecord K (w.restrict k m) (c m) (p m)) (hrec' : ∀ m, SiblingCutRecord K (w'.restrict k m) (c m) (p m)) : ∀ s : RestrictionIndex, ∀ y ∈ K, ∀ test : PrimitiveTest, (test.Holds (w.restrictionValue s) y ↔ test.Holds (w'.restrictionValue s) y) ∧ (test.Holds y (w.restrictionValue s) ↔ test.Holds y (w'.restrictionValue s))\n\nend",
+    "imports": [
+      "Paper.Tree.FirstExitShape",
+      "Paper.Tree.TripleFromRestrictions",
+      "Paper.Tree.TerminalCommonPrefix",
+      "Paper.Tree.SiblingRecordComparisons",
+      "Paper.Tree.RestrictionValuePrefix",
+      "Paper.Tree.RestrictionValueFinite",
+      "Paper.Tree.RestrictFromPrefix",
+      "Paper.Tree.InitialSegmentGeometry",
+      "Paper.Tree.RestrictionValueNonroot",
+      "Paper.Tree.RestrictionComposition"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "1e13777d567bfbaeb554bb6a76ebe553d88bd066b41d737ac780b300d005ffe8"
+  }
+}

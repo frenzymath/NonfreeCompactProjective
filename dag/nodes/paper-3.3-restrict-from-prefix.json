@@ -1,0 +1,85 @@
+{
+  "id": "paper-3.3-restrict-from-prefix",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Equal raw prefixes through an actual triple give equal restrictions there.",
+  "statement": "Equal raw prefixes through an actual triple give equal restrictions there.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data"
+  ],
+  "proof_deps": [
+    "paper-3.3-restrict-at-triple",
+    "paper-3.3-prefix-at-triple",
+    "paper-3.3-prefix-entry-ext"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "entrywise prefix equality identifies the triple at that position and the entire preceding raw prefix. Both preceding prefixes consist of tagged triples; injectivity of tagging identifies the triple lists. The explicit restriction formula then gives the same terminal node and selected scalar.",
+      "uses": [
+        "paper-3.3-restrict-at-triple",
+        "paper-3.3-prefix-at-triple",
+        "paper-3.3-prefix-entry-ext"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictFromPrefix",
+  "declaration": "Paper.RawNode.restrict_eq_of_rawPrefix_eq",
+  "lean": {
+    "module": "Paper.Tree.RestrictFromPrefix",
+    "declaration": "Paper.RawNode.restrict_eq_of_rawPrefix_eq",
+    "declarations": [
+      "Paper.RawNode.restrict_eq_of_rawPrefix_eq"
+    ],
+    "statement": "namespace Paper\n\ntheorem {L : Set (Ordinal.{u})} (v w : RawNode L) (i j : ℕ) (hij : i < j) (hv : ∃ t : Triple L, v.entry i = some (Sum.inl t)) (he : v.rawPrefix j = w.rawPrefix j) (m : Fin 3) : v.restrict i m = w.restrict i m\n\nend",
+    "imports": [
+      "Paper.Tree.RestrictAtTriple",
+      "Paper.Tree.PrefixAtTriple",
+      "Paper.Tree.PrefixEntryExt"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "6d802508f0ed519bb7f295726317ed279354cdeb130f69993b26dac44204da49"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "paper-7.21-tagged-sum-inclusion-types",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Proposition 7.21: types are unchanged by tagged-sum inclusion",
+  "statement": "The literal inclusion of stationary tagged sums along any inclusion H subset K preserves the entire quantifier-free type of every tuple, with any common slot type.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21: types are unchanged by tagged-sum inclusion",
+    "pages": [
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-tagged-sum-inclusion",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11",
+    "paper-7.11-tagged-sum-inclusion",
+    "paper-3.6-label-embedding",
+    "paper-4.11-label-inclusion"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use labelsInclusion as the scalar order embedding. At a source root unfold stationaryTaggedSumInclusion to obtain the target root, which is also its coordinatewise image. At a nonroot name the existing representation hrep, its chosen pair p, the specification hp and the included tag xi. The equality hp.2.2 identifies the source raw node with the shift of p.2 at p.1. mapLabels_shift identifies the larger shifted value with its coordinatewise image. Therefore the actual choice-based inclusion equals RawNode.mapLabels on raw values.",
+      "uses": [
+        "paper-4.11",
+        "paper-7.11-tagged-sum-inclusion",
+        "paper-4.11-label-inclusion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply Tree.qftp_mapLabels to that raw-value identity and the ambient scalar order embedding. This proves the frozen theorem for every slot type. The separately retained root theorem unfolds the root branch of the inclusion.",
+      "uses": [
+        "paper-3.3",
+        "paper-7.11-tagged-sum-inclusion",
+        "paper-3.6-label-embedding"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21: types are unchanged by tagged-sum inclusion",
+    "pages": [
+      56
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and Paper",
+      "query": "stationaryTaggedSumInclusion; qftp_restrictions; realize_embedding",
+      "results": "No theorem with this full statement exists. Reuses the accepted project definitions and the Mathlib primitives named in the query; no duplicate definition of ordinary representation, tagged sums, or insertion chains is introduced."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, Mathlib and DAG sources",
+      "query": "mapLabels; coordinate/order embedding; prefix/restriction transport; FirstOrder.Language.Embedding; IsQF.realize_embedding",
+      "results": "No coordinatewise raw-node transport or tagged-label inclusion theorem exists. Reused the existing structure-embedding and QF-realization Mathlib leaves; List.map_injective_iff, Option.map_injective, Sum.map_injective and order-embedding injectivity handle coordinate transport. The existing same-label subtree theorem does not apply to different scalar subtypes."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The source tag set may be empty.",
+    "The slot type can be infinite.",
+    "Root, finite nodes, infinite branches and repeated entries are all included."
+  ],
+  "module": "Paper.Tree.StationarySumInclusionTypes",
+  "declaration": "Paper.stationaryTaggedSumInclusion_qftp",
+  "lean_statement": "theorem stationaryTaggedSumInclusion_qftp\n    {H K : Set (Ordinal.{u})}\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (hK : K ⊆ Set.Iio (Cardinals.lam.{u}).ord) (hHK : H ⊆ K)\n    {ι : Type v} (a : ι → (stationaryTaggedSum H hH).Node) :\n    Tree.qftp a = Tree.qftp (stationaryTaggedSumInclusion hH hK hHK ∘ a)",
+  "lean": {
+    "module": "Paper.Tree.StationarySumInclusionTypes",
+    "declaration": "Paper.stationaryTaggedSumInclusion_qftp",
+    "declarations": [
+      "Paper.stationaryTaggedSumInclusion_root",
+      "Paper.stationaryTaggedSumInclusion_qftp"
+    ],
+    "statement": "theorem stationaryTaggedSumInclusion_qftp\n    {H K : Set (Ordinal.{u})}\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (hK : K ⊆ Set.Iio (Cardinals.lam.{u}).ord) (hHK : H ⊆ K)\n    {ι : Type v} (a : ι → (stationaryTaggedSum H hH).Node) :\n    Tree.qftp a = Tree.qftp (stationaryTaggedSumInclusion hH hK hHK ∘ a)",
+    "imports": [
+      "Paper.Tree.StationarySumInclusion",
+      "Paper.Tree.TaggedSumLabelInclusion"
+    ]
+  },
+  "formalization_notes": "Replaced the sole sorry without changing the frozen statement, root theorem, existing definitions or docstrings. Extracted generic coordinate transport/type preservation into LabelEmbedding and nested-label shift compatibility into TaggedSumLabelInclusion, each with its own node. Proposition 3.7 is pruned from proof dependencies because Mathlib quantifier-free realization invariance supplies the final step. The removed direct QuantifierFreeType import remains publicly reachable through LabelEmbedding. All delivered modules compile. The main and root theorems and principal helper declarations have exactly the three permitted axioms, with no sorryAx. Frozen interface changes are empty. Sandbox checks cover empty slots and an infinite repeated-root tuple. No shared source or report destination was edited.",
+  "verification": {
+    "method": "Sandbox import-order compilation, axiom/edge-case checks, frozen-interface check",
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/preflight.py Paper.Tree.LabelEmbedding Paper.Tree.TaggedSumLabelInclusion Paper.Tree.StationarySumInclusionTypes",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/axioms-and-edge-cases.log",
+    "frozen_interface_changes": []
+  }
+}

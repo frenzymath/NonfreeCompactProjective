@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-ordinal-cofinality",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cofinality of an ordinal",
+  "statement": "For any ordinal delta, cf(delta) is the least cardinality of a cofinal subset of the ordinals below delta. A subset U is cofinal if for every a < delta there is u in U with a <= u. This includes cf(0)=0 and cf(delta+1)=1; on nonzero limit ordinals, cofinal and unbounded subsets coincide.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+    "label": "Ordinal.cof",
+    "line": 47,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "Ordinal.cof; Order.cof; cof_nat; cof_iSup; cof_omega0",
+      "results": "Ordinal.cof at line 47 transports Order.cof to an ordinal; Order.cof in Cofinality/Basic.lean at line 35 is the infimum of the cardinalities of cofinal subsets. This matches Definition 4.2, including successor and empty edge cases. No existing DAG node defines cofinality."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal",
+    "declaration": "Ordinal.cof",
+    "match": "exact",
+    "specialization": "Use the declaration as stated."
+  },
+  "edge_cases": [
+    "Cofinality uses a <= u rather than a < u.",
+    "Countable cofinality in this project means equality with aleph_0, not merely cofinality at most aleph_0."
+  ]
+}

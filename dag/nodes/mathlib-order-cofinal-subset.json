@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-order-cofinal-subset",
+  "kind": "statement",
+  "status": "mathlib",
+  "target": false,
+  "statement": "Every preorder has a cofinal subset of cardinality its cofinality.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Basic.lean",
+    "label": "Order.exists_cof_eq",
+    "line": 51,
+    "paper_use": "Continuous regular union proof, Lemma 7.10, p. 48"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Basic",
+    "declaration": "Order.exists_cof_eq",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib sources",
+      "query": "Order.exists_cof_eq",
+      "results": "The declaration above is present with the needed hypothesis and conclusion.",
+      "date": "2026-11-15"
+    }
+  ]
+}

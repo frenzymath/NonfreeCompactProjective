@@ -1,0 +1,76 @@
+{
+  "id": "paper-10-global-stable-compact",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Stable bounded compactness implies global compactness",
+  "statement": "If every strict larger-bound extension of a bounded sheaf P is finitely presentable for u-small filtered diagrams, then its canonical global image is finitely presentable for u-small filtered diagrams. Here u is the universe of spaces and cardinal bounds.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, comparison paragraphs after Proposition 10.16",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10.5"
+  ],
+  "proof_deps": [
+    "paper-10-global-inclusion-fully-faithful",
+    "aux-compactness-fully-faithful-image",
+    "paper-10.16-global-comparison-common-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Given a u-small filtered global diagram K and a colimit cocone c, apply the family bound theorem to the object bounds of K and the maximum of κ and the bound of c.vertex. This gives one strict larger strong-limit μ containing every diagram object, the colimit vertex, and P.",
+      "uses": [
+        "paper-10.16-global-comparison-common-bound"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Transition isomorphisms put the diagram and its colimit vertex in the essential image of the fully faithful inclusion at μ. The extension Pμ is compact by hypothesis. Apply the compactness theorem for cocones in fully faithful images to obtain a colimit of Hom(I(Pμ), -). Transport the source along globalCondensedExtensionIso to obtain the colimit of Hom(Pglobal, -). Doing this for every given cocone is exactly preservation of u-small filtered colimits.",
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful",
+        "aux-compactness-fully-faithful-image"
+      ]
+    }
+  ],
+  "complete_natural_language_proof": "Given a u-small filtered global diagram K and a colimit cocone c, apply the family bound theorem to the object bounds of K and the maximum of κ and the bound of c.vertex. This gives one strict larger strong-limit μ containing every diagram object, the colimit vertex, and P.\n\nTransition isomorphisms put the diagram and its colimit vertex in the essential image of the fully faithful inclusion at μ. The extension Pμ is compact by hypothesis. Apply the compactness theorem for cocones in fully faithful images to obtain a colimit of Hom(I(Pμ), -). Transport the source along globalCondensedExtensionIso to obtain the colimit of Hom(Pglobal, -). Doing this for every given cocone is exactly preservation of u-small filtered colimits.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Makes the common-bound argument precise with the existing global transition isomorphisms and Mathlib categorical universal properties."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "edge_cases": [
+    "The indexing universe is u, never the larger coefficient universe u+1.",
+    "The bound is chosen after the colimit cocone is given, and includes its vertex.",
+    "No colimit preservation by the bounded inclusion needs to be proved.",
+    "No compactness hypothesis is needed at the initial bound."
+  ],
+  "module": "Paper.CategoryTheory.GlobalCondensedCompact",
+  "declaration": "Paper.globalCondensed_stable_compact",
+  "declarations": [
+    "Paper.globalCondensed_stable_compact"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedCompact",
+    "declaration": "Paper.globalCondensed_stable_compact",
+    "statement": "theorem globalCondensed_stable_compact {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (P : GlobalBoundedAbelianGroups κ hκ)\n    (hP : ∀ (μ : Cardinal.{u}) (hμ : IsUncountableStrongLimit μ) (h : κ < μ),\n      IsFinitelyPresentable.{u} ((globalBoundedExtension hκ hμ h).obj P)) :\n    IsFinitelyPresentable.{u} ((globalCondensedInclusion κ hκ).obj P)"
+  },
+  "sorry_declarations": [],
+  "verification": {
+    "result": "passed gated single-file compile",
+    "sorry_count": 0
+  }
+}

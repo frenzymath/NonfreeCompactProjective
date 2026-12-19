@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-succ-order-limit-induction",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Induction on well-founded successor orders",
+  "statement": "A predicate on a well-founded partial successor order holds everywhere if it holds at minimal elements, passes from any nonmaximal element to its successor, and at successor limits follows from all earlier elements.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/SuccPred/Limit.lean",
+    "label": "SuccOrder.limitRecOn",
+    "line": 763
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "SuccOrder.limitRecOn and corresponding concept across Mathlib and dag/nodes",
+      "results": "Exact declaration found in pinned Mathlib; no existing DAG node matches this general statement."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.SuccPred.Limit",
+    "declaration": "SuccOrder.limitRecOn",
+    "match": "exact",
+    "statement": "[PartialOrder alpha] [SuccOrder alpha] [WellFoundedLT alpha] (b:alpha) (isMin: forall a, IsMin a -> motive a) (succ: forall a, not IsMax a -> motive a -> motive (Order.succ a)) (isSuccLimit: forall a, Order.IsSuccLimit a -> (forall b<a, motive b) -> motive a) : motive b",
+    "specialization": "Use the insertion-chain index for induction; for the cardinal sum use the family of cardinalities of earlier dense-stage subtypes."
+  }
+}

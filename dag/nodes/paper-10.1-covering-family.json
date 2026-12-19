@@ -1,0 +1,64 @@
+{
+  "id": "paper-10.1-covering-family",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Finite jointly-surjective covering family",
+  "statement": "For U in Cκ, a finite family of morphisms q_j:U_j→U (j in a finite index set J, possibly J=∅) is a covering family when every u∈U has a lift: some j∈J and x∈U_j with q_j(x)=u. Equivalently, the union of the ranges of q_j is U. Thus the empty family covers exactly the empty space, and a singleton identity family covers every U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65
+    ],
+    "label": "Definition 10.1, covering families"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-continuous-map"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Presieve.ofArrows; Function.Surjective; Set.range; finite presieve",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites and Data/Set",
+      "results": "Presieve.ofArrows packages finite indexed arrows as a presieve, while Set.range and Function.Surjective describe the union-of-images condition. No bounded compact-Hausdorff covering-family predicate exists, so the paper-specific pointwise predicate is defined here.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "construction": [
+    {
+      "step": 1,
+      "uses": [],
+      "text": "Represent a finite family by a type J equipped with a Fintype instance; this permits J to be empty and lets the source object vary as Uj : J → Cκ."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-test-space-category",
+        "mathlib-continuous-map"
+      ],
+      "text": "For a target U and morphisms q : ∀ j, Uj j ⟶ U, require that every point u of the underlying compact-Hausdorff target is the image of a point of some source Uj j under q j."
+    }
+  ],
+  "edge_cases": [
+    "The empty family is a cover only of an empty target: with J=Empty, the existential condition cannot hold at any chosen target point.",
+    "The empty CompHaus object admits the empty family as a cover, because its point quantifier is vacuous.",
+    "The singleton identity family (J=PUnit, Uj constant at U, qj=𝟙 U) covers every U, including the empty space.",
+    "No individual q_j is required to be surjective; only the union of their ranges is required to equal the target."
+  ],
+  "module": "Paper.Topology.CoveringFamily",
+  "declaration": "Paper.IsCoveringFamily",
+  "lean": {
+    "module": "Paper.Topology.CoveringFamily",
+    "declaration": "Paper.IsCoveringFamily",
+    "statement": "def Paper.IsCoveringFamily {κ : Cardinal.{u}} (U : Paper.TestSpaceCategory κ)\n    {J : Type v} [Fintype J]\n    (Uj : J → Paper.TestSpaceCategory κ)\n    (q : ∀ j, Uj j ⟶ U) : Prop :=\n  ∀ u : U.obj, ∃ j : J, ∃ x : (Uj j).obj,\n    (CategoryTheory.ConcreteCategory.hom (C := CompHaus) (q j).hom) x = u"
+  },
+  "formalization_notes": [
+    "The finite family is parameterized by an arbitrary universe-polymorphic index type J with a Fintype instance, so the empty family is represented without a nonemptiness assumption.",
+    "Because TestSpaceCategory is a full subcategory, q j has an ambient CompHaus morphism (q j).hom. CategoryTheory.ConcreteCategory.hom extracts its underlying continuous map, and the existential condition is exactly joint surjectivity onto the target.",
+    "The target U is explicit in the predicate, while source objects Uj and maps q are family data. The point types are written U.obj and (Uj j).obj because FullSubcategory objects do not themselves coerce to sorts.",
+    "No theorem or proof placeholder is needed for this definition. The module has no sorry, hollow data, custom axiom, or additional declaration."
+  ]
+}

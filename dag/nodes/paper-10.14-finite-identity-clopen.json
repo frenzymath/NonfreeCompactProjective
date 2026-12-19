@@ -1,0 +1,106 @@
+{
+  "id": "paper-10.14-finite-identity-clopen",
+  "kind": "statement",
+  "status": "stated",
+  "label": "Finite identity decomposition with outgoing maps killing a closed set",
+  "statement": "Fix the bounded category at an uncountable strong-limit cardinal. Let S and T be nonempty extremally disconnected test spaces and R a closed subset of S. Let alpha_k : Z[T] -> Z[S] and beta_k : Z[S] -> Z[T] be indexed by Fin m, with sum_k beta_k alpha_k = id. If beta_k at the singleton kills [s] for each s in R, then there are nonempty clopens C in S and V in T, disjoint C and R, and a continuous surjection C -> V.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Theorem 10.14, Step 2; elementary formalization ingredient"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-point-maps",
+    "mathlib-clopen-subset"
+  ],
+  "proof_deps": [
+    "paper-10.11",
+    "paper-10.14-clopen-map-extension",
+    "paper-10.14-finite-branch-pairs-clopen",
+    "mathlib-free-abelian-group"
+  ],
+  "proof": [
+    {
+      "text": "Use Lemma 10.11 to choose finite branch representations A_k and B_k for each alpha_k and beta_k, together with their pointwise formulas. Extend every branch from its clopen domain by a constant, retaining agreement on the original domain. Pair incoming and outgoing branches only with the same k. The type of all such pairs is finite.",
+      "uses": [
+        "paper-10.11",
+        "paper-10.14-clopen-map-extension"
+      ],
+      "step": 1
+    },
+    {
+      "text": "Fix t. Let delta_t be the additive homomorphism from the ordinary free abelian group on T to Z sending [t] to 1 and all other generators to 0. Evaluate the identity decomposition at the bracket [t], identify the point group by Lemma 10.11(i), and apply delta_t. The resulting finite sum of composite coefficients equals 1.",
+      "uses": [
+        "paper-10.11",
+        "mathlib-free-abelian-group"
+      ],
+      "step": 2
+    },
+    {
+      "text": "Suppose no branch pair works at t. For each k choose a partition piece containing t and expand alpha_k[t]. Apply beta_k and delta_t additively. For an incoming branch value s in R the term is zero by the killing hypothesis. For s outside R choose a piece of B_k containing s. Every outgoing branch on this piece has value different from t, or it would give a working pair. Its delta_t coefficient is therefore zero. All terms vanish, contradicting the sum 1. This proves the branch-pair cover without selecting any individual uncancelled coefficient.",
+      "uses": [
+        "paper-10.11",
+        "mathlib-free-abelian-group"
+      ],
+      "step": 3
+    },
+    {
+      "text": "Apply the finite-branch-pair clopen surjection theorem to the extended global branches and closed R. Compact Hausdorff extremally disconnected test spaces have the required zero-dimensional instances.",
+      "uses": [
+        "paper-10.14-finite-branch-pairs-clopen"
+      ],
+      "step": 4
+    }
+  ],
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "location": "Theorem 10.14, Step 2; the coefficient and topology arguments are expanded as in the proof steps below."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection; Lean LSP lean_leansearch for clopen extensions",
+      "query": "finiteBranchRepresentations; split free condensed identity branch pair extraction; FreeAbelianGroup.lift delta coefficient; map_sum; map_zsmul",
+      "scope": "lean/.lake/packages/mathlib/Mathlib; lean/Paper; dag/nodes",
+      "results": "No direct Mathlib or existing project theorem matches this extraction. The accepted finiteBranchRepresentations theorem supplies precisely the required pointwise branch formulas. Ordinary additive homomorphism laws allow a contradiction argument that avoids explicit support regrouping.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "m = 0 gives the impossible coefficient identity 0 = 1.",
+    "Incoming and outgoing branches have the same intermediate copy label.",
+    "Repeated values, zero or negative coefficients, and cancellation are allowed: the proof assumes no good pair and shows every composite coefficient zero.",
+    "Partition pieces and branch lists may be empty; coverage chooses only a piece containing the point under consideration.",
+    "If R = S the killing hypothesis makes every term zero, so the premise is impossible.",
+    "Global extensions add possible working pairs but preserve all original pairs; the topological conclusion requires only a finite global cover."
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FiniteBranchExtraction",
+    "declaration": "Paper.exists_clopen_surjection_of_finite_identity_decomposition",
+    "statement": "theorem Paper.exists_clopen_surjection_of_finite_identity_decomposition\n    {\u03ba : Cardinal.{u}} (h\u03ba : IsUncountableStrongLimit \u03ba)\n    (S T : TestSpaceCategory \u03ba) [Nonempty S.obj] [Nonempty T.obj]\n    [ExtremallyDisconnected S.obj] [ExtremallyDisconnected T.obj]\n    (R : Set S.obj) (hR : IsClosed R) (m : \u2115)\n    (\u03b1 : Fin m \u2192 (freeCondensedAbelian h\u03ba T \u27f6 freeCondensedAbelian h\u03ba S))\n    (\u03b2 : Fin m \u2192 (freeCondensedAbelian h\u03ba S \u27f6 freeCondensedAbelian h\u03ba T))\n    (hidentity : \u2211 k, \u03b1 k \u226b \u03b2 k = \ud835\udfd9 (freeCondensedAbelian h\u03ba T))\n    (hkill : \u2200 k s, s \u2208 R \u2192\n      (\u03b2 k).hom.app (op (pointTestSpace h\u03ba))\n        (freeCondensedBracket h\u03ba S (pointTestSpace h\u03ba) (testSpacePointMap h\u03ba S s)) = 0) :\n    \u2203 (C : Set S.obj) (V : Set T.obj),\n      IsClopen C \u2227 C.Nonempty \u2227 IsClopen V \u2227 V.Nonempty \u2227\n        Disjoint C R \u2227 \u2203 q : C(C, V), Function.Surjective q"
+  },
+  "verification": {
+    "command": "bash lean/.sandbox/w012/s3-paper-10.14-factorization-clopen/compile.sh Paper/CategoryTheory/FiniteBranchExtraction",
+    "result": "passed, no warnings",
+    "compiler_gate": "tools/compile_slot.py, with timeout 60 and two Lean threads",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transitive_sorry_dependencies": [
+      "Paper.freeCondensedPointLift_bijective",
+      "Paper.finiteBranchRepresentation_exists_and_pointwise"
+    ]
+  },
+  "proof_status": "body_complete_dependencies_pending"
+}

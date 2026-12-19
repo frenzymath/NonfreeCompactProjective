@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-first-order-qf-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Quantifier-free truth is preserved and reflected by structure embeddings",
+  "statement": "Let L be a first-order language, M and N be L-structures, and F a function-like family of maps from M to N with EmbeddingLike and L.StrongHomClass instances. For a quantifier-free bounded formula phi, f : F, an assignment v of its free names in M and an assignment xs of its finitely many bound names in M, phi.Realize (f composed with v) (f composed with xs) iff phi.Realize v xs. In particular this applies to a bundled L-embedding and to formulas with zero bound names.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Complexity.lean",
+    "label": "FirstOrder.Language.BoundedFormula.IsQF.realize_embedding",
+    "location": "Mathlib/ModelTheory/Complexity.lean:374-386"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-structure-embedding",
+    "mathlib-first-order-quantifier-free",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Complexity",
+    "declaration": "FirstOrder.Language.BoundedFormula.IsQF.realize_embedding",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and direct inspection of installed, pinned Mathlib source; current DAG searched by declaration and concept",
+      "query": "FirstOrder.Language.BoundedFormula.IsQF.realize_embedding",
+      "results": "Exact declaration found and its signature and implementation inspected at Mathlib/ModelTheory/Complexity.lean:374-386. No existing DAG node represents this definition or theorem; the existing structure, quantifier-free predicate and formula-realization nodes are reused as dependencies."
+    }
+  ]
+}

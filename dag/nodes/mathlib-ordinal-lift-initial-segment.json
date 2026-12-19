@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-ordinal-lift-initial-segment",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Ordinal comparison is existence of an initial-segment embedding",
+  "statement": "For well-ordered types in possibly different universes, comparison of their lifted order types is equivalent to existence of an initial-segment embedding. In particular the naturals embed as an initial segment of o.ToType whenever omega <= o.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean",
+    "label": "Ordinal.lift_type_le"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Ordinal.lift_type_le|Ordinal.type_le_iff; initial-segment ordinal comparisons in DAG nodes",
+      "results": "Ordinal.lift_type_le, line 589, handles different universes, unlike type_le_iff. Together with type_nat_lt, type_toType and lift_omega0 it gives the required inclusion. No existing DAG node records this comparison result.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Ordinal.lift_type_le",
+    "match": "exact"
+  }
+}

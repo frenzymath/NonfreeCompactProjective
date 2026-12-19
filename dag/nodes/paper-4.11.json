@@ -1,0 +1,151 @@
+{
+  "id": "paper-4.11",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Definition 4.11 (Tagged sum, support, and cut)",
+  "statement": "For H subset lambda, form the tagged sum of the trees I_xi, xi in H, with a common root and separate nonroot copies. In the first coordinate of each nonroot node from I_xi replace each ordinal a by the ordinal lambda*xi + a, applying this to all three entries when that coordinate is a triple; later coordinates keep their original labels. For H = lambda minus {gamma}, denote the resulting tree by J_gamma. The support of a nonroot w in J_gamma consists of its tag xi and every ordinal in its unshifted form, including all entries of triples; the root has empty support. For beta <= lambda define J_gamma[beta] = {w in J_gamma : supp(w) subset beta}, where an ordinal support entry belongs to beta exactly when it is strictly less than beta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.10",
+    "paper-3.3",
+    "paper-4.11-construction-validity",
+    "paper-4.11-support-data"
+  ],
+  "proof_deps": [
+    "paper-4.11-support-shift"
+  ],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib source and source inspection of tree modules",
+      "query": "tagged sum|qftp|Shelah; tagged|support|sibling|restriction in Mathlib/SetTheory/Descriptive/Tree.lean, Data/Tree/Basic.lean and Order/SuccPred/Tree.lean",
+      "results": "No tagged sum or support cut for the paper's triple/scalar trees. Generic tree modules concern different notions and cannot serve as this definition in one line. Ordinal arithmetic and set membership are available as implementation primitives."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and direct installed-source inspection",
+      "query": "disjoint union of trees with a common root and ordinal block tags",
+      "results": "Returned RootedTree.subtrees_disjoint and generic finite disjoint-union operations. Inspection confirms that the rooted-tree, binary-tree and prefix-tree APIs have different node/restriction structures. No match. Local declaration-search MCP failed because its backend could not find rg; shell rg was available and used to inspect installed Mathlib v4.35.0."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the fixed Mathlib and project sources",
+      "query": "scalarSupport, support_shift, tagged sum, support in Mathlib tree modules and lean/Paper/Tree; DAG support-data/support-shift nodes",
+      "results": "No support function or support-representation theorem for the paper RawNode type already exists. Generic Mathlib trees have different carriers. Reuse Paper.TaggedSum.shift, carrier, labels and construction_validity; product equality is decomposed by the existing Prod.mk.inj."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "Definition 4.11 is instantiated from the existing stationary trees and literal tagged-sum carrier. Generic support data and their reusable representation theorem have separate nodes/modules. Every definition has explicit data; no source statement is weakened and no frozen declaration is changed.",
+  "definition_components": [
+    {
+      "name": "summand trees",
+      "uses": [
+        "paper-4.10",
+        "paper-3.3"
+      ],
+      "text": "Use exactly the trees I_xi of Definition 4.10, with their root, scalar/triple node shapes, and total restrictions from Definition 3.3."
+    },
+    {
+      "name": "ordinal block realization",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-construction-validity"
+      ],
+      "text": "For xi in H, shift only position 0 of every nonroot node, replacing each ordinal a in that position by lambda*xi+a using ordinal multiplication and addition. Shift all three entries if position 0 is a triple. Take these shifted nodes together with one common root. The named construction-validity theorem supplies the unique tag/unshifted representation and restriction closure."
+    },
+    {
+      "name": "omitted summand",
+      "uses": [
+        "paper-4.10"
+      ],
+      "text": "For gamma<lambda specialize H to {xi<lambda : xi is not gamma} and name the resulting tagged sum J_gamma."
+    },
+    {
+      "name": "support",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-construction-validity"
+      ],
+      "text": "The root has support empty. A nonroot occurrence s_xi(v) has support {xi} union the set of all unshifted ordinal labels appearing in v, including every entry of every triple. For a branch use all Nat-indexed positions. Repetitions are discarded because support is a set. The construction theorem makes this a well-defined function on the shifted nodes."
+    },
+    {
+      "name": "support cut",
+      "uses": [],
+      "elementary": true,
+      "text": "For beta<=lambda set J_gamma[beta]={w in J_gamma : for every a in supp(w), a<beta}. This is supp(w) subset beta when beta is viewed as an ordinal set."
+    }
+  ],
+  "construction_notes": [
+    "Shifted first-coordinate labels need not be below lambda. The tag and all unshifted labels are below lambda.",
+    "Retain the literal ordinal-block realization, or transport the complete tree language along it. A bare disjoint union with unspecified cross-summand predicates is insufficient: length-one sibling comparisons order different blocks by their tags (p. 27).",
+    "For xi in H, the length-one node with unshifted scalar 0 is t_xi=(lambda*xi), the marker defined on p. 27. In J_gamma it is available when xi is not gamma.",
+    "The subsequent cut monotonicity, restriction closure, preservation of types, and cardinality claims on p. 27 are consequences, not extra data or hypotheses in the support/cut definitions. The monotonicity used in Lemma 4.19 follows directly from the displayed membership condition."
+  ],
+  "edge_cases": [
+    "For H empty the tagged sum is the common root alone; the root has no tag.",
+    "A length-one node shifts its final scalar because this is position 0. A longer finite node shifts its first triple and leaves its final scalar unchanged.",
+    "Every entry of the first triple is shifted.",
+    "In every J_gamma the zero cut is {o}, and the cut at lambda is all of J_gamma.",
+    "A support entry equal to beta excludes the node from J_gamma[beta]. The tag counts as a support entry.",
+    "Finite nodes may have decreasing labels between distinct positions; no global increasing condition is added to them.",
+    "A branch contributes all its original labels to its support; membership in a cut requires each label and its tag to be strictly below the bound."
+  ],
+  "module": "Paper.Tree.StationarySum",
+  "declaration": "Paper.omittedStationaryTree",
+  "lean": {
+    "module": "Paper.Tree.StationarySum",
+    "declaration": "Paper.omittedStationaryTree",
+    "declarations": [
+      "Paper.stationarySummands",
+      "Paper.stationaryTaggedSum",
+      "Paper.stationarySumSupport",
+      "Paper.omittedTags",
+      "Paper.omittedTags_subset",
+      "Paper.omittedStationaryTree",
+      "Paper.omittedTreeSupport",
+      "Paper.omittedTreeCut",
+      "Paper.mem_omittedTreeCut_iff"
+    ],
+    "statement": "def Paper.omittedStationaryTree (γ : (Cardinals.lam.{u}).ord.ToType) :\n    Tree (TaggedSum.labels (Cardinals.lam.{u}).ord (omittedTags γ)) :=\n  stationaryTaggedSum (omittedTags γ) (omittedTags_subset γ)",
+    "supporting_statements": {
+      "Paper.stationarySummands": "def stationarySummands (H : Set (Ordinal.{u}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) :\n    H → Tree (Set.Iio (Cardinals.lam.{u}).ord) :=\n  fun xi ↦ stationaryTree (Ordinal.ToType.mk ⟨xi.val, hH xi.property⟩)",
+      "Paper.stationaryTaggedSum": "def stationaryTaggedSum (H : Set (Ordinal.{u}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) :\n    Tree (TaggedSum.labels (Cardinals.lam.{u}).ord H) :=\n  TaggedSum.tree (Cardinals.lam.{u}).ord\n    (Cardinal.ord_pos.mpr (Cardinal.succ_pos _)) H hH (stationarySummands H hH)",
+      "Paper.stationarySumSupport": "def stationarySumSupport (H : Set (Ordinal.{u}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) (w : (stationaryTaggedSum H hH).Node) :\n    Set (Ordinal.{u}) :=\n  TaggedSum.support (Cardinals.lam.{u}).ord H (stationarySummands H hH) w.val",
+      "Paper.omittedTags": "def omittedTags (γ : (Cardinals.lam.{u}).ord.ToType) : Set (Ordinal.{u}) :=\n  {xi | xi < (Cardinals.lam.{u}).ord ∧ xi ≠ (γ : Ordinal.{u})}",
+      "Paper.omittedTags_subset": "theorem omittedTags_subset (γ : (Cardinals.lam.{u}).ord.ToType) :\n    omittedTags γ ⊆ Set.Iio (Cardinals.lam.{u}).ord :=\n  fun _ h ↦ h.1",
+      "Paper.omittedTreeSupport": "abbrev omittedTreeSupport (γ : (Cardinals.lam.{u}).ord.ToType)\n    (w : (omittedStationaryTree γ).Node) : Set (Ordinal.{u}) :=\n  stationarySumSupport (omittedTags γ) (omittedTags_subset γ) w",
+      "Paper.omittedTreeCut": "def omittedTreeCut (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) :\n    Set ((omittedStationaryTree γ).Node) :=\n  {w | omittedTreeSupport γ w ⊆ Set.Iio β}",
+      "Paper.mem_omittedTreeCut_iff": "theorem mem_omittedTreeCut_iff (γ : (Cardinals.lam.{u}).ord.ToType)\n    (β : Ordinal.{u}) (w : (omittedStationaryTree γ).Node) :\n    w ∈ omittedTreeCut γ β ↔ ∀ a ∈ omittedTreeSupport γ w, a < β :=\n  Iff.rfl"
+    },
+    "imports": [
+      "Paper.Tree.Stationary",
+      "Paper.Tree.TaggedSumSupportShift"
+    ]
+  },
+  "formalization_notes": [
+    "The source was checked directly at Definition 4.11 and its verification paragraphs, pp. 26–27. The ordinal operations and the first-coordinate-only shift are exactly the accepted TaggedSumData realization; all other labels retain their ordinal values.",
+    "stationarySummands converts each actual ordinal tag into the existing small index type by Ordinal.ToType.mk. Thus the sum uses the one fixed family I_xi already defined by Definition 4.10, with no new family or assumptions.",
+    "The omitted tags are exactly xi<lambda with xi not equal to the ordinal of gamma. omittedStationaryTree is the literal J_gamma, sharing exactly one root. The ambient label set may contain shifted ordinals above lambda.",
+    "The support graph is explicit data and the separate, fully proved support_shift theorem gives exactly tag union unshifted scalar support on every nonroot representative. Cut membership is the pointwise strict inequality a<beta for all support entries. The definition is extended to all ordinal beta, agreeing with the paper on beta<=lambda.",
+    "No new sorry is introduced in any delivered module. The local proofs are complete. The axiom checks on tree packaging and support_shift still inherit sorryAx from the existing named construction_validity theorem, whose proof remains with its owning task. The stationary-tree construction is reused unchanged; no claim about completion of all its transitive dependencies is made.",
+    "The generic data and reusable support formula were extracted into their own nodes and modules as required by the worker contract. StationarySum imports Stationary for the exact I_xi and TaggedSumSupportShift for its data and stated proof dependency; all other required modules are reached transitively. No existing module, declaration, statement or import is modified.",
+    "An existing process inconsistency remains outside this task: paper-4.11-tag-recovery uses an independently defined shiftedNode/taggedSum API over Set.univ, while construction_validity and its other component nodes use TaggedSum.shift/carrier over TaggedSum.labels. Its owner must bridge to or migrate to the canonical API with new declarations under the frozen-statement rule. This delivery reuses only the canonical construction_validity API and changes no other worker node."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w019 tools/lean_file.sh lean/.sandbox/w019/s2-paper-4.11/CheckedEdges.lean",
+    "result": "Passed in 1.6 seconds. CheckAll (all exact delivered module bodies, with only cross-delivery imports resolved by concatenation) passed in 1.9 seconds; TaggedSumSupport alone passed in 1.3 seconds. LSP reports no errors or warnings on CheckAll or CheckedEdges.",
+    "edge_checks": "Root support empty; empty-tag tree exactly root; literal scalar-only and first-triple shifts; all entries of the first branch triple shifted and later triples unchanged; scalarSupport contained in the original labels; root belongs to zero cut; zero cut exactly the root; lambda cut all nodes; a support entry equal to the bound excludes membership.",
+    "axioms": "scalarSupport and support: only propext, Classical.choice, Quot.sound. tree, support_shift, omittedStationaryTree, omittedTreeCut additionally inherit sorryAx from existing named upstream theorems; construction_validity still has a sorry. No delivered Lean file contains a sorry or axiom.",
+    "static_checks": "All three import_prune_check.py invocations passed; read-only accept.check_nodes passed, all dependencies exist and the graph has no cycle. All 13 declared names match node metadata and are unique. All delivered Lean lines are at most 100 characters.",
+    "compilation_scope": "No shared library file or compiled artifact was manually installed. Newly delivered modules that import one another are elaborated as exact concatenated source for worker checks; normal submit_frozen.py acceptance will compile the three separate files in dependency order."
+  }
+}

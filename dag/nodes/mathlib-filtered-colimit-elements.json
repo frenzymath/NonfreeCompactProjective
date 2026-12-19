@@ -1,0 +1,41 @@
+{
+  "id": "mathlib-filtered-colimit-elements",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Representatives, eventual equality, and finite cocones for filtered colimits",
+  "statement": "For a colimit cocone of a type-valued diagram, every element has a representative at a diagram object. In a filtered diagram, equality of two representatives from the same object is equivalent to equality after one transition; two elements have representatives at one common object. A finite set of objects in a filtered category has a common target, and a finite family of arrows from one object admits a commutative cocone with a common composite arrow.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory/Limits/Types/Filtered.lean; CategoryTheory/Filtered/Basic.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg, direct Mathlib source inspection, and gated Lean #check",
+      "date": "2026-11-15",
+      "query": "jointly_surjective_of_isColimit; isColimit_eq_iff'; jointly_surjective_of_isColimit₂; sup_objs_exists; wideSpan",
+      "scope": "Mathlib/CategoryTheory/Limits/Types/{Colimits,Filtered}.lean; CategoryTheory/Filtered/Basic.lean",
+      "results": "The five declarations below are exact matches. Their names and universe-polymorphic types were checked by tools/lean_file.sh in LeafCheck.lean."
+    }
+  ],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Limits.Types.Filtered",
+      "Mathlib.CategoryTheory.Filtered.Basic"
+    ],
+    "declarations": [
+      "CategoryTheory.Limits.Types.jointly_surjective_of_isColimit",
+      "CategoryTheory.Limits.Types.FilteredColimit.isColimit_eq_iff'",
+      "CategoryTheory.Limits.Types.FilteredColimit.jointly_surjective_of_isColimit₂",
+      "CategoryTheory.IsFiltered.sup_objs_exists",
+      "CategoryTheory.IsFiltered.wideSpan"
+    ],
+    "specialization": "Use ordinary type-valued evaluations of the abelian presheaf diagram. The finite family is the covering index or its Cartesian square."
+  },
+  "edge_cases": [
+    "IsFiltered supplies nonemptiness for an empty finite family of objects.",
+    "The one-arrow eventual equality criterion also allows an empty finite family of equalities."
+  ]
+}

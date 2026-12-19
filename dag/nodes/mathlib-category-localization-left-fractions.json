@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-category-localization-left-fractions",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Left fractions describe localization morphisms and equality",
+  "statement": "If a multiplicative morphism property admits the left Ore square and cancellation conditions, every localized morphism is a left fraction f/s, and equality of localized raw arrows is equivalent to equality after postcomposition with one denominator.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib/CategoryTheory/Localization/CalculusOfFractions.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Localization.CalculusOfFractions",
+    "declarations": [
+      "CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions",
+      "CategoryTheory.Localization.exists_leftFraction",
+      "CategoryTheory.MorphismProperty.map_eq_iff_postcomp"
+    ]
+  }
+}

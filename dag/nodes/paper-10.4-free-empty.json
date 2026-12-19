@@ -1,0 +1,94 @@
+{
+  "id": "paper-10.4-free-empty",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The bounded free object on every empty test space is zero",
+  "statement": "For any uncountable strong-limit cardinal κ and bounded test space T with empty underlying type, the actual bounded free condensed abelian group freeCondensedAbelian hκ T is a categorical zero object. The coefficient universe is the auxiliary universe in Definition 10.4.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "label": "Definitions 10.2--10.4 and the finite-disjoint-union formula"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "paper-10.4-finite-coproducts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.4-finite-coproducts"
+      ],
+      "text": "Form the finite coproduct W of the Empty-indexed family of bounded test spaces. Its free object is zero by the proved empty-family finite-coproduct theorem."
+    },
+    {
+      "step": 2,
+      "uses": [],
+      "elementary": true,
+      "text": "The underlying points of W form a sigma type indexed by a type equivalent to Empty, so W is empty. The unique maps between T and W are continuous and inverse by empty elimination. Homeomorph.empty packages this homeomorphism; ObjectProperty.isoMk lifts its compact-Hausdorff isomorphism to the bounded full subcategory."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.4"
+      ],
+      "text": "Apply the bounded free functor to the isomorphism T ≅ W. Transport the IsZero property of Z[W] along the resulting Z[T] ≅ Z[W]."
+    }
+  ],
+  "complete_natural_language_proof": "Form the finite coproduct W of the Empty-indexed family of bounded test spaces. Its free object is zero by the proved empty-family finite-coproduct theorem. The underlying points of W form a sigma type indexed by a type equivalent to Empty, so W is empty. The unique maps between T and W are continuous and inverse by empty elimination. Homeomorph.empty packages this homeomorphism; ObjectProperty.isoMk lifts its compact-Hausdorff isomorphism to the bounded full subcategory. Apply the bounded free functor to the isomorphism T ≅ W. Transport the IsZero property of Z[W] along the resulting Z[T] ≅ Z[W].",
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "label": "Definitions 10.2--10.4 and the finite-disjoint-union formula",
+    "kind": "written_by_agent",
+    "expansion": "The elementary empty-space transport is made explicit."
+  },
+  "module": "Paper.CategoryTheory.FreeCondensedEmpty",
+  "declaration": "Paper.freeCondensedAbelian_isZero_of_isEmpty",
+  "declarations": [
+    "Paper.freeCondensedAbelian_isZero_of_isEmpty"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCondensedEmpty",
+    "declaration": "Paper.freeCondensedAbelian_isZero_of_isEmpty",
+    "statement": "theorem freeCondensedAbelian_isZero_of_isEmpty\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (T : TestSpaceCategory κ) [IsEmpty (T.obj : Type u)] :\n    IsZero (freeCondensedAbelian hκ T)"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and the project library",
+      "date": "2026-11-15",
+      "query": "free condensed empty IsZero; freeCondensedFiniteCoproduct_isZero_of_isEmpty; Homeomorph.empty; ObjectProperty.isoMk; Functor.mapIso; IsZero.of_iso",
+      "results": "The existing finite-coproduct theorem proves the result for its constructed empty union. No existing project declaration or Mathlib theorem directly states it for every bounded empty test space on this arbitrary strong-limit site. The generic empty homeomorphism, full-subcategory isomorphism constructor and zero-object transport are already in Mathlib."
+    }
+  ],
+  "edge_cases": [
+    "The finite family is genuinely empty; no point of T is chosen.",
+    "T may be any empty compact Hausdorff object, including PEmpty at arbitrary universe u.",
+    "κ stays fixed and is only assumed uncountable strong-limit, not regular."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-10-global-free-empty/compile.py",
+    "result": "passed without warnings",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "edge_case": "Checks.lean instantiates the result on CompHaus.of PEmpty.{u+1}.",
+    "compiler_gate": "Every compiler invocation uses tools/compile_slot.py and timeout 60; all generated artifacts remain in this assigned sandbox.",
+    "dag_validation": "accept.check_nodes passed for both delivered nodes.",
+    "frozen_interface": "submit_frozen.frozen_changes returned [] for the existing module."
+  },
+  "proof_status": "proved"
+}

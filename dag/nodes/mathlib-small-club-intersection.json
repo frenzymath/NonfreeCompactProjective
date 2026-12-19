@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-small-club-intersection",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An intersection of fewer than cofinality many clubs is club",
+  "statement": "Let A be a well-ordered type with order cofinality cf(A) different from aleph_0. Let I be an index type of cardinality strictly less than cf(A), and let C_i be a club in A for each i in I. Then the intersection of the C_i is a club in A. In particular this holds for fewer than kappa clubs in the initial ordinal of an uncountable regular cardinal kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+    "label": "IsClub.iInter",
+    "line": 125,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [
+    "mathlib-club",
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "IsClub.iInter; IsClub.inter; IsClub.sInter; cofinality restriction and universe lifts",
+      "results": "IsClub.iInter is exact with hypothesis cof A != aleph_0 and lifted #I < cof A. IsClub.inter at line 147 is the binary form. The uncountable regular specialization uses Cardinal.IsRegular.cof_ord. No existing DAG node has this intersection statement."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Club",
+    "declaration": "IsClub.iInter",
+    "match": "exact",
+    "specialization": "Use the well-order type below kappa.ord, set its cofinality to kappa by regularity, and simplify cardinal lifts in a single universe. The binary case uses IsClub.inter."
+  },
+  "edge_cases": [
+    "The empty intersection is the whole ambient type.",
+    "Uncountability cannot be omitted in the regular-cardinal specialization; a countable intersection of clubs in omega can be empty."
+  ]
+}

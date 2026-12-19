@@ -1,0 +1,116 @@
+{
+  "id": "paper-8.2-full-quotient-prefix",
+  "kind": "statement",
+  "target": false,
+  "status": "stated",
+  "label": "Assemble the full coherent quotient insertion prefix",
+  "statement": "The seed and killed-point rule admit a closed quotient insertion prefix through the final stage.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Assemble the full coherent quotient insertion prefix",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-quotient-prefix"
+  ],
+  "proof_deps": [
+    "paper-well-founded-coherent-choice",
+    "paper-8.2-quotient-prefix-zero",
+    "paper-8.2-quotient-prefix-successor",
+    "paper-8.2-quotient-prefix-limit",
+    "paper-7-chain-index-facts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply coherent well-founded choice to the subtype of prefixes following the fixed seed, factor maps and local rule. Compatibility is exact restriction equality.",
+      "uses": [
+        "paper-well-founded-coherent-choice"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "At the minimal index identify it with zero and use the seed prefix; there are no smaller constraints.",
+      "uses": [
+        "paper-8.2-quotient-prefix-zero",
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "At a successor extend the supplied predecessor prefix. Every earlier index lies at most at the predecessor. Nested restriction, the new predecessor restriction identity, and the compatibility of the supplied prefixes prove every required earlier restriction identity.",
+      "uses": [
+        "paper-8.2-quotient-prefix-successor",
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "At a nonzero limit apply compatible-prefix limit extension. Extract the member at top from the global coherent family.",
+      "uses": [
+        "paper-8.2-quotient-prefix-limit"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Assemble the full coherent quotient insertion prefix",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      61,
+      62
+    ],
+    "note": "Expands the source transfinite construction with explicit closed prefixes, exact restriction identities, and dependent carrier transports."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientPrefixRecursion",
+  "declaration": "Paper.exists_fullQuotientInsertionPrefix",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientPrefixRecursion",
+    "declaration": "Paper.exists_fullQuotientInsertionPrefix",
+    "declarations": [
+      "Paper.exists_fullQuotientInsertionPrefix"
+    ],
+    "statement": "theorem exists_fullQuotientInsertionPrefix (F : TestFamily.{u})\n    {Q : Type v} [CompleteBooleanAlgebra Q] [Nontrivial Q]\n    (S : InsertionStage.{u}) (hSdense : IsOrderDense (S.dense : Set S.Carrier))\n    (hSccc : BooleanAlgebra.IsCCC S.Carrier) (hsize0 : Cardinal.mk S.dense \u2264 F.lam)\n    (q0 : BoundedLatticeHom S.Carrier Q)\n    (iota : \u2200 \u03b3 : F.Index, BoundedLatticeHom (F.G \u03b3) Q)\n    (point : \u2200 \u03b3 : F.Index, (H : QuotientInsertionHistory F Q \u03b3) \u2192\n      (H.stage \u27e8(\u03b3 : InsertionChainIndex F), le_refl (\u03b3 : InsertionChainIndex F)\u27e9).Carrier)\n    (hpoint : \u2200 (\u03b3 : F.Index) (H : QuotientInsertionHistory F Q \u03b3),\n      H.quotient (point \u03b3 H) = \u22a5) :\n    \u2203 P : QuotientInsertionPrefix F Q \u22a4, P.Follows S q0 iota point",
+    "imports": [
+      "Paper.Order.CoherentRecursion",
+      "Paper.BooleanAlgebra.QuotientPrefixZero",
+      "Paper.BooleanAlgebra.QuotientPrefixSuccessor",
+      "Paper.BooleanAlgebra.QuotientPrefixLimit"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox; every Lean CLI invocation uses tools/compile_slot.py, two threads and a 60-second timeout. A combined-import audit checks the new theorem axioms."
+  },
+  "edge_cases": []
+}

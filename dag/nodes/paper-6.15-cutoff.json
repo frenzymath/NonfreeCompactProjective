@@ -1,0 +1,106 @@
+{
+  "id": "paper-6.15-cutoff",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A common preparation cutoff for a finite node set",
+  "statement": "For every finite set S of nodes of a tree I there is k≥1 such that every finite node of S has length at most k and any two distinct branches of S have different raw prefixes of length k.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Preparation paragraph following Definition 6.15",
+    "pages": [
+      41
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "mathlib-sets-and-functions",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "A root or terminal node has a natural length, which bounds its ordinal length for every larger natural cutoff; the finite-length condition is vacuous for a branch.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Two distinct branches have different triple sequences. Choose a coordinate i where the sequences differ. For every k≥i+1, equality of the raw prefixes would give equality of that coordinate by List.ofFn injectivity, a contradiction. If either node is not a branch or they are equal, the separating implication is vacuous and use bound zero.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Choose a length bound for each node and a separation bound for each ordered pair. Take k to be the maximum of one, the finite supremum of the node bounds on S, and the finite supremum of the pair bounds on S×S. The finite-supremum inequalities imply all required bounds. Empty suprema are zero.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "mathlib-choice"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Preparation paragraph following Definition 6.15",
+    "pages": [
+      41
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, then shell rg and direct installed-source inspection",
+      "query": "Tree.IsPrepared; preparation cutoff; rawPrefix k; List.ofFn_injective; Finset.le_sup; Ordinal.natCast_lt_omega0",
+      "results": "No existing cutoff theorem for these tree nodes occurs in Mathlib or the project. The existing node definitions and Mathlib finite maxima, list-of-function injectivity, and ordinal natural-cast facts prove it directly."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "For S empty the constructed cutoff is one.",
+    "With no branches or only one branch, pair separation is vacuous.",
+    "Negative branches are included because S is an arbitrary support, without any sign restriction.",
+    "Prefixes are raw lists and are never required to belong to the tree."
+  ],
+  "module": "Paper.Tree.PreparationCutoff",
+  "declaration": "Paper.Tree.exists_preparation_cutoff",
+  "declarations": [
+    "Paper.Tree.exists_preparation_cutoff"
+  ],
+  "lean_statement": "theorem Tree.exists_preparation_cutoff {L : Set (Ordinal.{u})} (I : Tree L)\n    (S : Finset I.Node) :\n    ∃ k : ℕ, 1 ≤ k ∧\n      (∀ v ∈ S, v.length < Ordinal.omega0 → v.length ≤ (k : Ordinal.{u})) ∧\n      (∀ η ∈ S, η.length = Ordinal.omega0 →\n        ∀ ζ ∈ S, ζ.length = Ordinal.omega0 →\n          η ≠ ζ → η.rawPrefix k ≠ ζ.rawPrefix k)",
+  "lean": {
+    "module": "Paper.Tree.PreparationCutoff",
+    "declaration": "Paper.Tree.exists_preparation_cutoff",
+    "declarations": [
+      "Paper.Tree.exists_preparation_cutoff"
+    ],
+    "statement": "namespace Paper\n\ntheorem Tree.exists_preparation_cutoff {L : Set (Ordinal.{u})} (I : Tree L)\n    (S : Finset I.Node) :\n    ∃ k : ℕ, 1 ≤ k ∧\n      (∀ v ∈ S, v.length < Ordinal.omega0 → v.length ≤ (k : Ordinal.{u})) ∧\n      (∀ η ∈ S, η.length = Ordinal.omega0 →\n        ∀ ζ ∈ S, ζ.length = Ordinal.omega0 →\n          η ≠ ζ → η.rawPrefix k ≠ ζ.rawPrefix k)\n\nend Paper",
+    "imports": [
+      "Paper.Tree.Basic",
+      "Mathlib.SetTheory.Ordinal.Arithmetic",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.List.OfFn"
+    ]
+  },
+  "formalization_notes": "The complete proof is delivered without sorry, axioms, new definitions, or changes to frozen statements. Every reusable helper is recorded in the DAG and has its own module. The LSP search backend lacked rg; shell rg and direct pinned-source inspection supplied the searches.",
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-6.17/RefinementCheck.lean",
+    "exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_sorry": []
+  }
+}

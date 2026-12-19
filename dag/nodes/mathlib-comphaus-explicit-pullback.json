@@ -1,0 +1,39 @@
+{
+  "id": "mathlib-comphaus-explicit-pullback",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Explicit compact Hausdorff fiber products and their continuous projections",
+  "statement": "For continuous maps f : X ⟶ B and g : Y ⟶ B in CompHaus, CompHausLike.pullback f g is the compact Hausdorff space {p : X × Y // f p.1 = g p.2} with the induced product-subspace topology. Its coordinate projections are continuous, commute with f and g, and satisfy the pullback universal property.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Category/CompHausLike/Limits.lean",
+    "label": "CompHausLike.pullback, pullback.fst, pullback.snd, pullback.condition, pullback.isLimit",
+    "lines": [
+      187,
+      274
+    ],
+    "paper_use": "Definition 10.1, overlap paragraph, pp. 65–66"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "explicit pullback compact Hausdorff; CompHausLike.pullback",
+      "scope": "Mathlib/Topology/Category/CompHausLike/Limits.lean and CompHaus/Limits.lean; dag/nodes",
+      "results": "Exact concrete subtype with closed-subspace compactness, Hausdorffness, projections, and pullback universal property. CompHaus/Limits.lean registers the unconditional HasExplicitPullbacks instance for CompHaus. No existing DAG node records this construction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Category.CompHaus.Limits",
+    "declaration": "CompHausLike.pullback, CompHausLike.pullback.fst, CompHausLike.pullback.snd, CompHausLike.pullback.condition, CompHausLike.pullback.isLimit",
+    "match": "exact",
+    "specialization": "Use P := fun _ ↦ True and f := f.hom, g := g.hom for morphisms in Paper.TestSpaceCategory κ. The CompHaus instance supplies HasExplicitPullback."
+  },
+  "edge_cases": [
+    "Empty factors and empty fiber products are allowed.",
+    "No map is required to be surjective.",
+    "No extremal-disconnectedness condition is imposed."
+  ]
+}

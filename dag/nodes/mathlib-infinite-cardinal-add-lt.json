@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-infinite-cardinal-add-lt",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "The sum of two smaller cardinals stays below an infinite cardinal",
+  "statement": "For cardinals a, b, kappa with aleph0 <= kappa, a < kappa and b < kappa, one has a + b < kappa. No regularity assumption is needed.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.add_lt_of_lt"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Cardinal.add_lt_of_lt; cardinal addition below an infinite bound",
+      "results": "The exact theorem is at line 259. The existing mathlib-infinite-cardinal-add-bound is the non-strict add_le_of_le result, and mathlib-cardinal-product-lt records multiplication, so neither duplicates this strict addition result.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.add_lt_of_lt",
+    "match": "exact"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "paper-3.7-definable-mixed-control",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite control from definable normalized mixed comparisons",
+  "statement": "Let K contain the root and be restriction-closed. Let P be a list of K nodes. If mixed equality and both orientations of every binary relation between each normalized value of w and y in K have quantifier-free definitions in the singleton y over P, then equality of singleton types over P implies equality of joint types with w.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite control from definable normalized mixed comparisons",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.7-mixed-test-control",
+    "paper-3.6-type-term-substitution",
+    "paper-3.6",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induction on terms shows every term on a K singleton and P stays in K: tuple and parameter variables are in K, the root is in K, and restrictions preserve K.",
+      "uses": [
+        "paper-3.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Delete the empty bound-variable summand from the term names. Term substitution transfers equality of singleton records to equality of the records of the two evaluated terms.",
+      "uses": [
+        "paper-3.6-type-term-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply these equalities to the defining formulas of mixed equality and binary relations. Composing with the definition equivalences proves the hypotheses of the normalized mixed-test control theorem.",
+      "uses": [
+        "paper-3.7-mixed-test-control",
+        "paper-3.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Finite control from definable normalized mixed comparisons, pp. 29, 30",
+    "note": "The complete natural-language proof is also in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.DefinableMixedControl",
+  "declaration": "Paper.Tree.qftpOverList_controls_of_mixed_definitions",
+  "lean": {
+    "module": "Paper.Tree.DefinableMixedControl",
+    "declaration": "Paper.Tree.qftpOverList_controls_of_mixed_definitions",
+    "declarations": [
+      "Paper.Tree.qftpOverList_controls_of_mixed_definitions"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem then\ngives equality of joint types. Root terms, parameter-only terms, repeated parameters,\nand fixed-point restrictions are included without separate assumptions. -/\ntheorem qftpOverList_controls_of_mixed_definitions\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L} (K : Set I.Node)\n    (hroot : I.root ∈ K)\n    (hclosed : ∀ y ∈ K, ∀ (i : ℕ) (m : Fin 3), y.restrict i m ∈ K)\n    (w : I.Node) (P : List K)\n    (hdef : ∀ s : I.Node, (s = w ∨ ∃ i m, s = w.restrict i m) →\n      ∃ E : QFFormula Unit (Fin (P.map Subtype.val).length),\n        (∀ y : K, s = y.val ↔\n          E.val.Realize (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get)) ∧\n        ∀ r : RelationSymbol 2,\n          ∃ F G : QFFormula Unit (Fin (P.map Subtype.val).length), ∀ y : K,\n            (RelMap (L := language) r ![s, y.val] ↔\n              F.val.Realize (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get)) ∧\n            (RelMap (L := language) r ![y.val, s] ↔\n              G.val.Realize (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get))) :\n    ∀ x x' : K,\n      qftpOverList (fun _ : Unit ↦ x.val) (P.map Subtype.val) =\n        qftpOverList (fun _ : Unit ↦ x'.val) (P.map Subtype.val) →\n      qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x.val)) =\n        qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x'.val))\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.MixedTestControl",
+      "Paper.Tree.TypeTermSubstitution"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in the assigned sandbox",
+    "source_sha256": "70a6b54d55c27b0ae11eb6999250d74c3188c47ca10192f473e74450c1351ed7",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed; only the named geometric theorem has the intended sorry warning.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  }
+}

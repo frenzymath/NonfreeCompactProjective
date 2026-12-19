@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-ordinal-add-omega-limit",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Adding omega gives a strictly larger limit ordinal",
+  "statement": "For every ordinal a, a < a + omega0 and IsSuccLimit (a + omega0).",
+  "source": {
+    "document": "Mathlib",
+    "label": "SetTheory/Ordinal/Arithmetic.lean, isSuccLimit_add and isSuccLimit_omega0"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "isSuccLimit_add; isSuccLimit_omega0; lt_add_of_pos_right",
+      "results": "The strict inequality follows from omega0_pos and lt_add_of_pos_right; the limit claim is isSuccLimit_add _ isSuccLimit_omega0."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "declarations": [
+      "Ordinal.isSuccLimit_add",
+      "Ordinal.isSuccLimit_omega0",
+      "Ordinal.omega0_pos",
+      "lt_add_of_pos_right"
+    ],
+    "specialization": "Pair lt_add_of_pos_right a Ordinal.omega0_pos with Ordinal.isSuccLimit_add a Ordinal.isSuccLimit_omega0."
+  }
+}

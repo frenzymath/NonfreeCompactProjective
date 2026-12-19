@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-first-order-substitution-realization",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Realization commutes with term substitution",
+  "statement": "For every bounded first-order formula phi, term substitution tf, free-variable assignment v and bound-variable assignment xs, realizing phi.subst tf at v,xs is equivalent to realizing phi at the assignment a mapped to realize(tf(a),v), with xs unchanged.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Semantics.lean",
+    "label": "FirstOrder.Language.BoundedFormula.realize_subst",
+    "location": "429-439"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formula-realization",
+    "mathlib-first-order-terms"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Semantics",
+    "declaration": "FirstOrder.Language.BoundedFormula.realize_subst",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib source",
+      "query": "realize_subst in Mathlib/ModelTheory/Semantics.lean",
+      "results": "Exact BoundedFormula.realize_subst declaration found at lines 429-439. Existing relabel-realization leaf only covers variable renaming, not substitution by terms."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "paper-10-global-category",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Global category assembled from all strong-limit bounded condensed categories",
+  "statement": "For every uncountable strong-limit cardinal κ, take the bounded category of κ-condensed abelian groups from Definition 10.2. For κ < κ′, use the sheafified left Kan extension along the inclusion of the κ-test site into the κ′-test site supplied by Proposition 10.16; its unit is an isomorphism after restriction and hence the extension is fully faithful. Assemble these bounded categories as follows: an object is an abelian sheaf represented at one such bound, and a morphism between representatives is a morphism after passing to any common larger strong-limit bound. Full faithfulness identifies the answers after further enlargement, and the transition functors transport identities and composition, so this gives the global condensed abelian category used in Section 10.5 and Theorem 10.18. The construction includes canonical identifications for equivalent bounded representatives and imposes no single cardinal bound on all global objects.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, paragraph beginning “The bounded categories can now be combined”",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.2",
+    "paper-10-bounded-comparison-witness",
+    "paper-10-global-category-homs"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Condensed; CondensedAb; leftKanExtension; sheafificationAdjunction; fully faithful adjunction; filtered 2-colimit/category of representatives",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Condensed and Mathlib/CategoryTheory",
+      "results": "Mathlib CondensedAb is built from universe-indexed sites rather than the paper’s arbitrary strong-limit cardinal bounds. Generic left Kan extension, sheafification and fully-faithful-adjunction APIs are available, but no declaration constructs this filtered global category of bounded sites. The paper’s global assembly must therefore be defined explicitly, with coherence and common-bound independence supplied from Proposition 10.16.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and inspection of pinned local Mathlib",
+      "query": "MorphismProperty.Localization; Localization.Construction.wIso; Grothendieck; filtered category hom-set comparison",
+      "results": "Use the explicit path localization for category data; the common-bound bijectivity theorem is paper-specific and is recorded as its own reachable stage-2 node.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_constraint": "The category is the explicit Mathlib path localization of bounded representatives at the chosen extension units. The common-bound theorem identifies its hom-sets with actual bounded hom-sets. Identities, composition and all quotient relations are concrete data; the theorem supplies only bijectivity. The auxiliary coefficient universe agrees with Definition 10.4 and the corrected single-functor Proposition 10.16, while the sites and their arbitrary strong-limit bounds remain unchanged.",
+  "edge_cases": [
+    "Every finite set of spaces, bounds, objects, arrows and equations has a common larger strong-limit bound by the power-set iteration in Definition 10.1.",
+    "A global object may be represented at many bounds; these representations are identified through the transition functors rather than chosen as a preferred bound.",
+    "The empty test space and the zero sheaf remain allowed at every bound; no global nonzero condition is built into the category.",
+    "The global category has no greatest bound and no requirement that one bound contain every compact Hausdorff space."
+  ],
+  "module": "Paper.CategoryTheory.GlobalCondensed",
+  "declaration": "Paper.GlobalCondensedCategory",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensed",
+    "declaration": "Paper.GlobalCondensedCategory",
+    "statement": "abbrev GlobalCondensedCategory :=\n  MorphismProperty.Localization globalCondensedTransitions.{u}\n\n/-- Objects of the global category assembled in §10.5, p. 73. -/\nabbrev GlobalCondensedObject := GlobalCondensedCategory.{u}\n\n/-- The common-bound description of global morphisms, §10.5, p. 73.\nThe forward map uses the specified transition isomorphisms and the canonical\nbounded inclusion. The inverse is determined uniquely by the named\ncommon-bound theorem; it does not introduce unspecified category data. -/\nnoncomputable def globalCondensedHomEquiv\n    (A B : BoundedCondensedRepresentative.{u}) {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hA : A.bound < κ) (hB : B.bound < κ) :\n    ((globalBoundedExtension A.hbound hκ hA).obj A.obj ⟶\n      (globalBoundedExtension B.hbound hκ hB).obj B.obj) ≃\n        (A.toGlobal ⟶ B.toGlobal) :=\n  Equiv.ofBijective _ (globalCondensedCommonBoundMap_bijective A B hκ hA hB)"
+  },
+  "declarations": [
+    "Paper.GlobalCondensedCategory",
+    "Paper.GlobalCondensedObject",
+    "Paper.globalCondensedHomEquiv"
+  ],
+  "formalization_notes": [
+    "The corrected live dependency is boundedSite_comparison_sameFunctor. GlobalBoundedAbelianGroups makes its coefficient convention explicit without changing frozen CondensedAbelianGroups.",
+    "Equivalent bounded representatives are identified by specified transition isomorphisms and the images of bounded isomorphisms (globalCondensedCommonBoundIso).",
+    "globalCondensedHomEquiv uses the named common-bound bijectivity theorem; no category data are defined by sorry.",
+    "Only new modules are delivered; no shared sources or existing statements are edited.",
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s2-paper-10-global-category/preflight.py",
+    "result": "passed, including sandbox edge checks",
+    "sorry_count_in_module": 0,
+    "new_sorry_in_dependency": "Paper.globalCondensedCommonBoundMap_bijective",
+    "node_preflight": "accept.check_nodes passed for all eight node payloads and four Lean modules"
+  }
+}

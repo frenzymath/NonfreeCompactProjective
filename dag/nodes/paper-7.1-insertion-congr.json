@@ -1,0 +1,113 @@
+{
+  "id": "paper-7.1-insertion-congr",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "An old-completion order isomorphism carrying one insertion point to another extends to an isomorphism of their insertion outputs commuting with the old maps; auxiliary dense algebras, generators and pieces may differ.",
+  "statement": "An old-completion order isomorphism carrying one insertion point to another extends to an isomorphism of their insertion outputs commuting with the old maps; auxiliary dense algebras, generators and pieces may differ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      42,
+      43,
+      55,
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.16-congr",
+    "paper-6.5-congr",
+    "paper-7.1"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "If the point is zero, its image is zero and both insertions are idle, so use the given old isomorphism.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For nonzero points restrict the old isomorphism to the insertion intervals and to their complementary intervals. Combine the insertion-interval isomorphism with the identity of the inserted factor to obtain a coproduct isomorphism.",
+      "uses": [
+        "paper-2.16-congr"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Extend this coproduct isomorphism across the chosen completions using uniqueness of completion, and take the product with the complementary-interval isomorphism.",
+      "uses": [
+        "paper-6.5-congr"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The old-map coordinates are a meet the complementary point and the completed old-factor image of a meet the point. Meet/complement preservation and the coproduct and completion commuting equations prove the required old-map equation.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      42,
+      43,
+      55,
+      56
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero and unit insertion points are allowed.",
+    "The old complete algebra may be trivial."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionCongr",
+  "declaration": "Paper.booleanInsertion_congr",
+  "lean_statement": "theorem booleanInsertion_congr {C D G : Type u}\n    [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (q : BooleanInsertionParameters D G)\n    (e : C ≃o D) (hu : e p.element = q.element) :\n    ∃ f : (booleanInsertion p).Carrier ≃o (booleanInsertion q).Carrier,\n      ∀ a : C, f ((booleanInsertion p).old a) = (booleanInsertion q).old (e a)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionCongr",
+    "declaration": "Paper.booleanInsertion_congr",
+    "declarations": [
+      "Paper.booleanInsertion_congr"
+    ],
+    "statement": "theorem booleanInsertion_congr {C D G : Type u}\n    [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (q : BooleanInsertionParameters D G)\n    (e : C ≃o D) (hu : e p.element = q.element) :\n    ∃ f : (booleanInsertion p).Carrier ≃o (booleanInsertion q).Carrier,\n      ∀ a : C, f ((booleanInsertion p).old a) = (booleanInsertion q).old (e a)",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.CoproductCongr",
+      "Paper.BooleanAlgebra.CompletionCongr"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

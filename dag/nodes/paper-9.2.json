@@ -1,0 +1,132 @@
+{
+  "id": "paper-9.2",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Proposition 9.2 (Stone duality)",
+  "statement": "For every Boolean algebra B, b ↦ [b] identifies B with the clopen algebra of Stone(B), and taking clopens then Stone space recovers every Stone space. A Boolean homomorphism f : A → B induces the continuous map Stone(B) → Stone(A) sending an ultrafilter U to f⁻¹(U); embeddings correspond to surjections, surjective homomorphisms correspond to closed embeddings, and the interval algebra B below b corresponds to the clopen subspace [b].",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.2",
+    "pages": [
+      63,
+      64
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "paper-2.7",
+    "mathlib-boolean-hom",
+    "mathlib-continuous-map"
+  ],
+  "proof_deps": [
+    "paper-9.2-representation",
+    "paper-9.2-recovery",
+    "paper-9.2-maps",
+    "paper-9.2-intervals"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply Stone.representation B to obtain compactness, Hausdorffness, total disconnectedness and the canonical clopen-algebra isomorphism.",
+      "uses": [
+        "paper-9.2-representation"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "For each Profinite space X, apply Stone.recovery X. Its point membership formula is precisely the recovery conjunct.",
+      "uses": [
+        "paper-9.2-recovery"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "For every Boolean algebra A, apply Stone.mapCorrespondence A B. It supplies the full equivalence on maps, the inverse-image membership formula and both required biconditionals.",
+      "uses": [
+        "paper-9.2-maps"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "text": "For each b, apply Stone.intervalCorrespondence b, giving both the clopen-algebra order isomorphism and interval Stone-space homeomorphism with their exact membership formulas.",
+      "uses": [
+        "paper-9.2-intervals"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n -i \"Stone dual|ultrafilter.*clopen|clopen.*Boolean|Boolean.*Stone\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "Lean LSP local_search attempt; shell rg and direct pinned-source inspection",
+      "query": "Stone duality; Boolean Clopens OrderIso; BoundedLatticeHom; Profinite; Iic BooleanAlgebra; IsClosedEmbedding",
+      "results": "LSP local_search could not find rg on its server PATH; shell rg worked. Pinned Mathlib has Clopens and its Boolean algebra, Profinite, ContinuousMap, IsClosedEmbedding, and OrderIsoClass.toBoundedLatticeHomClass/map_compl'. Order.Birkhoff only concerns finite representation; FrameAdjunction is a different general adjunction. No arbitrary-Boolean-ultrafilter Stone duality with these map/interval formulas was found. The landed paper-2.7 module supplies the actual relative Boolean algebra structure, so it is reused.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct pinned-source inspection",
+      "query": "Pi.compactSpace; IsClosedEmbedding.compactSpace; eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open; exists_clopen_of_closed_subset_open; isClosed_eq",
+      "results": "Exact matches support compactness, finite clopen representation and extension of clopens. Four previously absent matches are new leaves; the existing mathlib-hausdorff-closed-equalizer node is reused. No exact arbitrary-Boolean-ultrafilter Stone-duality theorem exists in pinned Mathlib.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneDuality",
+    "declaration": "Paper.stoneDuality",
+    "statement": "theorem stoneDuality (B : Type u) [BooleanAlgebra B] :\n    CompactSpace (Stone B) ∧ T2Space (Stone B) ∧ TotallyDisconnectedSpace (Stone B) ∧\n    (∃ e : B ≃o Clopens (Stone B), ∀ b : B, (e b : Set (Stone B)) = Stone.basic b) ∧\n    (∀ X : Profinite.{v}, ∃ e : X ≃ₜ Stone (Clopens X),\n      ∀ (x : X) (c : Clopens X), c ∈ (e x).val ↔ x ∈ c) ∧\n    (∀ (A : Type v) [BooleanAlgebra A],\n      ∃ e : BoundedLatticeHom A B ≃ C(Stone B, Stone A),\n        (∀ (f : BoundedLatticeHom A B) (U : Stone B) (a : A),\n          a ∈ (e f U).val ↔ f a ∈ U.val) ∧\n        (∀ f : BoundedLatticeHom A B,\n          (Function.Injective f ↔ Function.Surjective (e f)) ∧\n          (Function.Surjective f ↔ IsClosedEmbedding (e f)))) ∧\n    (∀ b : B,\n      (∃ e : BooleanInterval b ≃o Clopens (Stone.basic b),\n        ∀ (a : BooleanInterval b) (U : Stone.basic b), U ∈ e a ↔ (a : B) ∈ U.val.val) ∧\n      (∃ e : Stone (BooleanInterval b) ≃ₜ Stone.basic b,\n        ∀ (U : Stone (BooleanInterval b)) (a : BooleanInterval b),\n          a ∈ U.val ↔ (a : B) ∈ (e U).val.val))",
+    "imports": [
+      "Paper.Topology.Stone",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.Topology.StoneIntervals"
+    ]
+  },
+  "formalization_notes": "The frozen statement and original docstring are unchanged. The proof assembles four completely proved, independently reusable components with their own nodes and modules. All four components include explicit constructions and membership identities; no witness is hollow and no proof is postponed. The original direct proof dependencies now occur through these components. Four exact Mathlib matches for the new route were recorded as leaves; the existing closed-equalizer, clopen-preimage and compact-to-Hausdorff closed-map leaves are reused. Compactness uses the closed character subspace of the compact product B → Bool, and recovery uses its compact closed image meeting every nonempty basic open; these alternative proofs are written out in the new nodes. Lean diagnostics and a tools/lean_file.sh compile of the complete dependency-ordered sandbox check file passed. The check file imports only the shared base modules and contains the five delivered modules in import order, without importing the old StoneDuality theorem. It is validation only, not part of the delivery. #print axioms Paper.stoneDuality returned exactly propext, Classical.choice and Quot.sound: paper-2.13 has meanwhile been proved and accepted by another worker. The original two direct imports are retained because the frozen-interface checker treats any import removal as a forbidden interface change; the only added import is StoneIntervals, which reaches all other new helper modules. No shared source, process script, definition, target type or other worker node was edited.",
+  "edge_cases": [
+    "No Nontrivial B or Nonempty Stone B is assumed. A trivial Boolean algebra has no proper ultrafilters, so its Stone space is empty and its clopen algebra is trivial.",
+    "An empty Profinite space has a trivial clopen algebra and is recovered as the empty Stone space of that algebra; the evaluation formula is vacuous.",
+    "For b = bottom, BooleanInterval b is trivial, Stone.basic b is empty, its clopen algebra is trivial, and both interval correspondences remain valid.",
+    "For b = top, the interval is the whole Boolean algebra with its ordinary unit and complement, and the basic subspace is the whole Stone space.",
+    "If A is nontrivial and B is trivial, the unique quotient A → B corresponds to the closed embedding from the empty Stone space into Stone A; neither corresponding map is a surjection/injection in the opposite correspondence.",
+    "If A is trivial and B is nontrivial, both the hom-set A → B and the continuous map set from nonempty Stone B to empty Stone A are empty. If both algebras are trivial, both map sets are singletons and all biconditionals hold.",
+    "A relative clopen is a subset of the subtype Stone.basic b with its inherited topology, not a subset implicitly equipped with a discrete topology. The interval complement is the existing b ∧ complement(a)."
+  ]
+}

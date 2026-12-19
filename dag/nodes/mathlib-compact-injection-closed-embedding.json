@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-compact-injection-closed-embedding",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Compact-to-Hausdorff continuous injections are closed embeddings",
+  "statement": "Let X and Y be topological spaces, with X compact and Y Hausdorff. Every continuous injective function f : X → Y is a closed embedding: it is a topological embedding and its range is closed in Y.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean",
+    "label": "Continuous.isClosedEmbedding, lines 684–687"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "theorem Continuous.isClosedEmbedding; Function.LeftInverse.isClosedEmbedding; isClosed_range",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Continuous.isClosedEmbedding in Topology/Separation/Hausdorff.lean has exactly the stated assumptions. The same file also has Function.LeftInverse.isClosedEmbedding, but the compact injection theorem is the argument stated in Definition 10.13. Searched dag/nodes for the declaration and compact injection closed embedding: no duplicate found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Separation.Hausdorff",
+    "declaration": "Continuous.isClosedEmbedding",
+    "specialization": "Apply Continuous.isClosedEmbedding to the continuous section i : T → S and its injectivity obtained from r ∘ i = id_T. This yields a closed embedding of T into S. No extremal disconnectedness or nonemptiness is needed for this leaf."
+  },
+  "edge_cases": [
+    "The theorem includes empty X and empty Y when its hypotheses hold.",
+    "Injectivity is essential for an embedding; continuity alone gives a closed map in this setting."
+  ]
+}

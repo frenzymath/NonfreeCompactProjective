@@ -1,0 +1,13 @@
+{
+  "id": "mathlib-infinite-cardinal-square",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "An infinite cardinal equals its square",
+  "statement": "For every cardinal kappa with aleph_0 <= kappa, kappa times kappa = kappa.",
+  "source": {"document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean", "label": "Cardinal.mul_eq_self", "line": 42, "paper_use": "Finite generator counts after Definition 7.5 and the proof of Lemma 8.6, pp. 46 and 60"},
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [{"tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)", "query": "mul_eq_self in Mathlib/SetTheory/Cardinal/Arithmetic.lean", "results": "Verified the exact theorem Cardinal.mul_eq_self (hc : aleph_0 <= c) : c * c = c at line 42. Existing mathlib-cardinal-product-lt has a different strict-bound statement and is not this result.", "date": "2026-11-15"}],
+  "mathlib_match": {"module": "Mathlib.SetTheory.Cardinal.Arithmetic", "declaration": "Cardinal.mul_eq_self", "match": "exact", "statement": "{c : Cardinal} (hc : aleph_0 <= c) : c * c = c", "specialization": "Take c = lambda. Countable and finite indexing cardinals are at most lambda, so their products with cardinals at most lambda are at most lambda * lambda = lambda."}
+}

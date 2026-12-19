@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-fully-faithful-of-natural-iso",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Full faithfulness is invariant under natural isomorphism",
+  "statement": "If F is a fully faithful functor and e : F ≅ G is a natural isomorphism, then G is fully faithful.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Functor.FullyFaithful.ofIso",
+    "location": "Mathlib/CategoryTheory/Functor/FullyFaithful.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "rg -n \"def ofIso\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/FullyFaithful.lean",
+      "results": "Exact Mathlib construction, successfully used by the compiled bounded-site full-faithfulness proof.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Functor.FullyFaithful.ofIso"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Functor/FullyFaithful.lean",
+    "declaration": "CategoryTheory.Functor.FullyFaithful.ofIso"
+  }
+}

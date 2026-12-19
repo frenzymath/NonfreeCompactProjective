@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-first-order-structure-embedding",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Embeddings of first-order structures",
+  "statement": "For structures M and N of the same first-order language L, an L-embedding is an injective function f : M -> N that commutes with every interpreted function symbol, and preserves and reflects every interpreted relation: f(funMap(g,x)) = funMap(g,f composed with x), and RelMap(R,f composed with x) iff RelMap(R,x). These are the map_fun-prime and map_rel-prime fields of FirstOrder.Language.Embedding, which extends the ordinary function embedding.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Basic.lean",
+    "label": "FirstOrder.Language.Embedding",
+    "location": "Mathlib/ModelTheory/Basic.lean:199-204"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-structure"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Basic",
+    "declaration": "FirstOrder.Language.Embedding",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and direct inspection of installed, pinned Mathlib source; current DAG searched by declaration and concept",
+      "query": "FirstOrder.Language.Embedding",
+      "results": "Exact declaration found and its signature and implementation inspected at Mathlib/ModelTheory/Basic.lean:199-204. No existing DAG node represents this definition or theorem; the existing structure, quantifier-free predicate and formula-realization nodes are reused as dependencies."
+    }
+  ]
+}

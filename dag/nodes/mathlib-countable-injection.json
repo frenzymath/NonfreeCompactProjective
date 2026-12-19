@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-countable-injection",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Countability pulls back under an injection",
+  "statement": "For types A and B in arbitrary universes, if B is countable and f : A → B is injective, then A is countable. In particular, an injective map whose image of a subset is countable has a countable source subset.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Basic/Countable/Defs.lean",
+    "label": "Function.Injective.countable",
+    "line": 52,
+    "paper_use": "Universe resizing for Proposition 7.22, p. 57"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "Function.Injective.countable; existing nodes mentioning smallness, carrier transport and countable injections",
+      "results": "No existing injection-countability leaf was found. The type-level result is exact; Set.countable_of_injective_of_countable_image in Mathlib.Data.Set.Countable (line 208) is its direct subtype specialization. This handles ULift.up and ULift.down without identifying the two index universes."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Basic.Countable.Defs",
+    "declaration": "Function.Injective.countable",
+    "match": "exact",
+    "statement": "{A : Type u} {B : Type v} [Countable B] {f : A → B} (hf : Function.Injective f) : Countable A",
+    "specialization": "No existing injection-countability leaf was found. The type-level result is exact; Set.countable_of_injective_of_countable_image in Mathlib.Data.Set.Countable (line 208) is its direct subtype specialization. This handles ULift.up and ULift.down without identifying the two index universes."
+  }
+}

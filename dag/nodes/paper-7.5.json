@@ -1,0 +1,69 @@
+{
+  "id": "paper-7.5",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 7.5 (Test algebras and their factors)",
+  "statement": "A test family consists of an uncountable regular cardinal lambda with lambda^aleph_0 = lambda, identified with its initial ordinal, and Boolean algebras E_gamma for gamma < lambda. Each E_gamma is nontrivial and Knaster, has cardinality at most lambda, and has a specified generating set. Its associated factor G_gamma is a chosen Boolean coproduct of countably many distinct copies E_gamma^(m), indexed by m < omega, with the copied generating sets.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.5 (Test algebras and their factors)",
+    "pages": [
+      46
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-6.14",
+    "paper-2.16",
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-regular",
+    "mathlib-cardinal-initial-ordinal"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "family of Knaster Boolean algebras omitted in complementary intervals of a transfinite insertion chain",
+      "results": "LeanSearch returned generic CompleteBooleanAlgebra declarations, with no test-family structure or countable Boolean free product.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct inspection of pinned Mathlib and project library",
+      "query": "family of nontrivial Knaster Boolean algebras with a countable coproduct; TestFamily; Cardinal.IsRegular; Cardinal.ord; Ordinal.ToType",
+      "results": "No existing test-family structure found. Reused Paper.IsKnaster, IsBooleanGenerating, BooleanCoproductData and booleanCoproduct. Mathlib supplies the exact cardinal-power, regularity and initial-ordinal primitives. Cardinal.mk_ord_toType and Ordinal.type_toType verify the index representation. LSP local search failed because its server PATH lacks rg; shell rg worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.TestFamily",
+  "declaration": "Paper.TestFamily",
+  "declarations": [
+    "Paper.TestFamily",
+    "Paper.TestFamily.Index",
+    "Paper.TestFamily.factor",
+    "Paper.TestFamily.G",
+    "Paper.TestFamily.G.booleanAlgebra",
+    "Paper.TestFamily.copyInclusion",
+    "Paper.TestFamily.copiedGenerator",
+    "Paper.TestFamily.GGenerators"
+  ],
+  "lean_statement": "universe u\nstructure Paper.TestFamily where\n  lam : Cardinal.{u}\n  uncountable : Cardinal.aleph0 < lam\n  regular : lam.IsRegular\n  power_aleph0 : lam ^ Cardinal.aleph0 = lam\n  E : lam.ord.ToType → Type u\n  [booleanAlgebra : ∀ γ, BooleanAlgebra (E γ)]\n  [nontrivial : ∀ γ, Nontrivial (E γ)]\n  knaster : ∀ γ, Paper.IsKnaster (E γ)\n  size_le : ∀ γ, Cardinal.mk (E γ) ≤ lam\n  generators : ∀ γ, Set (E γ)\n  generates : ∀ γ, Paper.IsBooleanGenerating (fun e : generators γ ↦ (e : E γ))\n\nattribute [instance] Paper.TestFamily.booleanAlgebra Paper.TestFamily.nontrivial\n\nabbrev Paper.TestFamily.Index (F : Paper.TestFamily.{u}) : Type u := F.lam.ord.ToType\n\nnoncomputable def Paper.TestFamily.factor (F : Paper.TestFamily.{u})\n    (γ : F.Index) : Paper.BooleanCoproductData.{0, u, u} (fun _ : ℕ ↦ F.E γ) :=\n  Paper.booleanCoproduct (fun _ : ℕ ↦ F.E γ)\n\nabbrev Paper.TestFamily.G (F : Paper.TestFamily.{u}) (γ : F.Index) : Type u :=\n  (F.factor γ).Carrier\n\nnoncomputable instance Paper.TestFamily.G.booleanAlgebra (F : Paper.TestFamily.{u})\n    (γ : F.Index) : BooleanAlgebra (F.G γ) := (F.factor γ).booleanAlgebra\n\nnoncomputable def Paper.TestFamily.copyInclusion (F : Paper.TestFamily.{u})\n    (γ : F.Index) (m : ℕ) : BoundedLatticeHom (F.E γ) (F.G γ) :=\n  (F.factor γ).inclusion m\n\nnoncomputable def Paper.TestFamily.copiedGenerator (F : Paper.TestFamily.{u})\n    (γ : F.Index) : ℕ × F.generators γ → F.G γ :=\n  fun p ↦ F.copyInclusion γ p.1 p.2\n\nnoncomputable def Paper.TestFamily.GGenerators (F : Paper.TestFamily.{u})\n    (γ : F.Index) : Set (F.G γ) := Set.range (F.copiedGenerator γ)",
+  "edge_cases": [
+    "aleph_0 is regular in Mathlib, but the separate strict inequality aleph_0 < lam excludes countable lambda, exactly as Definition 7.5 requires.",
+    "The family is indexed by every ordinal below lam.ord, using the order-isomorphic lam.ord.ToType in Type u; it is neither a subfamily nor indexed by the cardinal as an unordered set.",
+    "The two-element Boolean algebra is allowed. Its empty specified set generates because bottom and complement already supply both elements; this edge case was checked in Lean.",
+    "The one-element Boolean algebra is excluded by Nontrivial on every E_gamma. The generating sets need not exclude bottom or top and are not assumed independent or nonempty.",
+    "There are infinitely many copies, indexed by all natural numbers. The coproduct presentation tags symbols by their copy number; no assertion wrongly requires the images of their common bottom and top to be distinct.",
+    "No completeness, freeness of the specified generators, stronger chain condition, or fixed choice of the cardinal triple of Section 4 is imposed."
+  ],
+  "formalization_notes": [
+    "Definition 7.5 was checked in the local page-46 transcription. TestFamily bundles the arbitrary uncountable regular cardinal with its countable-power identity, the nontrivial Knaster algebras of size at most that cardinal, and their genuine specified generating sets.",
+    "The three Mathlib statement dependencies for cardinal power, regularity and initial ordinals were recorded explicitly. Imports are Mathlib.Order.BooleanAlgebra.Defs, Mathlib.SetTheory.Cardinal.Defs, Mathlib.SetTheory.Cardinal.Regular, Mathlib.SetTheory.Ordinal.Basic, Paper.BooleanAlgebra.Knaster and Paper.BooleanAlgebra.Coproduct.",
+    "Index is the abbreviation F.lam.ord.ToType. The constant-family coproduct has carrier universe u since its copy index has universe 0. Reusing the same carrier for each input algebra does not identify their tagged coproduct symbols.",
+    "factor is the existing booleanCoproduct applied to the constant Nat-indexed family; G is its carrier and copyInclusion its canonical homomorphisms. copiedGenerator is indexed by Nat times the subtype of specified E-generators, and GGenerators is exactly its range.",
+    "All data are explicit or selected by the existing named theorem Paper.booleanCoproduct_nonempty from paper-2.16. No new theorem, axiom or sorry is introduced. This construction uses the permitted choice from a named existence theorem; it does not define data by sorry.",
+    "The paragraph after Definition 7.5 derives Knaster, nontriviality and the size bound for G; these are not extra hypotheses of TestFamily. Their mathematical proofs remain in the existing coproduct and cardinal-bound nodes.",
+    "A single-file tools/lean_file.sh compile passed. Additional sandbox-only Lean examples proved the stage type cardinality and order type, the exact universal property of copyInclusion, the empty generating-set case for Bool, generation of G by copiedGenerator, and synthesis of the supplied E nontriviality instance. No library or target files were edited.",
+    "The earlier stale-dependency blocker is resolved: both paper-6.14 and paper-2.16 are now stated and compiled, and their shared declarations are imported rather than duplicated."
+  ]
+}

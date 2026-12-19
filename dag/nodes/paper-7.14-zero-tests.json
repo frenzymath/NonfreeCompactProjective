@@ -1,0 +1,82 @@
+{
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.14, first induction paragraph",
+    "place": "printed p.52, using Definition 7.11 on pp.49–50"
+  },
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 7.14, printed p.52",
+    "note": "The source retention and first-appearance reduction are expanded into an interval induction and explicit transport through the bundled chain maps."
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w005/s3-paper-7.14/check_stage.py",
+    "scope": "Each Lean invocation goes through tools/compile_slot.py with a 60-second limit and two threads, using sandbox-local compiled outputs. The exact delivered modules and an importing axiom-check file compile without warnings.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "id": "paper-7.14-zero-tests",
+  "label": "Ordinary representations are equivalent to finite-term zero-test transfer",
+  "statement": "For any Boolean algebra and code assignment, ordinariness is equivalent to transfer of the zero test for every finite Boolean term on similar finite tuples.",
+  "stmt_deps": [
+    "paper-3.22",
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "mathlib-symmetric-difference-zero"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "An ordinary assignment transfers the equation between an arbitrary term and the constant bottom term. This is exactly its zero test.",
+      "uses": [
+        "paper-3.22"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Conversely, given p and q, apply the assumed zero-test transfer to the finite term (p meet complement(q)) join (q meet complement(p)). Its value is the symmetric difference of the two term values. Mathlib symmDiff_eq_bot identifies its vanishing with equality, on both tuples. This proves the full ordinary property.",
+      "uses": [
+        "mathlib-symmetric-difference-zero"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "CodeRepresentation.IsOrdinary zero tests; symmDiff_eq_bot; symmDiff_def; sdiff_eq",
+      "results": "Mathlib.Order.SymmDiff has the exact elementary symmetric-difference vanishing fact, already recorded by mathlib-symmetric-difference-zero. The project has no ordinary-representation zero-test equivalence, so this is a new source-specific wrapper using the existing syntax and definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.CodeZeroTest",
+  "declaration": "Paper.CodeRepresentation.isOrdinary_iff_zero_tests",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CodeZeroTest",
+    "declaration": "Paper.CodeRepresentation.isOrdinary_iff_zero_tests",
+    "declarations": [
+      "Paper.CodeRepresentation.isOrdinary_iff_zero_tests"
+    ],
+    "statement": "theorem isOrdinary_iff_zero_tests {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {B : Type w} [BooleanAlgebra B]\n    (code : Assignment I A B) :\n    IsOrdinary code ↔\n      ∀ {n : ℕ} (a b : Fin n → B),\n        CodeTupleSimilarFin (fun i ↦ code (a i)) (fun i ↦ code (b i)) →\n        ∀ t : FiniteBooleanTerm n, t.eval a = ⊥ ↔ t.eval b = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation"
+    ]
+  },
+  "formalization_notes": [
+    "The proof has no sorry and uses only permitted axioms. The code assignment may use finite or countable codes. No frozen definition or theorem statement is changed."
+  ],
+  "edge_cases": [
+    "empty tuples and constant terms",
+    "repeated input elements",
+    "trivial Boolean algebras",
+    "arbitrary code alphabets and node universes"
+  ]
+}

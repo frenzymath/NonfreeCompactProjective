@@ -1,0 +1,139 @@
+{
+  "id": "paper-8.2-quotient-successor",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A small ccc insertion successor carrying a quotient and factor lift",
+  "statement": "For a small complete ccc stage S with dense algebra, q:S->Q, factor map iota:G_gamma->Q and a killed point b, choose insertion parameters with oldDense=S.dense, generators=F.GGenerators gamma and element=complement b. The insertion carries an extension of q and a factor lift, is ccc and dense with carrier size at most lambda, and has a complete old embedding and regular dense inclusion.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "A small ccc insertion successor carrying a quotient and factor lift",
+    "pages": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.1",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7.5-factor-nontrivial",
+    "paper-7.5-factor-knaster",
+    "paper-7.5-factor-generators",
+    "paper-7.1-parameters-existence",
+    "paper-8.8",
+    "paper-7.3",
+    "paper-8.6-insertion-dense-size",
+    "paper-8.6-dense-completion-size",
+    "paper-8.6-factor-size"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Supply nontriviality, Knaster, and generation for G_gamma using the three factor-property lemmas. Choose insertion parameters at complement b with precisely the prescribed old dense algebra and generators.",
+      "uses": [
+        "paper-7.5-factor-nontrivial",
+        "paper-7.5-factor-knaster",
+        "paper-7.5-factor-generators",
+        "paper-7.1-parameters-existence"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply insertionExtension to the killed point b, obtaining qplus and g with both factorization equations.",
+      "uses": [
+        "paper-8.8"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Use booleanInsertion_properties for ccc, density, and the complete old embedding. Its regular dense inclusion transports along p.oldDense=S.dense.",
+      "uses": [
+        "paper-7.3"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Bound the successor dense algebra using the old carrier bound and the factor bound. Apply countable dense joins to bound the successor complete carrier by lambda.",
+      "uses": [
+        "paper-8.6-factor-size",
+        "paper-8.6-insertion-dense-size",
+        "paper-8.6-dense-completion-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "A small ccc insertion successor carrying a quotient and factor lift",
+    "pages": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionSuccessor",
+  "declaration": "Paper.exists_quotientInsertionSuccessor",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionSuccessor",
+    "declaration": "Paper.exists_quotientInsertionSuccessor",
+    "declarations": [
+      "Paper.exists_quotientInsertionSuccessor"
+    ],
+    "statement": "theorem Paper.exists_quotientInsertionSuccessor (F : TestFamily.{u}) (γ : F.Index) {Q : Type v} [CompleteBooleanAlgebra Q] [Nontrivial Q] (S : InsertionStage.{u}) (hSdense : IsOrderDense (S.dense : Set S.Carrier)) (hSccc : BooleanAlgebra.IsCCC S.Carrier) (hsize : Cardinal.mk S.Carrier ≤ F.lam) (q : BoundedLatticeHom S.Carrier Q) (iota : BoundedLatticeHom (F.G γ) Q) (b : S.Carrier) (hqb : q b = ⊥) : ∃ (p : BooleanInsertionParameters S.Carrier (F.G γ)) (qplus : BoundedLatticeHom (booleanInsertion p).Carrier Q) (g : BoundedLatticeHom (F.G γ) (booleanInsertion p).Carrier), p.oldDense = S.dense ∧ p.generators = F.GGenerators γ ∧ p.element = bᶜ ∧ qplus.comp (booleanInsertion p).old = q ∧ qplus.comp g = iota ∧ BooleanAlgebra.IsCCC (booleanInsertion p).Carrier ∧ IsOrderDense ((booleanInsertion p).dense : Set (booleanInsertion p).Carrier) ∧ BooleanAlgebra.IsJoinPreservingEmbedding (booleanInsertion p).old ∧ Cardinal.mk (booleanInsertion p).Carrier ≤ F.lam ∧ ∃ j : BoundedLatticeHom S.dense (booleanInsertion p).dense, (booleanInsertion p).dense.subtype.comp j = (booleanInsertion p).old.comp S.dense.subtype ∧ BooleanAlgebra.IsRegularEmbedding j",
+    "imports": [
+      "Paper.BooleanAlgebra.DenseCompletionSize",
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.InsertionDenseSize",
+      "Paper.BooleanAlgebra.InsertionExtension",
+      "Paper.BooleanAlgebra.InsertionParametersExistence",
+      "Paper.BooleanAlgebra.InsertionProperties",
+      "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+      "Paper.BooleanAlgebra.TestFamilyFactorSize"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "No local sorry. The compiled existing booleanInsertion_properties still carries sorryAx, specifically through its existing ccc and dense/regular constituents; this helper inherits that dependency. All other directly used dependencies checked here have only standard axioms. Point b=0 inserts below top and is allowed.",
+  "edge_cases": [
+    "For b=bottom the insertion point is top, and the complementary interval is trivial.",
+    "b=top cannot be killed by a bounded homomorphism into nontrivial Q.",
+    "No positivity of b and no surjectivity or infinite-join preservation of q is assumed."
+  ]
+}

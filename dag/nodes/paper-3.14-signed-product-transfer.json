@@ -1,0 +1,98 @@
+{
+  "id": "paper-3.14-signed-product-transfer",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Zero tests of finite signed products are invariant under qftp",
+  "statement": "For two node tuples of equal parameter-free quantifier-free type, any common finite list of tuple indices and any Boolean sign assignment give signed generator products that vanish in both algebras or in neither.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 3.14, Dependence on the type, pp. 16–17"
+  },
+  "stmt_deps": [
+    "paper-3.6",
+    "paper-3.13"
+  ],
+  "proof_deps": [
+    "paper-3.14-total-cell-criterion"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Form P and N as the images of the positive and negative finite positions. For any two tree terms, their equality is an atomic formula, and the omega-level predicate of any term is also atomic. Equality of quantifier-free types therefore preserves both tests, even across independent tree universes.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.13"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "A term belongs to T(P) either because it equals a positive tuple entry or because it equals a zeroth restriction of a positive branch entry. Transport the positive position, branch predicate and equality in each witness in both directions. This preserves forced-set membership for every tree term and every natural level.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.13"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply this membership equivalence to each negative entry and to the first and second restrictions of each positive branch. Both conditions of the total cell criterion agree, so nonzeroness and hence zeroness agree. Finset.inf_image and Finset.inf_ite identify the cells with the signed products, without any injectivity assumption.",
+      "uses": [
+        "paper-3.13",
+        "paper-3.14-total-cell-criterion"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 3.14, Dependence on the type, pp. 16–17",
+    "written_by": "agent",
+    "note": "Detailed formal elaboration of the cited finite syntax or cell-test proof, using the existing definitions."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "target": false,
+  "module": "Paper.Tree.CellTypeTransfer",
+  "declaration": "Paper.Tree.signedProduct_zero_iff_of_qftp_eq",
+  "declarations": [
+    "Paper.Tree.signedProduct_zero_iff_of_qftp_eq"
+  ],
+  "lean_statement": "theorem Tree.signedProduct_zero_iff_of_qftp_eq\n    {L : Set (Ordinal.{u})} {M : Set (Ordinal.{v})} (I : Tree L) (J : Tree M)\n    {ι : Type w} (a : ι → I.Node) (b : ι → J.Node) (h : Tree.qftp a = Tree.qftp b)\n    {κ : Type w'} [Fintype κ] (s : κ → ι) (eps : κ → Bool) :\n    (Finset.univ.inf (fun k ↦ if eps k then I.generator (a (s k))\n      else (I.generator (a (s k)))ᶜ)) = ⊥ ↔\n    (Finset.univ.inf (fun k ↦ if eps k then J.generator (b (s k))\n      else (J.generator (b (s k)))ᶜ)) = ⊥",
+  "lean": {
+    "module": "Paper.Tree.CellTypeTransfer",
+    "declaration": "Paper.Tree.signedProduct_zero_iff_of_qftp_eq",
+    "declarations": [
+      "Paper.Tree.signedProduct_zero_iff_of_qftp_eq"
+    ],
+    "statement": "theorem Tree.signedProduct_zero_iff_of_qftp_eq\n    {L : Set (Ordinal.{u})} {M : Set (Ordinal.{v})} (I : Tree L) (J : Tree M)\n    {ι : Type w} (a : ι → I.Node) (b : ι → J.Node) (h : Tree.qftp a = Tree.qftp b)\n    {κ : Type w'} [Fintype κ] (s : κ → ι) (eps : κ → Bool) :\n    (Finset.univ.inf (fun k ↦ if eps k then I.generator (a (s k))\n      else (I.generator (a (s k)))ᶜ)) = ⊥ ↔\n    (Finset.univ.inf (fun k ↦ if eps k then J.generator (b (s k))\n      else (J.generator (b (s k)))ᶜ)) = ⊥",
+    "imports": [
+      "Paper.Tree.CellCriterion",
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "edge_cases": [
+    "Repeated positions with opposite signs give zero on both sides.",
+    "Empty finite index types give the unit.",
+    "The tuple index type may be infinite and unrelated to the finite sign index type.",
+    "Tree carriers, tuple indices and finite indices have independent universes."
+  ],
+  "formalization_notes": "No existing declaration is redefined or changed. This helper is separately named, sourced and represented by its own node and module.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed exact delivered source concatenation in dependency order; all new external imports are retained, internal imports are replaced by their exact delivered source. Also verified each module with only its transitive delivery dependencies.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "paper-7.21-finite-complementary-codes",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite ordinary codes on a dense complementary interval algebra",
+  "statement": "Under the fixed tree-factor identifications and the source-compatible successor equalities of an insertion chain with countable initial dense algebra, every positive final interval complementary to one insertion point has a dense Boolean subalgebra with ordinary finite codes over the tagged stationary sum omitting that index.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, proof: dense interval construction before completion and exclusion",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.22",
+    "paper-3.28",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-7.5",
+    "paper-7.6",
+    "paper-3.10",
+    "paper-2.7"
+  ],
+  "proof_deps": [
+    "paper-7.21-initial-countable-codes",
+    "paper-7.11-source-tree-parameters",
+    "paper-7-chain-index-facts",
+    "paper-7.21-tree-stage-code-extension",
+    "paper-7.17",
+    "paper-7.21-complementary-interval-restart",
+    "paper-7.21-dense-code-isomorphism"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose InsertionTreeFamily from hlam and hTree. Transfer countability of the initial dense algebra to stage zero using stage_zero. Give it nullary ordinary codes over the empty tagged sum.",
+      "uses": [
+        "paper-7.11-source-tree-parameters",
+        "paper-7.21-initial-countable-codes"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply finite ordinary stage-code extension from zero through gamma, taking priorTags gamma as ambient tags. Every active alpha has succ(alpha) <= gamma, hence alpha < gamma, so its tag belongs there. Zero is least by the chain index facts.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "paper-7.21-tree-stage-code-extension"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Positivity of the final complementary bound implies positivity of the old complement since the embedding preserves complement and bottom. Apply Lemma 7.17 to its dense algebra and the obtained finite ordinary representation.",
+      "uses": [
+        "paper-7.17"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Apply the structural complementary-interval restart theorem to that seed subalgebra. Rewrite its exact seed-stage equality to obtain the base code assignment on the restarted chain.",
+      "uses": [
+        "paper-7.21-complementary-interval-restart"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Prior gamma tags precede the restart succ(gamma). All newly coded tags come from alpha >= succ(gamma), hence cannot equal gamma. Tag injectivity follows from the canonical bounded ordinal index equivalence and the cardinal cast. The enlarged codeTags therefore lie inside omittedTags gamma. Apply the stage-code extension a second time, now directly over the literal omitted tree.",
+      "uses": [
+        "paper-7.21-tree-stage-code-extension"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "Transport the final restarted dense subalgebra and its finite ordinary codes by the supplied final interval order isomorphism. This gives the required dense subalgebra, universe-u alphabet and finite ordinary assignment.",
+      "uses": [
+        "paper-7.21-dense-code-isomorphism"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, proof: dense interval construction before completion and exclusion",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib and Paper sources",
+      "query": "ordinary code representation; countable nullary codes; finite-on-dense completion extension; complementary interval finite codes",
+      "results": "No existing theorem packages this statement. Reuses the accepted CodeRepresentation predicates, BooleanSubalgebra, and the recorded paper dependencies."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Only a positive final complementary interval is required; zero is handled directly in the target.",
+    "The old complement need not lie in the original dense algebra.",
+    "Later restricted insertion points may be zero or the relative unit.",
+    "The omitted stage may be zero.",
+    "Limit density uses the ORIGINAL chain union, not an unjustified claim that reconstructed dense algebras are contained in the original dense stages."
+  ],
+  "module": "Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes",
+  "declaration": "Paper.complementary_interval_finite_code_representation",
+  "lean_statement": "theorem complementary_interval_finite_code_representation\n    {F : TestFamily.{u}}\n    (hlam : F.lam = Cardinals.lam.{u})\n    (hTree : \u2200 \u03b3 : F.Index,\n      \u2203 e : Tree.Algebra (stationaryTree (cast\n          (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3)) \u2243o F.E \u03b3,\n        F.generators \u03b3 = e '' Set.range (Tree.generator\n          (stationaryTree (cast\n            (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3))))\n    (chain : InsertionChain F)\n    (hchain :\n      (\u2200 \u03b1 : F.Index,\n        (chain.successor \u03b1).parameters.oldDense =\n          (chain.stage (\u03b1 : InsertionChainIndex F)).dense) \u2227\n      (\u2200 \u03b1 : F.Index,\n        (chain.successor \u03b1).parameters.generators = F.GGenerators \u03b1))\n    (hA0 : Set.Countable (chain.initial.dense : Set chain.initial.Carrier))\n    (\u03b3 : F.Index) :\n    let u\u03b3 : (chain.stage (\u03b3 : InsertionChainIndex F)).Carrier :=\n      (chain.successor \u03b3).parameters.element\n    let u\u03b3Final : (chain.stage (\u22a4 : InsertionChainIndex F)).Carrier :=\n      chain.embedding (\u03b1 := (\u03b3 : InsertionChainIndex F)) (\u03b2 := \u22a4) le_top u\u03b3\n    \u22a5 < (u\u03b3Final)\u1d9c \u2192\n      \u2203 (D : BooleanSubalgebra (BooleanInterval (u\u03b3Final)\u1d9c))\n        (A : CodeAlphabet.{u})\n        (\u03c1 : CodeRepresentation.Assignment\n          (omittedStationaryTree (cast\n            (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3)) A D),\n        IsDenseSubalgebra D \u2227 CodeRepresentation.IsOrdinary \u03c1 \u2227\n          \u2200 d : D, (\u03c1 d).IsFinite",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes",
+    "declaration": "Paper.complementary_interval_finite_code_representation",
+    "statement": "theorem complementary_interval_finite_code_representation\n    {F : TestFamily.{u}}\n    (hlam : F.lam = Cardinals.lam.{u})\n    (hTree : \u2200 \u03b3 : F.Index,\n      \u2203 e : Tree.Algebra (stationaryTree (cast\n          (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3)) \u2243o F.E \u03b3,\n        F.generators \u03b3 = e '' Set.range (Tree.generator\n          (stationaryTree (cast\n            (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3))))\n    (chain : InsertionChain F)\n    (hchain :\n      (\u2200 \u03b1 : F.Index,\n        (chain.successor \u03b1).parameters.oldDense =\n          (chain.stage (\u03b1 : InsertionChainIndex F)).dense) \u2227\n      (\u2200 \u03b1 : F.Index,\n        (chain.successor \u03b1).parameters.generators = F.GGenerators \u03b1))\n    (hA0 : Set.Countable (chain.initial.dense : Set chain.initial.Carrier))\n    (\u03b3 : F.Index) :\n    let u\u03b3 : (chain.stage (\u03b3 : InsertionChainIndex F)).Carrier :=\n      (chain.successor \u03b3).parameters.element\n    let u\u03b3Final : (chain.stage (\u22a4 : InsertionChainIndex F)).Carrier :=\n      chain.embedding (\u03b1 := (\u03b3 : InsertionChainIndex F)) (\u03b2 := \u22a4) le_top u\u03b3\n    \u22a5 < (u\u03b3Final)\u1d9c \u2192\n      \u2203 (D : BooleanSubalgebra (BooleanInterval (u\u03b3Final)\u1d9c))\n        (A : CodeAlphabet.{u})\n        (\u03c1 : CodeRepresentation.Assignment\n          (omittedStationaryTree (cast\n            (congrArg (fun \u03ba : Cardinal.{u} \u21a6 \u03ba.ord.ToType) hlam) \u03b3)) A D),\n        IsDenseSubalgebra D \u2227 CodeRepresentation.IsOrdinary \u03c1 \u2227\n          \u2200 d : D, (\u03c1 d).IsFinite",
+    "imports": [
+      "Paper.Codes.SourceStageOrdinary",
+      "Paper.BooleanAlgebra.CountableCodeRepresentation",
+      "Paper.BooleanAlgebra.FiniteIntervalCodeRepresentation",
+      "Paper.BooleanAlgebra.TreeStageCodeRepresentation",
+      "Paper.BooleanAlgebra.ComplementaryIntervalRestart",
+      "Paper.BooleanAlgebra.DenseCodeIsomorphism",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts"
+    ]
+  },
+  "complete_natural_language_proof": "Proof, with the completion-extension step deliberately excluded. Identify old\nstages with their images only along the specified injective chain maps. Put\n`c = \u00acu_gamma` at stage `gamma`, and transport it to each later stage. Boolean\nhomomorphisms preserve complement, so its final value is exactly the displayed\ninterval bound. Positivity of the final value reflects back to the old value.\n\nGive every element of the countable initial dense algebra its own nullary\nsymbol, using `CodeRepresentation.exists_finite_ordinary_of_countable`. Build\nstage codes through `gamma`, retaining old codes, using finite descriptions\nof new successor elements from the closure defining the inserted dense algebra,\nand at limits assigning the code from an earlier stage. At a successor choose\nan expression only for an element not already in the old image; thus retention\nis consistent. At a limit the union clause supplies an earlier occurrence, and\ncompatibility of embeddings and retention makes its chosen code independent of\nwhich occurrence is used. The equalities in `hchain` identify the old dense\nalgebra and copied tree generators required by these descriptions. The algebra\nisomorphisms in `hTree` supply their actual tree-node interpretations. Use the\nliteral stage markers and shifted nodes of Definition 4.11, so these data satisfy\n`StageCodeSourceCompatibility`. Proposition 7.14, in its source-compatible form,\nthen gives ordinary finite codes on the dense algebra at `gamma`. Their tags\nare strictly below `gamma`. The literal inclusion of this smaller tagged sum\ninto `J_gamma` fixes its root and ordinal blocks, preserves restrictions and\ntree predicates, and hence preserves and reflects finite tuple types. The old\ncodes are therefore ordinary also when read over `J_gamma`.\n\nAt `gamma`, the old bound satisfies `c \u2227 u_gamma = 0`. Lemma 7.19 identifies\nthe successor interval with the old interval, with exactly the restricted old\nmap. Lemma 7.17 supplies a dense subalgebra `D_(gamma+1)` in this interval with\nfinite ordinary codes over the same tree, including when `c` is outside the\nold dense algebra. Its finite alphabet extension remains countable.\n\nFor every later successor `alpha`, restrict the complete stage to the image\nof `c`, with insertion point `v = c \u2227 u_alpha`. If `v = 0`, Lemma 7.19 gives\nthe old interval and retain its dense algebra and codes. If `v > 0`, choose a\nmaximal disjoint family of positive elements of the current dense algebra below\n`v`. This family is countable by ccc of the interval. Definition 7.1 and\nProposition 7.3 give the next dense algebra and the old embedding. Lemma 7.19\nidentifies its complete carrier and old map with the actual next interval.\nAll these identifications commute with the earlier interval embeddings.\n\nAt a limit `delta > gamma+1` take the union of the earlier dense images. This\nis a Boolean subalgebra because a finite set of inputs lies at one earlier\nstage. It is dense: for positive `x \u2264 c` in `C_delta`, choose positive\n`a \u2208 A_delta` below `x`. The original chain's union condition puts `a` at an\nearlier stage `beta`; increase `beta` if necessary so that `gamma+1 \u2264 beta`.\nThe transported elements `a` and `c` both belong there. Injectivity reflects\n`a \u2264 c`, and density of `D_beta` in its interval gives positive `d \u2264 a \u2264 x`.\nThe same argument applies to the final stage. Completeness and this density\nidentify each limit interval as the completion of that union.\n\nTo fit the bundled full-chain API, pad the reconstructed chain below\n`gamma+1` by the constant interval stage with dense algebra `D_(gamma+1)`,\nidentity maps and zero insertions. Its codes are used only from `gamma+1`\nonward; no earlier padding step contributes a parameter. Apply the\nsource-compatible form of Proposition 7.14 to these restarted stage codes. Their initial tags are below `gamma`, and their new tags are strictly\nabove `gamma`. The omitted insertion has contributed no node. Successors keep\nall older subcodes, and each limit code has already occurred earlier. Thus all\ncodes are finite over exactly `J_gamma`, and are ordinary on the final dense\nsubalgebra. The alphabet is still in universe `u`: its base symbols are the\ninitial algebra's elements, and each later enlargement uses only countable\nfinite-term metadata. This is the asserted `D`, `A`, and `\u03c1`.",
+  "formalization_notes": "The parent module has no local sorry: its proof now applies the corrected existential Proposition 7.14 twice through a proved stage-extension wrapper, the accepted finite interval theorem, the structural interval-restart lemma, and the proved dense-code isomorphism transport. Statements and definitions are unchanged. Two smaller named source obligations remain in separate modules and DAG nodes: Paper.stationaryTaggedSumInclusion_qftp and Paper.exists_complementary_interval_restart. Consequently this is a checked decomposition, not an axiom-clean completion of the original result. The obsolete SourceStageOrdinary direct import is retained solely to preserve the frozen public import closure; its theorem is not used by the proof.",
+  "remaining_sorries": [
+    {
+      "declaration": "Paper.stationaryTaggedSumInclusion_qftp",
+      "module": "Paper.Tree.StationarySumInclusionTypes"
+    },
+    {
+      "declaration": "Paper.exists_complementary_interval_restart",
+      "module": "Paper.BooleanAlgebra.ComplementaryIntervalRestart"
+    }
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/preflight.py Paper.Codes.FiniteCodeTransport Paper.Tree.StationarySumInclusionTypes Paper.BooleanAlgebra.TreeStageCodeRepresentation Paper.BooleanAlgebra.ComplementaryIntervalRestart Paper.BooleanAlgebra.DenseCodeIsomorphism Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes Check",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "log": "lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/verification.log",
+    "local_sorry_count": 0
+  }
+}

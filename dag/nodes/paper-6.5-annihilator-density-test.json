@@ -1,0 +1,112 @@
+{
+  "id": "paper-6.5-annihilator-density-test",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Double-annihilator membership test",
+  "statement": "Let A be a Boolean algebra, I an order ideal of A, and a an element of A. Then a belongs to I-perp-perp if and only if for every d with 0 < d <= a there exists x in I with 0 < x <= d. In particular, if I = I-perp-perp and a is not in I, there is d with 0 < d <= a such that d is disjoint from every element of I.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, proof paragraph beginning For any ideal J, the test for a",
+    "pages": [
+      37
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-order-ideal",
+    "paper-6.4-annihilator"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-order-ideal",
+    "paper-6.4-annihilator"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix a Boolean algebra A, an order ideal I, and a in A. First suppose 0 < d <= a and there is no x in I with 0 < x <= d. For any t in I, downward closure puts d meet t in I because d meet t <= t. Also d meet t <= d. If d meet t were nonzero, it would be positive and would be a forbidden choice of x. Thus d meet t = 0 for every t in I, so d belongs to I-perp. Since d <= a, a meet d = d is nonzero. Therefore a does not belong to I-perp-perp.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-order-ideal",
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Taking the contrapositive of Step 1 gives the forward implication: if a belongs to I-perp-perp, then for every d with 0 < d <= a there exists x in I with 0 < x <= d. Explicitly, for a fixed such d the negation of the existence assertion would make a fail double-annihilator membership by Step 1; classical logic yields the required x.",
+      "uses": [
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For the reverse implication suppose every positive d <= a has a positive member of I below it. Let b belong to I-perp. If a meet b were nonzero, put d = a meet b, so 0 < d <= a. Choose x in I with 0 < x <= d. As x <= b, b meet x = x; but b belongs to I-perp and x belongs to I, so b meet x = 0. This contradicts positivity of x. Thus a meet b = 0 for every b in I-perp, which is exactly a in I-perp-perp. Equivalently, a nonzero meet of a with an annihilator element is a witness against the density test, as in the source.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Finally assume I = I-perp-perp and a is not in I. Then a is not in I-perp-perp. By the equivalence proved in Steps 2 and 3 and classical negation of its universal-existential condition, there exists d with 0 < d <= a for which no x in I satisfies 0 < x <= d. The first part of Step 1 proves d in I-perp. Unfolding this membership states that d meet t = 0 for every t in I, which is the claimed disjointness witness.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-order-ideal",
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilat|regular.?ideal|double.?orthogonal in Mathlib/Order; upperPolar; lowerPolar in Mathlib/Order/Concept.lean; sup_mem and lower in Mathlib/Order/Ideal.lean",
+      "results": "No positive-element density characterization of the double annihilator of a Boolean ideal was found. Generic polarity closure identities do not give this Boolean density characterization by a one-line specialization; downward closure and the meet-disjointness argument must be proved.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0); Lean LSP lean_local_search attempted",
+      "query": "annihilat|regular.?ideal|double.?orthogonal|dense.*ideal|ideal.*dense throughout Mathlib/Order; Order.Ideal.lower in Mathlib/Order/Ideal.lean; upperPolar and mem_upperPolar_iff in Mathlib/Order/Concept.lean; annihilator and double-orthogonal DAG/library searches",
+      "results": "No exact or one-line-specializing double-annihilator density characterization found, and no duplicate DAG statement exists. Order.Ideal.lower supplies d meet t in I from t in I and inf_le_right. The annihilator is the existing upperPolar specialization of paper-6.4-annihilator; mem_upperPolar_iff only unfolds its universal condition. All remaining steps use elementary meet bounds, inf_of_le_left/inf_of_le_right, bottom minimality and classical propositional logic. No new node is needed. Lean LSP lean_local_search failed because its server PATH lacks rg; the shell rg search succeeded against the pinned sources.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning We verify that this lattice is Boolean, and uniqueness paragraph beginning For uniqueness",
+    "pages": [
+      37
+    ],
+    "note": "The source proves the membership test by the missing-positive-member argument and the nonzero-meet witness argument, in that order. Steps 1-3 expand those arguments without changing them. Step 4 expands the later application to a fixed ideal in the uniqueness proof. Only the local supplied paper is used; its background citation to Koppelberg is not used as a proof premise."
+  },
+  "edge_cases": [
+    "For a = 0 there is no d with 0 < d <= a, so the test is vacuous; also 0 meets every element of I-perp in 0, so 0 is in I-perp-perp.",
+    "For I = {0}, I-perp = A and I-perp-perp = {0}; the test fails for every positive a by taking d = a. For I = A, I-perp = {0} and I-perp-perp = A; for every positive d take x = d.",
+    "In a trivial Boolean algebra there are no positive elements, the unique ideal is the whole singleton algebra, and both sides of the equivalence hold for its unique a. The nonmembership corollary has no instance.",
+    "The ideal assumption cannot be silently dropped: in the four-element powerset Boolean algebra take the subset S = {top} and let a be an atom. Then S-perp-perp is all of A, but the density test fails at d = a because top is not below a. Downward closure is exactly what excludes this case."
+  ],
+  "statement_notes": [
+    "The original statement is unchanged. Double annihilation uses the same set-valued operation twice; no ideal structure on the annihilator, regular-ideal lattice construction, completion, arbitrary joins or order-density node is assumed.",
+    "Within the proof, Step 2 refers to the local argument of Step 1 and Step 4 refers to the local equivalence of Steps 2-3; these are not separate DAG dependencies.",
+    "The only ideal property used in the equivalence is downward closure. No properness or nontriviality hypothesis is required."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.AnnihilatorDensity",
+    "declaration": "Paper.annihilator_density_test",
+    "statement": "theorem Paper.annihilator_density_test {A : Type*} [BooleanAlgebra A]\n    (I : Order.Ideal A) (a : A) :\n    (a ∈ upperPolar (fun x b : A ↦ b ⊓ x = ⊥)\n        (upperPolar (fun x b : A ↦ b ⊓ x = ⊥) (I : Set A)) ↔\n      ∀ d : A, ⊥ < d → d ≤ a → ∃ x ∈ I, ⊥ < x ∧ x ≤ d) ∧\n    ((I : Set A) = upperPolar (fun x b : A ↦ b ⊓ x = ⊥)\n        (upperPolar (fun x b : A ↦ b ⊓ x = ⊥) (I : Set A)) →\n      a ∉ I → ∃ d : A, ⊥ < d ∧ d ≤ a ∧ ∀ x ∈ I, d ⊓ x = ⊥)"
+  },
+  "formalization_notes": "Paper.annihilator_density_test is proved with its frozen statement and docstring unchanged. Its first conjunct is the double-annihilator density equivalence, and its second conjunct is the fixed-ideal nonmembership consequence. The Lean proof follows the four existing DAG proof steps: Order.Ideal.lower puts d inf x in I; absence of a positive such element makes d an annihilator element; a positive meet with an annihilator contradicts the density test; and classical negation of the test gives the corollary witness. The actual dependencies remain mathlib-boolean-algebra (bottom, order and meet laws), mathlib-order-ideal (Order.Ideal.lower), and paper-6.4-annihilator (upperPolar). No auxiliary declaration, new node, definition or assumption is introduced. The full module has zero sorry and passes tools/lean_file.sh without warnings in 1.2 s. A sandbox copy with #print axioms reports exactly propext, Classical.choice and Quot.sound. The frozen interface checker reports no interface changes. All three original imports are retained: submit_frozen.py rejects removing existing imports as an interface change, including the direct BooleanAlgebra.Defs import that Order.Ideal already provides transitively.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "tools/lean_file.sh: passed in 1.2 s, no warnings",
+    "frozen_interface_changes": []
+  }
+}

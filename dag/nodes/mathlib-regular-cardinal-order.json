@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-regular-cardinal-order",
+  "kind": "definition",
+  "status": "mathlib",
+  "target": false,
+  "statement": "A well-ordered type I has regular cardinal order when its order type is at most the initial ordinal of its cofinality. Since the reverse inequality holds, this is equality.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Enum.lean",
+    "label": "IsRegularCardinalOrder",
+    "line": 49,
+    "paper_use": "Continuous regular union proof, Lemma 7.10, p. 48"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Enum",
+    "declaration": "IsRegularCardinalOrder",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib sources",
+      "query": "IsRegularCardinalOrder",
+      "results": "The declaration above is present with the needed hypothesis and conclusion.",
+      "date": "2026-11-15"
+    }
+  ]
+}

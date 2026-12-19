@@ -1,0 +1,107 @@
+{
+  "id": "paper-3.3-branch-restriction-data",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Exact lengths and prefix rigidity of branch restrictions",
+  "statement": "For any branch η of I, Res_i^m(η) has ordinal length i+1, different choices at the same level give different nodes, and if Res_i^m(η)=Res_j^n(ζ) for another branch ζ, then i=j and the raw prefixes of η and ζ agree at every length k≤i.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3 and its use in the large-level case of Lemma 6.17",
+    "pages": [
+      11,
+      42
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.3-branch-restrictions",
+    "mathlib-sets-and-functions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The ordinal-length hypothesis excludes the root and terminal constructors, since their lengths lie below omega. Write η as a branch with triple sequence a. Its restriction is the terminal node containing the first i triples followed by a(i)(m), so its length is i+1.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Use the already proved branch_restriction_properties: joint injectivity of (i,m)↦Res_i^m(η) forces equal choices if two restrictions at the same level are equal. Hence distinct choices give distinct restrictions.",
+      "uses": [
+        "paper-3.3-branch-restrictions"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Write the other branch with sequence b. Equality of the terminal restrictions gives equal triple-prefix lists. Their list lengths force i=j. List.ofFn injectivity then gives equality of a and b at all positions below i. Restrict these coordinate equalities to each k≤i and map the triples to their tagged raw entries to obtain equality of raw prefixes.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3 and its use in the large-level case of Lemma 6.17",
+    "pages": [
+      11,
+      42
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, then shell rg and direct installed-source inspection",
+      "query": "branch_restriction_properties; branch restriction exact length; equality of restrictions rawPrefix; List.ofFn_injective; List.length_ofFn",
+      "results": "Reused the existing paper-3.3-branch-restrictions node for distinct choices. Its statement gives finite lengths and same-branch joint injectivity but not exact lengths or cross-branch prefix rigidity. No Mathlib theorem knows these paper-specific node constructors; List.ofFn and terminal-constructor injectivity supply the additional facts."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "At level zero the restriction has length one and only the empty earlier prefix is compared.",
+    "The equality statement permits different scalar choices and different branches.",
+    "It includes k=i; the compatibility proof later uses k≤i including equality.",
+    "Empty label sets are allowed; the branch hypothesis is then impossible."
+  ],
+  "module": "Paper.Tree.BranchRestrictionData",
+  "declaration": "Paper.Tree.branch_restriction_data",
+  "declarations": [
+    "Paper.Tree.branch_restriction_data"
+  ],
+  "lean_statement": "theorem Tree.branch_restriction_data {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) :\n    (∀ (i : ℕ) (m : Fin 3), (η.restrict i m).length = ((i + 1 : ℕ) : Ordinal.{u})) ∧\n    (∀ (i : ℕ) (m n : Fin 3), m ≠ n → η.restrict i m ≠ η.restrict i n) ∧\n    (∀ (ζ : I.Node), ζ.length = Ordinal.omega0 →\n      ∀ (i j : ℕ) (m n : Fin 3), η.restrict i m = ζ.restrict j n →\n        i = j ∧ ∀ k : ℕ, k ≤ i → η.rawPrefix k = ζ.rawPrefix k)",
+  "lean": {
+    "module": "Paper.Tree.BranchRestrictionData",
+    "declaration": "Paper.Tree.branch_restriction_data",
+    "declarations": [
+      "Paper.Tree.branch_restriction_data"
+    ],
+    "statement": "namespace Paper\n\ntheorem Tree.branch_restriction_data {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) :\n    (∀ (i : ℕ) (m : Fin 3), (η.restrict i m).length = ((i + 1 : ℕ) : Ordinal.{u})) ∧\n    (∀ (i : ℕ) (m n : Fin 3), m ≠ n → η.restrict i m ≠ η.restrict i n) ∧\n    (∀ (ζ : I.Node), ζ.length = Ordinal.omega0 →\n      ∀ (i j : ℕ) (m n : Fin 3), η.restrict i m = ζ.restrict j n →\n        i = j ∧ ∀ k : ℕ, k ≤ i → η.rawPrefix k = ζ.rawPrefix k)\n\nend Paper",
+    "imports": [
+      "Paper.Tree.BranchRestrictions",
+      "Mathlib.SetTheory.Ordinal.Arithmetic",
+      "Mathlib.Data.List.OfFn"
+    ]
+  },
+  "formalization_notes": "The complete proof is delivered without sorry, axioms, new definitions, or changes to frozen statements. Every reusable helper is recorded in the DAG and has its own module. The LSP search backend lacked rg; shell rg and direct pinned-source inspection supplied the searches.",
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-6.17/CompatibilityCheck.lean",
+    "exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_sorry": []
+  }
+}

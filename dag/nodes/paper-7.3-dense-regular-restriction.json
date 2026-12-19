@@ -1,0 +1,101 @@
+{
+  "id": "paper-7.3-dense-regular-restriction",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Regular restriction of a complete embedding on a dense subalgebra",
+  "statement": "Let f be a join-preserving Boolean embedding between complete Boolean algebras C and D. Let A be order dense in C and let E be any Boolean subalgebra of D containing f[A]. Then f restricts to a regular Boolean embedding A -> E, with its composite into D equal to f after the inclusion of A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: The dense algebras",
+    "pages": [
+      45
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.12",
+    "paper-2.18-regular",
+    "paper-8.1-order-density",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-8.1-order-density",
+    "paper-2.18-regular",
+    "paper-6.2",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Corestrict f on A to E using the assumed membership. The finite homomorphism laws and injectivity are inherited from f, and the commuting equation is definitional.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a maximal antichain M of A, its ambient supremum is top. Otherwise density gives positive a in A below the complement of that supremum. Maximality gives m in M compatible with a, but m lies below the supremum and their meet is zero, a contradiction.",
+      "uses": [
+        "paper-8.1-order-density",
+        "paper-2.18-regular"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Join preservation sends the ambient supremum of M to top in D. Injectivity and the meet and bottom laws preserve positivity and pairwise disjointness of the image antichain.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-2.18-regular"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "If a positive b in E met no image member, distribution of meet over the image supremum would give b meet top = bottom, a contradiction. Thus the image is maximal in E and the restriction is regular.",
+      "uses": [
+        "paper-6.2",
+        "paper-2.18-regular"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: The dense algebras",
+    "pages": [
+      45
+    ],
+    "kind": "document",
+    "note": "Expands the elementary steps of the cited source proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project library and DAG; lean_leansearch",
+      "query": "Regular restriction of a complete embedding on a dense subalgebra",
+      "results": "No general complete-embedding restriction theorem for the project regularity predicate was found in the project or Mathlib. Mathlib inf_sSup_eq supplies distribution; the existing IsOrderDense, IsRegularEmbedding and IsJoinPreservingEmbedding predicates are reused. No use of the postponed completion-extension theorem is made."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseRegularRestriction",
+    "declaration": "Paper.BooleanAlgebra.regularEmbedding_dense_restriction",
+    "statement": "theorem regularEmbedding_dense_restriction {C D : Type*}\n    [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]\n    (A : BooleanSubalgebra C) (hA : Paper.IsOrderDense (A : Set C))\n    (E : BooleanSubalgebra D) (f : BoundedLatticeHom C D)\n    (hf : IsJoinPreservingEmbedding f) (hmem : ∀ a ∈ A, f a ∈ E) :\n    ∃ i : BoundedLatticeHom A E,\n      E.subtype.comp i = f.comp A.subtype ∧ IsRegularEmbedding i"
+  },
+  "edge_cases": [
+    "Neither A nor E must be complete; E does not have to be dense in D.",
+    "Trivial complete Boolean algebras are allowed. In that case the empty maximal antichain and vacuous density satisfy the same proof.",
+    "All suprema, including the empty one in the trivial case, are taken in the ambient complete algebras.",
+    "No ccc or countability assumption is used."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "Passed as an independent module in the assigned sandbox, using final imports and the normal compile slot with a 60-second limit."
+  }
+}

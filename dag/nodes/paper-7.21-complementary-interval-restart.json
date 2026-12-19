@@ -1,0 +1,107 @@
+{
+  "id": "paper-7.21-complementary-interval-restart",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Proposition 7.21: reconstruct the chain inside the complementary interval",
+  "statement": "Given a source-compatible insertion chain and any dense Boolean subalgebra D of the interval below the old complement of the gamma insertion point, there exists a full source-compatible insertion chain R whose stage succ(gamma) is literally that interval with D, and whose final carrier is order-isomorphic to the original final complementary interval.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21: reconstruct the chain inside the complementary interval",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.11-source-tree-parameters",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.21-chain-complement-iso",
+    "paper-7.21-relative-interval-recursion",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The chain-step complementary-interval isomorphism identifies the old gamma complementary interval, including the zero case, with its actual successor interval through the adjacent old map.",
+      "uses": [
+        "paper-7.21-chain-complement-iso"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Use the given dense algebra as the literal seed stage and apply the relative-interval restart recursion with eta=gamma, zeta=succ(gamma), and old bound the complement of the insertion point.",
+      "uses": [
+        "paper-7.21-relative-interval-recursion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "A bounded lattice homomorphism between Boolean algebras preserves complements. Change the final interval bound along this equality and compose the obtained isomorphism with the equal-set order isomorphism.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21: reconstruct the chain inside the complementary interval",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and Paper",
+      "query": "InsertionChain restart; booleanInsertion_interval; maximal dense disjoint family",
+      "results": "No theorem with this full statement exists. Reuses the accepted project definitions and the Mathlib primitives named in the query; no duplicate definition of ordinary representation, tagged sums, or insertion chains is introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The old interval bound may lie outside the original dense algebra.",
+    "The complement may be zero; the relative algebra is then trivial.",
+    "Later restricted insertion points may be zero or the relative unit.",
+    "gamma may be zero.",
+    "Limit density uses the original A_delta union, not a claim that reconstructed D_beta lies in original A_beta."
+  ],
+  "module": "Paper.BooleanAlgebra.ComplementaryIntervalRestart",
+  "declaration": "Paper.exists_complementary_interval_restart",
+  "lean_statement": "theorem exists_complementary_interval_restart\n    {F : TestFamily.{u}} (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (γ : F.Index)\n    (D : BooleanSubalgebra (BooleanInterval (C.successor γ).parameters.elementᶜ))\n    (hD : IsDenseSubalgebra D) :\n    ∃ (R : InsertionChain F)\n      (e : (R.stage ⊤).Carrier ≃o\n        BooleanInterval (C.embedding (α := (γ : InsertionChainIndex F))\n          (β := ⊤) le_top (C.successor γ).parameters.element)ᶜ),\n      R.IsSourceCompatible ∧\n        R.stage (InsertionChainIndex.succ F γ) =\n          { Carrier := BooleanInterval (C.successor γ).parameters.elementᶜ\n            dense := D }",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ComplementaryIntervalRestart",
+    "declaration": "Paper.exists_complementary_interval_restart",
+    "declarations": [
+      "Paper.exists_complementary_interval_restart"
+    ],
+    "statement": "theorem exists_complementary_interval_restart\n    {F : TestFamily.{u}} (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (γ : F.Index)\n    (D : BooleanSubalgebra (BooleanInterval (C.successor γ).parameters.elementᶜ))\n    (hD : IsDenseSubalgebra D) :\n    ∃ (R : InsertionChain F)\n      (e : (R.stage ⊤).Carrier ≃o\n        BooleanInterval (C.embedding (α := (γ : InsertionChainIndex F))\n          (β := ⊤) le_top (C.successor γ).parameters.element)ᶜ),\n      R.IsSourceCompatible ∧\n        R.stage (InsertionChainIndex.succ F γ) =\n          { Carrier := BooleanInterval (C.successor γ).parameters.elementᶜ\n            dense := D }",
+    "imports": [
+      "Paper.BooleanAlgebra.RelativeIntervalRecursion",
+      "Paper.BooleanAlgebra.InsertionChainComplement"
+    ]
+  },
+  "formalization_notes": "Frozen declaration and all target definitions are unchanged. Its local wrapper proof now compiles with zero local sorries, using the axiom-clean complementary-interval seed theorem and the new relative-interval recursion theorem. The latter has exactly one named remaining sorry, in positive-bound proper-seed transfinite assembly; this parent therefore still depends on sorryAx and is NOT an axiom-clean completed target. Six auxiliary theorems are fully proved with only permitted axioms. Old maximal-family and ccc dependencies are now reached through the reused parameter-choice theorem rather than direct parent proof edges.",
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "remaining_obligation": "Paper.exists_relative_interval_restart",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "paper-2.8",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Definition 2.8 (Boolean terms and signed cells)",
+  "statement": "For a finite ordered list of variable slots, a Boolean term is a finite expression formed from these variables and constants zero and one by meet, join and complement. Evaluate it in a Boolean algebra by the indicated operations. A Boolean equation is an equality of two such terms in the same variables. For inputs b_i and signs epsilon_i in {0,1}, the signed cell is the finite meet of b_i when epsilon_i = 1 and complement(b_i) when epsilon_i = 0. The cell of the empty input list is the unit.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.8",
+    "pages": [
+      5,
+      6
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions",
+    "paper-2.15"
+  ],
+  "definition_construction": "Reuse the arbitrary-symbol BooleanTerm and BooleanEquation of paper-2.15 at symbol type Fin n via definitional abbreviations FiniteBooleanTerm and FiniteBooleanEquation. Evaluation and equation satisfaction are the existing BooleanTerm.eval and BooleanEquation.Satisfies, not duplicate syntax. A variable is BooleanTerm.symbol i. finiteSignedCell is the finite meet of the signed factors; the empty meet is top.",
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in pinned Mathlib/Order, Mathlib/ModelTheory and Mathlib/Computability",
+      "query": "signed.?cell|disjunctive.?normal|boolean.?term|bool.*term",
+      "results": "No exact definition for the paper's finite Boolean term and signed-cell syntax was found. Mathlib has BooleanAlgebra operations, finite infima, Bool, and general first-order syntax, which suffice to construct it."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection in the pinned Mathlib, library and DAG",
+      "query": "BooleanTerm|BooleanEquation|signedCell|boolean.?term; FirstOrder.Language.Term; Finset.inf; BooleanGenerators",
+      "results": "No existing Paper declaration or fixed Boolean-language term syntax was found. FirstOrder.Language.Term provides generic first-order syntax, but no Boolean signature or interpretation; the six-constructor syntax implements the fixed signature specified in the node construction directly. BooleanGenerators constructs lattice structures and is unrelated to finite term syntax. Mathlib.Data.Finset.Lattice.Fold supplies finite infima with empty infimum top, Mathlib.Data.Fintype.Basic supplies Fintype (Fin n), and Mathlib.Order.BooleanAlgebra.Defs supplies BooleanAlgebra and the Bool and PUnit instances. No new algebraic structure or finite-meet operation is defined."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection; lean_local_search attempted",
+      "query": "BooleanTerm; BooleanEquation; signedCell; expansionIntoCells; SameBooleanEquations; current library consumers",
+      "results": "The LSP search backend could not locate rg, so shell rg and source reads were used. Presentation already has arbitrary-symbol finite inductive syntax and evaluation; reuse at Fin n. The finite branch has no other Lean consumers beyond CellRestriction, Expansion and ThreePair. paper-6.17 had explicitly deferred importing Expansion and is redirected too; paper-2.17 has no accepted declaration and its retained candidate is checked after its required import is updated."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Compiled a generic check that for n = 0 the signed cell is top in every Boolean algebra.",
+    "Compiled zero-variable bottom/top evaluations in Bool and verified that their equation does not hold in Bool.",
+    "Compiled a calculation covering all six term constructors and their intended Boolean operations.",
+    "Compiled singleton-cell checks in Bool confirming that true selects the input and false selects its complement.",
+    "Compiled a generic check that two repeated inputs with opposite signs give bottom.",
+    "Compiled checks in the trivial Boolean algebra PUnit: bottom equals top, and all cells are its unique element.",
+    "Compiled a check that inf(var(0), top) and var(0) are distinct syntax trees; no semantic quotient is imposed.",
+    "Axiom checks of eval, Holds and signedCell list only propext, Classical.choice and Quot.sound.",
+    "Compatible replacement checks passed in CombinedImports.lean: empty tuple, zero-slot bot/top terms in Bool, true/false singleton cells, repeated inputs with opposite signs, syntactically distinct equal-valued terms, and the trivial Boolean algebra. FiniteBooleanTerm and FiniteBooleanEquation are definitional abbreviations and have no axioms."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteTerms",
+    "declaration": "Paper.FiniteBooleanTerm",
+    "declarations": [
+      "Paper.FiniteBooleanTerm",
+      "Paper.FiniteBooleanEquation",
+      "Paper.finiteSignedCell"
+    ],
+    "statement": "namespace Paper\n\n/-- Boolean terms in `n` ordered slots, using the symbol syntax of Definition 2.15.\n\nSource: Definition 2.8, p. 5 of `literature/nonfree_tree_algebra_lecture.pdf`.\nSpecializing the symbol type to `Fin n` gives exactly the variables, constants zero and\none, meet, join, and complement of that definition. Evaluation is `BooleanTerm.eval`.\nConstant terms exist even when `n = 0`.\n-/\nabbrev FiniteBooleanTerm (n : ℕ) : Type := BooleanTerm (Fin n)\n\n/-- Boolean equations in `n` ordered slots, with satisfaction given by equality of\nthe two term evaluations through `BooleanEquation.Satisfies`.\n\nSource: Definition 2.8, p. 5 of `literature/nonfree_tree_algebra_lecture.pdf`.\nThis reuses the equation syntax of Definition 2.15 with symbol type `Fin n`.\n-/\nabbrev FiniteBooleanEquation (n : ℕ) : Type := BooleanEquation (Fin n)\n\n/-- The meet of the factors selected by the signs of a finite input tuple.\n\nSource: Definition 2.8, p. 6 of `literature/nonfree_tree_algebra_lecture.pdf`.\nAt a true sign choose the input; at a false sign choose its complement. The empty\ntuple has cell top. Repeated inputs, zero cells, and trivial Boolean algebras are allowed.\n-/\ndef finiteSignedCell {n : ℕ} {B : Type*} [BooleanAlgebra B]\n    (b : Fin n → B) (ε : Fin n → Bool) : B :=\n  Finset.univ.inf fun i ↦ if ε i then b i else (b i)ᶜ\n\nend Paper\n",
+    "notion_map": {
+      "ordered list of n variable slots": "Fin n",
+      "Boolean term": "Paper.FiniteBooleanTerm n = Paper.BooleanTerm (Fin n)",
+      "variable in slot i": "Paper.BooleanTerm.symbol i",
+      "evaluation of t on b": "Paper.BooleanTerm.eval t b",
+      "Boolean equation": "Paper.FiniteBooleanEquation n = Paper.BooleanEquation (Fin n)",
+      "equation e holds at b": "Paper.BooleanEquation.Satisfies e b",
+      "sign list": "Fin n → Bool (true means 1, false means 0)",
+      "signed cell": "Paper.finiteSignedCell b ε",
+      "finite meet": "Finset.univ.inf",
+      "zero and unit": "bottom and top of the given BooleanAlgebra"
+    },
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Fintype.Basic",
+      "Paper.BooleanAlgebra.Presentation"
+    ]
+  },
+  "formalization_notes": "The finite-slot syntax is now a specialization of the existing presentation syntax, with no semantic quotient or extra hypothesis. Only the finite-cell definition is new data; no data or proof is postponed. Reusing Presentation is recorded by the new statement dependency paper-2.15; it creates no DAG cycle. Frozen Terms.lean remains intact and is no longer this node binding. See coord/changes/compatible-boolean-syntax.md for all bindings and verification.",
+  "verification": {
+    "sorry_count": 0,
+    "command": "python3 lean/.sandbox/w006/repair-compatible-boolean-syntax/preflight.py",
+    "note": "Single-file sandbox module compilation, actual combined imports, consumer and edge-case checks. No full build or shared-library mutation.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axioms_by_declaration": {
+      "Paper.FiniteBooleanTerm": [],
+      "Paper.FiniteBooleanEquation": [],
+      "Paper.finiteSignedCell": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

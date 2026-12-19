@@ -1,0 +1,89 @@
+{
+  "id": "paper-6.5-annihilator-closure",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Double-annihilator closure laws",
+  "statement": "For subsets S and T of a Boolean algebra A, annihilation reverses inclusion: S subset T implies T-perp subset S-perp. Every S is contained in S-perp-perp. Triple annihilation satisfies S-perp-perp-perp = S-perp, and therefore S-perp-perp is fixed by double annihilation.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning If I subset J, then J-perp subset I-perp",
+    "pages": [
+      36,
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.4-annihilator",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-6.4-annihilator"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "If S is contained in T and a is disjoint from every element of T, then it is disjoint from every element of S, proving T-perp is contained in S-perp.",
+      "uses": [
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For a in S and b in S-perp, b meet a = 0 by the definition of S-perp; commutativity gives a meet b = 0. Thus a is in S-perp-perp, proving S subset S-perp-perp.",
+      "uses": [
+        "paper-6.4-annihilator",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the preceding extensivity statement to S-perp to get S-perp subset S-perp-perp-perp. Apply antitonicity to S subset S-perp-perp to get S-perp-perp-perp subset S-perp. The two inclusions give the triple-annihilator identity.",
+      "uses": [
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply annihilation to the triple-annihilator equality and use it once more to obtain S-perp-perp-perp-perp = S-perp-perp. This is exactly idempotence of double annihilation.",
+      "uses": [
+        "paper-6.4-annihilator"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning If I subset J, then J-perp subset I-perp",
+    "pages": [
+      36,
+      37
+    ]
+  },
+  "edge_cases": [
+    "For S empty, extensivity and the identities remain valid.",
+    "No ideal hypothesis is needed for these set-theoretic closure laws."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.AnnihilatorClosure",
+    "declaration": "Paper.annihilator_closure",
+    "statement": "theorem Paper.annihilator_closure {A : Type*} [BooleanAlgebra A] (S T : Set A) :\n    (S ⊆ T →\n        upperPolar (fun x a : A ↦ a ⊓ x = ⊥) T ⊆\n          upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S) ∧\n      S ⊆ upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n        (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S) ∧\n      upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n          (upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n            (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S)) =\n        upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S ∧\n      upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n          (upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n            (upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n              (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S))) =\n        upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n          (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S)"
+  },
+  "formalization_notes": [
+    "The stage-3 proof is complete with no sorry. It proves antitonicity directly by unfolding upperPolar membership, proves extensivity by meet commutativity, derives the triple identity by subset antisymmetry, and obtains quadruple idempotence by applying upperPolar to the triple equality.",
+    "The proof uses only Mathlib BooleanAlgebra meet commutativity, Set subset antisymmetry, and the upperPolar specialization for paper-6.4-annihilator. No auxiliary project lemma or new node is needed.",
+    "Sandbox compilation succeeds, and #print axioms reports only propext, Classical.choice, and Quot.sound. The statement and its imports are unchanged."
+  ]
+}

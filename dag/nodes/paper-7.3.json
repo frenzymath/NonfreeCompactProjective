@@ -1,0 +1,150 @@
+{
+  "id": "paper-7.3",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Proposition 7.3",
+  "statement": "One insertion produces a complete ccc algebra, the old algebra embeds completely, its new dense algebra is dense and contains the old dense algebra regularly, and the interval below the insertion element contains G while the complementary interval is the old complementary interval.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3"
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-hom",
+    "paper-2.7",
+    "paper-2.5",
+    "paper-2.18-ccc",
+    "paper-8.1-order-density",
+    "paper-2.18-regular",
+    "paper-6.12"
+  ],
+  "proof_deps": [
+    "paper-7.3-coordinate",
+    "paper-7.3-ccc",
+    "paper-7.3-dense"
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3 (Properties of one insertion)",
+    "pages": [
+      44,
+      45
+    ]
+  },
+  "proof": [
+    {
+      "step": "If u = 0, Definition 7.1 makes (A+, C+) = (A, C) with identity inclusions. Completeness and ccc of C, completeness of the old map, density of A, regularity of A in itself, and the vacuous interval assertion below u all hold immediately; the complementary interval is the old interval below complement(u) = 1.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3 proof, idle insertion case",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": "Assume u > 0. The coordinate structure of the insertion identifies the intervals below u and complement(u), proves that C+ is complete, proves that the old map C -> C+ is a complete embedding, and identifies a canonical copy of G in the interval below u.",
+      "uses": [
+        "paper-7.3-coordinate"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3 proof, The complete algebras",
+        "pages": [
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "step": "The old intervals inherit ccc from C; Lemma 7.2 applied to the coproduct, its completion, and the finite coordinate product proves that C+ is ccc.",
+      "uses": [
+        "paper-7.3-ccc"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3 proof, the ccc assertion",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": "The maximal disjoint family below u has join u. The local generators on its pieces make A+ order dense in C+, and the complete old embedding sends every maximal antichain of A to a maximal antichain of A+. Hence A ⊆ A+ is regular.",
+      "uses": [
+        "paper-7.3-dense"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3 proof, The dense algebras",
+        "pages": [
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "step": "Combining the idle case and the nonzero case proves every assertion of Proposition 7.3: C+ is complete and ccc; the old map is a complete embedding; A+ is dense and contains A regularly; the interval below u contains G; and the complementary interval is exactly the old complementary interval.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.3-coordinate",
+        "paper-7.3-ccc",
+        "paper-7.3-dense"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3",
+        "pages": [
+          44,
+          45
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "complete ccc Boolean algebra insertion free product",
+      "results": "No exact Mathlib theorem for the paper-specific insertion construction, its Knaster ccc argument, or its dense local generators. Mathlib supplies only the generic Boolean and complete-product APIs recorded in the dependency nodes.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.InsertionProperties",
+  "declaration": "Paper.booleanInsertion_properties",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionProperties",
+    "declaration": "Paper.booleanInsertion_properties",
+    "declarations": [
+      "Paper.booleanInsertion_properties"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem booleanInsertion_properties\n    {C G : Type u} [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) :\n    let I := booleanInsertion p\n    BooleanAlgebra.IsCCC I.Carrier ∧\n      BooleanAlgebra.IsJoinPreservingEmbedding I.old ∧\n      IsOrderDense (I.dense : Set I.Carrier) ∧\n      (∃ j : BoundedLatticeHom p.oldDense I.dense,\n        I.dense.subtype.comp j = I.old.comp p.oldDense.subtype ∧\n          BooleanAlgebra.IsRegularEmbedding j) ∧\n      (⊥ < p.element →\n        ∃ j : BoundedLatticeHom G (BooleanInterval (I.old p.element)),\n          IsBooleanEmbedding j ∧\n            ∀ g : G, (j g : I.Carrier) = I.inserted g) ∧\n      (∃ e : BooleanInterval (p.elementᶜ) ≃o\n          BooleanInterval (I.old p.elementᶜ),\n        ∀ x : BooleanInterval (p.elementᶜ),\n          (e x : I.Carrier) = I.old (x : C))\n\nend Paper"
+  },
+  "formalization_notes": "Stage 3 proves Paper.booleanInsertion_properties with no remaining local sorry. The proof splits on p.element = ⊥. In the zero case it identifies booleanInsertion p with the identity BooleanInsertion and discharges the ccc, complete old map, density, regularity, vacuous positive-factor implication, and complementary interval assertions from the parameter fields. In the positive case it identifies booleanInsertion p with the positive insertion structure, applies booleanInsertion_isCCC and booleanInsertion_dense_regular, and uses positiveInsertion_coordinates for the old join-preserving embedding, inserted-factor homomorphism, and complementary interval order isomorphism. The frozen theorem statement, docstring, definitions, and hypotheses are unchanged. All original imports are retained; the three added insertion-property modules are used directly by the proof. The delivered source contains no sorry or new declaration. Its transitive axiom report contains sorryAx only because the three subordinate stage-2 theorem declarations are still postponed.",
+  "edge_cases": [
+    "p.element = ⊥ gives the identity old map, the old dense algebra and a vacuous inserted-factor implication.",
+    "p.element = ⊤ gives the one-element complementary interval.",
+    "The chosen label set may be empty, finite, or countably infinite; maximality and density are carried by the parameter fields.",
+    "The inserted-factor assertion uses the relative interval below the image of p.element, so its unit is the insertion element rather than the ambient top.",
+    "The theorem imposes no additional nontriviality or size hypothesis on C beyond the complete ccc assumptions already bundled in p."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w001 tools/lean_file.sh lean/.sandbox/w001/s3-paper-7.3/lean/Paper/BooleanAlgebra/InsertionProperties.lean",
+    "result": "passed",
+    "seconds": 2.4,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "original_imports_retained": true
+  }
+}

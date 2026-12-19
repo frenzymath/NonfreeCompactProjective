@@ -1,0 +1,137 @@
+{
+  "id": "paper-8.2-scheduled-quotient",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "For any test family F and target T with nontrivial T",
+  "statement": "For any test family F and target T with nontrivial T.Q there is an insertion chain K with countable initial dense algebra and compatible homomorphisms q_alpha to T.Q. Every factor G_gamma has a unital lift to the final stage whose composite with the final q is the canonical target map. The final stage has a countable family killed by q with supremum one. Every positive element b in the final kernel is exactly the complement of some transported insertion point.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6",
+    "paper-8.3",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.2-initial-stage",
+    "paper-8.2-quotient-recursion",
+    "paper-8.7",
+    "paper-8.6",
+    "paper-8.7-first-appearance",
+    "paper-7-chain-map-joins",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose the universe-local initial stage, its quotient and killed countable cover. Countability bounds its dense algebra by aleph_0 and hence by F.lam.",
+      "uses": [
+        "paper-8.2-initial-stage"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Extract a fixed reservation tau with beta<=tau(beta,xi) from the schedule theorem before constructing K. Apply the local simultaneous recursion theorem with this tau, the initial data, and T.factorToQ. This gives K, an initial order isomorphism, compatible quotient maps, local factor lifts, cardinal bounds, and the local successor rule.",
+      "uses": [
+        "paper-8.7",
+        "paper-8.2-quotient-recursion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Compose each local successor lift with the successor-to-final embedding. Quotient compatibility and the local lift equation give the final factor equation.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Transport the initial killed family first along the initial order isomorphism and then along the zero-to-final complete stage embedding. Join preservation keeps its supremum equal to top; quotient compatibility and the initial equation keep every member killed.",
+      "uses": [
+        "paper-7-chain-map-joins"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "For a positive final kernel element b, Lemma 8.6 and the first-appearance bijection give a new element x at a proper birth stage beta with final image b. Let gamma=tau(beta,index(x)) using the size proof returned by the recursion, and transport x to y at gamma. Composition gives final image y=b. Since zero maps to zero, b>0 implies y>0; quotient compatibility gives q_gamma(y)=0.",
+      "uses": [
+        "paper-8.6",
+        "paper-8.7-first-appearance"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "The local successor rule makes its insertion point complement(y). The final embedding preserves complements, so the complement of that transported insertion point is b.",
+      "uses": [
+        "paper-8.2-quotient-recursion",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      61,
+      62
+    ],
+    "note": "The corresponding paragraph of the supplied source proof is expanded with explicit range, compatibility and order arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and shared library",
+      "query": "Boolean completion dense lifting section; split Boolean quotient image retraction; order dense kernel containing a family of supremum one; scheduled insertion quotient",
+      "results": "LeanSearch found BooleanSubalgebra.subtype, comap and generic lattice kernels, not any of these packaged theorems. Local searches found no duplicate construction or generic statement. Reused the existing proved ccc pullback theorem, Sikorski extension, dense-fixing lemma, BooleanSubalgebra.map, Equiv.ofBijective, inf_iSup_eq, and OrderIso.Iic with Set.orderIsoOfEq. The transfinite construction is specific to the paper and has no Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No omission property is assumed; the recursion works for every TestFamily.",
+    "An unused turn, zero element, or nonkernel element uses insertion point one.",
+    "T.Q is proved nontrivial before the construction, so a point of image one is positive.",
+    "The final index is a genuine limit and every final element has appeared at a proper stage.",
+    "The schedule is fixed first, while new-element lists are chosen only after their stage exists.",
+    "No quotient map is assumed to preserve infinite joins."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ScheduledInsertionQuotient",
+    "declaration": "Paper.exists_scheduledInsertionQuotient",
+    "declarations": [
+      "Paper.exists_scheduledInsertionQuotient"
+    ],
+    "statement": "theorem exists_scheduledInsertionQuotient (F : TestFamily.{u}) (T : TargetData.{u, u, u} F) [Nontrivial T.Q] : ∃ K : InsertionChain F, (K.initial.dense : Set K.initial.Carrier).Countable ∧ ∃ q : ∀ α : InsertionChainIndex F, BoundedLatticeHom (K.stage α).Carrier T.Q, (∀ {α β : InsertionChainIndex F} (h : α ≤ β), (q β).comp (K.embedding h) = q α) ∧ ∃ g : ∀ γ : F.Index, BoundedLatticeHom (F.G γ) (K.stage ⊤).Carrier, (∀ γ, (q ⊤).comp (g γ) = T.factorToQ γ) ∧ ∃ a : ℕ → (K.stage ⊤).Carrier, (⨆ n, a n) = ⊤ ∧ (∀ n, q ⊤ (a n) = ⊥) ∧ ∀ b : (K.stage ⊤).Carrier, ⊥ < b → q ⊤ b = ⊥ → ∃ γ : F.Index, (K.embedding (show (γ : InsertionChainIndex F) ≤ ⊤ from le_top) (K.successor γ).parameters.element)ᶜ = b",
+    "imports": [
+      "Paper.BooleanAlgebra.InitialScheduledStage",
+      "Paper.BooleanAlgebra.ScheduledQuotientRecursion",
+      "Paper.BooleanAlgebra.InsertionSchedule"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed against actual sandbox-built imports through tools/compile_slot.py.",
+    "downstream_compile": "The unchanged Targets.BooleanRetractionObstruction source compiled against these exact candidate modules.",
+    "remaining_obligation": "Paper.exists_scheduledQuotientRecursion"
+  },
+  "formalization_notes": "The frozen theorem statement, universe parameters and docstring are unchanged. The theorem body is proved from the explicitly stated local simultaneous recursion plus three fully proved auxiliary modules. The delivery still contains exactly one named sorry, Paper.exists_scheduledQuotientRecursion; the final theorem therefore still depends on sorryAx and the overall construction is not yet axiom-complete. This is a source-based decomposition under roles/worker.md section 2.5, not a completed transfinite recursion. The final proof indexes a first-appearance representative using the recursion-returned size proof and the same previously fixed tau, so it does not impose a circular post hoc schedule. Former direct construction dependencies move to the new recursion node; all former public imports remain transitively visible through the three imports. No shared source or other existing node is edited."
+}

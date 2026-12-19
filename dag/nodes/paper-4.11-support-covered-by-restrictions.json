@@ -1,0 +1,103 @@
+{
+  "id": "paper-4.11-support-covered-by-restrictions",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Every tagged support label occurs in a restriction",
+  "statement": "For any positive ordinal lam, tags H below lam, H-indexed source trees K, and tagged carrier member w, every label a in support(w) occurs in support(Res_i^m(w)) for some natural level i and m<3.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11-support-data",
+    "paper-4.11-tagged-sum-data",
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-4.11-construction-validity",
+    "paper-4.11-support-shift",
+    "paper-4.11-support-data",
+    "paper-3.3-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The root has no support label. Write any other carrier member as shift(xi,v), using its defining carrier representation.",
+      "uses": [
+        "paper-4.11-tagged-sum-data",
+        "paper-4.11-support-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If v is a terminal with n triples, restriction at n fixes it. Commutation with shift shows that this restriction retains the complete support.",
+      "uses": [
+        "paper-3.3-restriction",
+        "paper-4.11-construction-validity",
+        "paper-4.11-support-shift"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "If v is a branch, its tag occurs in restriction (0,0). Every scalar is f(i)(m) for some i,m and occurs as the terminal scalar of that restriction. Use commutation with shift and support_shift for each resulting source terminal.",
+      "uses": [
+        "paper-3.3-restriction",
+        "paper-4.11-construction-validity",
+        "paper-4.11-support-shift"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The complete source argument is stated in the declaration docstring. Lean checks the complete proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SupportCoveredByRestrictions",
+  "declaration": "Paper.TaggedSum.support_covered_by_restrictions",
+  "lean": {
+    "module": "Paper.Tree.SupportCoveredByRestrictions",
+    "declaration": "Paper.TaggedSum.support_covered_by_restrictions",
+    "declarations": [
+      "Paper.TaggedSum.support_covered_by_restrictions"
+    ],
+    "statement": "theorem Paper.TaggedSum.support_covered_by_restrictions (lam : Ordinal.{u}) (hlam : 0 < lam) (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam) (K : H → Tree (Set.Iio lam)) (w : RawNode (labels lam H)) (hw : w ∈ carrier lam H K) : ∀ a ∈ support lam H K w, ∃ i m, a ∈ support lam H K (w.restrict i m)",
+    "imports": [
+      "Paper.Tree.TaggedSumSupportShift"
+    ]
+  },
+  "edge_cases": [
+    "The empty tag set has only the root case.",
+    "A scalar-only terminal is fixed already at level zero.",
+    "For a branch, the tag and each of its infinitely many labels have explicit finite restriction witnesses."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on exact-source concatenation, with intra-delivery imports removed; #print axioms",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "15463566701c8fb21b427f35d8aa73de05b781ec6fdb1a2be59540facb2935c8",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  }
+}

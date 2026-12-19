@@ -1,0 +1,109 @@
+{
+  "id": "paper-6.5-regular-ideal-distributivity",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Meet distributes over arbitrary joins of regular ideals",
+  "statement": "For any regular ideal I and any family of regular ideals (I_j), I intersect (join_j I_j) equals join_j (I intersect I_j), where all joins and meets use the regular-ideal formulas.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning Suppose a in I intersect join_j I_j",
+    "pages": [
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.5-regular-ideal-complete-lattice",
+    "paper-6.5-regular-ideal-join-test"
+  ],
+  "proof_deps": [
+    "paper-6.5-regular-ideal-intersections",
+    "paper-6.5-regular-ideal-join-test",
+    "mathlib-order-ideal",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The regular-ideal intersection theorem supplies, for any two regular ideals, a regular ideal whose underlying set is their intersection and which is their greatest lower bound in the inherited inclusion order. Since L has that same partial order by hL, uniqueness of greatest lower bounds identifies each binary meet in L with this intersection. The indexed joins in L are least upper bounds in the inherited order, so the positive-element join test applies.",
+      "uses": [
+        "paper-6.5-regular-ideal-intersections",
+        "mathlib-order-ideal"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Every I meet F_j is below I and below F_j, hence below I meet (join_j F_j). The least-upper-bound property gives join_j (I meet F_j) <= I meet (join_j F_j).",
+      "uses": [
+        "paper-6.5-regular-ideal-intersections"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For the reverse inclusion take a in the underlying intersection of I with join_j F_j. Given any positive d <= a, the join membership test supplies j and x in F_j with 0 < x <= d. As x <= d <= a and a is in I, downward closure puts x in I. Thus x is a positive member of I intersect F_j below d, for every positive d <= a.",
+      "uses": [
+        "paper-6.5-regular-ideal-join-test",
+        "mathlib-order-ideal"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Apply the same positive-element test to the family of meets I meet F_j. It puts a in join_j (I meet F_j), proving the other inclusion. Extensionality and antisymmetry give equality. For an empty index sort, both joins are bottom and I meet bottom = bottom. The two-member instance gives binary meet-over-join distribution, and distributing meet twice gives (a join b) meet (a join c) = a join (b meet c), the other finite distributive law.",
+      "uses": [
+        "paper-6.5-regular-ideal-join-test",
+        "paper-6.5-regular-ideal-intersections",
+        "mathlib-order-ideal",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection of the pinned local Mathlib v4.35.0 and project library",
+      "query": "inf_iSup_eq, inf_sSup_eq, Frame, CompleteBooleanAlgebra in Mathlib/Order/CompleteBooleanAlgebra.lean; local complete-lattice instances and explicit Min.min/iSup operations; RegularIdeal, regularIdeal_completeLattice, and RegularIdeal.mem_isLUB_iff in the project library",
+      "results": "Mathlib inf_iSup_eq is available under a Frame assumption, and complete Boolean algebras provide that structure. No Frame or Boolean structure on RegularIdeal is available independently of this distribution proof: the paper Boolean-structure construction depends on this node. Thus invoking the generic theorem via that later construction would be circular. Reuse the existing regular-ideal carrier, compatible complete-lattice existence theorem and join membership test, and state the required distribution property directly for any compatible L. No duplicate carrier or global instance is introduced.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning Suppose a in I intersect join_j I_j",
+    "pages": [
+      37
+    ]
+  },
+  "edge_cases": [
+    "The index sort may be empty: both indexed joins are bottom and I meet bottom = bottom.",
+    "For a singleton constant family, both sides are the same binary meet I meet J.",
+    "The fixed ideal may be bottom or top; the equation specializes to the constant bottom equality or the identity on the indexed join.",
+    "An all-bottom family is allowed for any index sort, including an empty one.",
+    "The original Boolean algebra may be trivial. Its regular-ideal carrier is a singleton, and both sides coincide.",
+    "The complete lattice L must have exactly the inherited ideal-inclusion partial order. The preceding complete-lattice theorem supplies such an L unconditionally; no further hypothesis on A is added.",
+    "The equation is the internal distribution of binary meet with a fixed regular ideal over an arbitrary join. No preservation of joins by an inclusion into another Boolean algebra is asserted."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularIdealDistributivity",
+    "declaration": "Paper.BooleanAlgebra.RegularIdeal.inf_iSup_eq",
+    "statement": "theorem Paper.BooleanAlgebra.RegularIdeal.inf_iSup_eq {A : Type*} [BooleanAlgebra A]\n    (L : CompleteLattice (Paper.BooleanAlgebra.RegularIdeal A))\n    (hL : L.toPartialOrder = Paper.BooleanAlgebra.RegularIdeal.instPartialOrder (A := A))\n    {ι : Sort*} (I : Paper.BooleanAlgebra.RegularIdeal A)\n    (F : ι → Paper.BooleanAlgebra.RegularIdeal A) :\n    let _ : CompleteLattice (Paper.BooleanAlgebra.RegularIdeal A) := L\n    I ⊓ (⨆ j, F j) = ⨆ j, I ⊓ F j"
+  },
+  "formalization_notes": [
+    "Checked Proposition 6.5 in the supplied local source, printed p. 37, from the paragraph beginning Suppose a in I intersect the family join through its concluding finite distributive-law calculation.",
+    "The theorem explicitly accepts L : CompleteLattice (RegularIdeal A) and hL equating L.toPartialOrder with the named inherited inclusion-order instance. The complete-lattice dependency proves such an L exists without any restriction on A. Since least upper bounds and greatest lower bounds are unique in this order, this formulation retains the prescribed intersection and generated-double-annihilator formulas. It also directly matches the L,hL interface of the later Boolean-structure extension theorem.",
+    "The anonymous local class let in the conclusion uses the supplied L. It introduces no new operation data, chosen global instance, or definition. The two sides are exactly binary meet of I with the indexed join of F, and the indexed join of the binary meets. The index parameter is an arbitrary Sort in its own universe, without Nonempty, Nontrivial, decidable-equality, size, atomicity or distributivity assumptions.",
+    "No Boolean-algebra or Frame structure on RegularIdeal is assumed or imported from the later construction. Mathlib's generic inf_iSup_eq needs Frame; using the paper Boolean extension to provide it here would close the proof-dependency cycle, so the new paper-specific theorem states the construction obligation directly.",
+    "The theorem is fully proved with no local sorry. Its proof transports L's order to the inherited inclusion order, identifies binary meets using exists_regularIdeal_iInter, transports the indexed-join IsLUB properties, and applies mem_isLUB_iff in both directions. The remaining stated-stage declarations are retained as proof dependencies exactly where used.",
+    "Imports are Mathlib.Order.BooleanAlgebra.Defs, Mathlib.Order.Ideal, the existing Paper.BooleanAlgebra.RegularIdealCompleteLattice and RegularIdealJoinTest modules, and the added Paper.BooleanAlgebra.RegularIdealIntersections module. The intersection theorem is used to identify L's binary meet with set intersection; the join test supplies the positive-element characterization. The complete-lattice import is retained because the frozen-interface checker rejects removing the existing direct import, although its theorem declaration is not needed by this proof route.",
+    "Independent sandbox InterfaceAndEdges.lean passed tools/lean_file.sh in 1.0 seconds with no warnings. A proof by rfl checks that the local-instance notation is exactly Min.min from L.toMin and iSup from L.toSupSet. The file proves the empty-family, singleton-family, fixed-bottom, fixed-top, all-bottom-family and subsingleton-carrier cases in an arbitrary complete lattice. These checks have no sorry and use only Mathlib, independently of the postponed paper theorem.",
+    "The full module check was attempted with tools/lean_file.sh but failed before elaboration because the w012 private mirror lacks Paper/BooleanAlgebra/RegularIdealCompleteLattice.olean, although the accepted artifact is present in lean/.lake/build/lib/lean. The private mirror also lacks RegularIdealJoinTest.olean despite its shared artifact being present. The known refresh_mirror .stamp/root-directory-mtime shortcut misses new nested artifacts. No compile script, mirror, environment, or shared artifact was changed to bypass this process defect. No successful full-module worker compile is claimed; the normal submit_frozen.py acceptance path builds a fresh mirror and must perform the authoritative compile."
+  ]
+}

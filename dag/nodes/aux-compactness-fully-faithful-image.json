@@ -1,0 +1,74 @@
+{
+  "id": "aux-compactness-fully-faithful-image",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Compactness for a cocone contained in a fully faithful image",
+  "statement": "Let F : C → D be fully faithful, P finitely presentable for w-small filtered diagrams, and c a colimit cocone for such a diagram in D. If all diagram objects and c.vertex lie in the essential image of F, then Hom(F(P), -) takes c to a colimit cocone of sets. The object and hom universes of C and D may differ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, comparison paragraphs after Proposition 10.16",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.5"
+  ],
+  "proof_deps": [
+    "mathlib-fully-faithful-colimit-lifting",
+    "mathlib-finitely-presentable-factorization"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "First consider a bounded cocone c₀ whose image under F is a colimit. Reflect that colimit to C. Lift any map F(P) → F(c₀.vertex) by fullness, factor its preimage through a diagram object using compactness, and map the factorization back. For two representatives with equal composites, faithfulness reflects the equation; bounded compactness supplies a common later equality, whose image is the required equality. The filtered-colimit recognition theorem for types gives the colimit of global hom-sets.",
+      "uses": [
+        "mathlib-fully-faithful-colimit-lifting",
+        "mathlib-finitely-presentable-factorization"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For a general c as stated, lift its diagram through the essential image, obtaining K′ and an isomorphism K′ ⋙ F ≅ K. Precompose the cocone by this isomorphism. Lift its colimit vertex using the fully faithful creation theorem, giving a cocone c₀ in C and a specified isomorphism F(c₀) ≅ c. Apply the first argument and transport its colimit of hom-sets along this cocone isomorphism and the diagram isomorphism.",
+      "uses": [
+        "mathlib-fully-faithful-colimit-lifting"
+      ]
+    }
+  ],
+  "complete_natural_language_proof": "First consider a bounded cocone c₀ whose image under F is a colimit. Reflect that colimit to C. Lift any map F(P) → F(c₀.vertex) by fullness, factor its preimage through a diagram object using compactness, and map the factorization back. For two representatives with equal composites, faithfulness reflects the equation; bounded compactness supplies a common later equality, whose image is the required equality. The filtered-colimit recognition theorem for types gives the colimit of global hom-sets.\n\nFor a general c as stated, lift its diagram through the essential image, obtaining K′ and an isomorphism K′ ⋙ F ≅ K. Precompose the cocone by this isomorphism. Lift its colimit vertex using the fully faithful creation theorem, giving a cocone c₀ in C and a specified isomorphism F(c₀) ≅ c. Apply the first argument and transport its colimit of hom-sets along this cocone isomorphism and the diagram isomorphism.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Makes the common-bound argument precise with the existing global transition isomorphisms and Mathlib categorical universal properties."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "edge_cases": [
+    "C and D need no zero objects or additive structure.",
+    "No global colimits are assumed to exist; the theorem concerns any given colimit cocone.",
+    "Different hom universes are handled directly by factorization and equality, without equating types of hom-sets."
+  ],
+  "module": "Paper.CategoryTheory.CompactnessCommonImage",
+  "declaration": "Paper.isColimit_coyoneda_of_essImage",
+  "declarations": [
+    "Paper.isColimit_coyoneda_of_essImage",
+    "Paper.isColimit_coyoneda_mapCocone_of_fullyFaithful"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.CompactnessCommonImage",
+    "declaration": "Paper.isColimit_coyoneda_of_essImage",
+    "statement": "theorem isColimit_coyoneda_of_essImage\n    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]\n    (F : C ⥤ D) [F.Full] [F.Faithful] (P : C) [IsFinitelyPresentable.{w} P]\n    {J : Type w} [SmallCategory J] [IsFiltered J] {K : J ⥤ D} {c : Cocone K}\n    (hc : IsColimit c) (hK : ∀ j, F.essImage (K.obj j)) (hpt : F.essImage c.pt) :\n    Nonempty (IsColimit ((coyoneda.obj (op (F.obj P))).mapCocone c))"
+  },
+  "sorry_declarations": [],
+  "verification": {
+    "result": "passed gated single-file compile",
+    "sorry_count": 0
+  }
+}

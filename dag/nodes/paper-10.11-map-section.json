@@ -1,0 +1,91 @@
+{
+  "id": "paper-10.11-map-section",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Maps out of a free object are sections",
+  "statement": "For test spaces X and Y, a morphism φ : Z[X] → Z[Y] is in natural bijection with a section of Z[Y](X), namely the image under φ of the identity generator [id_X] over X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Universal property in Definition 10.4",
+    "place": "p. 67; Definition 10.10, p. 69; proof of Lemma 10.11(ii), p. 70"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "paper-10.9-free-evaluation"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "Specialize Paper.freeCondensedEvaluation_bijective hκ X M to M = Paper.freeCondensedAbelian hκ Y. The general evaluation map and freeCondensedMapSection both definitionally evaluate the morphism at the identity bracket over X, so the specialized theorem is exactly the required bijectivity statement. No further generator calculation or auxiliary lemma is required."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "paragraph following Definition 10.4, p. 67; proof of Lemma 10.11(ii), p. 70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "Hom(Z[X], M) condensed free object section",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "no matching condensed free-object universal property; paper-specific",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "sheafificationAdjunction; sheafifyLift; uliftYonedaEquiv; AddCommGrpCat.adj; freeCondensedBracket; existing universal-property DAG nodes",
+      "path": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/{Sites/Sheafification,Yoneda}.lean; lean/.lake/packages/mathlib/Mathlib/Algebra/Category/Grp/Adjunctions.lean; lean/Paper/CategoryTheory; dag/nodes",
+      "result": "Mathlib supplies all generic adjunction ingredients, but no direct fixed-κ free-sheaf statement. Existing paper-10.9-free-evaluation supplies the general paper-specific universal property and is reused as a proof dependency.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FreeMapSection",
+  "declaration": "Paper.freeCondensedMapSection_bijective",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeMapSection",
+    "declaration": "Paper.freeCondensedMapSection_bijective",
+    "declarations": [
+      "Paper.freeCondensedMapSection",
+      "Paper.freeCondensedMapSection_bijective",
+      "Paper.freeCondensedMapSectionEquiv"
+    ],
+    "statement": "noncomputable def Paper.freeCondensedMapSection {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (X Y : Paper.TestSpaceCategory κ)\n    (φ : Paper.freeCondensedAbelian hκ X ⟶ Paper.freeCondensedAbelian hκ Y) :\n    (Paper.freeCondensedAbelian hκ Y).obj.obj (Opposite.op X) :=\n  φ.hom.app (Opposite.op X) (Paper.freeCondensedBracket hκ X X (𝟙 X))\n\ntheorem Paper.freeCondensedMapSection_bijective {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (X Y : Paper.TestSpaceCategory κ) :\n    Function.Bijective (Paper.freeCondensedMapSection hκ X Y)\n\nnoncomputable def Paper.freeCondensedMapSectionEquiv {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (X Y : Paper.TestSpaceCategory κ) :\n    (Paper.freeCondensedAbelian hκ X ⟶ Paper.freeCondensedAbelian hκ Y) ≃\n      (Paper.freeCondensedAbelian hκ Y).obj.obj (Opposite.op X) :=\n  Equiv.ofBijective (Paper.freeCondensedMapSection hκ X Y)\n    (Paper.freeCondensedMapSection_bijective hκ X Y)"
+  },
+  "edge_cases": [
+    "X may be empty. The empty-cover sheaf condition forces Z[Y](X) to be the zero group, while Z[X] is the zero sheaf, so both sets in the correspondence are singletons. No nonemptiness assumption is added.",
+    "Y may be empty. Its free sheaf is zero, so again all hom sets and section groups in the correspondence are singletons.",
+    "The raw presheaf value at the empty space is not substituted for the sheaf value: freeCondensedBracket uses the sheafification unit, and the codomain is the actual sheaf evaluation.",
+    "X and Y are arbitrary compact Hausdorff test spaces at the same strict bound κ; extremal disconnectedness is not assumed.",
+    "The ULift of continuous-map generators and coefficient universe u+1 are inherited from the already accepted freeCondensedAbelian construction; κ is not changed and no value-group cardinality bound is imposed."
+  ],
+  "formalization_notes": [
+    "The proof imports Paper.CategoryTheory.FreeEvaluation and applies Paper.freeCondensedEvaluation_bijective directly at the free receiving sheaf. The former direct FreeCondensed import is redundant because FreeEvaluation imports it; all former declarations remain reachable.",
+    "All existing declaration types and definition bodies are unchanged. The canonical map remains explicit evaluation on the identity bracket, and the equivalence remains Equiv.ofBijective with the same named theorem.",
+    "No local sorry remains. The shared general evaluation theorem is still postponed in its own module, so the current specialization and equivalence transitively depend on sorryAx. This delivery proves the assigned module relative to that already stated dependency and does not claim the final project axiom criterion.",
+    "The sole proof dependency is paper-10.9-free-evaluation. The free construction remains the statement dependency paper-10.4; it is already imported transitively.",
+    "The specialization preserves arbitrary bounded test spaces, including empty source and target, without nonemptiness or extremal-disconnectedness hypotheses. No statement correction or new helper declaration is needed."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w016 tools/lean_file.sh lean/.sandbox/w016/s3-paper-10.11-map-section/lean/Paper/CategoryTheory/FreeMapSection.lean",
+    "result": "passed in 1.9 seconds without warnings",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "compiler_gate": "tools/lean_file.sh, which acquires tools/compile_slot.py for every Lean CLI invocation",
+    "import_prune_check": "python3 tools/import_prune_check.py Paper.CategoryTheory.FreeMapSection lean/Paper/CategoryTheory/FreeMapSection.lean lean/.sandbox/w016/s3-paper-10.11-map-section/lean/Paper/CategoryTheory/FreeMapSection.lean: passed",
+    "axiom_check_command": "SHEAF_GROUP=w016 tools/lean_file.sh lean/.sandbox/w016/s3-paper-10.11-map-section/Verify.lean",
+    "axiom_check_result": "passed in 1.7 seconds; the general evaluation theorem, map-section bijectivity theorem and section equivalence each report propext, sorryAx, Classical.choice, Quot.sound",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pending_dependency": "Paper.freeCondensedEvaluation_bijective in Paper.CategoryTheory.FreeEvaluation remains a shared postponed proof",
+    "edge_checks": "The existing function and theorem statements are unchanged. Direct specialization imposes no additional assumptions, so the previously recorded empty-space cases and fixed-cardinal universe conditions remain intact."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "paper-7.10-continuous-cofinal",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Continuous cofinal reindexing of a limit ordinal",
+  "statement": "Every nonzero limit ordinal delta admits an Order.IsNormal cofinal map from Set.Iio delta.cof.ord to Set.Iio delta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10; for maximal families also Lemma 7.8",
+    "pages": [
+      48
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-ordinal-cofinality",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [
+    "mathlib-ordinal-fundamental-sequence",
+    "mathlib-ordinal-cofinality",
+    "mathlib-sets-and-functions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take a strictly increasing cofinal fundamental sequence f from Mathlib.",
+      "uses": [
+        "mathlib-ordinal-fundamental-sequence",
+        "mathlib-ordinal-cofinality",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Define p(i) as the supremum of f(j)+1 for j<i. The strict increase of f gives p(i)<=f(i)<delta, so it is a genuine earlier stage.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For i<j, p(i)<=f(i)<f(i)+1<=p(j), proving strict increase. At a nonzero limit i, every j<i has k with j<k<i, and hence f(j)+1<=p(k); this proves preservation of the earlier-stage supremum.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The ordinal delta.cof.ord is an infinite initial ordinal, so above every i there is j with i<j. Then f(i)<p(j), showing that p has cofinal range.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48
+    ],
+    "note": "The elementary set/order arguments of the source are expanded; this node has a complete Lean proof."
+  },
+  "mathlib_match": null,
+  "mathlib_searches": [
+    {
+      "tool": "rg and pinned source inspection",
+      "query": "Continuous cofinal reindexing of a limit ordinal; Paper.exists_normal_cofinal_map",
+      "results": "No exact ready-made Boolean-chain lemma found. Reuse the recorded Mathlib primitives and the existing IsCCC definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The map starts at zero. At cofinality aleph_0, normality has no nonzero limit-index obligations inside omega.",
+    "No hypothesis that delta itself is an initial or regular ordinal is imposed."
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.ContinuousCofinal",
+    "declaration": "Paper.exists_normal_cofinal_map",
+    "statement": "theorem Paper.exists_normal_cofinal_map {δ : Ordinal} (hδ : Order.IsSuccLimit δ) :\n    ∃ g : Set.Iio δ.cof.ord → Set.Iio δ, Order.IsNormal g ∧ Order.IsCofinal (Set.range g)"
+  },
+  "formalization_notes": [
+    "Fully proved with no sorry. Single-file compilation passed.",
+    "A combined sandbox-only axiom check for all four proved helper modules passed in 1.8 s and listed only propext, Classical.choice and Quot.sound for this declaration."
+  ]
+}

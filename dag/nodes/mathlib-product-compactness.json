@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-product-compactness",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Tychonoff compactness of products",
+  "statement": "A product of compact topological spaces is compact, for an arbitrary index type.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean",
+    "label": "Pi.compactSpace"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Pi.compactSpace",
+      "results": "The instance is exactly product compactness. In the Stone representation, each factor is the compact discrete two-element space Bool and the index type is B.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactness.Compact",
+    "declaration": "Pi.compactSpace",
+    "adaptation": "The instance is exactly product compactness. In the Stone representation, each factor is the compact discrete two-element space Bool and the index type is B."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "paper-3.14",
+  "kind": "statement",
+  "status": "proved",
+  "statement": "For a finite signed cell c(P,N) in a tree algebra, nonzeroness is equivalent to avoiding the forced set on N and, for every positive branch and level, omitting at least one of its two nonzero restrictions from the forced set; consequently equal quantifier-free node types give equal Boolean equations on generators.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 3.14 (Cell test), §3.5, pp. 16–17"
+  },
+  "stmt_deps": [
+    "paper-3.6",
+    "paper-3.10",
+    "paper-3.13",
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [
+    "paper-3.14-total-cell-criterion",
+    "paper-3.14-signed-product-transfer",
+    "paper-2.15-finite-term-relabel",
+    "paper-2.15-term-relabel-evaluation",
+    "paper-2.10-presentation-cell-zero"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply the total cell criterion to P,N. It needs no disjointness assumption, so it immediately proves the frozen disjoint-sign assertion without changing its statement.",
+      "uses": [
+        "paper-3.14-total-cell-criterion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For the equation e form the symmetric-difference term (lhs meet complement(rhs)) join (rhs meet complement(lhs)). Rewrite this finite expression as a relabeled term over a finite type; evaluation commutes with this relabeling. This handles arbitrary and empty ambient tuple index types without adding a Fintype hypothesis.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "paper-2.15-finite-term-relabel",
+        "paper-2.15-term-relabel-evaluation"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Use presentationTerm_zero_iff_cells on the finite expression on each side. The same two-valued evaluations select the sign lists, and the signed-product transfer theorem gives identical zero tests on every corresponding cell. Thus the symmetric-difference term vanishes in one algebra exactly when it vanishes in the other.",
+      "uses": [
+        "paper-2.10-presentation-cell-zero",
+        "paper-3.14-signed-product-transfer"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "In a Boolean algebra the symmetric difference is bottom exactly when the two arguments agree. Applying this Mathlib identity on each side proves precisely the frozen equation satisfaction equivalence.",
+      "uses": [
+        "paper-2.15-term-syntax"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "§3.5, Lemma 3.14, pp. 16–17"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "tree algebra signed cell forced set nonzero Mathlib",
+      "results": "No matching Mathlib theorem; the cell test depends on the paper's custom tree relations.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "LeanSearch, rg and direct source inspection of pinned Mathlib and accepted project library",
+      "query": "Boolean algebra presented by tree generators and relations signed cell nonzero forced set quantifier-free type; forcedSet|signedCell|qftp.*equation; BooleanTerm|BooleanEquation|PresentationCellZero",
+      "results": "LeanSearch returned generic BoolAlg, FinBoolAlg and BooleanAlgebra declarations, no exact tree cell theorem. No matching Mathlib forced-set or generator-equation transfer result was found. Reused Tree.signedCell and Tree.forcedSet from newly accepted Cells, qftp from QuantifierFreeType, and arbitrary-symbol BooleanEquation/Satisfies from Presentation. The newly accepted presentationTerm_zero_iff_cells supplies the precise finite cell zero test for this syntax, without importing the incompatible Terms/Expansion branch. All required project imports compile together in the delivered module.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "target": false,
+  "label": "Lemma 3.14 (Cell test and Boolean-equation transfer)",
+  "module": "Paper.Tree.CellTest",
+  "declaration": "Paper.Tree.cell_nonzero_iff",
+  "declarations": [
+    "Paper.Tree.cell_nonzero_iff",
+    "Paper.Tree.equation_iff_of_qftp_eq"
+  ],
+  "lean_statement": "theorem Tree.cell_nonzero_iff {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) (hPN : Disjoint P N) :\n    I.signedCell P N ≠ ⊥ ↔\n      (∀ z ∈ N, z ∉ I.forcedSet P) ∧\n      ∀ η ∈ P, η.length = Ordinal.omega0 → ∀ i : ℕ,\n        η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P",
+  "lean": {
+    "module": "Paper.Tree.CellTest",
+    "declaration": "Paper.Tree.cell_nonzero_iff",
+    "declarations": [
+      "Paper.Tree.cell_nonzero_iff",
+      "Paper.Tree.equation_iff_of_qftp_eq"
+    ],
+    "statement": "namespace Paper\n\nuniverse u v w\n\ntheorem Tree.cell_nonzero_iff {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) (hPN : Disjoint P N) :\n    I.signedCell P N ≠ ⊥ ↔\n      (∀ z ∈ N, z ∉ I.forcedSet P) ∧\n      ∀ η ∈ P, η.length = Ordinal.omega0 → ∀ i : ℕ,\n        η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P\n\ntheorem Tree.equation_iff_of_qftp_eq {L : Set (Ordinal.{u})} {M : Set (Ordinal.{v})}\n    (I : Tree L) (J : Tree M) {ι : Type w} (a : ι → I.Node) (b : ι → J.Node)\n    (h : Tree.qftp a = Tree.qftp b) (e : BooleanEquation ι) :\n    e.Satisfies (fun i ↦ I.generator (a i)) ↔\n      e.Satisfies (fun i ↦ J.generator (b i))\n\nend Paper",
+    "supporting_statements": {
+      "Paper.Tree.cell_nonzero_iff": "theorem Tree.cell_nonzero_iff {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) (hPN : Disjoint P N) :\n    I.signedCell P N ≠ ⊥ ↔\n      (∀ z ∈ N, z ∉ I.forcedSet P) ∧\n      ∀ η ∈ P, η.length = Ordinal.omega0 → ∀ i : ℕ,\n        η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P",
+      "Paper.Tree.equation_iff_of_qftp_eq": "theorem Tree.equation_iff_of_qftp_eq {L : Set (Ordinal.{u})} {M : Set (Ordinal.{v})}\n    (I : Tree L) (J : Tree M) {ι : Type w} (a : ι → I.Node) (b : ι → J.Node)\n    (h : Tree.qftp a = Tree.qftp b) (e : BooleanEquation ι) :\n    e.Satisfies (fun i ↦ I.generator (a i)) ↔\n      e.Satisfies (fun i ↦ J.generator (b i))"
+    },
+    "imports": [
+      "Paper.Tree.CellTypeTransfer",
+      "Paper.BooleanAlgebra.FinitePresentationTerms",
+      "Paper.BooleanAlgebra.RelabelEvaluation",
+      "Paper.BooleanAlgebra.PresentationCellZero"
+    ],
+    "notion_map": {
+      "finite disjoint signed node sets": "P N : Finset I.Node, hPN : Disjoint P N",
+      "cell c(P,N)": "I.signedCell P N",
+      "nonzero": "I.signedCell P N ≠ ⊥",
+      "N intersect T(P) is empty": "∀ z ∈ N, z ∉ I.forcedSet P",
+      "positive branch eta": "η ∈ P and η.length = Ordinal.omega0",
+      "each natural restriction level": "∀ i : ℕ",
+      "at least one forbidden restriction outside T(P)": "η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P",
+      "node tuples in two trees": "a : ι → I.Node and b : ι → J.Node, for arbitrary ι and independent universes for I,J",
+      "same parameter-free quantifier-free type": "Tree.qftp a = Tree.qftp b",
+      "finite Boolean equation on tuple positions": "e : Paper.BooleanEquation ι, the existing arbitrary-symbol finite syntax",
+      "same generator equations": "e.Satisfies (fun i ↦ I.generator (a i)) ↔ e.Satisfies (fun i ↦ J.generator (b i))"
+    }
+  },
+  "mathlib_match": null,
+  "edge_cases": [
+    "Independently typechecked: the empty signed cell is nonzero. The all-zero relation-satisfying assignment extends into Set Ordinal in the correct universe, so no Nontrivial hypothesis is added.",
+    "Independently typechecked: both cell conditions are true for empty positive and negative sets.",
+    "Independently typechecked: without positive branches, forcedSet P is exactly P.",
+    "Independently typechecked: the root belongs to forcedSet P exactly when it is in P; a branch restriction never forces the root.",
+    "Independently typechecked: overlapping singleton signs give bottom, and repeated tuple slots with opposite signs evaluate to zero.",
+    "Independently typechecked from algebraRelations: a positive branch with a negative zeroth restriction gives zero, and a positive branch with both other restrictions positive has zero meet.",
+    "Independently typechecked: the variable-free equation complement(bot)=top holds for the empty index type.",
+    "The equation consequence allows repeated entries, an empty or infinite tuple index type, independent label sets and different tree universes; each equation has finite syntactic support.",
+    "The root is an ordinary generator; neither test inserts a condition identifying it with top. Trees without branches and the root-only tree over the empty label set are allowed.",
+    "The level quantifier ranges over all natural numbers; the statement imposes no artificial cutoff on restrictions or tuple size."
+  ],
+  "formalization_notes": "Both frozen Lemma 3.14 declarations and their original source proof docstrings are preserved exactly; both proofs are complete. The cell criterion is proved directly from the presentation relations and a characteristic assignment into Set Ordinal; this uses no representation theorem or additional axiom. The stronger total criterion is a new declaration in its own node/module, and handles repeated entries with opposite signs without requiring a new disjointness construction. The equation consequence uses atomic formula realization, the finite relabeling helpers and the existing compatible presentationTerm_zero_iff_cells. Each reusable helper has its own node and module, with complete natural-language proofs. No sorry remains and no shared source was edited. Redundant direct imports of Algebra, Cells, QuantifierFreeType and TermSyntax are removed from CellTest; they remain publicly reachable through the new helper imports. PresentationCellZero is retained. No new dependence on the incompatible Terms/Expansion branch is introduced.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed in 2.5 seconds; exact delivered source in dependency order plus seven #print axioms commands. The only warning is the frozen disjointness parameter being unused by the stronger criterion.",
+    "sorry_count": 0,
+    "expected_sorries": [],
+    "axiom_check": {
+      "Paper.Tree.cell_nonzero_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.Tree.equation_iff_of_qftp_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "frozen_interface": "submit_frozen.frozen_changes returned []: both elaboration headers and original declaration docstrings preserved, with only transitively redundant direct imports pruned.",
+    "delivery_validation": "Read-only accept.check_nodes and per-module dependency compilation performed before delivery.",
+    "per_module_checks": {
+      "CheckCellCriterion.lean": "passed, 2.3 s",
+      "CheckPresentationTermRelabel.lean": "passed, 1.4 s",
+      "CheckRelabelComposition.lean": "passed, 1.5 s",
+      "CheckRelabelEvaluation.lean": "passed, 1.7 s",
+      "CheckFinitePresentationTerms.lean": "passed, 2.0 s",
+      "CheckCellTypeTransfer.lean": "passed, 2.5 s",
+      "Combined.lean": "passed, 2.5 s; all seven axiom checks have no sorryAx"
+    }
+  }
+}

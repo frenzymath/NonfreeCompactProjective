@@ -1,0 +1,109 @@
+{
+  "id": "paper-4.15-types-from-singletons",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Tuple types over parameters from singleton and parameter-free types",
+  "statement": "In any paper tree I, for arbitrary slot type iota and parameter set P, tuples a and a' with equal parameter-free QF types and equal singleton QF types over P at every slot have equal QF types over P.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Tuple types over parameters from singleton and parameter-free types",
+    "pages": [
+      30,
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.7",
+    "paper-3.6-type-name-pullback",
+    "paper-3.7-realization-support"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.5 and proof of Lemma 4.15, pp. 12–13 and 30–31",
+    "note": "The finite-syntax count and name relabeling details are made explicit in the formal proof."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Each atomic formula uses at most two free starting names. For no names, its two assignments agree on the empty support. For one name, treat it as a pair of equal names.",
+      "uses": [
+        "paper-3.7",
+        "paper-3.7-realization-support"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "When both names are tuple slots, map the whole formula into the parameter-free language, sending otherwise unused parameter names to one of these slots. The assignments agree on its support, so equality of parameter-free tuple types transfers the atom.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.7-realization-support"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For a mixed pair, pull the singleton type over P back along the constant selection of that slot. Its assignment agrees with the tuple assignment on the atom's support. The singleton type equality transfers the atom. This works in either argument order.",
+      "uses": [
+        "paper-3.6-type-name-pullback",
+        "paper-3.7-realization-support"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "For two parameter names, interpretations are identical. Falsum agrees, and implication preserves equivalence. Induct on the quantifier-free formula derivation to obtain equality of all formula truth records.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.7-realization-support"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted DAG, project modules, and pinned Mathlib sources",
+      "query": "Countable tree language symbols; BoundedFormula.card_le; quantifier-free types over parameters determined by singleton and parameter-free types",
+      "results": "No existing project or Mathlib declaration gives these paper-specific countability, QF record, or type-determination results. Mathlib.ModelTheory.Encoding supplies the generic finite-syntax cardinal bound, now recorded as a Mathlib leaf. Reused qftpWith_pullback_names, atomicTest_usesAtMostTwo, and realize_iff_of_freeNameSupport_eqOn; qftp_sum_of_singletons adjoins fixed entries to a varying tuple and is a different assertion."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.TypeFromSingletonsOver",
+  "declaration": "Paper.Tree.qftpOver_of_singletons",
+  "lean": {
+    "module": "Paper.Tree.TypeFromSingletonsOver",
+    "declaration": "Paper.Tree.qftpOver_of_singletons",
+    "declarations": [
+      "Paper.Tree.qftpOver_of_singletons"
+    ],
+    "statement": "theorem qftpOver_of_singletons\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L} {ι : Type v}\n    (P : Set I.Node) (a a' : ι → I.Node)\n    (hbase : qftp a = qftp a')\n    (hsingle : ∀ i : ι,\n      qftpOver (fun _ : Unit ↦ a i) P = qftpOver (fun _ : Unit ↦ a' i) P) :\n    qftpOver a P = qftpOver a' P",
+    "imports": [
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.IntervalCases",
+      "Paper.Tree.RealizeSupport",
+      "Paper.Tree.TypeNamePullback"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source sandbox single-file compilation with tools/lean_file.sh; #print axioms",
+    "compile_result": "Passed; no sorry in this module",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "The slot type and parameter set can each be empty.",
+    "Root-only atoms have empty name support; atoms with one name are handled as repeated pairs.",
+    "Tuple entries can repeat or equal parameters; mixed atoms work in both argument orders."
+  ]
+}

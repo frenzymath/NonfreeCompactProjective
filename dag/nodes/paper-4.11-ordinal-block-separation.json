@@ -1,0 +1,98 @@
+{
+  "id": "paper-4.11-ordinal-block-separation",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Strict separation of ordinal blocks",
+  "statement": "For every nonzero ordinal lambda, ordinals xi<xi' and a,a' with a<lambda and a'<lambda satisfy lambda*xi+a < lambda*xi'+a'. For fixed xi, the map a ↦ lambda*xi+a is strictly increasing on ordinals below lambda, hence injective.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 verification of ordered blocks",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11, p. 26 (the sentence that each block is a copy of lambda following the earlier blocks)"
+  },
+  "proof": [
+    {
+      "step": "Because ordinal addition is strictly increasing in its right argument, a<lambda gives lambda*xi+a < lambda*xi+lambda. By the recursive definition of ordinal multiplication, lambda*xi+lambda = lambda*(xi+1).",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": "From xi<xi' we have xi+1 ≤ xi'. Monotonicity of left ordinal multiplication in the right argument gives lambda*(xi+1) ≤ lambda*xi'. Since 0 ≤ a', lambda*xi' ≤ lambda*xi'+a'. Combining these inequalities yields lambda*xi+a < lambda*xi'+a'.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": "The same strict right-addition property gives lambda*xi+a < lambda*xi+a' whenever a<a'. Therefore the block map is strictly increasing and injective.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "ordinal block separation lambda*xi+a < lambda*xi' + a'",
+      "results": "Mathlib exposes ordinal multiplication/addition monotonicity and multiplication recursion, but no named theorem packaging this exact block-separation statement; the displayed inequalities are elementary consequences."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "Ordinal.mul_add_div Ordinal.mul_add_mod_self ordinal block quotient remainder",
+      "results": "Division/remainder lemmas exist as arithmetic infrastructure but are unnecessary for uniqueness of displayed representations."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP lean_local_search (unavailable); rg and direct pinned-source inspection",
+      "query": "mul_add_lt; ordinal block separation; add_lt_add_iff_left; mul_add_one; mulLeftMono; add_right_strictMono",
+      "results": "The LSP search server could not find rg on its own PATH. Local shell rg is available and found Mathlib.SetTheory.Ordinal.Arithmetic: ordinal addition is strictly increasing in its right argument, multiplication is monotone in its right argument, and mul_add_one gives the successor-block endpoint. No existing declaration packages cross-block separation together with within-block strict monotonicity and injectivity. The only import needed to state the conjunction is Mathlib.SetTheory.Ordinal.Arithmetic."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "lam=0: there is no a<lam, so the separation antecedents are impossible and both restricted-map properties are vacuous; the explicit nonzero hypothesis retains the source setup.",
+    "lam=1: a=a'=0; separation reduces to xi<xi', and each restricted map has a singleton domain.",
+    "xi=0: the block shift is a itself, so the first block has exactly its expected order.",
+    "For adjacent tags xi'=xi+1 and a'=0, the first image is strictly below the endpoint lam*(xi+1), which is the first point of the next block.",
+    "Successor and limit block lengths and tags are all allowed; the proof uses xi+1<=xi', never a predecessor of xi'.",
+    "There is no bound xi<lam or xi'<lam: the arithmetic holds for arbitrary tags.",
+    "Within-block strict monotonicity and injectivity are restricted to Set.Iio lam, precisely the offsets used by the construction; no ordinal division or surjectivity is asserted."
+  ],
+  "scope_note": "This arithmetic leaf records exactly the disjointness and within-block injectivity used by tag recovery; it does not add a global ordinal division operation.",
+  "lean": {
+    "module": "Paper.Ordinal.BlockSeparation",
+    "declaration": "Paper.ordinal_block_separation",
+    "statement": "theorem Paper.ordinal_block_separation {lam : Ordinal.{u}} (hlam : lam ≠ 0) :\n    (∀ ⦃xi xi' a a' : Ordinal.{u}⦄, xi < xi' → a < lam → a' < lam →\n      lam * xi + a < lam * xi' + a') ∧\n    ∀ xi : Ordinal.{u},\n      StrictMonoOn (fun a ↦ lam * xi + a) (Set.Iio lam) ∧\n      Set.InjOn (fun a ↦ lam * xi + a) (Set.Iio lam)"
+  },
+  "formalization_notes": "Definition 4.11, pages 26-27, uses ordinal multiplication and addition. Paper.ordinal_block_separation retains exactly the accepted frozen statement, universe parameters, and source/proof docstring. The first conjunct is proved by the chain lam*xi+a < lam*xi+lam = lam*(xi+1) <= lam*xi' <= lam*xi'+a'. The successor inequality uses Order.add_one_le_iff; multiplication and addition monotonicity are Mathlib instances for ordinals. For each fixed xi, add_lt_add_right gives the stated StrictMonoOn, and StrictMonoOn.injOn gives its injectivity. There are no project proof dependencies, auxiliary lemmas, new definitions, or remaining sorry proofs. The sole import Mathlib.SetTheory.Ordinal.Arithmetic is required for the ordinal multiplication and strict-addition instances and is retained. The exact delivered source, with only #print axioms appended in a sandbox verification file, passed tools/lean_file.sh in 1.2 seconds. The axiom output is exactly propext, Classical.choice, Quot.sound, with no sorryAx. The nonzero hypothesis and the upper bound on the later offset are mathematically unnecessary but remain in the accepted statement; Lean warns only that hlam is unused. No other module or node was changed.",
+  "lean_proof_uses": [
+    "add_lt_add_right",
+    "mul_add_one",
+    "mul_le_mul_right",
+    "Order.add_one_le_iff",
+    "le_self_add",
+    "StrictMonoOn.injOn"
+  ],
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w023/s3-paper-4.11-ordinal-block-separation/CheckAxioms.lean",
+    "checked_source": "Exact delivered module followed only by #print axioms Paper.ordinal_block_separation",
+    "exit_code": 0,
+    "compile_seconds": 1.2,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "warning": "The preserved nonzero hypothesis hlam is not needed by this proof; Lean reports only its unused-variable warning."
+  }
+}

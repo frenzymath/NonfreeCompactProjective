@@ -1,0 +1,69 @@
+{
+  "id": "paper-10.1-strong-limit-cardinal",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Uncountable strong-limit cardinal for the bounded site",
+  "statement": "Fix a cardinal κ satisfying ℵ₀<κ and Cardinal.IsStrongLimit κ; equivalently, κ is uncountable and for every cardinal μ<κ one has 2^μ<κ. This κ is fixed for the entire bounded test site and all sheaf categories built from it. No regularity or inaccessibility condition is included.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65
+    ],
+    "label": "Definition 10.1, first sentence"
+  },
+  "stmt_deps": [
+    "mathlib-strong-limit-cardinal"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Cardinal.IsStrongLimit; aleph0_lt; cardinal exponentiation",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal",
+      "results": "Cardinal.IsStrongLimit exactly gives nonzero and 2^μ<κ for μ<κ. The paper’s extra uncountability is recorded separately as ℵ₀<κ; Mathlib does not identify this with IsStrongLimit.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "definition_components": [
+    {
+      "name": "uncountability",
+      "uses": [
+        "mathlib-strong-limit-cardinal"
+      ],
+      "text": "Require the strict cardinal inequality ℵ₀<κ explicitly."
+    },
+    {
+      "name": "strong-limit closure",
+      "uses": [
+        "mathlib-strong-limit-cardinal"
+      ],
+      "text": "Require Cardinal.IsStrongLimit κ, i.e. every power set cardinal below κ has cardinality below κ."
+    },
+    {
+      "name": "fixed-bound discipline",
+      "uses": [],
+      "elementary": true,
+      "text": "Use this same κ in the object predicate, covering families, presheaves, and sheaf category; an auxiliary Lean universe may be larger but does not change κ."
+    }
+  ],
+  "edge_cases": [
+    "κ = ℵ₀ is excluded by the strict first conjunct even though Mathlib proves Cardinal.IsStrongLimit ℵ₀.",
+    "The zero cardinal is excluded both by ℵ₀ < κ and by Mathlib’s nonzero strong-limit field.",
+    "No regularity or inaccessibility condition follows from this predicate or is added to it.",
+    "The predicate imposes no cardinality bound on later coefficient groups; it only fixes the bound used for compact Hausdorff test spaces."
+  ],
+  "module": "Paper.SetTheory.StrongLimit",
+  "declaration": "Paper.IsUncountableStrongLimit",
+  "lean": {
+    "module": "Paper.SetTheory.StrongLimit",
+    "declaration": "Paper.IsUncountableStrongLimit",
+    "statement": "def Paper.IsUncountableStrongLimit (κ : Cardinal.{u}) : Prop :=\n  Cardinal.aleph0 < κ ∧ Cardinal.IsStrongLimit κ"
+  },
+  "formalization_notes": [
+    "Definition 10.1, printed page 65, is represented by a universe-polymorphic proposition on Cardinal.{u}. The strict inequality Cardinal.aleph0 < κ records uncountability explicitly; Cardinal.IsStrongLimit supplies nonzeroness and the condition 2 ^ μ < κ for each μ < κ. Since the strict inequality already implies nonzeroness, this conjunction is definitionally faithful to the paper’s equivalent formulation.",
+    "The definition is a predicate rather than data choosing a cardinal: downstream bounded-site constructions take κ as an explicit parameter together with a proof of Paper.IsUncountableStrongLimit κ. The same κ is thereby available to all test-space, covering-family, presheaf, and sheaf declarations. No regularity, inaccessibility, or bound on value groups is included.",
+    "The sole import Mathlib.SetTheory.Cardinal.Order supplies Cardinal.IsStrongLimit and cardinal order. The module has no sorry, theorem placeholder, hollow data, or additional axiom."
+  ]
+}

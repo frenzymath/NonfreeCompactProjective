@@ -1,0 +1,90 @@
+{
+  "id": "paper-7.5-factor-generators",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Generation by the specified copied factor generators",
+  "statement": "The Boolean closure of F.GGenerators gamma is the whole coproduct factor F.G gamma.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Generation by the specified copied factor generators",
+    "pages": [
+      8,
+      46
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-2.15",
+    "paper-2.16"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let D be the Boolean closure of the copied specified generators. For each copy, pull membership in D back along its bounded lattice homomorphism. The pulled-back set contains the test generators and is closed under bottom, complement, infimum, and supremum.",
+      "uses": [
+        "paper-2.15"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The specified generators generate E_gamma, so every element of every copy belongs to D. The coproduct factor images generate G_gamma, so every element of G_gamma belongs to D.",
+      "uses": [
+        "paper-2.16"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Generation by the specified copied factor generators",
+    "pages": [
+      8,
+      46
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+  "declaration": "Paper.TestFamily.GGenerators_generate",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+    "declaration": "Paper.TestFamily.GGenerators_generate",
+    "declarations": [
+      "Paper.TestFamily.GGenerators_generate"
+    ],
+    "statement": "theorem Paper.TestFamily.GGenerators_generate (F : TestFamily.{u}) (γ : F.Index) : BooleanSubalgebra.closure (F.GGenerators γ) = ⊤",
+    "imports": [
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.TestFamily"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "Allows empty or redundant specified generating sets. Both induction steps use exactly the existing IsBooleanGenerating fields.",
+  "edge_cases": [
+    "Each E_gamma is nontrivial; the natural-number copy index is nonempty.",
+    "The specified generating sets may be empty or redundant; no freeness assumption is added."
+  ]
+}

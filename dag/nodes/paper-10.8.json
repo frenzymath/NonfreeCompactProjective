@@ -1,0 +1,39 @@
+{
+  "id": "paper-10.8",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Continuous surjections onto extremally disconnected compact Hausdorff spaces split",
+  "statement": "Let E be an extremally disconnected compact Hausdorff space, let Y be a compact Hausdorff space, and let q : Y → E be a continuous surjection. There exists a continuous σ : E → Y with q ∘ σ = id_E. No nonemptiness assumption or cardinal regularity hypothesis is needed. If E and Y are test spaces at a common bound, σ is a map in that same test site.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68,
+      69
+    ],
+    "label": "Lemma 10.8, splitting of a single surjection"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompactT2.ExtremallyDisconnected.projective; CompactT2.Projective",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Topology/ExtremallyDisconnected.lean, lines 78–83, defines projectivity by existence of continuous lifts; lines 256–257 prove CompactT2.ExtremallyDisconnected.projective. The desired section is its specialization to the identity map of E.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.ExtremallyDisconnected",
+    "declarations": [
+      "CompactT2.Projective",
+      "CompactT2.ExtremallyDisconnected.projective"
+    ],
+    "specialization": "Regard CompactT2.ExtremallyDisconnected.projective as a proof of CompactT2.Projective E; unfold that predicate and apply it with f = id_E, g = q, continuous_id, continuity of q, and surjectivity of q. Its conclusion is exactly a continuous σ : E → Y with q ∘ σ = id_E."
+  },
+  "edge_cases": [
+    "For E empty, the unique map E → Y is a section; the Mathlib theorem already includes this case.",
+    "The theorem only needs compact Hausdorff Y; Y need not be extremally disconnected."
+  ]
+}

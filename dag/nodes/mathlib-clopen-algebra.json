@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-clopen-algebra",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 9.1 (Clopen algebra)",
+  "statement": "The clopen subsets of a topological space form a Boolean algebra under intersection, union and complement, with empty set as zero and the whole space as unit.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 9.1",
+    "pages": [63]
+  },
+  "stmt_deps": ["mathlib-clopen-subset"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "structure Clopens; BooleanAlgebra (Clopens; coe_sup; coe_inf; coe_compl",
+      "results": "Mathlib.Topology.Sets.Closeds defines TopologicalSpace.Clopens with a carrier and an IsClopen proof, and provides the exact Boolean algebra of clopen subsets. Its supremum, infimum and complement coerce definitionally to union, intersection and set complement.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Sets.Closeds",
+    "declaration": "TopologicalSpace.Clopens",
+    "supporting_declarations": [
+      "TopologicalSpace.Clopens.coe_sup",
+      "TopologicalSpace.Clopens.coe_inf",
+      "TopologicalSpace.Clopens.coe_compl",
+      "TopologicalSpace.Clopens.coe_bot",
+      "TopologicalSpace.Clopens.coe_top"
+    ],
+    "adaptation": "Use TopologicalSpace.Clopens X directly, with its existing BooleanAlgebra instance. No compactness, Hausdorffness or nonemptiness hypothesis is needed. The empty space has the one-element clopen algebra."
+  }
+}

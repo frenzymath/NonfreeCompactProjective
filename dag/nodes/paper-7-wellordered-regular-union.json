@@ -1,0 +1,104 @@
+{
+  "id": "paper-7-wellordered-regular-union",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Continuous regular unions indexed by any well-order",
+  "statement": "An increasing continuous covering family of ccc Boolean subalgebras indexed by a nonempty well-ordered type has a ccc ambient union when every stage is regular in the ambient algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Continuous regular unions indexed by any well-order",
+    "pages": [
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-7.10",
+    "paper-2.18-regular-cancel",
+    "mathlib-ordinal-enumeration"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let delta be the order type of the index and use Ordinal.enum to identify the indices with ordinals below delta. Nonemptiness gives a positive delta.",
+      "uses": [
+        "mathlib-ordinal-enumeration"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Every intermediate inclusion is regular: its composite with the injective later stage inclusion is the regular earlier stage inclusion.",
+      "uses": [
+        "paper-2.18-regular-cancel"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For an ordinal limit index, the typein/enum inverse equation and the principal-segment limit equivalence show that its enumerated index is a nonzero limit. Transport the assumed continuity, monotonicity, ccc and coverage along enum.",
+      "uses": [
+        "mathlib-ordinal-enumeration"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Apply the ordinal-indexed continuous regular union theorem and take its ccc conclusion.",
+      "uses": [
+        "paper-7.10"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Continuous regular unions indexed by any well-order",
+    "pages": [
+      48
+    ],
+    "note": "Expands the source identification of stages with their images and the limit-stage construction, retaining all dependent carriers and commuting maps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.WellOrderedRegularUnion",
+  "declaration": "Paper.BooleanAlgebra.isCCC_of_wellOrdered_regular_union",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.WellOrderedRegularUnion",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_wellOrdered_regular_union",
+    "declarations": [
+      "Paper.BooleanAlgebra.isCCC_of_wellOrdered_regular_union"
+    ],
+    "statement": "theorem isCCC_of_wellOrdered_regular_union {B : Type u} [BooleanAlgebra B]\n    {I : Type v} [LinearOrder I] [WellFoundedLT I] [Nonempty I]\n    (A : I \u2192 BooleanSubalgebra B) (hmono : Monotone A)\n    (hccc : \u2200 i, IsCCC (A i))\n    (hregular : \u2200 i, IsRegularEmbedding (A i).subtype)\n    (hcontinuous : \u2200 i : I, Order.IsSuccLimit i \u2192\n      \u2200 b \u2208 A i, \u2203 k : I, k < i \u2227 b \u2208 A k)\n    (hcover : \u2200 b : B, \u2203 i, b \u2208 A i) : IsCCC B",
+    "imports": [
+      "Paper.BooleanAlgebra.ContinuousRegularUnion",
+      "Paper.BooleanAlgebra.RegularEmbeddingTransport"
+    ]
+  },
+  "edge_cases": [
+    "The index may have a last element, and its universe may differ from the ambient algebra universe.",
+    "The continuity condition is only imposed at nonzero limit indices."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using sandbox/preflight.py, every compiler through tools/compile_slot.py, with sandbox-only artifacts, two Lean threads and a 60-second limit. Combined-import #print axioms audit passed with exactly the allowed axioms."
+  }
+}

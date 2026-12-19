@@ -1,0 +1,73 @@
+{
+  "id": "paper-10-global-stable-projective",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Stable bounded projectivity implies global projectivity",
+  "statement": "If every strict larger-bound extension of a bounded sheaf P is projective, then its canonical global image is projective against every categorical global epimorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, comparison paragraphs after Proposition 10.16",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10.5"
+  ],
+  "proof_deps": [
+    "paper-10-global-inclusion-fully-faithful",
+    "paper-10-global-category-larger-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For an epimorphism E → X and a map from the global image of P to X, choose μ above κ and the bounds of E and X. Use the three transition isomorphisms and fullness of the inclusion at μ to represent both arrows there.",
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful",
+        "paper-10-global-category-larger-bound"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The represented arrow maps to the given epimorphism conjugated by isomorphisms. It is epic globally, and faithfulness reflects epimorphisms, so it is epic boundedly. Projectivity of the extension of P gives a bounded lift. Map it globally and conjugate by the transition isomorphisms. The bounded factorization equation and inverse equations give the required global factorization.",
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful"
+      ]
+    }
+  ],
+  "complete_natural_language_proof": "For an epimorphism E → X and a map from the global image of P to X, choose μ above κ and the bounds of E and X. Use the three transition isomorphisms and fullness of the inclusion at μ to represent both arrows there.\n\nThe represented arrow maps to the given epimorphism conjugated by isomorphisms. It is epic globally, and faithfulness reflects epimorphisms, so it is epic boundedly. Projectivity of the extension of P gives a bounded lift. Map it globally and conjugate by the transition isomorphisms. The bounded factorization equation and inverse equations give the required global factorization.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Makes the common-bound argument precise with the existing global transition isomorphisms and Mathlib categorical universal properties."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "edge_cases": [
+    "The target epimorphism and source object are arbitrary global objects.",
+    "No projectivity hypothesis is needed at the initial bound."
+  ],
+  "module": "Paper.CategoryTheory.GlobalCondensedProjective",
+  "declaration": "Paper.globalCondensed_stable_projective",
+  "declarations": [
+    "Paper.globalCondensed_stable_projective"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedProjective",
+    "declaration": "Paper.globalCondensed_stable_projective",
+    "statement": "theorem globalCondensed_stable_projective {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (P : GlobalBoundedAbelianGroups κ hκ)\n    (hP : ∀ (μ : Cardinal.{u}) (hμ : IsUncountableStrongLimit μ) (h : κ < μ),\n      Projective ((globalBoundedExtension hκ hμ h).obj P)) :\n    Projective ((globalCondensedInclusion κ hκ).obj P)"
+  },
+  "sorry_declarations": [],
+  "verification": {
+    "result": "passed gated single-file compile",
+    "sorry_count": 0
+  }
+}

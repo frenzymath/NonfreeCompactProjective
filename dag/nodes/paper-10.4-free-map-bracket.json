@@ -1,0 +1,77 @@
+{
+  "id": "paper-10.4-free-map-bracket",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Free condensed maps postcompose brackets",
+  "statement": "At a fixed uncountable strong-limit bound, for test-space maps f : Y -> Y-prime and g : U -> Y, the component of Z[f] at U sends the sheafified bracket [g] to [g followed by f].",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "label": "Definition 10.4 and the preceding construction of F_Y"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "mathlib-free-abelian-group",
+    "mathlib-sheafification-adjunction"
+  ],
+  "proof": [
+    {
+      "text": "The raw free-presheaf map induced by f sends the generator for g to the generator for g followed by f, by FreeAbelianGroup.map_of_apply.",
+      "uses": [
+        "mathlib-free-abelian-group"
+      ],
+      "step": 1
+    },
+    {
+      "text": "Evaluate toSheafify_naturality for this raw presheaf map at the object U and the generator for g. Substitute the raw generator calculation. The result is exactly the asserted equality of brackets, in reverse orientation.",
+      "uses": [
+        "mathlib-sheafification-adjunction"
+      ],
+      "step": 2
+    }
+  ],
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "location": "Functoriality of the free presheaf and naturality of the sheafification unit, pp. 66--67."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection; Lean LSP lean_leansearch for clopen extensions",
+      "query": "freeCondensedMap_bracket; generator postcomposition; toSheafify_naturality; FreeAbelianGroup.map_of_apply",
+      "scope": "lean/.lake/packages/mathlib/Mathlib; lean/Paper; dag/nodes",
+      "results": "No project theorem states the general bracket formula. FreeEvaluation has a local proof only for an identity generator; GeneratorRestriction concerns precomposition, not the free-object morphism. Mathlib naturality of the sheafification unit and the ordinary free generator formula prove it directly.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "No nonemptiness, extremal disconnectedness, or injectivity of the unit is used.",
+    "Empty U and maps involving empty spaces are included."
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeMapBracket",
+    "declaration": "Paper.freeCondensedMap_bracket",
+    "statement": "theorem Paper.freeCondensedMap_bracket {\u03ba : Cardinal.{u}}\n    (h\u03ba : IsUncountableStrongLimit \u03ba) {Y Y' : TestSpaceCategory \u03ba}\n    (f : Y \u27f6 Y') (U : TestSpaceCategory \u03ba) (g : U \u27f6 Y) :\n    (freeCondensedMap h\u03ba f).hom.app (op U) (freeCondensedBracket h\u03ba Y U g) =\n      freeCondensedBracket h\u03ba Y' U (g \u226b f)"
+  },
+  "verification": {
+    "command": "bash lean/.sandbox/w012/s3-paper-10.14-factorization-clopen/compile.sh Paper/CategoryTheory/FreeMapBracket",
+    "result": "passed, no warnings",
+    "compiler_gate": "tools/compile_slot.py, with timeout 60 and two Lean threads",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

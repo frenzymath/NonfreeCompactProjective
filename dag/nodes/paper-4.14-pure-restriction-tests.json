@@ -1,0 +1,119 @@
+{
+  "id": "paper-4.14-pure-restriction-tests",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Pure restriction tests determined by length",
+  "statement": "For any two nodes in one tree with equal ordinal lengths, every primitive test between corresponding normalized restriction values has the same truth value.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Pure restriction tests determined by length",
+    "pages": [
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.3-restriction-shape",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Length zero forces both nodes to be the root and all values coincide. Otherwise all values are nonroot. A restriction is genuine exactly when the starting length exceeds i+1; this follows by inspecting the root, terminal and branch forms.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.3-restriction-shape"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Genuine restrictions at different indices have different lengths; those at one index have identical preceding triples and terminal scalars from one increasing triple. Equality is equality of choices and sibling order is order of choices. Nongenuine restrictions return the starting node, strictly longer than every genuine restriction. Thus equality and sibling-order decisions depend only on length and indices.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For nonroot nodes initial-segment comparison reduces to equality: a finite scalar ending cannot match the triple in a longer node, and branches have maximal length. For prefix comparison at i, both values longer than i have the same first i triples. If at least one value has length at most i, the scalar/triple distinction or the different prefix lengths reduce equality to equality of the values.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "All these decisions depend only on the common length and the two normalized indices, so they agree for the two starting nodes. The declaration docstring spells out all cases without assuming nonroot.",
+      "uses": [
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Pure restriction tests determined by length, pp. 30",
+    "note": "The source argument is expanded in the declaration docstrings. Only the named pending theorem, when present, uses sorry."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.PureRestrictionTests",
+  "declaration": "Paper.Tree.primitiveTests_restrictions_of_length_eq",
+  "lean": {
+    "module": "Paper.Tree.PureRestrictionTests",
+    "declaration": "Paper.Tree.primitiveTests_restrictions_of_length_eq",
+    "declarations": [
+      "Paper.Tree.primitiveTests_restrictions_of_length_eq"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem primitiveTests_restrictions_of_length_eq\n    {L : Set (Ordinal.{u})} {I : Tree L} (w w' : I.Node)\n    (hlen : w.length = w'.length) (s t : RestrictionIndex) (test : PrimitiveTest) :\n    test.Holds (w.restrictionValue s) (w.restrictionValue t) ↔\n      test.Holds (w'.restrictionValue s) (w'.restrictionValue t)\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.RestrictionTestData",
+      "Paper.Tree.RestrictionShape"
+    ]
+  },
+  "edge_cases": [
+    "Both starting nodes can be roots.",
+    "A finite starting node of length one has no genuine restriction.",
+    "Equal indices with different choices give different siblings only for genuine restrictions.",
+    "At prefix level zero both lists are empty.",
+    "Branches and finite nodes never have equal lengths."
+  ],
+  "verification": {
+    "method": "SHEAF_GROUP=w013 tools/lean_file.sh on the exact completed sandbox module; source-local #print axioms check",
+    "sha256": "564c6d1e75b92039b8b938d5c14b1896b9c0f5edb0cba7b12c6264a4b10852ef",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "The exact completed module passed tools/lean_file.sh in 2.6 seconds with no errors; source-local #print axioms passed.",
+    "static_checks": "All helper declarations are private to this module; imports remain exactly the two stated dependencies; every source line is at most 100 characters."
+  },
+  "formalization_notes": "The proof introduces only private observation lemmas. It recovers truncated prefixes from pointwise entries, reduces primitive tests to equal-length entry and scalar-order observations, and checks terminal, branch, and root cases of normalized restrictions. No public auxiliary node, statement change, hollow definition, or sorry remains.",
+  "lean_proof_uses": [
+    "Paper.Tree.Node.restrict_length",
+    "Paper.RawNode.restrict",
+    "Paper.RawNode.entry",
+    "Paper.RawNode.rawPrefix",
+    "Paper.Tree.Node.IsInitialSegment",
+    "Paper.Tree.Node.EqualPrefix",
+    "Paper.Tree.Node.SiblingLess"
+  ]
+}

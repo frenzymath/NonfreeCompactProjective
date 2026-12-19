@@ -1,0 +1,167 @@
+{
+  "id": "paper-2.10",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 2.10 (Expansion into cells)",
+  "statement": "Let B be a Boolean algebra and b_1,...,b_r any finite list of its elements, allowing repetitions and r = 0. For each bit list epsilon in {0,1}^r, let c_epsilon be the meet over j of b_j if epsilon_j = 1 and complement(b_j) if epsilon_j = 0; the empty meet is 1. Cells for distinct bit lists have meet 0, the finite join of all the cells is 1, and for every finite Boolean term t formed from these r variable slots, 0, 1, meet, join and complement, t(b_1,...,b_r) is the join of c_epsilon over exactly those epsilon for which evaluation t(epsilon) in the two-element Boolean algebra equals 1. The join over no sign lists is 0. In particular a nonzero term value lies above some nonzero signed cell in this expansion.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10 (Expansion into cells), with the nonzero-cell consequence in Example 2.11",
+    "pages": [
+      5,
+      6
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.8",
+    "mathlib-finset-inf-sup",
+    "paper-2.10-cell-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "elementary": true,
+      "uses": [
+        "mathlib-boolean-algebra",
+        "paper-2.8"
+      ],
+      "text": "For distinct sign functions choose a position where they disagree. The finite meet defining each cell lies below the corresponding signed factor. The meet of the two cells is therefore below b_i meet complement(b_i), in one order or the other, hence equals bottom. The two equal-bit cases contradict the chosen disagreement."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-finset-inf-sup",
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "For each input, the join of its two signed factors is top, so the finite meet of those joins is top. Apply Finset.inf_sup to expand this meet into the join over all dependent choices of signs. Every such choice determines a sign function Fin r -> Bool by evaluating at its canonical membership proof in univ; Finset.inf_attach identifies the resulting meet with that signed cell. Each summand is below the join of all signed cells, so top is below that join. The opposite inequality is automatic. This includes the empty input tuple."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-2.10-cell-restriction",
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "Meet the unit join from step 2 with the term value and apply Finset.sup_inf_distrib_left. The cell restriction theorem replaces each joinand by the cell if the term evaluates to true on its signs and by bottom otherwise. Finset.sup_ite splits the join into its truth filter and false filter; the false filter is a join of bottoms and disappears. This gives the exact displayed expansion, including an empty truth filter."
+    },
+    {
+      "step": 4,
+      "elementary": true,
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "If the term value is nonbottom, its filtered expansion is nonbottom. Finset.sup_eq_bot_iff says a finite join is bottom exactly when every indexed summand is bottom. Negating this equivalence yields an assignment in the truth filter with nonbottom cell. Finset.le_sup puts that cell below the expansion, hence below the term value."
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "For elements b1,...,bn of a Boolean algebra, every Boolean term in them is the join of the signed cells indexed by the bit assignments on which that term is true.",
+      "results": "Returned sup_eq_sdiff_sup_sdiff_sup_inf, BooleanSubalgebra.mk_sup_mk, ofBoolAlg_sup, toBoolAlg_add_add_mul, BoolAlg and codisjoint_bihimp_sup. None is the signed-cell expansion of an arbitrary finite Boolean term.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of local pinned Mathlib v4.35.0",
+      "query": "normal.form|signed.cell|conjunctive|disjunctive|boolean.*(term|expr)|dnf|cell in Mathlib/Order, Mathlib/Logic and Mathlib/ModelTheory; closure_bot_sup_induction|mem_closure_iff_sup_sdiff in Mathlib/Order/BooleanSubalgebra.lean",
+      "results": "No signed-cell or Boolean-term disjunctive-normal-form theorem was found. ModelTheory/Complexity.lean concerns first-order prenex forms. BooleanSubalgebra.closure_bot_sup_induction gives induction over generated elements, and mem_closure_iff_sup_sdiff gives a finite join of differences of elements in a sublattice, not the displayed expansion indexed by truth assignments of a fixed term. BooleanAlgebra.Basic has the needed elementary complement and distributive laws. The DAG search found no existing node for Lemma 2.10 or the same statement.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "finite Boolean terms with variables constants bottom top conjunction disjunction and negation evaluation",
+      "results": "Returned FinBoolAlg, Bool.instFinite, Bool.fintype, AsBoolAlg, FinBoolAlg.of and FinBoolAlg.instInhabited, not finite term syntax or cell expansion. The existing paper-2.8 node, which landed during this task, already defines the required syntax, evaluation and cells and is reused without modification.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch and direct source inspection of local pinned Mathlib v4.35.0",
+      "query": "finite meet of joins equals join over all choices of the meets in a distributive lattice; BooleanAlgebra Bool",
+      "results": "LeanSearch returned Finset.sup_inf_distrib_left, Finset.sup_inf_sup, and complete-lattice iInf_iSup results for the distributive query. The first two are useful finite algebraic building blocks; the complete-lattice versions require hypotheses not present here and are not used. BooleanAlgebra Bool matched Bool.instBooleanAlgebra, confirmed at Order/BooleanAlgebra/Defs.lean:132, with sup, inf and complement equal to Bool.or, Bool.and and Bool.not. Data/Finset/Lattice/Fold.lean defines Finset.sup and its dual Finset.inf, has Finset.sup_empty and its dual, Finset.le_sup, Finset.sup_eq_bot_iff, and Finset.sup_inf_distrib_left at line 362. These support the elementary inductions written above, but none is the full theorem about arbitrary finite Boolean terms.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection; lean_local_search attempted",
+      "query": "signed cell|boolean term|BooleanTerm|BooleanExpr|BoolTerm|normal form in Mathlib/Order, Mathlib/Logic, Mathlib/Data/Bool and Mathlib/ModelTheory; existing DAG by concept and source label",
+      "results": "No full cell-expansion theorem found. Order/BooleanGenerators.lean concerns atomic generators of compactly generated complete lattices, not finite Boolean-term expansion. Definition 2.8 is now paper-2.8 and the relative interval is paper-2.7; both are reused. No new node is needed. The local-search MCP backend failed because rg was absent from its PATH, so the available shell rg and direct pinned-source reads were used to verify the declarations instead.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of pinned Mathlib and the shared Lean library",
+      "query": "signed.?cell|BooleanTerm|disjunctive.?normal|normal.?form in Mathlib/Order, Mathlib/Logic and Mathlib/ModelTheory; Fintype of finite functions",
+      "results": "No matching finite Boolean-term expansion theorem was found. Reused Paper.BooleanTerm, its eval and Paper.signedCell from Terms.lean. Mathlib.Data.Fintype.Pi defines Pi.instFintype at lines 133–135, supplying the assignment enumeration. Finset.univ_fin2 in Data/Fintype/Basic.lean supports the independent repeated-input edge check. The library search also exposed duplicate Paper.BooleanTerm and Paper.BooleanEquation declarations in Terms.lean and Presentation.lean; importing both is confirmed to fail, and this separate process defect is reported in the delivery.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of the pinned Mathlib and shared library/DAG",
+      "query": "signedCell|BooleanTerm|eval_inf_signedCell; finite cell restriction; Finset.inf_sup, Finset.inf_attach, Finset.sup_ite and Finset.sup_eq_bot_iff",
+      "results": "No existing project helper or Mathlib theorem states evaluation of this paper-specific BooleanTerm syntax on a signed cell. Mathlib.Data.Finset.Lattice.Pi provides Finset.inf_sup, the exact general finite distribution theorem. Fold.lean provides the finite-fold bounds, attachment, meet distribution, conditional join and zero test. Mathlib.Order.BooleanAlgebra.Basic supplies inf_compl_eq_bot, compl_inf, inf_sup_right and the other elementary Boolean identities used in structural induction.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection; lean_local_search attempted",
+      "query": "BooleanTerm; BooleanEquation; signedCell; expansionIntoCells; SameBooleanEquations; current library consumers",
+      "results": "The LSP search backend could not locate rg, so shell rg and source reads were used. Presentation already has arbitrary-symbol finite inductive syntax and evaluation; reuse at Fin n. The finite branch has no other Lean consumers beyond CellRestriction, Expansion and ThreePair. paper-6.17 had explicitly deferred importing Expansion and is redirected too; paper-2.17 has no accepted declaration and its retained candidate is checked after its required import is updated."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "For r = 0 there is one empty sign list, its cell is 1, and constant terms evaluate to either 0 or 1.",
+    "The list may repeat elements and include 0 and 1. Some cells may be zero; no independence assumption is made.",
+    "The lemma holds even in the trivial Boolean algebra. Pairwise disjointness allows zero cells, and the nonzero-value consequence is then vacuous.",
+    "The value of a variable slot under a bit assignment is computed in the two-element Boolean algebra; in the expansion the same syntactic term is evaluated in B.",
+    "If two input slots contain the same element and their signs disagree, the cell contains that element and its complement and is zero; disjointness and unit expansion still hold.",
+    "For an input equal to 0 or 1, signs inconsistent with that constant give zero cells. No cell is assumed positive until the final nonzero-term argument.",
+    "Projection to a zero cell uses the trivial relative interval: the formulas still hold because its bottom and top coincide. The proof does not recover truth values from equalities in that interval.",
+    "The proof uses finite lattice folds only and requires no completeness, nontriviality, or independence of the input tuple."
+  ],
+  "scope_note": "Stage 1 is complete: all proof steps are elementary expansions of the supplied proof using the existing Definition 2.8 node and relative-interval definition. No new nodes, Lean declarations, or extra assumptions are introduced. The statement and its source are unchanged. The full formula is retained, including empty lists, repeated slots, all syntactic constructors, pairwise disjointness, the unit partition, and the nonzero-cell consequence.",
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 2.10 and the nonzero-cell observation in Example 2.11",
+    "pages": [
+      6
+    ],
+    "note": "The source proof is implemented using Mathlib finite distribution and the extracted cell-restriction theorem. The projection calculation is performed entirely in the ambient algebra, so no relative-interval structure is needed by the proof."
+  },
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteExpansion",
+    "declaration": "Paper.finiteExpansionIntoCells",
+    "statement": "theorem Paper.finiteExpansionIntoCells {B : Type*} [BooleanAlgebra B] {r : ℕ}\n    (b : Fin r → B) :\n    (∀ ε δ : Fin r → Bool, ε ≠ δ →\n      Paper.finiteSignedCell b ε ⊓ Paper.finiteSignedCell b δ = (⊥ : B)) ∧\n    (Finset.univ.sup (fun ε : Fin r → Bool ↦ Paper.finiteSignedCell b ε) = (⊤ : B)) ∧\n    (∀ t : Paper.FiniteBooleanTerm r,\n      t.eval b =\n        (Finset.univ.filter (fun ε : Fin r → Bool ↦ t.eval ε = true)).sup\n          (fun ε ↦ Paper.finiteSignedCell b ε)) ∧\n    (∀ t : Paper.FiniteBooleanTerm r, t.eval b ≠ (⊥ : B) →\n      ∃ ε : Fin r → Bool,\n        t.eval ε = true ∧ Paper.finiteSignedCell b ε ≠ (⊥ : B) ∧ Paper.finiteSignedCell b ε ≤ t.eval b)",
+    "notion_map": {
+      "finite input list of length r": "b : Fin r → B",
+      "sign list": "ε : Fin r → Bool",
+      "signed cell": "Paper.finiteSignedCell b ε",
+      "distinct sign lists give meet zero": "first conjunct: ε ≠ δ implies the meet of their cells equals bottom",
+      "join of all cells is the unit": "second conjunct: Finset.univ.sup of signedCell equals top",
+      "truth-selected expansion of a term": "third conjunct: Finset.univ.filter by t.eval ε = true, then Finset.sup of signedCell",
+      "two-element algebra": "Bool, whose true is top and false is bottom",
+      "nonzero-cell consequence": "fourth conjunct: a truth-selected nonbottom cell below every nonbottom term value",
+      "empty selected join": "Finset.sup on the empty finset is bottom"
+    },
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Pi",
+      "Mathlib.Data.Fintype.Pi",
+      "Paper.BooleanAlgebra.FiniteCellRestriction",
+      "Paper.BooleanAlgebra.FiniteTerms"
+    ]
+  },
+  "formalization_notes": "The complete existing proof is preserved, using FiniteBooleanTerm = BooleanTerm (Fin r), finiteSignedCell and the compatible replacement modules. The variable induction case is the existing presentation constructor symbol. No hypothesis or conclusion has changed except the definitionally specialized syntax and replacement names; no sorry remains. Frozen legacy modules are intact. See coord/changes/compatible-boolean-syntax.md for all bindings and verification.",
+  "verification": {
+    "sorry_count": 0,
+    "command": "python3 lean/.sandbox/w006/repair-compatible-boolean-syntax/preflight.py",
+    "note": "Single-file sandbox module compilation, actual combined imports, consumer and edge-case checks. No full build or shared-library mutation.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

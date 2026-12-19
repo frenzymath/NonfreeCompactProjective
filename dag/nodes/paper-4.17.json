@@ -1,0 +1,161 @@
+{
+  "id": "paper-4.17",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.17 (A club of bounds for the recursion)",
+  "statement": "Fix c=2^aleph0, theta=2^c, and lambda=theta^+ as in Definition 4.4. Let R assign an ordinal below lambda to every admissible pair (beta,sigma), where theta<=beta<lambda and sigma is a finite list of increasing triples with every scalar below beta. There is a club C subset lambda consisting of nonzero limit ordinals delta>theta such that R(beta,sigma)<delta for every admissible input with beta<delta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.17 (A club of bounds for the recursion)",
+    "pages": [
+      32
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data",
+    "paper-4.4",
+    "paper-4.6"
+  ],
+  "proof_deps": [
+    "paper-3.3-node-data",
+    "paper-4.4",
+    "paper-4.5",
+    "paper-4.6",
+    "paper-4.6-club-mathlib",
+    "paper-4.7-tail-club",
+    "mathlib-cardinal-cantor",
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-finite-list-cardinality-bound",
+    "mathlib-infinite-cardinal-finite-power-bound",
+    "mathlib-ordinal-cardinality-below-successor",
+    "mathlib-ordinal-small-family-bound",
+    "mathlib-regular-cardinal-order",
+    "mathlib-club-diagonal-intersection",
+    "mathlib-small-club-intersection"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cantor gives aleph_0 <= theta, and theta < lambda follows from cardinal successor. Lemma 4.5 gives regularity of lambda, so Order.cof (lambda.ord.ToType) = lambda > aleph_0. The type has no maximum, and its order type lambda.ord is the initial ordinal of its cofinality; hence it has IsRegularCardinalOrder. By the existing strict-tail theorem and club-predicate bridge, every strict tail in this type is a Mathlib club.",
+      "uses": [
+        "paper-4.4",
+        "paper-4.5",
+        "paper-4.6-club-mathlib",
+        "paper-4.7-tail-club",
+        "mathlib-cardinal-cantor",
+        "mathlib-regular-cardinal-order"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Fix beta < lambda. Let P_beta be the subtype of finite lists of increasing triples whose scalars all lie below beta. Encode such a list as a list of functions Fin 3 -> beta.ToType, using attach to retain each scalar-bound proof. Mapping the encoded entries back to their ordinal values recovers the original triples, and hence the list; the encoding is injective. It also makes P_beta small in the original universe. Since beta.card <= theta, the function space has cardinality beta.card^3 <= theta^3 <= theta. The list bound gives at most max(aleph_0,theta)=theta codes. The injection composed with the inverse Shrink equivalence therefore gives |Shrink P_beta| <= theta. Empty lists and beta=0 are included.",
+      "uses": [
+        "paper-3.3-node-data",
+        "mathlib-cardinal-function-space",
+        "mathlib-cardinal-injection-bound",
+        "mathlib-ordinal-cardinality-below-successor",
+        "mathlib-finite-list-cardinality-bound",
+        "mathlib-infinite-cardinal-finite-power-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For beta >= theta let a_beta be the supremum of the R outputs indexed by Shrink P_beta. There are at most theta < lambda indices and each output is below lambda. Since cf(lambda.ord)=lambda, the small-family supremum bound gives a_beta < lambda. Choose f(beta) strictly above max(beta,a_beta). Then beta < f(beta), and every admissible output R(beta,sigma) <= f(beta). For beta < theta choose any f(beta)>beta; there is no admissible lower-bound proof in that case. Proof irrelevance ensures the bound applies to every representative of the proof arguments.",
+      "uses": [
+        "paper-4.4",
+        "paper-4.5",
+        "mathlib-ordinal-small-family-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For every beta the strict tail above f(beta) is club. The Mathlib diagonal-intersection theorem therefore makes D={delta | for every beta<delta, f(beta)<delta} a club. Intersect D with the strict tail above theta. Binary club intersection preserves clubness because the ambient cofinality is not aleph_0; the bridge converts this Mathlib club to Paper.IsClubIn.",
+      "uses": [
+        "paper-4.6-club-mathlib",
+        "paper-4.7-tail-club",
+        "mathlib-club-diagonal-intersection",
+        "mathlib-small-club-intersection"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "If delta is in this intersection then delta>theta, so delta is nonzero. For every ordinal a<delta, represent it as beta in lambda.ord.ToType. We have beta<f(beta)<delta, and hence succ(a)<=f(beta)<delta. Thus delta is a nonzero limit ordinal. Finally any admissible input with beta<delta has R(beta,sigma)<=f(beta)<delta, which is the required strict bound.",
+      "uses": [
+        "paper-4.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.17 and its proof, p. 32; admissible inputs before Lemma 4.16, p. 31",
+    "note": "The finite-input counting and regularity bounds follow the paper. The compiled proof replaces its explicit monotone F and countable closure iteration with Mathlib IsClub.diag applied to strict tails above individual beta-output bounds."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "IsClub IsStationary club intersection stationary deletion bounded",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean"
+      ],
+      "results": "Mathlib supplies generic club and stationary predicates and cofinality infrastructure, but not the paper-specific branch construction or disjoint stationary family."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted; rg and direct pinned Mathlib/library inspection",
+      "query": "IsClub; diagonal intersections; closure under functions; mk_list_eq_mk; mk_list_le_max; iSup_lt_of_lt_cof; existing Triple and cardinal parameters",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+        "Paper/Tree/NodeData.lean",
+        "Paper/SetTheory/CardinalParameters.lean",
+        "dag/nodes"
+      ],
+      "results": "Mathlib provides IsClub.diag, normal-function club results, finite-list cardinality and small-family supremum bounds, but no exact theorem for the paper-specific dependent finite-triple input rule. Reused Paper.Triple, Paper.theta, Paper.lambda and Paper.IsClubIn. LSP local search could not run because its backend lacks rg, although shell rg is available."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted; rg and direct inspection of pinned Mathlib sources and existing DAG",
+      "query": "IsClub.diag; mk_list_le_max; power_nat_le; iSup_lt_of_lt_cof; finite-prefix encodings",
+      "results": "LSP goal inspection and diagnostics work, but local-search backend lacks rg. Shell rg verified all exact Mathlib declarations and found no existing nodes for the three new leaves. Reused existing small-family supremum, successor-ordinal cardinality, injection, function-space, regular-order and binary club-intersection nodes."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.RecursionBounds",
+    "declaration": "Paper.club_recursion_bounds",
+    "statement": "theorem Paper.club_recursion_bounds\n    (R : (β : Paper.lambda.{u}.ord.ToType) → Paper.theta.{u}.ord ≤ (β : Ordinal.{u}) →\n      (σ : List (Paper.Triple (Set.Iio Paper.lambda.{u}.ord))) →\n      (∀ t ∈ σ, ∀ m : Fin 3, (t m).val < (β : Ordinal.{u})) →\n      Paper.lambda.{u}.ord.ToType) :\n    ∃ C : Set Paper.lambda.{u}.ord.ToType,\n      Paper.IsClubIn Paper.lambda.{u} C ∧\n      ∀ δ ∈ C,\n        Paper.theta.{u}.ord < (δ : Ordinal.{u}) ∧\n        Order.IsSuccLimit (δ : Ordinal.{u}) ∧\n        ∀ (β : Paper.lambda.{u}.ord.ToType) (hβ : Paper.theta.{u}.ord ≤ (β : Ordinal.{u}))\n          (σ : List (Paper.Triple (Set.Iio Paper.lambda.{u}.ord)))\n          (hσ : ∀ t ∈ σ, ∀ m : Fin 3, (t m).val < (β : Ordinal.{u})),\n          β < δ → R β hβ σ hσ < δ"
+  },
+  "formalization_notes": "The frozen theorem statement and all existing definitions and docstrings are unchanged. It counts the exact admissible prefix subtype using an injective finite-list encoding, shrinks only this proved-small type, bounds all outputs for each fixed beta by regularity, and uses diagonal intersections of strict tails. No monotonicity of R is used. The inequalities beta < f(beta) < delta force every endpoint to be a nonzero limit. The empty prefix, beta = theta, inadmissible beta < theta and arbitrary proof representatives are all handled. There are no sorry declarations or new axioms. The redundant direct imports BoundsCofinality and ClubStationary are removed because ClubMathlib and TailClub retain their public transitive reachability; submit_frozen.frozen_changes returns []. The legacy Tree.Basic import is retained to preserve its frozen public environment, although the mathematical proof needs only Triple from NodeData and the full Tree node is no longer a proof dependency.",
+  "edge_cases_checked": [
+    "The empty list is allowed: its scalar-bound condition is vacuous.",
+    "The boundary beta = theta.ord is admitted by the non-strict lower-bound hypothesis.",
+    "Each triple is strictly increasing, but successive triples may overlap or decrease.",
+    "Only finite lists are inputs; infinite branches are excluded from this counting lemma.",
+    "R may be constant, nonmonotone, zero-valued, or below beta; no extra output condition is used.",
+    "All endpoints are strictly above theta.ord and nonzero limits; successor endpoints are excluded.",
+    "Closure is under nonempty suprema below lambda, including a singleton or a set with a maximum.",
+    "The fixed successor-cardinal lambda is uncountable and regular; arbitrary lambda, especially omega, would not support the countable-iteration argument."
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w027/s3-paper-4.17/lean/Paper/Ordinal/RecursionBoundsCheck.lean",
+    "result": "Passed in 2.6 seconds. The check file is an exact copy of the final delivered module followed only by #print axioms Paper.club_recursion_bounds.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_result": "submit_frozen.frozen_changes against the current shared source returns []; the frozen Lean statement is unchanged.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "process_issue": "Earlier import-removal rejection is resolved by preserving Tree.Basic and removing only transitively redundant imports. Earlier group-mirror synchronization issue is fixed in the current tool. LSP local search still lacks rg in its backend, so pinned-source shell rg searches were used. No shared sources, shared DAG nodes, process tools, or mirrors were manually edited."
+  }
+}

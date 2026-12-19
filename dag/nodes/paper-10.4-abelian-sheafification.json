@@ -1,0 +1,79 @@
+{
+  "id": "paper-10.4-abelian-sheafification",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Additive sheafification on the fixed bounded test site",
+  "statement": "For every uncountable strong-limit cardinal κ, the Grothendieck topology Jκ on the bounded test-space category admits Mathlib additive-group sheafification at the auxiliary coefficient universe u+1: HasSheafify Jκ AddCommGrpCat.{u+1}.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/LeftExact.lean",
+    "label": "Generic plus-plus sheafification, with additive-group limits and colimits",
+    "pages": []
+  },
+  "stmt_deps": [
+    "paper-10.2",
+    "mathlib-abelian-sheafification"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "claim": "The opposite poset of covering sieves is filtered.",
+      "uses": [
+        "paper-10.2",
+        "mathlib-abelian-sheafification"
+      ],
+      "text": "For every object X, Mathlib’s GrothendieckTopology.Cover X is a small preorder with a top element and binary infima. Its opposite is therefore filtered, and the smallness instance has the universe needed by the additive-group colimit construction."
+    },
+    {
+      "step": 2,
+      "claim": "The coefficient category supplies the hypotheses for left-exact sheafification.",
+      "uses": [
+        "mathlib-abelian-sheafification"
+      ],
+      "text": "Mathlib.Algebra.Category.Grp.Colimits supplies colimits of the filtered cover shapes in AddCommGrpCat at the auxiliary coefficient universe u+1. Mathlib.Algebra.Category.Grp.Limits supplies finite limits and the corresponding preservation by the forgetful functor."
+    },
+    {
+      "step": 3,
+      "claim": "Sheafification exists.",
+      "uses": [
+        "mathlib-abelian-sheafification"
+      ],
+      "text": "The generic CategoryTheory.Sites.LeftExact plus-plus adjunction then satisfies the HasSheafify instance. Lean closes these instance obligations by `infer_instance`; the theorem is proved without an additional axiom or a change of κ."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "direct source inspection and gated Lean compilation",
+      "query": "HasSheafify, Cover semilattice inf, AddCommGrpCat.hasColimitsOfShape",
+      "scope": "Mathlib CategoryTheory/Sites/{Sheafification,LeftExact,Grothendieck}.lean and Algebra/Category/Grp/{Limits,Colimits}.lean",
+      "results": "The required instances are available after importing additive-group colimits; the bounded cover posets are filtered opposites.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The fixed cardinal bound is unchanged; only the coefficient universe is raised.",
+    "The cover posets are inhabited by the top sieve, including over the empty test space.",
+    "No cardinality bound is placed on any abelian-group value."
+  ],
+  "module": "Paper.CategoryTheory.AbelianSheafification",
+  "declaration": "Paper.hasSheafifyAddCommGrp",
+  "lean": {
+    "module": "Paper.CategoryTheory.AbelianSheafification",
+    "declaration": "Paper.hasSheafifyAddCommGrp",
+    "declarations": [
+      "Paper.hasSheafifyAddCommGrp"
+    ],
+    "statement": "theorem Paper.hasSheafifyAddCommGrp\n    {κ : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ) :\n    CategoryTheory.HasSheafify\n      (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} := by\n  infer_instance"
+  },
+  "formalization_notes": "This is a proved infrastructure lemma used by paper-10.4. Its coefficient universe is auxiliary and does not replace the fixed κ site.",
+  "verification": {
+    "command": "SHEAF_GROUP=w010 tools/lean_file.sh lean/.sandbox/w010/s2-paper-10.4/lean/Paper/CategoryTheory/AbelianSheafification.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

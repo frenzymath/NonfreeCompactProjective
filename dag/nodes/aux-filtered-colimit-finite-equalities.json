@@ -1,0 +1,84 @@
+{
+  "id": "aux-filtered-colimit-finite-equalities",
+  "kind": "statement",
+  "status": "proved",
+  "label": "One transition realizes finitely many filtered-colimit equalities",
+  "statement": "Given finitely many type-valued diagrams over one small filtered category, their colimit cocones, and pairs of representatives all at an object j whose images agree, there is one arrow j → k after which all pairs agree.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9, finite-stage argument"
+  },
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "The finite-stage argument, generalized to type-valued diagrams"
+  },
+  "stmt_deps": [
+    "mathlib-filtered-colimit-elements"
+  ],
+  "proof_deps": [
+    "mathlib-filtered-colimit-elements"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-filtered-colimit-elements"
+      ],
+      "text": "For each equality apply isColimit_eq_iff' to choose an arrow f(i) : j → k(i) after which the two representatives agree."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-filtered-colimit-elements"
+      ],
+      "text": "Apply IsFiltered.wideSpan to the finite family f(i), obtaining g : j → l and t(i) : k(i) → l with f(i) ≫ t(i) = g."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "text": "Map each chosen equality along t(i), and use functoriality and the commuting triangle to identify both composites with the single transition g."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg, direct Mathlib source inspection, and gated Lean #check",
+      "date": "2026-11-15",
+      "query": "finite common representatives; finite common transition for equality in colimits",
+      "scope": "Mathlib/CategoryTheory/Limits/Types/Filtered.lean; CategoryTheory/Filtered/Basic.lean",
+      "results": "No theorem with this exact finite-family interface was found. The proof combines the matched element/equality and finite-cocone lemmas."
+    }
+  ],
+  "module": "Paper.CategoryTheory.FilteredColimitFiniteEqualities",
+  "declaration": "Paper.filteredColimit_finite_equalities",
+  "lean": {
+    "module": "Paper.CategoryTheory.FilteredColimitFiniteEqualities",
+    "declaration": "Paper.filteredColimit_finite_equalities",
+    "statement": "theorem filteredColimit_finite_equalities\n    {J : Type v} [SmallCategory J] [IsFiltered J]\n    {I : Type w} [Finite I] (D : I → J ⥤ Type v)\n    (c : ∀ i, Cocone (D i)) (hc : ∀ i, IsColimit (c i))\n    {j : J} (x y : ∀ i, (D i).obj j)\n    (h : ∀ i, (c i).ι.app j (x i) = (c i).ι.app j (y i)) :\n    ∃ (k : J) (f : j ⟶ k), ∀ i, (D i).map f (x i) = (D i).map f (y i)"
+  },
+  "edge_cases": [
+    "The finite family may be empty.",
+    "The finite-family universe is independent of the common diagram/value universe.",
+    "No assumption of a directed preorder or thin indexing category is made."
+  ],
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/preflight.py",
+    "compile_gate": "Each Lean CLI invocation runs through tools/compile_slot.py timeout 60 with two Lean threads.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/FilteredColimitFiniteEqualities.log",
+    "axiom_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/Axioms.log"
+  }
+}

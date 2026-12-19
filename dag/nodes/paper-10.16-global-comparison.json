@@ -1,0 +1,150 @@
+{
+  "id": "paper-10.16-global-comparison",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Transfer of stable bounded compact projectives and nonfreeness to the global category",
+  "statement": "Let P be an object represented in the bounded category at an uncountable strong-limit bound κ. Assume that at every larger strong-limit bound κ′ its image under Proposition 10.16 is nonzero, compact, and projective, and that the image is not isomorphic there to the bounded free object on any extremally disconnected compact Hausdorff test space. Then the corresponding global object of paper-10-global-category is nonzero, compact, and projective, and it is not isomorphic in the global category to paper-10-global-free Z[X] for any extremally disconnected compact Hausdorff space X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, the two comparison paragraphs after Proposition 10.16",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10-global-free",
+    "paper-10-bounded-comparison-witness",
+    "paper-10.4",
+    "paper-10.5",
+    "mathlib-stonean-space"
+  ],
+  "proof_deps": [
+    "paper-10-global-inclusion-fully-faithful",
+    "paper-10-global-stable-compact",
+    "paper-10-global-stable-projective",
+    "paper-10-global-category-larger-bound",
+    "paper-10-global-free",
+    "mathlib-filtered-colimits-size-shrink"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful"
+      ],
+      "text": "Bounded inclusions are fully faithful by the proved common-bound composite-map calculation."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-stable-compact"
+      ],
+      "text": "Apply stable compactness to the compactness component of hstable. Its proof chooses a common bound for each given filtered colimit cocone, including its vertex, lifts and reflects that cocone, and applies bounded compactness."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10-global-stable-projective"
+      ],
+      "text": "Apply stable projectivity to the projectivity component of hstable, using a common bound for the two endpoints of any global epimorphism."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful",
+        "paper-10-global-category-larger-bound"
+      ],
+      "text": "Choose any larger strong-limit bound. A global zero object would, under the transition isomorphism and fully faithful reflection of IsZero, make the bounded extension zero, contradicting hstable."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "paper-10-global-inclusion-fully-faithful",
+        "paper-10-global-category-larger-bound",
+        "paper-10-global-free"
+      ],
+      "text": "For a Stonean X and hypothetical global isomorphism, choose μ above κ and |X|. Compose with the transition isomorphism for P and globalFreeCondensedIso for X. Lift the resulting isomorphism through the fully faithful inclusion at μ; bounded nonfreeness forbids it. No nonemptiness assumption is used."
+    },
+    {
+      "step": 6,
+      "uses": [
+        "mathlib-filtered-colimits-size-shrink"
+      ],
+      "text": "The unchanged coefficient-compactness adapter shrinks the bounded filtered-diagram universe from u+1 to u and invokes the core comparison."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Follows the paper for projectivity, nonzeroness and nonfreeness. For compactness, uses the shorter equivalent argument starting from an arbitrary given global colimit cocone and including its vertex in the common bound, so full faithfulness reflects its universal property."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Projective; IsFinitelyPresentable; preservesFilteredColimits; Condensed.freeAb; fully faithful left adjoint",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory and Mathlib/Condensed",
+      "results": "Mathlib has generic Projective and filtered-colimit compactness APIs, and universe-indexed Condensed.freeAb, but no theorem transferring these properties through the paper’s system of strong-limit bounded sites. The comparison statement is therefore paper-specific.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and accepted project modules",
+      "date": "2026-11-15",
+      "query": "globalCondensedHomEquiv; globalFreeCondensedIso; Projective; IsFinitelyPresentable; preservesFilteredColimitsOfSize_shrink; Cardinal.le_sum",
+      "results": "The accepted project already has actual global category/free data and common-bound Hom bijections. Mathlib supplies the exact categorical properties and diagram-universe restriction, but no theorem of this paper-specific stable global comparison."
+    }
+  ],
+  "edge_cases": [
+    "The compactness argument applies to any small filtered diagram after one common bound is chosen; no one bound is required to contain all global objects.",
+    "An epimorphism is tested at a common bound containing its source, target and the maps used in cancellation.",
+    "The nonfreeness quantifier includes the empty Stonean space; nonzeroness already rules out an isomorphism with its zero free object.",
+    "The transition functors must preserve the split kernel built from the same maps, as stated in Proposition 10.16; arbitrary unrelated bounded representatives are not identified."
+  ],
+  "module": "Paper.CategoryTheory.GlobalCondensedComparison",
+  "declaration": "Paper.globalCondensed_comparison",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedComparison",
+    "declaration": "Paper.globalCondensed_comparison",
+    "statement": "theorem globalCondensed_comparison {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (P : GlobalBoundedAbelianGroups κ hκ)\n    (hstable : ∀ (μ : Cardinal.{u}) (hμ : IsUncountableStrongLimit μ) (h : κ < μ),\n      let Pμ := (globalBoundedExtension hκ hμ h).obj P\n      ¬ IsZero Pμ ∧ IsFinitelyPresentable.{u} Pμ ∧ Projective Pμ ∧\n        ∀ X : TestSpaceCategory μ, ExtremallyDisconnected X.obj →\n          ¬ Nonempty (Pμ ≅ freeCondensedAbelian hμ X)) :\n    let Pglobal := (globalCondensedInclusion κ hκ).obj P\n    ¬ IsZero Pglobal ∧ IsFinitelyPresentable.{u} Pglobal ∧ Projective Pglobal ∧\n      ∀ X : Stonean.{u}, ¬ Nonempty (Pglobal ≅ globalFreeCondensedAbelian X.compHaus)"
+  },
+  "declarations": [
+    "Paper.globalCondensed_comparison",
+    "Paper.globalCondensed_comparison_of_coefficientCompactness"
+  ],
+  "complete_natural_language_proof": "Bounded inclusions are fully faithful by the proved common-bound composite-map calculation.\n\nApply stable compactness to the compactness component of hstable. Its proof chooses a common bound for each given filtered colimit cocone, including its vertex, lifts and reflects that cocone, and applies bounded compactness.\n\nApply stable projectivity to the projectivity component of hstable, using a common bound for the two endpoints of any global epimorphism.\n\nChoose any larger strong-limit bound. A global zero object would, under the transition isomorphism and fully faithful reflection of IsZero, make the bounded extension zero, contradicting hstable.\n\nFor a Stonean X and hypothetical global isomorphism, choose μ above κ and |X|. Compose with the transition isomorphism for P and globalFreeCondensedIso for X. Lift the resulting isomorphism through the fully faithful inclusion at μ; bounded nonfreeness forbids it. No nonemptiness assumption is used.\n\nThe unchanged coefficient-compactness adapter shrinks the bounded filtered-diagram universe from u+1 to u and invokes the core comparison.",
+  "formalization_notes": [
+    "The theorem uses the existing GlobalBoundedAbelianGroups coefficient universe u+1 and the actual globalBoundedExtension applied to one fixed bounded object P. Stable hypotheses are required only at strictly larger strong-limit bounds, with no additional assumption at the initial bound.",
+    "The core statement uses IsFinitelyPresentable.{u} both boundedly and globally: the indexing categories are small in the same universe as the spaces/cardinals. This is exactly the scope of the source’s common-bound argument. Universe u is arbitrary; no one global cardinal bound is imposed.",
+    "The proved coefficientCompactness corollary accepts bounded IsFinitelyPresentable.{u+1}, matching the frozen topologicalCriterion statement, and lowers the diagram universe using the existing Mathlib size-shrinking theorem. Existing bounded statements are not changed.",
+    "Nonzeroness is ¬ IsZero, so no unconstructed global additive or zero-object instance is assumed. Projective is the categorical lifting property for all global epimorphisms.",
+    "The conclusion quantifies over every Stonean.{u} space without an initial cardinality restriction or Nonempty premise, including the empty space.",
+    "Both comparison declarations now have complete Lean proofs, with reusable full-faithfulness, compactness and projectivity lemmas in separate modules and nodes.",
+    "No statement or definition is changed. The compactness proof reflects a given colimit cocone at a bound containing its vertex, instead of proving separate global colimit existence or colimit preservation by inclusions.",
+    "The new generic CompactnessCommonImage lemmas use only propext, Classical.choice and Quot.sound. The paper-specific global results still inherit sorryAx from accepted upstream declarations, notably globalCondensedCommonBoundMap_bijective; this delivery leaves no local sorry.",
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ],
+  "formalization_constraint": "Global compactness explicitly uses u-small filtered diagrams, with u the universe of spaces and cardinal bounds. Do not infer a common bound for a universe-sized family of all Cardinal.{u} bounds. The coefficient universe lift to u+1 does not change this indexing universe. All global nonfreeness quantifiers use the actual global free functor and all Stonean spaces in the same space universe.",
+  "sorry_declarations": [],
+  "verification": {
+    "command": "Assigned sandbox compile.sh, which runs every Lean invocation through tools/compile_slot.py with timeout 60 and two threads; ComparisonCheck.lean for #print axioms and exact signatures",
+    "result": "five delivery modules compile; no local sorry; generic compactness lemmas axiom-clean; paper-specific results inherit upstream sorryAx",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx (upstream)"
+    ],
+    "edge_checks": [
+      "u-small diagram universe only",
+      "colimit vertex included in the bound",
+      "stability only at strictly larger bounds",
+      "arbitrary global epimorphism",
+      "all Stonean spaces, including the empty one",
+      "original theorem signatures unchanged"
+    ],
+    "node_preflight": "accept.check_nodes passed for all seven delivered nodes",
+    "interface_preflight": "Both original theorem statement texts are unchanged; submit_frozen.frozen_changes returned []; all five import_prune_check preflights passed."
+  }
+}

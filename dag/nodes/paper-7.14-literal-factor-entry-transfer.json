@@ -1,0 +1,99 @@
+{
+  "id": "paper-7.14-literal-factor-entry-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Copied-factor zero tests under the literal stage interpretation",
+  "statement": "Present-tag generator maps preserve node tuple types. Equal types of tagged node lists therefore give identical signed-product zero tests in the actual family factors, even at different stages, for any selected finite set including the filters of Lemma 7.13.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.11-shift-types",
+    "paper-3.14-signed-product-transfer"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a present tag codeParameters.taggedNode is exactly the literal shift; summandNode changes only a membership witness. Apply qftp_shift.",
+      "uses": [
+        "paper-4.11-shift-types",
+        "paper-3.14-signed-product-transfer"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Reflect the two tagged tuple types separately, obtaining equal unshifted types even if the stages and trees differ. Apply the signed tree-product transfer theorem.",
+      "uses": [
+        "paper-4.11-shift-types",
+        "paper-3.14-signed-product-transfer"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Transport finite meets, complements and bottom through each factor order isomorphism. For a finite subset, use its finite subtype and remove Finset.attach. Repeated nodes, opposite signs, and empty products or filters are included.",
+      "uses": [
+        "paper-4.11-shift-types",
+        "paper-3.14-signed-product-transfer"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Codes.TreeStageTypeTransfer",
+  "declaration": "Paper.InsertionTreeFamily.codeParameters_signedProduct_finset_zero_iff",
+  "lean": {
+    "module": "Paper.Codes.TreeStageTypeTransfer",
+    "declaration": "Paper.InsertionTreeFamily.codeParameters_signedProduct_finset_zero_iff",
+    "declarations": [
+      "Paper.InsertionTreeFamily.codeParameters_taggedNode_qftp",
+      "Paper.InsertionTreeFamily.codeParameters_signedProduct_zero_iff",
+      "Paper.InsertionTreeFamily.codeParameters_signedProduct_finset_zero_iff"
+    ],
+    "statement": "theorem codeParameters_signedProduct_finset_zero_iff {F : TestFamily.{u}} (D : InsertionTreeFamily F) (C : InsertionChain F) (hC : C.IsSourceCompatible) (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) (alpha beta : F.Index) (halpha : D.tag alpha ∈ H) (hbeta : D.tag beta ∈ H) {ι : Type v} (a : ι → (D.tree alpha).Node) (b : ι → (D.tree beta).Node) (h : Tree.qftp ((D.codeParameters C hC H hH).taggedNode alpha ∘ a) = Tree.qftp ((D.codeParameters C hC H hH).taggedNode beta ∘ b)) {κ : Type w} (slots : Finset κ) (s : κ → ι) (eps : κ → Bool) : (slots.inf (fun k ↦ if eps k then (D.codeParameters C hC H hH).generator alpha (a (s k)) else ((D.codeParameters C hC H hH).generator alpha (a (s k)))ᶜ)) = ⊥ ↔ (slots.inf (fun k ↦ if eps k then (D.codeParameters C hC H hH).generator beta (b (s k)) else ((D.codeParameters C hC H hH).generator beta (b (s k)))ᶜ)) = ⊥",
+    "imports": [
+      "Paper.Codes.TreeStageParameters",
+      "Paper.Tree.CellTypeTransfer",
+      "Paper.Tree.ShiftTypes"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

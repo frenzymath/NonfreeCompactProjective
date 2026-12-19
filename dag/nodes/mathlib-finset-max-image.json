@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-finset-max-image",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "A nonempty finite list of ordered values has a maximizing input",
+  "statement": "For a nonempty finite set s of inputs and a function f into a linear order, there is x in s such that f xprime ≤ f x for every xprime in s. Repeated image values are allowed.",
+  "source": {
+    "document": "Mathlib/Data/Finset/Max.lean",
+    "label": "Finset.exists_max_image",
+    "place": "pinned Mathlib source, line 386"
+  },
+  "stmt_deps": [
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Finset.Max",
+    "declaration": "Finset.exists_max_image",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned source inspection",
+      "query": "exists_max_image; finite maximum",
+      "results": "Exact finite maximization theorem is reused; no new maximum construction is introduced."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "paper-4.20-similarity-recovery",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Recovering similar code tuples from padded tuples",
+  "statement": "Suppose padded tuples are formed by putting the ordered parameter lists of codes first and roots afterwards. If three padded tuples have the same encoded length and the corresponding joint padded tuples have the same quantifier-free type, then selecting the parameter positions prescribed by their common shape gives joint parameter lists of the same quantifier-free type; the corresponding original code tuples are therefore similar.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20 (Three similar successors), proof",
+    "place": "p. 34, final paragraph of section 4.6; Definitions 3.19–3.20 and Lemma 3.8"
+  },
+  "stmt_deps": [
+    "paper-3.6",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.8"
+  ],
+  "proof": [
+    {
+      "step": "Apply hell to each hlen i to recover equality of the corresponding code shapes. The injective length assignment is an explicit hypothesis, so no construction from the shape-padding theorem is needed.",
+      "uses": [],
+      "kind": "elementary",
+      "source": "literature/nonfree_tree_algebra_lecture.pdf, Lemma 4.20 proof and Definition 3.20"
+    },
+    {
+      "step": "Use function extensionality and the two conjuncts of hpad to identify padded composed with select and padded-prime composed with select with the respective jointParameterValues functions. Apply the second conjunct of Tree.qftp_restrictions in the common tree I with Empty parameter names and the selector select to hqftp. Rewriting by the two function equalities yields the joint parameter qftp equality.",
+      "uses": [
+        "paper-3.8"
+      ],
+      "source": "literature/nonfree_tree_algebra_lecture.pdf, Lemma 3.8 and Lemma 4.20 proof"
+    },
+    {
+      "step": "The shape equality and joint parameter qftp equality form the two conjuncts of CodeTupleSimilarFin.",
+      "uses": [],
+      "kind": "elementary",
+      "source": "literature/nonfree_tree_algebra_lecture.pdf, Definition 3.20"
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "qftp|quantifier-free type|similar tuple",
+      "results": "No Mathlib match for the paper's code similarity or parameter-list restriction notions.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and direct source inspection; attempted lean_local_search",
+      "query": "qftp_restrictions; qftpWith_pullback_names; Formula.realize_relabel",
+      "results": "Reused the existing proved Paper.Tree.qftp_restrictions selection clause. Mathlib provides the relabeling semantics used by that dependency; no new lemma is necessary. lean_local_search could not find rg on its service PATH, so shell rg supplied the source search."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SimilarityRecovery",
+    "declaration": "Paper.recover_code_tuple_similarity",
+    "declarations": [
+      "Paper.recover_code_tuple_similarity"
+    ],
+    "statement": "universe u v w\n\nnamespace Paper\n\ntheorem recover_code_tuple_similarity\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {n : Nat} {ι : Type w}\n    (ell : CodeShape A → Ordinal.{u})\n    (codes codes' : Fin n → Code A I.Node)\n    (padded padded' : ι → I.Node)\n    (select : Fin n × CodeShape.Address → ι)\n    (hell : Function.Injective ell)\n    (hlen : ∀ i : Fin n,\n      ell (codes i).shape = ell (codes' i).shape)\n    (hpad : ∀ p : Fin n × CodeShape.Address,\n      padded (select p) = (codes p.1).parameterAt p.2 ∧\n        padded' (select p) = (codes' p.1).parameterAt p.2)\n    (hqftp : Tree.qftp padded = Tree.qftp padded') :\n    CodeTupleSimilarFin codes codes'\n\nend Paper",
+    "imports": [
+      "Paper.Codes.ShapePadding",
+      "Paper.Codes.Similarity",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "formalization_notes": "Replaced the sole sorry by a direct proof using injectivity of the supplied length assignment, function extensionality for the two padding identities, and the selection clause of Paper.Tree.qftp_restrictions with Empty parameter names. The frozen theorem statement, existing Lean docstrings and imports are unchanged. The proof does not use exists_shape_padding: ell and its injectivity are explicit hypotheses, so the paper-4.20-shape-padding dependency is removed from this node. Its unused Lean import is retained because submit_frozen.frozen_changes rejects removing this nonredundant public import as a frozen-interface change, despite the import-pruning check permitting the removal. No new declaration or module is needed. The proof applies uniformly to empty finite tuples, repeated selectors and arbitrary index universes. The final single-file compile passed in 1.4 seconds with zero errors or warnings. Final LSP diagnostics are clean, lean_verify reports exactly propext, Classical.choice and Quot.sound, and the frozen-interface checker reports no changes. LSP local search and the optional warning scanner report rg missing from their service PATH; shell rg works, and compiler diagnostics and independent source scanning complete the checks.",
+  "edge_cases_checked": [
+    "For n = 0 the shape and qftp conjuncts are vacuous and CodeTupleSimilarFin reduces to reflexive equality on the empty joint index.",
+    "An invalid finite-shape address is represented by Code.parameterAt as the tree root, so hpad explicitly includes root padding.",
+    "Repeated equal-valued parameters and repeated selectors remain valid because qftp records formulas on named positions, not node identity.",
+    "Injectivity of ell turns equal encoded lengths into equality of CodeShape values, including finite versus countable outer tags.",
+    "The selector index type ι may be arbitrary and may have a different universe from the ordinal label universe."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w006 tools/lean_file.sh lean/.sandbox/w006/s3-paper-4.20-similarity-recovery/lean/Paper/Codes/SimilarityRecovery.lean",
+    "result": "Passed in 1.4 seconds; no errors or warnings.",
+    "file": "Paper/Codes/SimilarityRecovery.lean",
+    "sha256": "d5480116b93c1fb96ee208ec23fcf62a5584ca6e2838e47cb781b4d50175d6c5",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lsp_diagnostics": {
+      "errors": [],
+      "warnings": []
+    },
+    "import_pruning": "The unused ShapePadding import could be removed according to import_prune_check.py, but submit_frozen.frozen_changes would refuse the removal. All original imports retained.",
+    "axiom_check": "lean_verify returned the three standard axioms. Its optional warning scanner could not find rg on its service PATH; shell source scanning and clean Lean diagnostics independently checked the file.",
+    "frozen_interface_changes": []
+  }
+}

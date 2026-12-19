@@ -1,0 +1,121 @@
+{
+  "id": "paper-4.14-first-exit-mixed-definability",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Bounded first-exit names define all mixed comparisons",
+  "statement": "For theta<=beta<=lambda, outside node w and a supplied first-exit level k, there exists a list P of cut nodes of length at most 3k+4. For every value s equal to w or one restriction of w, equality s=y and both orientations of every binary tree-language relation on s,y have quantifier-free definitions in the singleton y over P, uniformly for all y in the cut.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Bounded first-exit names define all mixed comparisons",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-prefix-sibling-definitions",
+    "paper-4.14-inside-normalized-before-exit",
+    "paper-3.6-mixed-primitive-definitions",
+    "paper-3.6-restriction-composition",
+    "paper-4.11-cut-closure",
+    "paper-3.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose the bounded list naming inside restrictions through the exit and defining prefix/sibling comparisons.",
+      "uses": [
+        "paper-4.14-first-exit-prefix-sibling-definitions"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Let S consist of w and its single restrictions. Restriction composition shows S is closed under restriction. Every member is nonroot: w is outside a cut containing the root, and the explicit restriction constructors preserve nonrootness.",
+      "uses": [
+        "paper-3.6-restriction-composition",
+        "paper-4.11-cut-closure"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For s in S inside the cut, the inside-value theorem gives a representation at index at most k; list coverage names s. Choose a list index and use the equality atom for its parameter. For outside s use falsum. This proves the equality definitions without any excluded-prefix or support argument.",
+      "uses": [
+        "paper-4.14-inside-normalized-before-exit",
+        "paper-4.14-first-exit-prefix-sibling-definitions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The cut is restriction closed, S is restriction closed and nonroot, and the equality/prefix/sibling definitions are available. Apply the general mixed-relation assembly theorem to obtain all binary relations with the same list and bound.",
+      "uses": [
+        "paper-3.6-mixed-primitive-definitions",
+        "paper-4.11-cut-closure"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Bounded first-exit names define all mixed comparisons, pp. 29, 30",
+    "note": "The complete natural-language proof is also in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the project, DAG and pinned Mathlib; direct source inspection; Lean LSP local search",
+      "query": "IsInitialSegment; first-exit cut values; mixed definitions; IsQF substitution and Boolean closure; realize_subst; list named equality",
+      "results": "No duplicate project statement found. Reused restriction_composition, isSuccessor_iff, omittedTreeCut_root_mem, omittedTreeCut_restrict_mem and IsQF.subst. Mathlib supplies IsQF.inf/sup/not, realize_subst, and List.mem_iff_get. Lean LSP local search failed because its server PATH lacks rg; shell rg and direct source reads were used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitMixedDefinability",
+  "declaration": "Paper.omittedTree_first_exit_mixed_definability",
+  "lean": {
+    "module": "Paper.Tree.FirstExitMixedDefinability",
+    "declaration": "Paper.omittedTree_first_exit_mixed_definability",
+    "declarations": [
+      "Paper.omittedTree_first_exit_mixed_definability"
+    ],
+    "statement": "namespace Paper\n\ntheorem omittedTree_first_exit_mixed_definability\n    (\u03b3 : (Cardinals.lam.{u}).ord.ToType) (\u03b2 : Ordinal.{u})\n    (h\u03b8 : (Cardinals.theta.{u}).ord \u2264 \u03b2) (h\u03b2 : \u03b2 \u2264 (Cardinals.lam.{u}).ord)\n    (w : (omittedStationaryTree \u03b3).Node) (hw : w \u2209 omittedTreeCut \u03b3 \u03b2)\n    (k : \u2115) (hk : (\u2203 m : Fin 3, w.restrict k m \u2209 omittedTreeCut \u03b3 \u03b2) \u2227\n      \u2200 i < k, \u2200 m : Fin 3, w.restrict i m \u2208 omittedTreeCut \u03b3 \u03b2) :\n    \u2203 P : List (omittedTreeCut \u03b3 \u03b2), P.length \u2264 3 * k + 4 \u2227\n      \u2200 s : (omittedStationaryTree \u03b3).Node,\n        (s = w \u2228 \u2203 i m, s = w.restrict i m) \u2192\n        \u2203 E : Tree.QFFormula Unit (Fin (P.map Subtype.val).length),\n          (\u2200 y : omittedTreeCut \u03b3 \u03b2, s = y.val \u2194\n            E.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) (P.map Subtype.val).get)) \u2227\n          \u2200 r : Tree.RelationSymbol 2,\n            \u2203 F G : Tree.QFFormula Unit (Fin (P.map Subtype.val).length),\n              \u2200 y : omittedTreeCut \u03b3 \u03b2,\n                (RelMap (L := Tree.language) r ![s, y.val] \u2194\n                  F.val.Realize\n                    (Sum.elim (fun _ : Unit \u21a6 y.val) (P.map Subtype.val).get)) \u2227\n                (RelMap (L := Tree.language) r ![y.val, s] \u2194\n                  G.val.Realize\n                    (Sum.elim (fun _ : Unit \u21a6 y.val) (P.map Subtype.val).get))\n\nend Paper",
+    "imports": [
+      "Paper.Tree.FirstExitPrimitiveDefinability",
+      "Paper.Tree.FirstExitCutValues",
+      "Paper.Tree.MixedRelationDefinitions",
+      "Paper.Tree.OmittedCutClosure"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file sandbox compilation through tools/compile_slot.py with 60-second limits; CheckAxioms.lean",
+    "source_sha256": "3168b63197d02701785d7a3f95a64d777eb2306b38e3968c603b5bb9cc4e69c9",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "pending_dependency": "Paper.omittedTree_first_exit_prefix_sibling_definitions",
+    "compile": "Passed. The original theorem has no local sorry; the only residual sorry is the smaller prefix/sibling geometry theorem.",
+    "static_checks": "Read-only accept.check_nodes returned no errors; frozen_changes returned []; original theorem signature and docstring match byte-for-byte. Every Lean source line is at most 100 characters. Pruned direct imports remain publicly reachable through the retained imports.",
+    "boundary_checks": "Passed: root-only/empty-label initial segments, empty parameter lists in generic assembly, and first exits at k=0."
+  },
+  "edge_cases": [
+    "At k=0 the prefix is empty and q can lie in another retained block.",
+    "At a scalar exit all three exit restrictions coincide; list names still retain their separate slots.",
+    "A normalized value can equal w because a total restriction fixes its input.",
+    "Equality formulas are identically false for normalized values outside the cut.",
+    "The zero-prefix test is true; root equality is expressible by the root constant.",
+    "At beta=lambda the outside hypothesis has no witnesses.",
+    "The statement asserts QF definitions rather than assuming equality of types or referring to an unconstructed record.",
+    "The supplied least exit makes every earlier position an actual triple."
+  ],
+  "scope_note": "The original frozen statement and docstring are unchanged. Its proof now compiles without a local sorry. Initial-segment shape, inside-value classification and full binary-relation assembly are proved with standard axioms. The smaller named Paper.omittedTree_first_exit_prefix_sibling_definitions remains sorry, with its complete source proof and separate DAG node. Therefore the original theorem still inherits sorryAx and this delivery does not claim completion of the first-exit geometry."
+}

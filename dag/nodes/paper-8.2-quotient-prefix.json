@@ -1,0 +1,115 @@
+{
+  "id": "paper-8.2-quotient-prefix",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Closed coherent quotient insertion prefix and exact restrictions",
+  "statement": "A closed prefix through delta carries all complete ccc dense stages up to delta, carrier bounds, compatible complete embeddings preserving the designated dense algebras, compatible quotients, actual successor insertion records and dense continuity at nonzero limits. Its Follows predicate records the specified seed, initial quotient identification, factor lifts and exact local point rule. Restriction retains all earlier data and commutes definitionally with local histories; restriction composes and is the identity at the same endpoint. A prefix through top gives a full insertion chain with exactly its original histories.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.6 and proof of Theorem 8.2",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-8.2-local-quotient-history",
+    "paper-6.12",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7-chain-index-facts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Write the prefix on the literal closed-interval subtype. Store every stage and quotient as actual data, together with all complete-map, continuity and successor invariants.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Restrict stages, embeddings, quotients and successor records by subtype inclusion. An old limit witness is still in the smaller interval because it is below the limit. All data projections agree under nested or identity restriction; proof irrelevance identifies the remaining fields.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The restricted history has exactly the same stage, embedding, size and quotient fields; hence it is definitionally equal to the original history. The local rule and seed and factor conditions persist under restriction.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "At top remove the redundant bound proofs to obtain the full chain. Complete embeddings give the required injectivity. The local histories in the extracted chain are definitionally equal to the prefix histories.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Closed-prefix bookkeeping for the source recursion",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      61,
+      62
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionPrefix",
+  "declaration": "Paper.QuotientInsertionPrefix",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionPrefix",
+    "declaration": "Paper.QuotientInsertionPrefix",
+    "declarations": [
+      "Paper.QuotientInsertionPrefix",
+      "Paper.QuotientInsertionPrefix.history",
+      "Paper.QuotientInsertionPrefix.restrict",
+      "Paper.QuotientInsertionPrefix.restrict_restrict",
+      "Paper.QuotientInsertionPrefix.restrict_self",
+      "Paper.QuotientInsertionPrefix.restrict_history",
+      "Paper.QuotientInsertionPrefix.Follows",
+      "Paper.QuotientInsertionPrefix.Follows.restrict",
+      "Paper.QuotientInsertionPrefix.toChain",
+      "Paper.QuotientInsertionPrefix.toChain_history"
+    ],
+    "statement": "structure QuotientInsertionPrefix (F : TestFamily.{u}) (Q : Type v)\n    [CompleteBooleanAlgebra Q] (\u03b4 : InsertionChainIndex F) where\n  stage : Set.Iic \u03b4 \u2192 InsertionStage.{u}\n  stage_ccc : \u2200 \u03b1, BooleanAlgebra.IsCCC (stage \u03b1).Carrier\n  stage_dense : \u2200 \u03b1, IsOrderDense ((stage \u03b1).dense : Set (stage \u03b1).Carrier)\n  size : \u2200 \u03b1, Cardinal.mk (stage \u03b1).Carrier \u2264 F.lam\n  embedding : \u2200 {\u03b1 \u03b2 : Set.Iic \u03b4}, \u03b1 \u2264 \u03b2 \u2192\n    BoundedLatticeHom (stage \u03b1).Carrier (stage \u03b2).Carrier\n  embedding_complete : \u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2),\n    BooleanAlgebra.IsJoinPreservingEmbedding (embedding h)\n  embedding_id : \u2200 \u03b1, embedding (le_refl \u03b1) = BoundedLatticeHom.id (stage \u03b1).Carrier\n  embedding_comp : \u2200 {\u03b1 \u03b2 \u03b3} (hab : \u03b1 \u2264 \u03b2) (hbc : \u03b2 \u2264 \u03b3),\n    embedding (hab.trans hbc) = (embedding hbc).comp (embedding hab)\n  embedding_dense : \u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2) (a : (stage \u03b1).Carrier),\n    a \u2208 (stage \u03b1).dense \u2192 embedding h a \u2208 (stage \u03b2).dense\n  quotient : \u2200 \u03b1, BoundedLatticeHom (stage \u03b1).Carrier Q\n  quotient_comp : \u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2), (quotient \u03b2).comp (embedding h) = quotient \u03b1\n  successor : \u2200 (\u03b3 : F.Index) (h\u03b3 : InsertionChainIndex.succ F \u03b3 \u2264 \u03b4),\n    InsertionChainStep\n      (stage \u27e8\u03b3, (Order.le_succ (\u03b3 : InsertionChainIndex F)).trans h\u03b3\u27e9)\n      (stage \u27e8InsertionChainIndex.succ F \u03b3, h\u03b3\u27e9) \u03b3 (embedding (Order.le_succ (\u03b3 : InsertionChainIndex F)))\n  limit_union : \u2200 (\u03b2 : Set.Iic \u03b4), Order.IsSuccLimit \u03b2.val \u2192\n    \u2200 a : (stage \u03b2).Carrier, a \u2208 (stage \u03b2).dense \u2192\n      \u2203 (\u03b1 : Set.Iic \u03b4) (h\u03b1 : \u03b1 < \u03b2) (x : (stage \u03b1).Carrier),\n        x \u2208 (stage \u03b1).dense \u2227 embedding h\u03b1.le x = a",
+    "imports": [
+      "Paper.BooleanAlgebra.QuotientInsertionHistory",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts",
+      "Paper.BooleanAlgebra.CompletionExtension"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed through tools/compile_slot.py. All five supporting theorem axiom audits use only the three permitted axioms."
+  },
+  "edge_cases": [
+    "The endpoint can be zero, a proper successor, a nonzero limit, or top.",
+    "Carrier bounds are stored even at top; the existing limit-stage package provides this stronger invariant.",
+    "Exact histories, rather than merely isomorphic histories, are retained for arbitrary history-dependent point functions."
+  ]
+}

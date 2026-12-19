@@ -1,0 +1,113 @@
+{
+  "id": "paper-7.14-base-tuple-comparison",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Base-origin comparisons at arbitrary stages of a restart interval",
+  "statement": "Base and insertion stage-code shapes are disjoint. Equal code shapes reflect whether an element has a dense preimage at the restart. Consequently similar tuples at any two current stages transfer every finite Boolean zero test if the first tuple has base preimages, assuming initial ordinariness and a root-preserving node inclusion reflecting finite tuple types. Positive insertions elsewhere in the interval are allowed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the proof of Proposition 7.14",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-7.11-base-similarity",
+    "paper-7.14-stage-origin",
+    "paper-7.14-zero-tests"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14",
+    "note": "Explicit expansion of the source Base case, marker tests, and finite-stage induction; the remaining positive comparison is identified separately rather than claimed proved."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Project a finite code shape to its outer alphabet symbol. Equality between a Base shape and an insertion shape would equate the disjoint Base and insertion constructors.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply the stage-code origin dichotomy to a Base-shaped element. A new-successor origin has an insertion outer symbol and is excluded by shape disjointness; the base-origin alternative supplies the required preimage.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For equal shapes, a base preimage on either side yields the retained Base code there. The preceding classification supplies a base preimage on the other side. This works for different current stages.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Choose base representatives for the first tuple, then for the second by shape reflection. Retention identifies the compared tuples with their Base wrappers. Base similarity reflection and initial ordinariness transfer zero tests in the initial algebra.",
+      "uses": [
+        "paper-7.11-base-similarity",
+        "paper-3.22",
+        "paper-7.14-zero-tests"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Apply dense-map zero-test reflection separately at the two current stages and compose both equivalences with the initial zero-test equivalence.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and pinned source inspection; Lean LSP local_search attempted",
+      "query": "stageCodeBase_shape_ne_insertion; base_preimage; tuple-local zero transfer",
+      "results": "The library already has base-surjective whole-interval ordinariness, but lacks tuple-local classification by outer shape and zero-test comparison across possibly different current stages. Mathlib has no theorem about these project-specific stage-code constructors. LSP search could not find rg on its own PATH; shell rg is available."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.StageBaseTuples",
+    "declaration": "Paper.StageCodeAssignment.zero_iff_of_base_preimages",
+    "declarations": [
+      "Paper.stageCodeBase_shape_ne_insertion",
+      "Paper.StageCodeAssignment.base_preimage_of_shape_eq",
+      "Paper.StageCodeAssignment.base_preimage_iff_of_shape_eq",
+      "Paper.StageCodeAssignment.zero_iff_of_base_preimages"
+    ],
+    "statement": "{F : TestFamily.{u}} {C : InsertionChain F} {L₀ : Set (Ordinal.{v})} {I₀ : Tree L₀} {L : Set (Ordinal.{w})} {I : Tree L} {A : CodeAlphabet.{x}} {P : StageCodeParameters.{u, w + 1, y} C I.Node} {includeNode : I₀.Node → I.Node} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A I₀.Node} (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode) (hinitial : CodeRepresentation.IsOrdinary (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a))) (hroot : includeNode I₀.root = I.root) (htypes : ∀ {n : ℕ} (a b : Fin n → I₀.Node), Tree.qftp (includeNode ∘ a) = Tree.qftp (includeNode ∘ b) → Tree.qftp a = Tree.qftp b) (β γ : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ) (hζγ : ζ ≤ γ) (hγδ : γ ≤ δ) {n : ℕ} (a : Fin n → (C.stage β).dense) (b : Fin n → (C.stage γ).dense) (hsim : CodeTupleSimilarFin (fun i ↦ Code.finite (assignment.code β hζβ hβδ (a i))) (fun i ↦ Code.finite (assignment.code γ hζγ hγδ (b i)))) (hbase : ∀ i, ∃ a₀ : (C.stage ζ).dense, C.codeDenseMap hζβ a₀ = a i) (t : FiniteBooleanTerm n) : t.eval a = ⊥ ↔ t.eval b = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeZeroTest",
+      "Paper.Codes.BaseSimilarity",
+      "Paper.Codes.StageOrigin"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py Paper/Codes/StageBaseTuples.lean Paper/Codes/StageMarkerOrder.lean Paper/Codes/SourceStageComparison.lean Paper/Codes/SourceStageOrdinary.lean Verification.lean",
+    "scope": "Exact sandbox source set, fresh private mirror of the current compiled library, then an importing edge-case and axiom check. Every Lean invocation is gated by tools/compile_slot.py, with two threads and a 60-second timeout. No full-library build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "f5dca134a4a6e11b8af98782bc2abebf98b2f4722b17c6cc684af5f466233e1f",
+    "log_sha256": "76665c0651c2894d094bd9fc1a15da8f3bc2cadb0954393a0a91d1801f5bf9dd"
+  },
+  "edge_cases": [
+    "empty tuples and constant terms",
+    "different current stages",
+    "restart or final top as a current stage",
+    "positive insertions outside the compared tuples",
+    "empty old/new blocks in an insertion",
+    "repeated tuple elements and parameters"
+  ],
+  "formalization_notes": "All listed declarations are proved without sorry or new axioms. Existing declarations and definitions are unchanged. The disputed unrestricted stage_codes_ordinary is neither imported nor used."
+}

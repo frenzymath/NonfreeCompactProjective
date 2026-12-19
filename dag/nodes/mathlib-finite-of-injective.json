@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-finite-of-injective",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An injective map into a finite type proves finiteness",
+  "statement": "If beta is finite and f : alpha -> beta is injective, then alpha is finite, including sorts and dependent finite-sum codomains.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/EquivFin.lean",
+    "label": "Finite.of_injective",
+    "line": 182
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "Finite.of_injective; finite path subtype encoding",
+      "results": "Exact theorem; no existing DAG leaf for this finiteness criterion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Fintype.EquivFin",
+    "declaration": "Finite.of_injective",
+    "match": "exact"
+  }
+}

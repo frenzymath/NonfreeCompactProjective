@@ -1,0 +1,89 @@
+{
+  "id": "aux-first-order-qf-substitution",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Term substitution preserves quantifier-freeness",
+  "statement": "For any first-order language, replacing free variables in a quantifier-free bounded formula by arbitrary terms leaves the formula quantifier-free, with the same bound-variable depth.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Complexity.lean; Mathlib/ModelTheory/Syntax.lean",
+    "label": "IsQF constructors and BoundedFormula.subst"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-quantifier-free",
+    "mathlib-first-order-terms"
+  ],
+  "proof_deps": [
+    "mathlib-first-order-quantifier-free",
+    "mathlib-first-order-terms"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the IsQF derivation. Substitution leaves falsum unchanged.",
+      "uses": [
+        "mathlib-first-order-quantifier-free"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "An equality remains an equality of substituted terms, and a relation remains the same relation applied to substituted terms. Both are atomic.",
+      "uses": [
+        "mathlib-first-order-quantifier-free",
+        "mathlib-first-order-terms"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Substitution commutes with implication, so the two induction hypotheses give the implication constructor.",
+      "uses": [
+        "mathlib-first-order-quantifier-free"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "Mathlib/ModelTheory/Complexity.lean; Mathlib/ModelTheory/Syntax.lean",
+    "location": "Induction on IsQF and the explicit substitution definition"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.ModelTheory.QuantifierFreeSubstitution",
+  "declaration": "FirstOrder.Language.BoundedFormula.IsQF.subst",
+  "lean": {
+    "module": "Paper.ModelTheory.QuantifierFreeSubstitution",
+    "declaration": "FirstOrder.Language.BoundedFormula.IsQF.subst",
+    "declarations": [
+      "FirstOrder.Language.BoundedFormula.IsQF.subst"
+    ],
+    "statement": "namespace FirstOrder.Language.BoundedFormula\n\ntheorem IsQF.subst {L : FirstOrder.Language.{u, v}} {α : Type w} {β : Type w'}\n    {n : ℕ} {φ : L.BoundedFormula α n} (hφ : φ.IsQF) (f : α → L.Term β) :\n    (φ.subst f).IsQF\n\nend FirstOrder.Language.BoundedFormula",
+    "imports": [
+      "Mathlib.ModelTheory.Complexity"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in the assigned sandbox",
+    "source_sha256": "3434747bc61c095ecc592f0180513c4455996672037984038a844cd4914e4039",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [],
+    "compile": "Passed; only the named geometric theorem has the intended sorry warning.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  },
+  "edge_cases": [
+    "Arbitrary bound-variable depth is unchanged.",
+    "Free-name types can be empty; terms can repeat or contain only constants.",
+    "Substitution cannot introduce a quantifier."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "paper-4.14-first-exit",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Least restriction level outside a support cut",
+  "statement": "For arbitrary gamma and ordinal beta, every w outside J_gamma[beta] has a least natural k such that some Res_k^m(w) is outside; for every i<k and every m<3, Res_i^m(w) belongs to the cut.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.3-restriction"
+  ],
+  "proof_deps": [
+    "paper-4.11-support-covered-by-restrictions",
+    "paper-4.11"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "If all restrictions belonged to the cut, every support label of w would lie below beta: use the support-coverage theorem to place it in some restriction, then apply that restriction's cut bound. This contradicts w outside.",
+      "uses": [
+        "paper-4.11-support-covered-by-restrictions",
+        "paper-4.11"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Take Nat.find of the nonempty set of levels with an outside choice. Nat.find_spec gives the outside choice, and Nat.find_min excludes every outside choice at a smaller level.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The complete source argument is stated in the declaration docstring. Lean checks the complete proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExit",
+  "declaration": "Paper.omittedTree_exists_first_exit",
+  "lean": {
+    "module": "Paper.Tree.FirstExit",
+    "declaration": "Paper.omittedTree_exists_first_exit",
+    "declarations": [
+      "Paper.omittedTree_exists_first_exit"
+    ],
+    "statement": "theorem Paper.omittedTree_exists_first_exit (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) (w : (omittedStationaryTree γ).Node) (hw : w ∉ omittedTreeCut γ β) : ∃ k : ℕ, (∃ m : Fin 3, w.restrict k m ∉ omittedTreeCut γ β) ∧ ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ omittedTreeCut γ β",
+    "imports": [
+      "Paper.Tree.StationarySum",
+      "Paper.Tree.SupportCoveredByRestrictions"
+    ]
+  },
+  "edge_cases": [
+    "No theta lower bound or lambda upper bound on beta is needed.",
+    "The root never meets the outside hypothesis.",
+    "Terminals and infinite branches use the same statement."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on exact-source concatenation, with intra-delivery imports removed; #print axioms",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "6ca115ee156c7c664be8483d2c343c22df79e6fcbbce8aba6685ae4174e007a4",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  }
+}

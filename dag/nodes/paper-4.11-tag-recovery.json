@@ -1,0 +1,126 @@
+{
+  "id": "paper-4.11-tag-recovery",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Unique tag and unshifted representation",
+  "statement": "Under the ordinal-block setup of Definition 4.11, if xi,xi' lie in H and v in K_xi, v' in K_xi' are nonroot nodes with s_xi(v)=s_xi'(v'), then xi=xi' and v=v'. Consequently every nonroot element displayed in the tagged union has one unique pair (xi,v) with xi in H and v a nonroot member of K_xi; the root is intentionally excluded from this uniqueness claim.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 verification, block recovery sentence",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11-ordinal-block-separation"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11, p. 26 (the block determines the tag and reversing the shift recovers the unshifted form)"
+  },
+  "proof": [
+    {
+      "step": "For shifted scalars, equality gives equality of the underlying ordinals lambda*xi+a = lambda*xi'+a'. If xi<xi' or xi'<xi, the cross-block part of ordinal_block_separation contradicts equality. Thus xi=xi'. The fixed-block injectivity part then gives a=a'.",
+      "uses": [
+        "paper-4.11-ordinal-block-separation"
+      ]
+    },
+    {
+      "step": "For shifted triples, evaluate the equality at position zero to recover the tag and first scalar, then evaluate at every Fin 3 position to recover the whole order embedding pointwise. DFunLike.ext yields equality of triples.",
+      "uses": [
+        "paper-4.11-ordinal-block-separation"
+      ]
+    },
+    {
+      "step": "For nonroot terminal nodes, constructor equality separates root, terminal and branch shapes. Length-one terminals use shifted-scalar recovery. Terminals beginning with a triple use constructor injectivity, shifted-triple recovery, injectivity of embedTriple on later lists, and injectivity of embedScalar on the final scalar.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-ordinal-block-separation"
+      ]
+    },
+    {
+      "step": "For branches, constructor equality and function extensionality recover the first shifted triple and every later embedded triple. The root cases are impossible by the nonroot hypotheses.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-ordinal-block-separation"
+      ]
+    },
+    {
+      "step": "For taggedSum_unique_pair, unfold membership in the root union. The root branch contradicts the nonroot hypothesis; the displayed branch supplies existence, and tag_recovery proves uniqueness. The common root is therefore excluded exactly as in the source.",
+      "uses": []
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "unique recovery of ordinal block tag from lambda*xi+a with a<lambda",
+      "results": "No paper-specific tag-recovery theorem exists in Mathlib. The result follows from the delivered ordinal-block separation statement and coordinatewise equality."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "ordinal multiplication cancellation or block disjointness",
+      "results": "General monotonicity lemmas exist; direct cancellation is not used because ordinal addition is not cancellative in its left argument."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "A first scalar and a first triple cannot be equal because scalar and triple are distinguished node shapes.",
+    "Nodes from the same tree with equal unshifted data have the same pair, as required; uniqueness is of the pair, not of the tree occurrence.",
+    "The root may be represented by every summand only formally; it is deliberately excluded from the displayed nonroot uniqueness."
+  ],
+  "scope_note": "No ordinal quotient theorem is required: uniqueness is only among representations already displayed by the construction, and block inequalities separate their tags.",
+  "module": "Paper.Tree.TaggedSum",
+  "declaration": "Paper.tag_recovery",
+  "lean": {
+    "module": "Paper.Tree.TaggedSum",
+    "declaration": "Paper.tag_recovery",
+    "declarations": [
+      "Paper.embedScalar",
+      "Paper.shiftScalar",
+      "Paper.embedTriple",
+      "Paper.shiftTriple",
+      "Paper.shiftedNode",
+      "Paper.taggedSum",
+      "Paper.tag_recovery",
+      "Paper.taggedSum_unique_pair"
+    ],
+    "statement": "theorem Paper.tag_recovery {lam : Ordinal.{u}} (hlam : lam ≠ 0)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : Ordinal.{u} → Paper.Tree (Set.Iio lam))\n    {xi xi' : Ordinal.{u}} {v v' : Paper.RawNode (Set.Iio lam)}\n    (hxi : xi ∈ H) (hxi' : xi' ∈ H)\n    (hv : v ∈ K xi) (hv' : v' ∈ K xi')\n    (hnv : v ≠ Paper.RawNode.root) (hnv' : v' ≠ Paper.RawNode.root)\n    (heq : Paper.shiftedNode lam xi v = Paper.shiftedNode lam xi' v') :\n    xi = xi' ∧ v = v' ",
+    "supporting_statements": {
+      "Paper.embedScalar": "def Paper.embedScalar {lam : Ordinal.{u}} (a : Paper.Scalar (Set.Iio lam)) : Paper.Scalar (Set.univ)",
+      "Paper.shiftScalar": "def Paper.shiftScalar (lam xi : Ordinal.{u}) (a : Paper.Scalar (Set.Iio lam)) : Paper.Scalar (Set.univ)",
+      "Paper.embedTriple": "def Paper.embedTriple {lam : Ordinal.{u}} (t : Paper.Triple (Set.Iio lam)) : Paper.Triple (Set.univ)",
+      "Paper.shiftTriple": "def Paper.shiftTriple (lam xi : Ordinal.{u}) (t : Paper.Triple (Set.Iio lam)) : Paper.Triple (Set.univ)",
+      "Paper.shiftedNode": "def Paper.shiftedNode (lam xi : Ordinal.{u}) : Paper.RawNode (Set.Iio lam) → Paper.RawNode (Set.univ)",
+      "Paper.taggedSum": "def Paper.taggedSum (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) (K : Ordinal.{u} → Paper.Tree (Set.Iio lam)) : Set (Paper.RawNode (Set.univ))",
+      "Paper.taggedSum_unique_pair": "theorem Paper.taggedSum_unique_pair {lam : Ordinal.{u}} (hlam : lam ≠ 0)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : Ordinal.{u} → Paper.Tree (Set.Iio lam)) {w : Paper.RawNode (Set.univ)}\n    (hw : w ∈ Paper.taggedSum lam H K) (hnw : w ≠ Paper.RawNode.root) :\n    ∃ xi ∈ H, ∃ v : Paper.RawNode (Set.Iio lam),\n      v ∈ K xi ∧ v ≠ Paper.RawNode.root ∧ Paper.shiftedNode lam xi v = w ∧\n      ∀ xi' ∈ H, ∀ v' : Paper.RawNode (Set.Iio lam),\n        v' ∈ K xi' → v' ≠ Paper.RawNode.root → Paper.shiftedNode lam xi' v' = w →\n          xi' = xi ∧ v' = v"
+    },
+    "imports": [
+      "Paper.Tree.Basic",
+      "Paper.Ordinal.BlockSeparation"
+    ],
+    "formalization_notes": "The module uses the accepted raw-node and tree definitions from Definition 3.3. Summand trees have label set `Set.Iio lam`; `embedScalar` and `embedTriple` forget those membership proofs into the ambient ordinal label set `Set.univ`, while `shiftScalar` and `shiftTriple` implement the ordinal block map `a ↦ lam * xi + a`. `shiftedNode` shifts only position zero: the terminal scalar when there are no initial triples, the first triple otherwise, and branch position zero. `taggedSum` is the common-root union of displayed nonroot shifted nodes. The main theorem states tag and source-node recovery for equal displayed nonroot nodes; `taggedSum_unique_pair` records the consequent existence and uniqueness for every nonroot member of the union. Both theorem proofs are intentionally postponed to stage 3 as named `sorry`s, with complete source-based proof sketches in their docstrings. Edge checks cover the root, the empty tagged family, and a length-one scalar at lambda equal to one.",
+    "proof_uses": [
+      "Paper.ordinal_block_separation",
+      "RawNode.terminal.injEq",
+      "RawNode.branch.injEq",
+      "List.cons.inj",
+      "List.map_injective_iff",
+      "DFunLike.ext",
+      "Subtype.ext",
+      "lt_or_gt_of_ne",
+      "congrArg",
+      "congrFun",
+      "funext"
+    ]
+  },
+  "formalization_notes": "The stage-3 proof is complete with no sorry declarations. Private recovery lemmas first establish injectivity of the ambient scalar/triple embeddings and of the ordinal block map using `Paper.ordinal_block_separation`. Constructor cases on `RawNode` then recover terminal scalar nodes, terminal nodes beginning with a triple, and branches; equality of later coordinates uses `List.map_injective_iff`, `embedTriple_inj`, and `embedScalar_inj`, while branch equality is pointwise. The tagged-union consequence is obtained by splitting its set-membership disjunction, eliminating the root using the explicit nonroot hypothesis, and applying `tag_recovery` to every competing displayed pair. The module compiles in the sandbox with only unused-variable linter warnings for hypotheses that the paper-level statement intentionally carries (`hH`, tree memberships, and tags in the recovery theorem). Axiom checks for both public theorems list only `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` remains."
+}

@@ -1,0 +1,121 @@
+{
+  "id": "paper-8.6-countable-dense-joins",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Countable antichain representation over a dense subalgebra",
+  "statement": "Let C be a complete ccc Boolean algebra and A an order-dense Boolean subalgebra of C. For every x in C there is a countable set M of positive elements of A below x, pairwise disjoint in C, with join_C M = x. In particular there is a sequence a : omega -> A, allowing zero padding, such that a_n <= x for every n, a_m meet a_n = 0 whenever m != n, and join_C {a_n | n < omega} = x.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.6, maximal antichain and zero-padding paragraph",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-subalgebra",
+    "paper-2.18-ccc",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [
+    "mathlib-zorn-subset",
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-subalgebra",
+    "paper-2.18-ccc",
+    "paper-8.1-order-density"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let P be the collection of sets of positive elements of A below x whose distinct members have meet zero in C. The empty set belongs to P. For any inclusion-chain of members of P, its union is in P: positivity and the bound by x hold memberwise, and any two entries lie together in a member of the chain because the chain is inclusion ordered. This union is an upper bound in P, also for the empty chain.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply the subset form of Zorn's lemma to P and the upper bounds from Step 1 to choose an inclusion-maximal M in P. Let y be the join of M computed in C. Since each member is below x, the least-upper-bound property gives y <= x.",
+      "uses": [
+        "mathlib-zorn-subset",
+        "mathlib-complete-boolean-algebra"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "If y != x, then r = x meet complement(y) is positive: otherwise x <= y, contradicting y <= x and inequality. By order density choose a in A with 0 < a <= r. For each m in M, m <= y, so a meet m = 0. Moreover a is not in M, since membership would imply a <= y as well as a <= complement(y), hence a = 0. Thus M union {a} is a strictly larger member of P, contrary to maximality. Consequently y = x.",
+      "uses": [
+        "paper-8.1-order-density",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply the ccc predicate directly to M as a subset of the ambient algebra C. Strict positivity of every member implies nonzeroness, and the chosen family is pairwise disjoint, so M is countable. This proves the countable-set representation.",
+      "uses": [
+        "paper-2.18-ccc",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Use Set.Countable.toEncodable to equip the subtype M with a natural-number encoding. Define a_n in A by decoding n with Encodable.decode₂: at some m in M use m, with its membership in A, and at none use bottom. The decoding theorem says a member can occur only at its own encoding, so distinct indices that decode successfully give distinct members of M and hence disjoint terms. A zero term is disjoint from everything. Each term is below x. The encoding of every m in M decodes back to m, so the indexed supremum dominates every member of M. Its upper bound by x and sSup M = x prove equality. Empty and finite antichains are covered by the same construction.",
+      "uses": [
+        "mathlib-complete-boolean-algebra",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.6, maximal pairwise disjoint family below x",
+    "pages": [
+      60
+    ],
+    "note": "Follows the source's maximal-antichain argument. The chain upper bound for Zorn, the positive-remainder contradiction, and finite/empty zero padding are expanded."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "Every element of a complete Boolean algebra with the countable chain condition is a supremum of a countable antichain from an order dense subalgebra",
+      "results": "Returned CompleteBooleanAlgebra, CompleteDistribLattice.ctorIdx, CompleteAtomicBooleanAlgebra.instIsAtomistic, and finite BooleanSubalgebra.iSup_mem/sSup_mem. None supplies the ccc dense-subalgebra representation; atomicity is not assumed.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "ccc|countable.chain|countable.*antichain|antichain.*countable|exists.*countable.*sup in Mathlib/Order and Mathlib/SetTheory; zorn_subset in Mathlib/Order/Zorn.lean",
+      "results": "No direct representation theorem found. zorn_subset supplies the maximal-set step and is recorded separately as an exact Mathlib leaf. Order-theoretic IsAntichain means incomparability, which is different from positive Boolean disjointness.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch; rg (installed pinned Mathlib, library, and DAG)",
+      "query": "Every element of a complete Boolean algebra with countable chain condition is a supremum of a countable disjoint family from an order dense Boolean subalgebra; countable and antichain near sSup and iSup in Mathlib/Order and Mathlib/SetTheory",
+      "results": "No matching representation theorem. LeanSearch returned BooleanSubalgebra.biSup_mem, sup_mem, sSup_mem and the complete lattice of Boolean subalgebras; the finite-sup closure lemmas do not imply closure under countable joins. Local search found the existing Paper.BooleanAlgebra.IsCCC and Paper.IsOrderDense notions and reused them. The Lean LSP local-search backend reports rg missing on its PATH, so its local search was replaced with shell rg over the pinned sources.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The chosen antichain may be empty when x = 0, and may be finite; zeros are allowed only as padding in the sequence, not as members of M.",
+    "The conclusion does not assert that A is closed under countable joins: joins are taken in C."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CountableDenseJoins",
+    "declaration": "Paper.BooleanAlgebra.exists_countable_disjoint_dense_join",
+    "statement": "theorem Paper.BooleanAlgebra.exists_countable_disjoint_dense_join {C : Type*} [CompleteBooleanAlgebra C]\n    (hC : Paper.BooleanAlgebra.IsCCC C) (A : BooleanSubalgebra C) (hA : Paper.IsOrderDense (A : Set C))\n    (x : C) :\n    (∃ M : Set C, M ⊆ (A : Set C) ∧ M.Countable ∧\n      (∀ a ∈ M, ⊥ < a ∧ a ≤ x) ∧ M.PairwiseDisjoint id ∧ sSup M = x) ∧\n    ∃ a : ℕ → A, (∀ n, (a n : C) ≤ x) ∧\n      Pairwise (fun m n ↦ Disjoint (a m : C) (a n : C)) ∧ (⨆ n, (a n : C)) = x"
+  },
+  "formalization_notes": "Checked against the local page-numbered paper text, p. 60. One declaration gives both the countable positive-set representation and its zero-padded sequence consequence. M is a Set C explicitly included in A, and the sequence has type Nat -> A. All joins and disjointness are ambient. No nontriviality or countable-sup closure assumption is added. The frozen theorem signature, imports and existing docstrings are unchanged. The proof follows the paper via zorn_subset: a chain union gives an upper bound, a positive remainder contradicts maximality, and IsCCC gives countability. Countable.toEncodable and decode₂ give a sequence with each nonzero member occurring at exactly one index; decode₂_encode recovers every member for the supremum equality. The construction uniformly handles bottom, finite and empty antichains, and subsingleton Boolean algebras. There are no sorries or auxiliary global declarations. All five direct imports and all recorded dependency nodes are used, so none were pruned.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w026/s3-paper-8.6-countable-dense-joins/Verify.lean",
+    "note": "The delivered module compiled without warnings in 1.4 seconds. Verify.lean contains an exact copy followed by #print axioms Paper.BooleanAlgebra.exists_countable_disjoint_dense_join; it compiled without warnings in 1.3 seconds and reported exactly the three allowed axioms. A textual check confirms that the entire module prefix through the declaration signature and its existing docstrings matches the library version."
+  }
+}

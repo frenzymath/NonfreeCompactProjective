@@ -1,0 +1,34 @@
+{
+  "id": "paper-7.9",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Lemma 7.9 (Pressing down on omega_1)",
+  "statement": "Let S be a stationary set of nonzero ordinals below omega_1 and let f : S -> omega_1 satisfy f(xi) < xi for every xi in S. Then some fiber {xi in S : f(xi) = beta} is stationary.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.9 (Pressing down on omega_1)",
+    "pages": [47, 48]
+  },
+  "stmt_deps": ["mathlib-sets-and-functions"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "Fodor pressing down lemma stationary regressive function",
+      "results": "Exact general theorem found as exists_isStationary_preimage_singleton in Mathlib/SetTheory/Cardinal/Cofinality/Club.lean, lines 334-340. It specializes to omega_1 after extending f arbitrarily off S; the generic theorem requires a regular-cardinal order and cof(alpha) != aleph_0, both supplied by omega_1.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Club",
+    "declaration": "exists_isStationary_preimage_singleton",
+    "match": "generalization",
+    "adaptation": "Take alpha = omega_1, extend the regressive map from S to all of alpha by a harmless value off S, and read the stationary preimage intersection as a stationary fiber of f on S."
+  },
+  "edge_cases": [
+    "S is assumed to contain only nonzero ordinals so the regressivity inequality is meaningful at every member.",
+    "The stationary fiber is nonempty and hence uncountable, but the lemma only needs stationarity.",
+    "The theorem is used only at omega_1; no claim about arbitrary singular ordinals is made."
+  ]
+}

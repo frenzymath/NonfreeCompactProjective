@@ -1,0 +1,56 @@
+{
+  "id": "paper-3.20",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 3.20 (Similar tuples of codes)",
+  "statement": "Two tuples of codes over J are similar when they have equal length, corresponding codes have equal shapes, and their joint parameter lists have the same quantifier-free type in J without additional parameters.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.20",
+    "place": "p. 18"
+  },
+  "stmt_deps": [
+    "paper-3.19",
+    "paper-3.6"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and source inspection",
+      "query": "ordinary representation, finite/countable codes, similar tuples, quantifier-free code shapes in Mathlib",
+      "results": "No paper-specific code-similarity or joint-parameter-list declaration exists in Mathlib. Mathlib's first-order syntax and the project's Tree.qftp are reused; the slot-address encoding and similarity relation are paper-specific.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.Similarity",
+    "declaration": "Paper.CodeTuplesSimilar",
+    "declarations": [
+      "Paper.CodeShape.Address",
+      "Paper.FiniteCodeShape.parameterAt",
+      "Paper.CountableCodeShape.parameterAt",
+      "Paper.CodeShape.parameterAt",
+      "Paper.Code.parameterAt",
+      "Paper.Code.jointParameterValues",
+      "Paper.CodeTupleSimilarFin",
+      "Paper.CodeTuplesSimilar"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\nabbrev CodeShape.Address := Nat × Bool × List Nat\n\ndef FiniteCodeShape.parameterAt (shape : FiniteCodeShape A)\n    (params : FiniteCodeShape.ParameterList shape J) : List Nat → Option J :=\n  match shape with\n  | .slot => fun path => match path with | [] => some params | _ => none\n  | .app (n := n) _ inputs => fun path =>\n      match path with\n      | i :: rest =>\n          if h : i < n then\n            FiniteCodeShape.parameterAt (inputs ⟨i, h⟩) (params ⟨i, h⟩) rest\n          else none\n      | [] => none\n\ndef CountableCodeShape.parameterAt (shape : CountableCodeShape A)\n    (params : CountableCodeShape.ParameterList shape J) : CodeShape.Address → Option J :=\n  fun address =>\n    match address with\n    | (n, false, path) =>\n        FiniteCodeShape.parameterAt (shape.pairs n).1 (params n).1 path\n    | (n, true, path) =>\n        FiniteCodeShape.parameterAt (shape.pairs n).2 (params n).2 path\n\ndef CodeShape.parameterAt (shape : CodeShape A)\n    (params : CodeShape.ParameterList shape J) : CodeShape.Address → Option J :=\n  fun address =>\n    match shape with\n    | .finite finiteShape =>\n        match address with\n        | (n, false, path) =>\n            if _h : n = 0 then\n              FiniteCodeShape.parameterAt finiteShape params path\n            else none\n        | (_, true, _) => none\n    | .countable countableShape =>\n        CountableCodeShape.parameterAt countableShape params address\n\ndef Code.parameterAt {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} (code : Code A I.Node)\n    (address : CodeShape.Address) : I.Node :=\n  match CodeShape.parameterAt code.shape code.parameterList address with\n  | some node => node\n  | none => I.root\n\ndef Code.jointParameterValues {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {n : Nat} (codes : Fin n → Code A I.Node) :\n    Fin n × CodeShape.Address → I.Node :=\n  fun p => (codes p.1).parameterAt p.2\n\ndef CodeTupleSimilarFin {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {n : Nat}\n    (codes codes' : Fin n → Code A I.Node) : Prop :=\n  (∀ i, (codes i).shape = (codes' i).shape) ∧\n    Tree.qftp (Code.jointParameterValues codes) =\n      Tree.qftp (Code.jointParameterValues codes')\n\ndef CodeTuplesSimilar {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}}\n    (codes codes' : List (Code A I.Node)) : Prop :=\n  ∃ h : codes.length = codes'.length,\n    CodeTupleSimilarFin\n      (fun i => codes.get i)\n      (fun i => codes'.get (Fin.cast h i))\n\nend Paper",
+    "imports": [
+      "Paper.Codes.Shape",
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "formalization_notes": "Definition 3.20 is represented for finite code tuples over a fixed tree I. CodeShape.Address is (n, side, path): n indexes a countable Sup pair, side selects its first or second finite code, and path is a list of natural input indices. Finite shapes use only n=0 and the first side. The recursive parameterAt functions recover every actual slot in the reading order of Definition 3.19, including repeated node occurrences; invalid finite addresses are sent to the root. Thus the common qftp index Fin n × CodeShape.Address contains every joint parameter slot and only root-padding slots beyond a finite code. Since the tree language already has a root constant and restrictions fix the root, padding by root is semantically redundant: formulas on actual slots are exactly formulas on the padded tuple after replacing padding variables by the root constant. CodeTupleSimilarFin checks equal shapes positionwise and equality of the parameter-free qftp records of these joint values. CodeTuplesSimilar packages the equal-length witness for two List tuples and transports the second Fin index along that equality. The common-index form handles finite and countable codes uniformly, and allows formulas to compare slots from distinct codes. The implementation uses the existing Code.shape and Code.parameterList from Definition 3.19 and Tree.qftp from Definition 3.6; no named parameters are supplied. All definitions are data or Prop abbreviations with no sorry, hollow definition, or additional axiom. The module compiled with tools/lean_file.sh; a combined sandbox check proved reflexivity for both the common-Fin and List relations and printed only propext, Classical.choice and Quot.sound. Edge cases checked include empty tuples, repeated equal node values in distinct slots, nullary applications, countable sequences, mixed finite/countable tuples, finite-code padding, and formulas comparing slots across tuple entries.",
+  "edge_cases": [
+    "The empty tuple is represented by Fin 0; its qftp record has no code-parameter variables and equal shapes are vacuous.",
+    "A node shape has one slot at path []; repeated occurrences use distinct paths and remain distinct variables even when their node values coincide.",
+    "A nullary application has no valid child path and therefore contributes no parameter slots.",
+    "A countable code preserves pair side and Nat index in its address, including constant or repeated sequences.",
+    "A finite code uses the zero-index, first-side address block; every other address pads with the root, whose restrictions remain the root.",
+    "The common tuple index permits qftp formulas to compare parameters from different codes and retains tuple order through Fin indices.",
+    "The List relation explicitly witnesses equal lengths before transporting the second tuple's Fin index, so unequal-length tuples are never similar."
+  ]
+}

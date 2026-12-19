@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-ordinal-positive-left-mul-normal",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Left multiplication by a positive ordinal is normal",
+  "statement": "For an ordinal a with 0 < a, the function b ↦ a * b is normal, hence strictly increasing and injective and reflects strict inequalities.",
+  "source": {
+    "document": "Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+    "label": "Ordinal.isNormal_mul_right",
+    "place": "pinned Mathlib source, line 490"
+  },
+  "stmt_deps": [
+    "paper-3.2-ordinals"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "declaration": "Ordinal.isNormal_mul_right",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned source inspection",
+      "query": "isNormal_mul_right; multiplication strictly monotone",
+      "results": "Exact normal-function theorem and its StrictMono consequences are reused."
+    }
+  ]
+}

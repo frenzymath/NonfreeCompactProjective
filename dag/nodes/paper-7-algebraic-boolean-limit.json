@@ -1,0 +1,101 @@
+{
+  "id": "paper-7-algebraic-boolean-limit",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Algebraic direct limit of Boolean embeddings with its cardinal bound",
+  "statement": "Every nonempty directed system of Boolean algebras and injective compatible transition homomorphisms has a Boolean algebra in the same universe, injective compatible stage maps covering it, and cardinal at most the sum of the stage cardinals.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Algebraic direct limit of Boolean embeddings with its cardinal bound",
+    "pages": [
+      49,
+      60
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-cardinal-sum-bound"
+  ],
+  "proof_deps": [
+    "mathlib-directed-algebraic-limit",
+    "mathlib-boolean-ring-correspondence",
+    "mathlib-cardinal-surjection-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Regard each stage and transition as a Boolean ring and ring homomorphism. The identity and composition equations give a Mathlib DirectedSystem. Form the quotient DirectLimit. Representative induction reduces idempotence of multiplication to idempotence in a stage, so the ring limit is Boolean.",
+      "uses": [
+        "mathlib-directed-algebraic-limit",
+        "mathlib-boolean-ring-correspondence"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Convert the ring limit and its canonical maps back to Boolean algebras. Eventual equality and injectivity of transitions make the canonical maps injective, and the quotient equation proves compatibility.",
+      "uses": [
+        "mathlib-directed-algebraic-limit",
+        "mathlib-boolean-ring-correspondence"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Every quotient class has a representative, so the map from the disjoint union of the stages is surjective. Bound the codomain cardinal by that domain and use the cardinal formula for a sigma type.",
+      "uses": [
+        "mathlib-cardinal-surjection-bound"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Algebraic direct limit of Boolean embeddings with its cardinal bound",
+    "pages": [
+      49,
+      60
+    ],
+    "note": "Expands the explicit directed-union/limit argument with dependent carriers and bundled Boolean maps."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Algebraic direct limit of Boolean embeddings with its cardinal bound; DirectLimit; AsBoolRing; regular cone; directed quotient",
+      "results": "No theorem with this Boolean diagram interface exists in Mathlib or the project. Reused the exact dependencies listed above.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Singleton or non-antisymmetric directed index orders are allowed.",
+    "All stages may be trivial.",
+    "No ccc, continuity, completeness, or regularity is assumed."
+  ],
+  "module": "Paper.BooleanAlgebra.DirectedBooleanLimit",
+  "declaration": "Paper.BooleanAlgebra.exists_directedBooleanLimit",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DirectedBooleanLimit",
+    "declaration": "Paper.BooleanAlgebra.exists_directedBooleanLimit",
+    "declarations": [
+      "Paper.BooleanAlgebra.exists_directedBooleanLimit"
+    ],
+    "statement": "theorem exists_directedBooleanLimit {ι : Type u} [Preorder ι] [Nonempty ι]\n    [IsDirectedOrder ι] (A : ι → Type u) [∀ i, BooleanAlgebra (A i)]\n    (f : ∀ i j, i ≤ j → BoundedLatticeHom (A i) (A j))\n    (hid : ∀ i, f i i le_rfl = BoundedLatticeHom.id (A i))\n    (hcomp : ∀ i j k (hij : i ≤ j) (hjk : j ≤ k),\n      (f j k hjk).comp (f i j hij) = f i k (hij.trans hjk))\n    (hinj : ∀ i j h, Function.Injective (f i j h)) :\n    ∃ (B : Type u) (_ : BooleanAlgebra B) (j : ∀ i, BoundedLatticeHom (A i) B),\n      (∀ i, Function.Injective (j i)) ∧\n      (∀ i k h, (j k).comp (f i k h) = j i) ∧\n      (∀ x : B, ∃ i a, j i a = x) ∧\n      Cardinal.mk B ≤ Cardinal.sum (fun i ↦ Cardinal.mk (A i))",
+    "imports": [
+      "Mathlib.Algebra.Colimit.DirectLimit",
+      "Mathlib.Algebra.Ring.BooleanRing",
+      "Mathlib.SetTheory.Cardinal.Basic"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "single_file_compile": "Passed through tools/lean_file.sh in the assigned sandbox; combined import and axiom audit uses tools/compile_slot.py.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

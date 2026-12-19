@@ -1,0 +1,118 @@
+{
+  "id": "paper-6.5",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Proposition 6.5 (Existence and uniqueness of completion)",
+  "statement": "Every Boolean algebra A has a completion C, meaning a complete Boolean algebra with an order-dense Boolean embedding of A. For any two completions of A there is a unique Boolean isomorphism between them that commutes with the embeddings of A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5 (Existence and uniqueness of completion)",
+    "pages": [
+      36,
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.1-completion"
+  ],
+  "proof_deps": [
+    "paper-6.5-regular-ideal-completion",
+    "paper-6.5-completion-representation",
+    "mathlib-boolean-hom",
+    "mathlib-order-ideal"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The regular-ideal completion theorem supplies Nonempty BooleanCompletionData A in the original universe.",
+      "uses": [
+        "paper-6.5-regular-ideal-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For completions C and D take cut-membership order isomorphisms eC and eD to RegularIdeal A. Set e=eD inverse after eC. At old a the two cuts agree: injective lattice homomorphisms reflect order, since an image inequality is equivalent to the image of a meet equaling the smaller image, and injectivity reflects that equality. Therefore e(C.embedding(a))=D.embedding(a).",
+      "uses": [
+        "paper-6.5-completion-representation",
+        "mathlib-boolean-hom",
+        "mathlib-order-ideal"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For any order isomorphism f commuting with the embeddings, D.embedding(a)<=f(x) is equivalent, by commutation and order reflection, to C.embedding(a)<=x. The cut-membership formulas give eD(f(x))=eC(x)=eD(e(x)). Injectivity yields f(x)=e(x), and extensionality gives f=e. This proves unique existence over A.",
+      "uses": [
+        "paper-6.5-completion-representation",
+        "mathlib-boolean-hom",
+        "mathlib-order-ideal"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean.*[Cc]ompletion|[Cc]ompletion.*Boolean in Mathlib",
+      "results": "No exact completion existence/uniqueness theorem found; Mathlib/Order/Completion.lean concerns a general order completion and is not an immediate Boolean-algebra completion theorem.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilat|regular.?ideal|Boolean.*completion|completion.*Boolean in Mathlib/Order and Mathlib/Topology/Order; Order.Ideal, upperPolar, Heyting.Regular, DedekindCut; OrderIsoClass.toBoundedLatticeHomClass in Mathlib/Order/Hom/BoundedLattice.lean",
+      "results": "No complete Boolean algebra completion-existence/uniqueness theorem was found. Order.Ideal and the general set polar supply the definitions, and order isomorphisms automatically give bounded lattice homomorphisms (with complement preserved by map_compl'). The ideal-completion theorem still needs the explicit double-annihilator construction and density proof in the supplied source.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (pinned local Mathlib v4.35.0 and current library)",
+      "query": "Boolean.*[Cc]ompletion|[Cc]ompletion.*Boolean in Mathlib/Order and Paper; OrderIsoClass.toBoundedLatticeHomClass and map_compl' in Mathlib/Order/Hom/BoundedLattice.lean",
+      "results": "No completion existence-and-uniqueness theorem or duplicate project declaration was found. An OrderIso between Boolean algebras supplies a BoundedLatticeHom and complement preservation, so unique Boolean isomorphism over A is expressed faithfully with exists-unique over OrderIso and pointwise commutation with the specified embeddings.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection in pinned Mathlib v4.35.0 and current Paper library",
+      "query": "RegularIdeal; annihilator_principal; principal ideal injectivity; Boolean completion representation by cuts; order-isomorphism uniqueness over a dense embedding",
+      "results": "No matching regular-principal-ideal or completion-representation API exists. Reuse Order.Ideal, upperPolar, BoundedLatticeHom, complete-lattice sSup universal properties and OrderIso. All Boolean disjointness and order lemmas used are already imported by the existing definitions.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 6.5 (Existence and uniqueness of completion)",
+    "pages": [
+      36,
+      37
+    ],
+    "note": "Uses the supplied double-annihilator ideal construction, not a Stone-space or unrelated completion construction. The lattice/Boolean-structure verification and membership test are separated as immediate obligations. The remaining principal-ideal embedding and uniqueness paragraphs are expanded below with explicit embeddings. No external reference is required: the supplied paper includes the proof, although it also cites Koppelberg for background."
+  },
+  "statement_notes": [
+    "The original existence and unique-isomorphism-over-A statement is unchanged. The proof uses arbitrary embeddings explicitly rather than assuming A is literally a subtype.",
+    "No nontriviality, ccc, atomicity or countability hypothesis is imposed.",
+    "The regular-ideal carrier and all operations have specified set formulas; structural and well-formedness laws belong to named subsidiary statements."
+  ],
+  "edge_cases": [
+    "If A is trivial, the model has one ideal and is a trivial complete Boolean algebra. Any completion is trivial because its Boolean embedding preserves both 0 and 1. Existence and uniqueness still hold.",
+    "An empty family has join {0} and meet A in the ideal model; no proper-ideal restriction is made.",
+    "For x = 0, I_x is the zero ideal by injectivity of the embedding. For x = 1, I_x = A.",
+    "Density concerns strictly positive elements. No dense witness is chosen when the relevant element is zero.",
+    "The isomorphism over A is unique as an actual function for fixed completion embeddings; no canonical identification of arbitrarily chosen carriers is assumed."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionTheorem",
+    "declaration": "Paper.booleanCompletion_exists_unique",
+    "statement": "universe u v w\n\nnamespace Paper\n\ntheorem booleanCompletion_exists_unique (A : Type u) [BooleanAlgebra A] :\n    Nonempty (BooleanCompletionData.{u, u} A) ∧\n      ∀ (C : BooleanCompletionData.{u, v} A) (D : BooleanCompletionData.{u, w} A),\n        ∃! e : C.Carrier ≃o D.Carrier, ∀ a : A, e (C.embedding a) = D.embedding a\n\nend Paper"
+  },
+  "formalization_notes": [
+    "The frozen theorem signature, existing docstrings and all five existing imports are unchanged. Only the proof is replaced and two helper imports are added.",
+    "Three new subsidiary modules supply principal regular ideals, the dense principal-ideal completion witness, and the cut representation of an arbitrary completion. All four delivered modules have complete local proofs with no sorry.",
+    "The representation and uniqueness proofs use the universal upper-bound property of sSup directly, so the direct proof dependencies paper-6.2 and paper-6.5-annihilator-density-test are pruned. The existing imports remain because imports are frozen.",
+    "The main theorem and regularIdeal_hasCompletion still inherit sorryAx from the separately assigned theorem Paper.BooleanAlgebra.RegularIdeal.exists_completeBooleanAlgebra. No new unproved theorem or hollow definition is introduced.",
+    "Combined sandbox Lean LSP validation passes with no errors or warnings. Axiom scans show only standard axioms for principal, principal_injective and completion_regularIdeal_orderIso; existence and the main theorem additionally inherit sorryAx from RegularIdeal.exists_completeBooleanAlgebra."
+  ],
+  "local_validation": {
+    "combined_lsp": "lean_diagnostic_messages on lean/.sandbox/w024/s3-paper-6.5/Combined.lean: success=true, partial=false, no errors or warnings.",
+    "compile_script": "tools/lean_file.sh Combined.lean exits before elaboration because local/build/w024/Paper/BooleanAlgebra/RegularIdeal.olean is absent. No script or cache was modified or bypassed; normal submit_frozen compiles the delivery in dependency order using a fresh mirror."
+  }
+}

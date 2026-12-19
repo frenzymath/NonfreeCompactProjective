@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-cantor-cardinal",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cantor cardinal inequality",
+  "statement": "For every cardinal kappa, kappa < 2^kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.cantor",
+    "line": 335,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "theorem cantor; Cardinal.cantor; existing DAG Cantor inequality",
+      "results": "Verified the exact declaration Cardinal.cantor (a : Cardinal) : a < 2 ^ a at line 335. It supplies aleph_0 < c and c < theta for the paper constants. No existing DAG node states this inequality."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.cantor",
+    "match": "exact",
+    "specialization": "Use the declaration as stated."
+  }
+}

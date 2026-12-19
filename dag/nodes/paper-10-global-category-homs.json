@@ -1,0 +1,105 @@
+{
+  "id": "paper-10-global-category-homs",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Common-bound computation of morphisms in the localization",
+  "statement": "For any bounded representatives A and B and any uncountable strong-limit κ strictly above their bounds, conjugating a bounded morphism between their extensions at κ by the two localization unit isomorphisms is a bijection onto the global hom-set. Thus every global arrow is represented uniquely at every such common bound.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "§10.5, paragraph beginning “The bounded categories can now be combined”",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category-presentation",
+    "mathlib-category-localization-construction"
+  ],
+  "proof_deps": [
+    "paper-10-global-category-transition-universal",
+    "paper-10-global-category-fractions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-category-transition-universal"
+      ],
+      "text": "The fixed-bound inclusion at κ is fully faithful, so it bijects bounded sheaf morphisms between the two extensions with raw morphisms between their representatives."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-category-fractions"
+      ],
+      "text": "Both extended representatives have bound κ. The raw localization map therefore bijects their raw hom-set with their global hom-set."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-category-localization-construction"
+      ],
+      "text": "Conjugation by the two specified transition isomorphisms is the Iso.homCongr equivalence from the global hom-set of the extensions to Hom(A.toGlobal,B.toGlobal). Compose the three bijections. The resulting function is definitionally globalCondensedCommonBoundMap."
+    }
+  ],
+  "complete_natural_language_proof": "The fixed-bound inclusion at κ is fully faithful, so it bijects bounded sheaf morphisms between the two extensions with raw morphisms between their representatives. Both extended representatives have bound κ. The raw localization map therefore bijects their raw hom-set with their global hom-set. Conjugation by the two specified transition isomorphisms is the Iso.homCongr equivalence from the global hom-set of the extensions to Hom(A.toGlobal,B.toGlobal). Compose the three bijections. The resulting function is definitionally globalCondensedCommonBoundMap.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5 assembly paragraph, p. 73",
+    "expansion": "Compute the same localization with the multiplicative closure of the unit class, using its left calculus of fractions and both universal properties of each unit. Then conjugate the fixed-bound hom equivalence by the original specified transition isomorphisms."
+  },
+  "module": "Paper.CategoryTheory.GlobalCondensedCommonBound",
+  "declaration": "Paper.globalCondensedCommonBoundMap_bijective",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedCommonBound",
+    "declaration": "Paper.globalCondensedCommonBoundMap_bijective",
+    "statement": "theorem Paper.globalCondensedCommonBoundMap_bijective\n    (A B : BoundedCondensedRepresentative.{u}) {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hA : A.bound < κ) (hB : B.bound < κ) :\n    Function.Bijective (globalCondensedCommonBoundMap A B hκ hA hB)"
+  },
+  "declarations": [
+    "Paper.BoundedCondensedRepresentative.toGlobal",
+    "Paper.globalCondensedInclusion",
+    "Paper.globalCondensedTransitionIso",
+    "Paper.globalCondensedExtensionIso",
+    "Paper.globalCondensedCommonBoundIso",
+    "Paper.globalCondensedCommonBoundMap",
+    "Paper.globalCondensedCommonBoundMap_bijective"
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "Localization.Construction; Grothendieck; calculus of fractions; fully faithful filtered category colimit",
+      "results": "Mathlib has the explicit localization and its unit isomorphisms, but no theorem directly computing morphisms for this paper-specific restriction category. The named bijectivity statement is therefore left as the single stage-2 proof obligation."
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "edge_cases": [
+    "The common strong-limit bound κ is arbitrary above both endpoint bounds.",
+    "For equal endpoint bounds the raw hom-set is unchanged by localization; identity denominators are allowed.",
+    "No nonzero-sheaf or nonempty-test-space hypothesis is used.",
+    "Ore squares use a strong-limit bound above only two endpoint bounds; no universe-sized common-bound assertion is made."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10-global-category-homs/preflight.py",
+    "compiler_gate": "Every Lean invocation uses tools/compile_slot.py, timeout 60 seconds and two Lean threads.",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "edge_checks": [
+      "Common-bound bounded identity maps to the global identity.",
+      "Specified unit inverses cancel.",
+      "The bounded inclusion is bijective on each hom-set, including arbitrary zero objects."
+    ]
+  }
+}

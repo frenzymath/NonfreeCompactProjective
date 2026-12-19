@@ -1,0 +1,80 @@
+{
+  "id": "paper-7.10-limit-club",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The club of nonzero limit indices",
+  "statement": "In a nonempty well-order of uncountable cofinality, the nonzero limit elements form a club.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10; for maximal families also Lemma 7.8",
+    "pages": [
+      48
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-club",
+    "mathlib-ordinal-cofinality",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [
+    "mathlib-club",
+    "mathlib-ordinal-cofinality",
+    "mathlib-sets-and-functions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "A supremum of a nonempty set of nonzero limits is a nonzero limit: use membership if the supremum belongs to the set, and otherwise use IsLUB.isSuccLimit_of_notMem.",
+      "uses": [
+        "mathlib-club",
+        "mathlib-ordinal-cofinality",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Above an arbitrary element choose a strictly increasing countable sequence. Its range cannot be cofinal, since its cardinality is at most aleph_0 and the order cofinality is larger.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Well-ordering supplies a supremum of this bounded nonempty range. Strict increase shows that the supremum is not in the range, so it is a nonzero limit and lies above the starting element.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48
+    ],
+    "note": "The elementary set/order arguments of the source are expanded; this node has a complete Lean proof."
+  },
+  "mathlib_match": null,
+  "mathlib_searches": [
+    {
+      "tool": "rg and pinned source inspection",
+      "query": "The club of nonzero limit indices; Paper.isClub_isSuccLimit",
+      "results": "No exact ready-made Boolean-chain lemma found. Reuse the recorded Mathlib primitives and the existing IsCCC definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Uncountable cofinality is used to bound the countable sequence and to exclude a greatest index.",
+    "No regular-cardinal-order hypothesis is needed for this club-existence statement."
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.LimitClub",
+    "declaration": "Paper.isClub_isSuccLimit",
+    "statement": "theorem Paper.isClub_isSuccLimit {I : Type*} [LinearOrder I] [WellFoundedLT I]\n    [Nonempty I] (hI : Cardinal.aleph0 < Order.cof I) :\n    IsClub {i : I | Order.IsSuccLimit i}"
+  },
+  "formalization_notes": [
+    "Fully proved with no sorry. Single-file compilation passed.",
+    "A combined sandbox-only axiom check for all four proved helper modules passed in 1.8 s and listed only propext, Classical.choice and Quot.sound for this declaration."
+  ]
+}

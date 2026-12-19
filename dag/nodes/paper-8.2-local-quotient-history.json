@@ -1,0 +1,79 @@
+{
+  "id": "paper-8.2-local-quotient-history",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Data visible to a local insertion rule",
+  "statement": "A history at gamma consists only of stages at indices at most gamma, their earlier-to-later bounded lattice homomorphisms, carrier bounds by lambda, and the current quotient into Q. New elements, birth-stage candidates, their turns and their current images are explicit definitions. Restricting a recorded chain gives such a history.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Data visible to a local insertion rule",
+    "pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-8.7-stage-indexing",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Data visible to a local insertion rule",
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+  "declaration": "Paper.QuotientInsertionHistory",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+    "declaration": "Paper.QuotientInsertionHistory",
+    "declarations": [
+      "Paper.QuotientInsertionHistory",
+      "Paper.QuotientInsertionHistory.newElements",
+      "Paper.QuotientInsertionHistory.Candidate",
+      "Paper.QuotientInsertionHistory.turn",
+      "Paper.QuotientInsertionHistory.image",
+      "Paper.InsertionChain.quotientHistory"
+    ],
+    "statement": "structure Paper.QuotientInsertionHistory (F : TestFamily.{u}) (Q : Type v) [CompleteBooleanAlgebra Q] (γ : F.Index) where stage : Set.Iic (γ : InsertionChainIndex F) → InsertionStage.{u} embedding : ∀ {α β : Set.Iic (γ : InsertionChainIndex F)}, α ≤ β → BoundedLatticeHom (stage α).Carrier (stage β).Carrier size : ∀ α, Cardinal.mk (stage α).Carrier ≤ F.lam quotient : BoundedLatticeHom (stage ⟨(γ : InsertionChainIndex F), le_refl (γ : InsertionChainIndex F)⟩).Carrier Q",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "All data definitions have explicit bodies. A history has no future stage and needs no diagram laws for the local selection lemmas. Candidate birth indices are restricted to beta<=gamma. The restricted size proof uses that every index below a proper index is proper.",
+  "edge_cases": [
+    "At zero the earlier-image union is empty, so all initial-stage elements are new.",
+    "Unused turns and an empty candidate type select bottom.",
+    "A reserved turn may equal the birth stage: only beta<=gamma is used.",
+    "No infinite-join preservation by any quotient is assumed."
+  ]
+}

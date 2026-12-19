@@ -1,0 +1,78 @@
+{
+  "id": "paper-10-global-inclusion-fully-faithful",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Bounded inclusions into the global category are fully faithful",
+  "statement": "For every uncountable strong-limit cardinal κ, the canonical functor from its bounded abelian sheaf category to the global condensed category is full and faithful, with bijective maps on all hom-sets.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, comparison paragraphs after Proposition 10.16",
+    "pages": [
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category"
+  ],
+  "proof_deps": [
+    "paper-10-global-category-homs",
+    "paper-10-bounded-comparison-witness",
+    "paper-10-global-category-larger-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose a strong-limit μ strictly above κ. Extension from κ to μ is fully faithful by Proposition 10.16, giving a bijection on bounded hom-sets.",
+      "uses": [
+        "paper-10-bounded-comparison-witness",
+        "paper-10-global-category-larger-bound"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Compose this bijection with the common-bound Hom bijection at μ. Naturality of globalCondensedExtensionIso identifies this composite with the original bounded inclusion map. Therefore that map is bijective, giving Full and Faithful instances.",
+      "uses": [
+        "paper-10-global-category-homs"
+      ]
+    }
+  ],
+  "complete_natural_language_proof": "Choose a strong-limit μ strictly above κ. Extension from κ to μ is fully faithful by Proposition 10.16, giving a bijection on bounded hom-sets.\n\nCompose this bijection with the common-bound Hom bijection at μ. Naturality of globalCondensedExtensionIso identifies this composite with the original bounded inclusion map. Therefore that map is bijective, giving Full and Faithful instances.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Makes the common-bound argument precise with the existing global transition isomorphisms and Mathlib categorical universal properties."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "edge_cases": [
+    "Zero objects and zero arrows are allowed.",
+    "The argument requires no additive structure on the global category."
+  ],
+  "module": "Paper.CategoryTheory.GlobalCondensedFullyFaithful",
+  "declaration": "Paper.globalCondensedInclusion_map_bijective",
+  "declarations": [
+    "Paper.globalCondensedInclusion_map_bijective",
+    "Paper.globalCondensedInclusion_full",
+    "Paper.globalCondensedInclusion_faithful"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedFullyFaithful",
+    "declaration": "Paper.globalCondensedInclusion_map_bijective",
+    "statement": "theorem globalCondensedInclusion_map_bijective (κ : Cardinal.{u})\n    (hκ : IsUncountableStrongLimit κ) (P Q : GlobalBoundedAbelianGroups κ hκ) :\n    Function.Bijective ((globalCondensedInclusion κ hκ).map :\n      (P ⟶ Q) → ((globalCondensedInclusion κ hκ).obj P ⟶\n        (globalCondensedInclusion κ hκ).obj Q))"
+  },
+  "sorry_declarations": [],
+  "verification": {
+    "result": "passed gated single-file compile",
+    "sorry_count": 0
+  },
+  "formalization_notes": [
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ]
+}

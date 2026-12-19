@@ -1,0 +1,90 @@
+{
+  "id": "paper-7.11",
+  "kind": "definition",
+  "status": "stated",
+  "statement": "Given an initial ordinary finite-code representation of A_ζ over the tagged sum of trees below ζ, stage codes wrap old codes in Base and code every new successor-stage element by a symbol S_{Φ,p} carrying its stage marker t_α, old-input codes, selected piece codes, and tagged generator nodes. Codes are retained at zero insertions and limits.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 (Stage codes), §7.4, p. 49"
+  },
+  "stmt_deps": [
+    "paper-3.18",
+    "paper-4.11",
+    "paper-7.6",
+    "paper-2.15",
+    "paper-2.15-term-countable",
+    "paper-7.11-tree-parameters"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "stage codes S Phi p Base insertion chain Mathlib",
+      "results": "No matching Mathlib declaration; stage markers and S-symbols are introduced by the paper.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct inspection of project and pinned Mathlib sources",
+      "date": "2026-11-15",
+      "query": "stage codes, Base, insertion symbols; BooleanTerm countability; Fin.append; Finset.sort; tagged stationary shift",
+      "results": "No existing stage-code assignment or alphabet. Reuse Paper.FiniteCode (Mathlib first-order terms), canonical Paper.BooleanTerm from Presentation, Mathlib DeriveCountable, Fin.append and Finset.sort, and the canonical TaggedSum.shift/stationaryTaggedSum APIs. Do not import the independently named conflicting finite-slot Terms module."
+    }
+  ],
+  "module": "Paper.Codes.Stage",
+  "declaration": "Paper.StageCodeAssignment",
+  "lean": {
+    "module": "Paper.Codes.Stage",
+    "declaration": "Paper.StageCodeAssignment",
+    "declarations": [
+      "Paper.InsertionChain.codeDenseMap",
+      "Paper.StageCodeAssignment",
+      "Paper.StageCodeDescription",
+      "Paper.StageCodeDescription.code",
+      "Paper.StageCodeDescription.pairs",
+      "Paper.StageCodeDescription.piece",
+      "Paper.StageCodeDescription.pieceLabel",
+      "Paper.StageCodeDescription.piece_dense",
+      "Paper.StageCodeDescription.piece_mem",
+      "Paper.StageCodeDescription.value",
+      "Paper.StageCodeParameters",
+      "Paper.StageCodeSymbol",
+      "Paper.StageCodeSymbol.arity",
+      "Paper.stageCodeAlphabet",
+      "Paper.stageCodeBase",
+      "Paper.stageCodeInclude",
+      "Paper.stageCodeInsertion",
+      "Paper.stageCodePieces"
+    ],
+    "statement": "structure StageCodeAssignment {F : TestFamily.{u}} (C : InsertionChain F) {J : Type v}\n    (P : StageCodeParameters.{u, v, w} C J) (A : CodeAlphabet.{x}) {J₀ : Type*}\n    (includeNode : J₀ → J) (ζ δ : InsertionChainIndex F) (hζδ : ζ ≤ δ)\n    (initialCode : (C.stage ζ).dense → FiniteCode A J₀) where\n  /-- One finite code per dense element at each stage in the interval. -/\n  code : ∀ β, ζ ≤ β → β ≤ δ →\n    (C.stage β).dense → FiniteCode (stageCodeAlphabet A) J\n  /-- Every initial code is wrapped in the fresh unary symbol. -/\n  base_code : ∀ a, code ζ le_rfl hζδ a = stageCodeBase includeNode (initialCode a)\n  /-- Old elements keep their code under every compatible stage embedding. -/\n  retain : ∀ α β (hζα : ζ ≤ α) (hαβ : α ≤ β) (hβδ : β ≤ δ) (a : (C.stage α).dense),\n    code β (hζα.trans hαβ) hβδ (C.codeDenseMap hαβ a) =\n      code α hζα (hαβ.trans hβδ) a\n  /-- A finite description is chosen for each element outside the old image. -/\n  description : ∀ (α : F.Index) (_hζα : ζ ≤ (α : InsertionChainIndex F))\n    (_hαδ : InsertionChainIndex.succ F α ≤ δ)\n    (a : (C.stage (InsertionChainIndex.succ F α)).dense),\n    (¬ ∃ b : (C.stage (α : InsertionChainIndex F)).dense,\n      C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) b = a) →\n    StageCodeDescription P α\n  /-- The chosen description gives exactly the element being coded. -/\n  description_value : ∀ α hζα hαδ a hnew,\n    (description α hζα hαδ a hnew).value = a.val\n  /-- A new element receives exactly the code of its chosen description. -/\n  successor_code : ∀ α hζα hαδ a hnew,\n    code (InsertionChainIndex.succ F α)\n      (hζα.trans (Order.le_succ (α : InsertionChainIndex F))) hαδ a =\n      (description α hζα hαδ a hnew).code\n        (code (α : InsertionChainIndex F) hζα\n          ((Order.le_succ (α : InsertionChainIndex F)).trans hαδ))",
+    "supporting_statements": {
+      "Paper.StageCodeDescription.piece_mem": "{F : TestFamily.{u}} {C : InsertionChain F} {J : Type v} {P : StageCodeParameters.{u, v, w} C J} {α : F.Index} (D : StageCodeDescription P α) (i : Fin (stageCodePieces D.pairs).length) : (stageCodePieces D.pairs).get i ∈ (C.successor α).parameters.labels",
+      "Paper.StageCodeDescription.piece_dense": "{F : TestFamily.{u}} {C : InsertionChain F} {J : Type v} {P : StageCodeParameters.{u, v, w} C J} {α : F.Index} (D : StageCodeDescription P α) (i : Fin (stageCodePieces D.pairs).length) : (C.successor α).parameters.pieces (D.pieceLabel i) ∈ (C.stage (α : _)).dense"
+    }
+  },
+  "formalization_notes": [
+    "The finite stage-code syntax reuses FiniteCode exactly; there is no new code AST and no Sup form. StageCodeSymbol has disjoint original, Base and insertion constructors. An insertion symbol records r, s, the canonical BooleanTerm over ordered old/new slots, and the ordered pair list. Its stage ordinal is only the marker-node argument.",
+    "The auxiliary selected-piece list is the increasing sort of the finite image of the recorded piece labels. Repetitions remain in the symbol pair list and in the generator input slots, while each distinct old piece code occurs once. Insertion arguments are marker, old codes, selected-piece codes, tagged generator nodes, in that order.",
+    "StageCodeDescription includes actual old dense inputs, available piece-family labels, copy numbers, and factor-generator nodes. value interprets exactly the source insertion expression and transports it along InsertionChainStep.stage_eq. Its code uses the one previously selected old code assignment for both old inputs and pieces.",
+    "StageCodeAssignment is the bundled chosen-data form of Definition 7.11, analogous to the existing bundled InsertionChain. It contains the actual code function, a once-only Base equation at zeta, equality of retained codes under every embedding, a chosen expression for each genuinely new successor element, its exact value equation, and its exact code equation. The interval zeta<=beta<=delta handles restarts and initial segments. Zero steps add no new dense elements for a correctly matched insertion; the existing limit_union plus retain keeps earlier codes at limits. No field assumes ordinary representability.",
+    "The finite syntax and assignment specification are general in the node-name maps and factor-generator interpretation. Proposition 7.14 must construct a StageCodeAssignment and prove its ordinary property for the paper tree factors and literal tagged maps; it must not assert that arbitrary marker/tagging maps yield an ordinary representation. Initial ordinary representability is a hypothesis of that proposition, not part of the syntax definition. stageCodeTaggedNode and stageCodeMarker supply the literal stationary-tree node parameters, including the common root and marker (lambda*xi).",
+    "UPSTREAM CONTRACT GAP: InsertionChainStep has no equality between parameters.oldDense and S.dense, and no equality between parameters.generators and F.GGenerators. Both identifications are implicit in Definitions 7.1/7.6/7.11 and are needed to express new elements using the designated old dense algebra and copied tree generators. StageCodeParameters explicitly records oldDense_eq and generators_eq rather than inferring these absent facts. A corrected new upstream chain API or an explicit compatibility hypothesis is needed when stating Proposition 7.14. No frozen upstream declaration is modified.",
+    "All definitions have explicit data, all local helper proofs are complete, and no new sorry or axiom is introduced. Boolean syntax countability and canonical tree parameter maps are extracted into their own reusable nodes/modules. There is no new general existence theorem for the bundled code assignment in this stage-2 delivery; the representation theorem must construct its chosen-data witness. No target statement or shared source is edited."
+  ],
+  "edge_cases": [
+    "Empty original alphabets and nullary original symbols are allowed.",
+    "Zero old or new input counts and empty selected-piece lists have the displayed arities.",
+    "Repeated labels in different copies remain in ordered pairs but select a single piece code.",
+    "Repeated nodes and equality of a generator node with a marker are permitted; slots retain their roles.",
+    "The root of every summand maps to the one common root; marker scalar equals lambda*xi exactly.",
+    "The interval can consist only of its initial stage; initial codes are still wrapped once.",
+    "Zero insertion is the old dense algebra under the explicit compatibility agreement; limit_union together with retain implements limit retention."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w021 tools/lean_file.sh lean/.sandbox/w021/s2-paper-7.11/EdgeChecks.lean",
+    "scope": "CheckAll.lean concatenates the exact three delivered module bodies with cross-delivery imports resolved and universe declarations unified; it passed in 2.4 seconds. EdgeChecks adds independent source edge checks and axiom inspection. The independent TermCountable and StageTreeParameters modules are also checked directly. No shared sources or compiled artifacts are manually installed.",
+    "result": "Passed: combined exact module bodies in 2.4 s; all source edge checks and axiom checks in 2.9 s; TermCountable alone in 1.4 s; StageTreeParameters alone passed. All three import_prune_check invocations passed. accept.check_nodes returned no errors and confirms existing dependencies/no cycle. All delivered Lean lines are at most 100 characters; no delivered file contains sorry or an axiom declaration.",
+    "axioms": "All inspected declarations, including booleanTerm_countable, stageCodeAlphabet, code inclusion/Base/insertion constructors, stageCode_shift_mem, literal stageCodeMarker, selected-piece proofs, StageCodeDescription.value/code and StageCodeAssignment use only propext, Classical.choice and Quot.sound. An upstream construction-validity proof landed while this worker was active, and the final check has no inherited sorryAx."
+  }
+}

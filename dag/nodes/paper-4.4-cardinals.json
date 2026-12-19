@@ -1,0 +1,89 @@
+{
+  "id": "paper-4.4-cardinals",
+  "kind": "definition",
+  "target": false,
+  "status": "split",
+  "label": "The fixed cardinal triple after Definition 4.4",
+  "statement": "Define the ordered triple of cardinals (c, theta, lambda) by c = 2^aleph_0, theta = 2^c, and lambda = theta^+. When these are used to bound ordinal labels or ordinal indices, use their initial ordinals c.ord, theta.ord and lambda.ord. The formulas choose the cardinals without assuming the continuum hypothesis.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinal choices immediately after Definition 4.4",
+    "pages": [
+      23
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-successor",
+    "mathlib-cardinal-initial-ordinal"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "definition_components": [
+    {
+      "name": "first power",
+      "uses": [
+        "mathlib-cardinal-function-space"
+      ],
+      "text": "c is the cardinal power 2^aleph_0, equivalently the cardinality of functions Nat -> Fin 2, or of subsets of Nat."
+    },
+    {
+      "name": "second power",
+      "uses": [
+        "mathlib-cardinal-function-space"
+      ],
+      "text": "theta is 2^c using the same cardinal exponent operation."
+    },
+    {
+      "name": "successor",
+      "uses": [
+        "mathlib-cardinal-successor"
+      ],
+      "text": "lambda is the successor of theta in the order of cardinals."
+    },
+    {
+      "name": "ordinal interpretation",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal"
+      ],
+      "text": "Write gamma < lambda and theta < delta using the corresponding initial ordinals whenever gamma and delta are ordinals."
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "Cardinal.continuum; two_power_aleph0; Cardinal.instPowCardinal; Order.succ; existing DAG paper-4.4 and cardinal constants",
+      "results": "Cardinal.continuum in Cardinal/Continuum.lean line 31 is c, and the other two constants are explicit operations on it. No pre-existing named triple or existing DAG definition of the triple was found. Reuses mathlib-cardinal-function-space for cardinal powers instead of duplicating its Mathlib match."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP lean_local_search, shell rg, and direct source inspection",
+      "query": "continuum; Paper.Cardinals; theta; lam; Cardinal.ord; SuccOrder Cardinal",
+      "results": "Lean LSP local search was unavailable because the server PATH lacks rg; shell rg worked. Cardinal.continuum in Cardinal/Continuum.lean is definitionally 2 ^ aleph_0, so c is only an abbreviation for it. Cardinal/Order.lean supplies the cardinal SuccOrder instance; Ordinal/Basic.lean supplies Cardinal.ord. No existing paper constants were found in the project library. The imported Continuum module transitively includes Cardinal.Defs and Cardinal.Order."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "lambda is the cardinal successor, never the ordinal theta.ord + 1.",
+    "The triple contains no asserted exponent or regularity identities; those remain in existing node paper-4.5."
+  ],
+  "module": "Paper.SetTheory.Cardinals",
+  "declaration": "Paper.Cardinals.c, Paper.Cardinals.theta, Paper.Cardinals.lam",
+  "lean": {
+    "module": "Paper.SetTheory.Cardinals",
+    "declaration": "Paper.Cardinals.lam",
+    "declarations": [
+      "Paper.Cardinals.c",
+      "Paper.Cardinals.theta",
+      "Paper.Cardinals.lam"
+    ],
+    "statement": "abbrev Paper.Cardinals.c : Cardinal.{u} := Cardinal.continuum.{u}\n\nnoncomputable def Paper.Cardinals.theta : Cardinal.{u} := 2 ^ Paper.Cardinals.c.{u}\n\nnoncomputable def Paper.Cardinals.lam : Cardinal.{u} := Order.succ Paper.Cardinals.theta.{u}"
+  },
+  "formalization_notes": [
+    "The three constants are universe-polymorphic in the same universe u. c is a transparent abbreviation reusing Mathlib continuum, theta uses cardinal exponentiation, and lam uses Order.succ with the Cardinal SuccOrder instance.",
+    "Ordinal bounds are expressed with the existing Cardinal.ord operation: Paper.Cardinals.c.ord, Paper.Cardinals.theta.ord, and Paper.Cardinals.lam.ord. No duplicate ordinal notion is introduced. In particular lam.ord is not the ordinal successor of theta.ord.",
+    "The definitions are closed explicit terms and require no hypotheses, continuum hypothesis, deferred existence theorem, hollow data, axioms, or sorry. The regularity and exponent equalities of Lemma 4.5 are outside this node.",
+    "The source formulas were checked against page 23 of the supplied paper transcription. tools/lean_file.sh compiled Paper/SetTheory/Cardinals.lean successfully in 1.9 seconds with no diagnostics. Imports are Mathlib.SetTheory.Cardinal.Continuum and Mathlib.SetTheory.Ordinal.Basic; the recorded Mathlib primitive dependencies are retained."
+  ]
+}

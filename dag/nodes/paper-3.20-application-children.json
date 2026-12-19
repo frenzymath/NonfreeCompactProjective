@@ -1,0 +1,86 @@
+{
+  "id": "paper-3.20-application-children",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Similarity of corresponding finite application children",
+  "statement": "Selecting corresponding children from similar tuples of finite applications gives similar code tuples, retaining all cross-entry relations, repeated selections and root padding. Parent arities may vary and either tuple may be empty.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.8"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The parameter path of a child is the same address prefixed by its argument index. Invalid finite-code addresses remain invalid and therefore still read the root.",
+      "uses": [
+        "paper-3.8"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Constructor injectivity recovers each selected child shape. Restrict the original joint quantifier-free type along the parent/child/address selection. Repeated names and arbitrary empty blocks require no separate assumptions.",
+      "uses": [
+        "paper-3.8"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Codes.ApplicationSimilarity",
+  "declaration": "Paper.CodeTupleSimilarFin.application_children",
+  "lean": {
+    "module": "Paper.Codes.ApplicationSimilarity",
+    "declaration": "Paper.CodeTupleSimilarFin.application_children",
+    "declarations": [
+      "Paper.FiniteCode.app_parameterAt",
+      "Paper.CodeTupleSimilarFin.application_children"
+    ],
+    "statement": "theorem application_children {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}} {n m : ℕ} (symbols : Fin n → A.Symbol) (a b : ∀ i, Fin (A.arity (symbols i)) → FiniteCode A I.Node) (h : CodeTupleSimilarFin (fun i ↦ Code.finite (.app (symbols i) (a i))) (fun i ↦ Code.finite (.app (symbols i) (b i)))) (parent : Fin m → Fin n) (child : ∀ i, Fin (A.arity (symbols (parent i)))) : CodeTupleSimilarFin (fun i ↦ Code.finite (a (parent i) (child i))) (fun i ↦ Code.finite (b (parent i) (child i)))",
+    "imports": [
+      "Paper.Codes.Similarity",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

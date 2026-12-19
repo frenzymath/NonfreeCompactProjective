@@ -1,0 +1,83 @@
+{
+  "id": "paper-3.5-initial-segment-equality",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The root is the only possible proper initial segment of a node.",
+  "statement": "The root is the only possible proper initial segment of a node.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof_deps": [
+    "paper-3.3-complete-prefix-recovery",
+    "paper-3.5"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "a terminal initial segment includes its final scalar. Entry agreement through that scalar forces the other node to be that same terminal. A branch can be an initial segment only of another branch, and agreement at every finite position identifies the two branch functions. The root is an initial segment of every node, and each node is an initial segment of itself.",
+      "uses": [
+        "paper-3.3-complete-prefix-recovery",
+        "paper-3.5"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.InitialSegmentGeometry",
+  "declaration": "Paper.Tree.Node.isInitialSegment_iff",
+  "lean": {
+    "module": "Paper.Tree.InitialSegmentGeometry",
+    "declaration": "Paper.Tree.Node.isInitialSegment_iff",
+    "declarations": [
+      "Paper.Tree.Node.isInitialSegment_iff"
+    ],
+    "statement": "namespace Paper\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} (v w : I.Node) : v.IsInitialSegment w ↔ v = I.root ∨ v = w\n\nend",
+    "imports": [
+      "Paper.Tree.CompletePrefixRecovery",
+      "Paper.Tree.Language"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "9a278778f89999c31143dcc0ca7e0a12290320623813a5550c4f3b40c7130717"
+  }
+}

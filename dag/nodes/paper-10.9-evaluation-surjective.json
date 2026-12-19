@@ -1,0 +1,85 @@
+{
+  "id": "paper-10.9-evaluation-surjective",
+  "kind": "lemma",
+  "target": false,
+  "status": "proved",
+  "label": "Evaluation at an extremally disconnected test space is surjective on epimorphisms",
+  "statement": "For an uncountable strong-limit cardinal κ, an epimorphism q : M ⟶ N of AddCommGrp-valued sheaves on the fixed bounded site, and an extremally disconnected test space X, the component q.hom.app (op X) is a surjective homomorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9"
+  },
+  "stmt_deps": [
+    "paper-10.9-local-lift",
+    "paper-10.11-finite-cover-partition",
+    "paper-10.11-clopen-test-space",
+    "paper-10.2-finite-cover-type-sheaf",
+    "aux-addcommgrp-sheaf-forget"
+  ],
+  "proof_deps": [
+    "paper-10.9-local-lift",
+    "paper-10.11-finite-cover-partition",
+    "paper-10.11-clopen-test-space",
+    "paper-10.2-finite-cover-type-sheaf",
+    "aux-addcommgrp-sheaf-forget",
+    "mathlib-sheaf-empty-cover-terminal"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-local-lift"
+      ],
+      "text": "Given n in N(X), apply epi_hasFiniteCoverLifts to obtain a finite jointly-surjective family p_j : U_j -> X and local lifts m_j in M(U_j)."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11-finite-cover-partition",
+        "paper-10.11-clopen-test-space"
+      ],
+      "text": "Apply the extremally disconnected finite-cover partition theorem. Turn each clopen piece into a bounded test space W_j, with q_j : W_j -> X and r_j : W_j -> U_j over X. Pull m_j back to m'_j in M(W_j); naturality and the local equations give q(m'_j) = n|W_j."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.2-finite-cover-type-sheaf",
+        "aux-addcommgrp-sheaf-forget",
+        "mathlib-sheaf-empty-cover-terminal"
+      ],
+      "text": "For distinct pieces, the explicit overlap is empty by pairwise disjointness. The empty sieve is a cover there, so the sheaf value is subsingleton. For equal indices the two overlap projections coincide. Thus the pulled-back family is compatible, and the finite-cover gluing criterion gives a in M(X)."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.2-finite-cover-type-sheaf"
+      ],
+      "text": "Apply the same gluing uniqueness criterion in N to q(a) and n, whose restrictions agree by the preceding local equations. They are equal, proving surjectivity."
+    }
+  ],
+  "module": "Paper.CategoryTheory.ExtremallyDisconnectedEvaluation",
+  "declaration": "Paper.evaluation_surjective_of_extremallyDisconnected",
+  "lean": {
+    "module": "Paper.CategoryTheory.ExtremallyDisconnectedEvaluation",
+    "declaration": "Paper.evaluation_surjective_of_extremallyDisconnected",
+    "declarations": [
+      "Paper.evaluation_surjective_of_extremallyDisconnected"
+    ],
+    "statement": "theorem Paper.evaluation_surjective_of_extremallyDisconnected\n    {κ : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ)\n    {M N : CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}}\n    (q : M ⟶ N) [CategoryTheory.Epi q] (X : Paper.TestSpaceCategory κ)\n    [ExtremallyDisconnected X.obj] :\n    Function.Surjective (q.hom.app (CategoryTheory.op X))"
+  },
+  "formalization_notes": "This reusable stage-3 lemma is extracted from the Proposition 10.9 proof. The helper has no sorry and keeps the fixed κ site and coefficient universe u+1. Empty pieces and empty test spaces are handled by the empty-sieve sheaf argument; no objectwise-surjectivity assumption is added.",
+  "verification": {
+    "result": "passed",
+    "command": "SHEAF_GROUP=w005 tools/lean_file.sh lean/.sandbox/w005/s3-paper-10.9/lean/Paper/CategoryTheory/ExtremallyDisconnectedEvaluation.lean",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "combined_check": "The helper and target module were concatenated with their dependency imports and compiled through tools/lean_file.sh; no errors."
+  }
+}

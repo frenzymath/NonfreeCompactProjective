@@ -1,0 +1,89 @@
+{
+  "id": "paper-7.3-generated-restriction",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Restriction of a generated Boolean algebra to an old piece",
+  "statement": "Let f map a Boolean algebra A to the relative interval below b in a Boolean algebra B. Let a <= b belong to a Boolean subalgebra D of B. If s generates A and a meet f(g) belongs to D for each g in s, then it belongs to D for every g in A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: The dense algebras",
+    "pages": [
+      45
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom",
+    "paper-2.7"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom",
+    "paper-2.7"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For each x, preservation of relative complement and a <= b give a meet f(complement x) = a meet complement(a meet f(x)).",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-2.7"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Induct on membership in the Boolean closure of s. The generating case is assumed, bottom maps to bottom, and distribution plus preservation of joins handles the join step.",
+      "uses": [
+        "mathlib-boolean-subalgebra",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The complement step follows from the first identity because D contains a and is closed under meet and complement. Since the closure of s is top, every x is covered.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: The dense algebras",
+    "pages": [
+      45
+    ],
+    "kind": "document",
+    "note": "Expands the elementary steps of the cited source proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project library and DAG; lean_leansearch",
+      "query": "Restriction of a generated Boolean algebra to an old piece",
+      "results": "Mathlib has BooleanSubalgebra.closure_bot_sup_induction, closure_le, comap and map membership, but no theorem for cutting a relative Boolean homomorphism by a smaller old piece. Closure induction and the explicit relative complement formula give a proof without extra infrastructure."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.GeneratedRestriction",
+    "declaration": "Paper.inf_hom_mem_of_generates",
+    "statement": "theorem inf_hom_mem_of_generates {A B : Type*} [BooleanAlgebra A] [BooleanAlgebra B]\n    (D : BooleanSubalgebra B) {b a : B} (hab : a ≤ b)\n    (f : BoundedLatticeHom A (BooleanInterval b)) (ha : a ∈ D)\n    (s : Set A) (hs : BooleanSubalgebra.closure s = ⊤)\n    (hmem : ∀ g ∈ s, a ⊓ (f g).val ∈ D) (g : A) : a ⊓ (f g).val ∈ D"
+  },
+  "edge_cases": [
+    "a = bottom makes every restriction bottom and requires no nontriviality.",
+    "a = b is the whole relative image; a = b = top is the ordinary generated-image assertion.",
+    "The generating set may be empty or redundant, and either Boolean algebra may be trivial."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "Passed as an independent module in the assigned sandbox, using final imports and the normal compile slot with a 60-second limit."
+  }
+}

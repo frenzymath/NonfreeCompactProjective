@@ -1,0 +1,99 @@
+{
+  "id": "paper-7.14-literal-marker-lists",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Corresponding marked addresses give literal marker lists of equal type",
+  "statement": "Actual assigned-code marker paths read literal markers whenever every nonzero insertion tag is present. In two similar tuples at possibly different stages, any common selection of marked paths gives literal tag lists with equal joint marker types. The ordinal tags reflect predecessor-index order.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.14-finite-marker-support",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-7.14-finite-marker-support",
+    "paper-7.14-marker-stage-pattern"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Transport predecessor order along the cardinal-equality cast and then the canonical ordinal presentation, proving tag_lt_tag_iff.",
+      "uses": [
+        "paper-7.14-finite-marker-support",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply stageMarker_origin; its bounds and positivity imply active-tag membership. The codeParameters marker map takes its literal branch. A successful raw lookup identifies the padded Code.parameterAt value with this literal marker.",
+      "uses": [
+        "paper-7.14-finite-marker-support",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Equal shapes make each selected marked path valid on both sides. Choose its literal tag on each side and restrict the original joint type along those same addresses. Rewrite by the chosen marker equations to obtain equal marker-list types.",
+      "uses": [
+        "paper-7.14-finite-marker-support",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Codes.TreeStageMarkerPattern",
+  "declaration": "Paper.InsertionTreeFamily.exists_marker_lists_of_similar",
+  "lean": {
+    "module": "Paper.Codes.TreeStageMarkerPattern",
+    "declaration": "Paper.InsertionTreeFamily.exists_marker_lists_of_similar",
+    "declarations": [
+      "Paper.InsertionTreeFamily.tag_lt_tag_iff",
+      "Paper.InsertionTreeFamily.codeParameters_marker_origin",
+      "Paper.InsertionTreeFamily.exists_marker_lists_of_similar"
+    ],
+    "statement": "theorem exists_marker_lists_of_similar {F : TestFamily.{u}} (D : InsertionTreeFamily F) (C : InsertionChain F) (hC : C.IsSourceCompatible) (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) {A : CodeAlphabet.{v}} {J₀ : Type w} {includeNode : J₀ → (stationaryTaggedSum H hH).Node} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A J₀} (assignment : StageCodeAssignment C (D.codeParameters C hC H hH) A includeNode ζ δ hζδ initialCode) (hactive : ∀ α : F.Index, ζ ≤ (α : InsertionChainIndex F) → InsertionChainIndex.succ F α ≤ δ → (C.successor α).parameters.element ≠ ⊥ → D.tag α ∈ H) (β γ : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ) (hζγ : ζ ≤ γ) (hγδ : γ ≤ δ) {n : ℕ} (a : Fin n → (C.stage β).dense) (b : Fin n → (C.stage γ).dense) (hsim : CodeTupleSimilarFin (fun i ↦ Code.finite (assignment.code β hζβ hβδ (a i))) (fun i ↦ Code.finite (assignment.code γ hζγ hγδ (b i)))) {κ : Type x} (select : κ → Fin n × List ℕ) (hselect : ∀ k, (select k).2 ∈ (assignment.code β hζβ hβδ (a (select k).1)).shape.stageMarkerPaths) : ∃ x y : κ → H, (∀ k, (Code.finite (assignment.code β hζβ hβδ (a (select k).1))).parameterAt (0, false, (select k).2) = stageCodeMarker H hH (x k) ∧ (Code.finite (assignment.code γ hζγ hγδ (b (select k).1))).parameterAt (0, false, (select k).2) = stageCodeMarker H hH (y k)) ∧ Tree.qftp (fun k ↦ stageCodeMarker H hH (x k)) = Tree.qftp (fun k ↦ stageCodeMarker H hH (y k))",
+    "imports": [
+      "Paper.Codes.StageMarkerSupport",
+      "Paper.Codes.TreeStageParameters"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

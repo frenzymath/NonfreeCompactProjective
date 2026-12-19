@@ -1,0 +1,52 @@
+{
+  "id": "paper-6.14",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 6.14 (Knaster)",
+  "statement": "A Boolean algebra B is Knaster if every uncountable indexed family of positive elements admits an uncountable set of indices on which the corresponding elements have pairwise positive meet. Repeated elements are allowed in the indexed family.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.14 (Knaster)",
+    "pages": [
+      41
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "knaster in Mathlib/Order and Mathlib/SetTheory",
+      "results": "Only Knaster-Tarski fixed-point results found; no Boolean-algebra Knaster chain-condition predicate.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "knaster|property.?k|countable.?chain|precaliber in Mathlib/Order and Mathlib/SetTheory; Set.Countable and Set.Pairwise definitions",
+      "results": "Only Knaster-Tarski fixed-point declarations occur. Reuse Mathlib BooleanAlgebra, Countable, Set.Countable and Set.Pairwise; no existing Boolean Knaster predicate found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.Knaster",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.Knaster",
+    "declaration": "Paper.IsKnaster",
+    "statement": "def Paper.IsKnaster (B : Type u) [BooleanAlgebra B] : Prop := ∀ (ι : Type u), ¬ Countable ι → ∀ b : ι → B, (∀ i, b i ≠ ⊥) → ∃ s : Set ι, ¬ s.Countable ∧ s.Pairwise (fun i j ↦ b i ⊓ b j ≠ ⊥)"
+  },
+  "statement_notes": [
+    "Definition 6.14, page 41, explicitly quantifies over indexed families of nonzero elements. There is no injectivity assumption on b.",
+    "Set.Pairwise compares distinct indices, not distinct values. Compatibility is exactly nonzero Boolean meet, and nonzero is equivalent to strict positivity above bottom.",
+    "The conclusion requires an uncountable set of retained indices, not merely infinitely many elements or a compatible pair.",
+    "No Nontrivial or completeness hypothesis is imposed by this definition.",
+    "The index type has the same universe as B. This is mathematically equivalent to arbitrary-universe indexed families: select an omega_1-indexed restriction of any uncountable family and lift that index type to the universe of B before applying the property."
+  ],
+  "edge_cases": [
+    "A countable index type cannot satisfy the uncountability premise, so finite and countable families impose no condition.",
+    "A constant family at any nonzero element, with an uncountable index type, admits the whole index set: its meets equal that same nonzero element. Repeated values therefore do not cause rejection.",
+    "For a subsingleton Boolean algebra, every element is bottom. There is no positive family on an uncountable (hence nonempty) index type, so the definition holds vacuously.",
+    "The definition is not automatic for all Boolean algebras: in the powerset algebra of an uncountable set, the family of singleton sets is nonzero and distinct indices have zero meet, so no uncountable set of compatible indices exists."
+  ]
+}

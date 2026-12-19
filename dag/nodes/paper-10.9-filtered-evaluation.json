@@ -1,0 +1,129 @@
+{
+  "id": "paper-10.9-filtered-evaluation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Filtered colimits of sheaves are computed objectwise on the finite-cover site",
+  "statement": "For a filtered diagram (M_j) of abelian-group-valued sheaves on the fixed finite-cover site of Definition 10.4, the objectwise filtered colimit U ↦ colim_j M_j(U) satisfies the sheaf equalizer condition and represents the colimit sheaf. Hence for every test space X the natural comparison colim_j M_j(X) → (colim_j M_j)(X) is a bijection.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9, compactness paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "aux-addcommgrp-sheaf-forget",
+    "paper-10.2-finite-cover-type-sheaf",
+    "aux-filtered-colimit-finite-representatives",
+    "aux-filtered-colimit-finite-equalities",
+    "mathlib-filtered-colimit-elements",
+    "mathlib-addcommgrp-filtered-colimits",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "aux-addcommgrp-sheaf-forget",
+        "paper-10.2-finite-cover-type-sheaf",
+        "mathlib-addcommgrp-filtered-colimits"
+      ],
+      "text": "Let P be the underlying presheaf diagram and Q its presheaf colimit. Evaluation and the abelian-group forgetful functor carry its cocone to colimit cocones of types. Reduce sheafhood of Q to its finite-cover type-valued gluing condition."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "aux-filtered-colimit-finite-representatives",
+        "aux-filtered-colimit-finite-equalities",
+        "paper-10.2-finite-cover-type-sheaf"
+      ],
+      "text": "For a finite cover, lift the local sections to one stage j using finite_representatives. Naturality transfers their compatibility equations to equalities in the colimits on overlaps. Apply finite_equalities to the finite Cartesian square of the cover index, obtaining one arrow j → k where every compatibility equation holds. Glue in the sheaf at k and map the glued section to Q; naturality and the cocone equation verify all required restrictions."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-filtered-colimit-elements",
+        "aux-filtered-colimit-finite-equalities",
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "For uniqueness, represent two candidate global sections together at one stage l. Their finitely many restricted equalities in Q hold after one common transition l → r. The sheaf at r is separated for the covering presieve, by the coverage sheaf criterion. Naturality then gives equality of the transported global sections, and the colimit cocone equations give equality of the original sections."
+    },
+    {
+      "step": 4,
+      "elementary": true,
+      "text": "The existing full-subcategory construction now creates the filtered colimit from the proved sheafhood property. The previously stated existence and preservation wrappers are unchanged and yield the evaluation comparison bijection."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "filtered colimit of sheaves objectwise; finite equalizer sheaf condition; colimitLimitIso",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/FilteredColimitCommutesFiniteLimit.lean and Mathlib/CategoryTheory/Sites",
+      "results": "Mathlib supplies the underlying filtered-colimit/finite-limit theorem, but no exact theorem for the paper’s bounded finite-cover sheaf category. The objectwise sheaf argument is the source proof on page 69.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg, direct source inspection, and gated sandbox compilation",
+      "query": "createsColimitFullSubcategoryInclusion; evaluation_preservesColimitsOfShape; AddCommGrpCat.forget_preservesFilteredColimits; preservesFilteredColimitsOfSize_shrink",
+      "scope": "Mathlib/CategoryTheory/Limits/{FullSubcategory,Creates,FunctorCategory/Basic,Preserves/Filtered}.lean; Algebra/Category/Grp/FilteredColimits.lean; accepted Paper/CategoryTheory modules",
+      "results": "The accepted unrestricted-universe sheaf-forget criterion and finite-cover type-sheaf criterion provide the exact sheaf-condition bridge. Mathlib full-subcategory creation and pointwise evaluation interfaces prove the colimit and preservation consequences from the one deferred sheafhood theorem. No exact bounded-site theorem was found in Mathlib.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg, direct Mathlib source inspection, and gated Lean #check",
+      "date": "2026-11-15",
+      "query": "IsFiltered.sup_objs_exists; IsFiltered.wideSpan; Types.FilteredColimit.isColimit_eq_iff'; jointly_surjective_of_isColimit₂; Presieve.IsSeparatedFor.ext",
+      "scope": "Mathlib/CategoryTheory/{Filtered/Basic,Limits/Types/Filtered,Sites/IsSheafFor}.lean",
+      "results": "The direct finite-stage proof avoids an explicit finite equalizer diagram and any invocation of colimitLimitIso. The two independently reusable finite-family steps have separate proved nodes and modules."
+    }
+  ],
+  "formalization_constraint": "The filtered diagrams and colimits are taken in the fixed κ-bounded sheaf category; the objectwise argument uses only finite covers and does not silently change the cardinal bound.",
+  "edge_cases": [
+    "The indexing category is nonempty filtered, so a finite collection of representatives always has a common later stage.",
+    "Only finite covering families occur in the site; no claim is made for infinite equalizers or arbitrary infinite covers."
+  ],
+  "module": "Paper.CategoryTheory.FilteredEvaluation",
+  "declaration": "Paper.filteredColimitPresheaf_isSheaf",
+  "lean": {
+    "module": "Paper.CategoryTheory.FilteredEvaluation",
+    "declaration": "Paper.filteredColimitPresheaf_isSheaf",
+    "declarations": [
+      "Paper.filteredColimitPresheaf_isSheaf",
+      "Paper.sheafToPresheaf_createsFilteredColimits",
+      "Paper.boundedSheaf_hasFilteredColimits",
+      "Paper.sheafToPresheaf_preservesFilteredColimits",
+      "Paper.sheafEvaluation_preservesFilteredColimits"
+    ],
+    "statement": "namespace Paper\n\nuniverse u v\n\ntheorem filteredColimitPresheaf_isSheaf\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    {J : Type v} [SmallCategory J] [IsFiltered J]\n    (F : J ⥤ Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{v}) :\n    Presheaf.IsSheaf (generatedTopology κ hκ.1.le)\n      (colimit (F ⋙ sheafToPresheaf (generatedTopology κ hκ.1.le)\n        AddCommGrpCat.{v}))\n\nnoncomputable def sheafToPresheaf_createsFilteredColimits\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (J : Type v) [SmallCategory J] [IsFiltered J] :\n    CreatesColimitsOfShape J\n      (sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{v})\n\ntheorem boundedSheaf_hasFilteredColimits\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ) :\n    HasFilteredColimitsOfSize.{v, v}\n      (Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{v})\n\ntheorem sheafToPresheaf_preservesFilteredColimits\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ) :\n    PreservesFilteredColimitsOfSize.{v, v}\n      (sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{v})\n\ntheorem sheafEvaluation_preservesFilteredColimits\n    {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ) (X : TestSpaceCategory κ) :\n    PreservesFilteredColimitsOfSize.{v, v}\n      (sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{v} ⋙\n        (evaluation (TestSpaceCategory κ)ᵒᵖ AddCommGrpCat.{v}).obj (op X) ⋙\n        forget AddCommGrpCat.{v})\n\nend Paper"
+  },
+  "formalization_notes": [
+    "All existing declaration signatures, definition bodies, attributes, and docstrings are unchanged. submit_frozen.frozen_changes reports no frozen interface differences.",
+    "The same generatedTopology κ hκ.1.le and strict κ-bounded test category are used. The independent coefficient/diagram universe v still specializes to u+1 for the free objects.",
+    "The complete direct finite-stage proof fills the sole previous sorry. Its two reusable finite-family lemmas are each supplied in their own node and module, with source and full natural-language proofs.",
+    "The empty covering family is included: the common-representative lemma uses nonemptiness of the filtered category, and both common-equality arguments allow empty finite families. Pairwise overlaps may be empty.",
+    "The logical proof dependency mathlib-filtered-colimits-finite-limits is replaced by the exact element/equality and abelian-group colimit leaves. No direct use of colimitLimitIso remains.",
+    "Pruned the redundant direct imports Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit and Mathlib.CategoryTheory.Sites.Limits. Both remain publicly reachable through FreeCondensed → Mathlib.CategoryTheory.Sites.LeftExact. The required Limits.Filtered and frozen FreeCondensed import remain."
+  ],
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/preflight.py",
+    "compile_gate": "Every Lean CLI invocation uses tools/compile_slot.py timeout 60 with LEAN_NUM_THREADS=2.",
+    "description": "Each of the three delivered modules compiled separately, in dependency order, using an overlay of links to shared compiled artifacts. A separate import of the candidate module checked axioms of all seven declarations.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/FilteredEvaluation.log",
+    "axiom_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/Axioms.log",
+    "frozen_interface_changes": [],
+    "import_prune_checks": "Passed for the existing module and both new helper modules.",
+    "leaf_declarations": "All eight names on the two new Mathlib leaves were checked by gated LeafCheck.lean.",
+    "edge_checks": "The proof is uniform for an empty finite cover and arbitrary finite Cartesian-square compatibility indices; no nonempty-cover or nonempty-test-space assumption was added."
+  }
+}

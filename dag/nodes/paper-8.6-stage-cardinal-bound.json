@@ -1,0 +1,106 @@
+{
+  "id": "paper-8.6-stage-cardinal-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Cardinality bound at every insertion-chain stage",
+  "statement": "For a test family F and insertion chain K, if |K.initial.dense| <= F.lam, then |(K.stage alpha).Carrier| <= F.lam for every alpha in WithTop F.Index.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinality bound at every insertion-chain stage",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7-chain-index-facts",
+    "paper-8.6-dense-completion-size",
+    "paper-8.6-insertion-dense-size",
+    "paper-8.6-factor-size",
+    "mathlib-cardinal-surjection-bound",
+    "mathlib-cardinal-sum-bound",
+    "mathlib-infinite-cardinal-square"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the stage using the zero/successor/limit induction principle. At zero, transport the initial dense bound through K.stage_zero, then use the dense-completion cardinal bound.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "paper-8.6-dense-completion-size"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "At a successor gamma, the preceding complete carrier is bounded by induction and G_gamma by the factor-size theorem. The insertion-dense-size theorem bounds the successor dense algebra, transported via the chain-step stage_eq field. The dense-completion theorem bounds its carrier.",
+      "uses": [
+        "paper-8.6-factor-size",
+        "paper-8.6-insertion-dense-size",
+        "paper-8.6-dense-completion-size"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "At a nonzero limit delta, use K.limit_union to define a surjection from the sigma type of earlier dense-stage carriers to the dense algebra at delta. The earlier-stage index set has size at most lambda, and each dense algebra is a subset of an earlier complete carrier of size at most lambda. The sigma cardinal is at most lambda times lambda=lambda. Apply the dense-completion theorem.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "mathlib-cardinal-surjection-bound",
+        "mathlib-cardinal-sum-bound",
+        "mathlib-infinite-cardinal-square",
+        "paper-8.6-dense-completion-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinality bound at every insertion-chain stage",
+    "pages": [
+      60
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainCardinalBound",
+    "declaration": "Paper.InsertionChain.stage_cardinal_mk_le",
+    "declarations": [
+      "Paper.InsertionChain.stage_cardinal_mk_le"
+    ],
+    "statement": "theorem stage_cardinal_mk_le {F : TestFamily.{u}} (K : InsertionChain F)\n    (hA0 : Cardinal.mk K.initial.dense ≤ F.lam) :\n    ∀ α : InsertionChainIndex F, Cardinal.mk (K.stage α).Carrier ≤ F.lam",
+    "imports": [
+      "Paper.BooleanAlgebra.DenseCompletionSize",
+      "Paper.BooleanAlgebra.InsertionDenseSize",
+      "Paper.BooleanAlgebra.TestFamilyFactorSize",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "New supporting theorem, fully proved; no existing declaration, definition or hypothesis changes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

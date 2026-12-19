@@ -1,0 +1,114 @@
+{
+  "id": "paper-4.19-joint-type-from-singletons",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Joint tree types from comparisons with each single fixed entry",
+  "statement": "For arbitrary index types kappa and iota, a fixed tuple w:kappa->I.Node and varying tuples a,a':iota->I.Node in the same tree, suppose qftp a=qftp a' and, for every i:kappa, the joint tuples (w_i,a) and (w_i,a') have equal parameter-free QF types. Then (w,a) and (w,a') have equal QF types. Neither index type is assumed finite or nonempty, and repetitions are permitted.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Joint tree types from comparisons with each single fixed entry",
+    "pages": [
+      14,
+      34
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.7",
+    "paper-3.6-type-name-pullback",
+    "paper-3.7-realization-support",
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.6 and Proposition 3.7, pp. 13-14; proof of Lemma 4.19, pp. 33-34",
+    "note": "The source argument is expanded into the explicit relabeling and support cases recorded below."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix an atomic QF formula. Proposition 3.7 enumerates its starting names by Fin r with r<=2. Eliminate the impossible Empty parameter names, leaving at most two tuple names.",
+      "uses": [
+        "paper-3.7"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "With empty support, use support invariance directly. With one name, treat it as the repeated pair of that name. With two names, split according to whether they are fixed or varying slots.",
+      "uses": [
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "If both names are fixed slots, the two assignments agree on the formula support, even if the fixed values coincide. Apply support invariance.",
+      "uses": [
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "If both names are varying slots, pull the base type equality back along the slot map which preserves varying names and sends every fixed name to the first of the two varying names. Support invariance identifies its evaluations with the desired ones.",
+      "uses": [
+        "paper-3.6-type-name-pullback",
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "In either mixed orientation, pull the singleton type equality for its sole fixed entry back along Sum.map (fun _ => ()) id. The assignments coincide on the formula support; support invariance therefore transfers truth. No second fixed name is used by this atom.",
+      "uses": [
+        "paper-3.6-type-name-pullback",
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "Induct on IsQF: falsum agrees, atoms agree by the preceding cases, and implication preserves agreement. Extensionality of the truth records gives the result.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-quantifier-free"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct inspection of installed Mathlib, library and DAG",
+      "query": "qftp joint tuple sum singleton external; atomicTest_usesAtMostTwo; Mathlib ModelTheory Types joint amalgamation",
+      "results": "No existing declaration states this result for the project qftp or custom freeNameSupport. Reused the existing Mathlib syntax, realization and quantifier-free relabeling leaves. The existing qftpOverList_singleton_controls handles only a singleton named parameter, and is not this general result."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.JointTypeFromSingletons",
+  "declaration": "Paper.Tree.qftp_sum_of_singletons",
+  "lean": {
+    "module": "Paper.Tree.JointTypeFromSingletons",
+    "declaration": "Paper.Tree.qftp_sum_of_singletons",
+    "declarations": [
+      "Paper.Tree.qftp_sum_of_singletons"
+    ],
+    "statement": "universe u v w\n\nnamespace Paper.Tree\n\ntheorem qftp_sum_of_singletons\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L} {ι : Type v} {κ : Type w}\n    (fixed : κ → I.Node) (a a' : ι → I.Node)\n    (hbase : qftp a = qftp a')\n    (hsingle : ∀ i : κ,\n      qftp (Sum.elim (fun _ : Unit ↦ fixed i) a) =\n        qftp (Sum.elim (fun _ : Unit ↦ fixed i) a')) :\n    qftp (Sum.elim fixed a) = qftp (Sum.elim fixed a')\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.TypeNamePullback",
+      "Paper.Tree.RealizeSupport",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.IntervalCases"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source combined sandbox single-file compile with tools/lean_file.sh; #print axioms; boundary specializations",
+    "compile_result": "Passed without errors or warnings",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

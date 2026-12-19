@@ -1,0 +1,136 @@
+{
+  "id": "paper-3.29",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Proposition 3.29 (Conditional exclusion)",
+  "statement": "The three-similar-pairs property for code assignments excludes embeddings of the source tree algebra into an ordinarily represented algebra with finite codes on a dense subalgebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 3.29",
+    "place": "p. 21"
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.10",
+    "paper-3.18",
+    "paper-3.20",
+    "paper-3.22",
+    "paper-3.28",
+    "paper-2.5"
+  ],
+  "proof_deps": [
+    "paper-3.17",
+    "paper-3.3-branch-restrictions",
+    "paper-3.27",
+    "paper-3.28",
+    "paper-3.22",
+    "paper-2.5",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix the ordinary representation c and dense subalgebra A⊆C on which c is finite, and suppose for contradiction that h:BA(I)→C is an embedding.",
+      "uses": [
+        "paper-3.22",
+        "paper-3.28",
+        "paper-2.5"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For every node v, Corollary 3.17 gives generator(v) nonzero. Injectivity of h and preservation of bottom make h(generator(v)) positive. Apply density and classical choice uniformly to all nodes to obtain a_v in S with bottom < a_v and a_v <= h(generator(v)). Only branch choices are used by g; choosing on all nodes simplifies the construction and introduces no hypothesis.",
+      "uses": [
+        "paper-3.17",
+        "paper-3.28",
+        "paper-2.5",
+        "mathlib-choice"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Define one code assignment on all nodes by g(v)=c(h(x_v)) for finite nodes and g(ζ)=c(a_ζ) for branches. Every finite-node code is defined, and every branch code is finite because a_ζ∈A.",
+      "uses": [
+        "paper-3.22",
+        "paper-3.18"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Apply hpair to g to obtain eta, its length-omega proof, n and the similarities. Tree.branch_restriction_properties makes every eta.restrict n m have length below omega. Thus g on each restriction is the code of its generator image, while g(eta) is c(a_eta). Specialize the comparisons to m=1 and m=2.",
+      "uses": [
+        "paper-3.3-branch-restrictions"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Set d=a_η and apply Lemma 3.27 to h, η, n, and d. It says the three pairs in step 4 cannot all be similar, contradicting step 4. Therefore no embedding h exists.",
+      "uses": [
+        "paper-3.27"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "BooleanAlgebra, BoundedLatticeHom, Boolean subalgebra in lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra and Mathlib/Order/BooleanSubalgebra",
+      "results": "Mathlib provides BooleanAlgebra and BoundedLatticeHom structures, but no exact paper-specific tree-algebra/ordinary-representation notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Category.BoolAlg; Mathlib.Order.BooleanSubalgebra"
+    },
+    {
+      "tool": "rg",
+      "query": "ordinary representation, finite/countable codes, similar tuples, quantifier-free code shapes in lean/.lake/packages/mathlib/Mathlib",
+      "results": "No matching paper-specific code or similarity representation found.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    }
+  ],
+  "proof_follows": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 3.29 proof, p. 21"
+  },
+  "module": "Targets.ConditionalExclusion",
+  "declaration": "Paper.Tree.conditional_exclusion",
+  "lean_statement": "namespace Paper\n\nuniverse u v w z\n\n\ntheorem Tree.conditional_exclusion\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    {M : Set (Ordinal.{v})} (J : Tree M) (A : CodeAlphabet.{w})\n    (hpair : ∀ g : I.Node → Code A J.Node,\n      (∀ η : I.Node, η.length = Ordinal.omega0 → (g η).IsFinite) →\n        ∃ (η : I.Node) (_ : η.length = Ordinal.omega0) (n : ℕ),\n          ∀ m : Fin 3,\n            CodeTupleSimilarFin\n              (fun i : Fin 2 ↦ if i = 0 then g η else g (η.restrict n 0))\n              (fun i : Fin 2 ↦ if i = 0 then g η else g (η.restrict n m)))\n    {C : Type z} [BooleanAlgebra C]\n    (c : CodeRepresentation.Assignment J A C) (hc : CodeRepresentation.IsOrdinary c)\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hfinite : CodeRepresentation.IsFiniteOnSubalgebra c S) :\n    ¬ ∃ h : BoundedLatticeHom I.Algebra C, IsBooleanEmbedding h\n\nend Paper",
+  "lean": {
+    "module": "Targets.ConditionalExclusion",
+    "declaration": "Paper.Tree.conditional_exclusion",
+    "declarations": [
+      "Paper.Tree.conditional_exclusion"
+    ],
+    "statement": "namespace Paper\n\nuniverse u v w z\n\n\ntheorem Tree.conditional_exclusion\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    {M : Set (Ordinal.{v})} (J : Tree M) (A : CodeAlphabet.{w})\n    (hpair : ∀ g : I.Node → Code A J.Node,\n      (∀ η : I.Node, η.length = Ordinal.omega0 → (g η).IsFinite) →\n        ∃ (η : I.Node) (_ : η.length = Ordinal.omega0) (n : ℕ),\n          ∀ m : Fin 3,\n            CodeTupleSimilarFin\n              (fun i : Fin 2 ↦ if i = 0 then g η else g (η.restrict n 0))\n              (fun i : Fin 2 ↦ if i = 0 then g η else g (η.restrict n m)))\n    {C : Type z} [BooleanAlgebra C]\n    (c : CodeRepresentation.Assignment J A C) (hc : CodeRepresentation.IsOrdinary c)\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hfinite : CodeRepresentation.IsFiniteOnSubalgebra c S) :\n    ¬ ∃ h : BoundedLatticeHom I.Algebra C, IsBooleanEmbedding h\n\nend Paper",
+    "imports": [
+      "Paper.Tree.Algebra",
+      "Paper.Tree.Generators",
+      "Paper.Tree.PositivePartObstruction",
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "formalization_notes": "The frozen target signature, module docstring and declaration docstring are unchanged. The theorem body is now complete, with no local sorry. It follows the paper: injectivity and nonzero generators give positive images, density and choice give positive elements of S, and the assignment uses their finite codes only at branches. For implementation simplicity the dense witnesses are chosen for every node; finite-node assignments still use generator images and remain unrestricted in finiteness. The existing branch-restriction lemma ensures all three restriction nodes are finite, and the m=1 and m=2 comparisons contradict Lemma 3.27. The proof imports PositivePartObstruction and adds paper-3.3-branch-restrictions and mathlib-choice to the explicit proof dependencies. No existing dependency or import is removed. No new helper declaration, definition, axiom or statement change is introduced. The axiom audit currently inherits sorryAx from the still-postponed Tree.positivePart_codePairs_not_all_similar; the nonzero-generator theorem now uses only the three permitted standard axioms. This delivery completes this module body and does not claim the global target completion criterion while Lemma 3.27 remains open.",
+  "edge_cases": [
+    "The root and every finite source node are assigned a code without any finiteness constraint; branch codes alone must be finite.",
+    "A tree with no branches cannot satisfy hpair: a constant finite root code is an admissible assignment but the required branch witness does not exist.",
+    "The pair indexed by m=0 is compared with itself; reflexivity of code similarity makes this comparison automatic.",
+    "The branch and level are chosen after the entire assignment g; g may depend on the proposed embedding and the dense positive parts.",
+    "The dense-subalgebra witness may equal the element approximated; the conclusion does not assume a nontrivial target algebra or completeness."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w003 tools/lean_file.sh lean/.sandbox/w003/s3-paper-3.29/lean/Targets/ConditionalExclusion.lean",
+    "result": "passed in 1.5 seconds with no warnings or errors",
+    "lsp": "lean_diagnostic_messages success=true, partial=false, timed_out=false, no diagnostics",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_source": "Inherited solely through the still-postponed Lemma 3.27; separate lean_verify checks show generator_nonzero_and_injective uses only propext, Classical.choice and Quot.sound.",
+    "source_check": "Frozen declaration signature and both existing docstrings compared byte-for-byte with the accepted source; unchanged. Shell rg independently found no local sorry, axiom, admit, unsafe or trust-setting patterns. All lines fit 100 characters.",
+    "scope": "Single-file compile only, using the required project gate. No whole-library or Mathlib build and no submission or shared-source mutation."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "paper-4.6-club-mathlib",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The paper and Mathlib club predicates agree on infinite initial ordinals",
+  "statement": "For every infinite cardinal κ and set C of ordinals below its initial ordinal, Paper.IsClubIn κ C if and only if Mathlib IsClub C. Regularity and uncountability are not needed for this comparison.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 4.2 and 4.6, compared with Mathlib IsClub",
+    "pages": [
+      22,
+      24
+    ],
+    "context": "The closure conditions are identical. Mathlib IsClub uses weak cofinality; the paper uses strict unboundedness."
+  },
+  "stmt_deps": [
+    "paper-4.6",
+    "mathlib-club"
+  ],
+  "proof_deps": [
+    "paper-4.6",
+    "mathlib-club",
+    "mathlib-infinite-cardinal-ordinal-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cardinal.noMaxOrder, a consequence of Cardinal.isSuccLimit_ord, gives that the initial ordinal of an infinite cardinal has no greatest element.",
+      "uses": [
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Unfold both club predicates. They have the identical DirSupClosed closure condition. A member strictly greater than each requested bound is also greater than or equal to that bound, so Paper strict unboundedness implies Mathlib IsCofinal.",
+      "uses": [
+        "paper-4.6",
+        "mathlib-club"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely, given a bound b, use the no-greatest-element property to choose b_prime > b. Mathlib cofinality supplies c in C with b_prime <= c. Then b < c, so C satisfies the paper strict-unboundedness condition. The shared closure condition completes the reverse implication.",
+      "uses": [
+        "paper-4.6",
+        "mathlib-club",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Elementary definitional comparison of Definitions 4.2 and 4.6 with Mathlib.SetTheory.Cardinal.Cofinality.Club.IsClub; no new set-theoretic theorem is assumed."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted project and pinned Mathlib",
+      "query": "isClubIn_iff; IsClubIn κ C iff IsClub C; Cardinal.noMaxOrder; isCofinal_iff; DirSupClosed",
+      "scope": [
+        "Paper/Ordinal",
+        "Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/Order/Cofinal.lean",
+        "dag/nodes"
+      ],
+      "results": "No existing comparison theorem for the project-specific Paper.IsClubIn predicate was found. Mathlib IsClub has the same closure field and a cofinality field. Cardinal.noMaxOrder at Ordinal/Arithmetic.lean line 1008 implements the consequence of the existing infinite-initial-ordinal-limit leaf. The remaining two implications are elementary order reasoning."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Ordinal.ClubMathlib",
+  "declaration": "Paper.isClubIn_iff_isClub",
+  "lean": {
+    "module": "Paper.Ordinal.ClubMathlib",
+    "declaration": "Paper.isClubIn_iff_isClub",
+    "statement": "theorem Paper.isClubIn_iff_isClub {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)\n    {C : Set κ.ord.ToType} : IsClubIn κ C ↔ IsClub C"
+  },
+  "edge_cases": [
+    "The comparison includes κ = aleph0: strict unboundedness and weak cofinality agree there even though the small-club-intersection theorem needs uncountability.",
+    "No nonemptiness hypothesis on C is added. The empty set fails either club predicate on an infinite initial ordinal.",
+    "The infinitude hypothesis excludes finite nonzero initial ordinals, which have a greatest element and admit weakly cofinal sets without strict unboundedness."
+  ],
+  "lean_proof_uses": [
+    "Cardinal.noMaxOrder",
+    "exists_gt",
+    "IsClub.dirSupClosed",
+    "IsClub.isCofinal"
+  ],
+  "formalization_notes": "Reusable comparison extracted into its own public theorem and module, as stage 3 requires. No sorry, definition, custom axiom, or alteration of a frozen declaration. The bridge proof is checked verbatim inside ExpandedCheck.lean with only literal definitional expansions of the Paper predicates. Actual project-import compilation is blocked by the missing w016 dependency mirror, so normal acceptance must check the delivered module against its fresh shared-library mirror."
+}

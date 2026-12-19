@@ -1,0 +1,92 @@
+{
+  "id": "paper-8.6-generated-subalgebra-size",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Cardinality of a generated Boolean subalgebra",
+  "statement": "For an infinite cardinal kappa with kappa^aleph_0 = kappa, a subset S of a Boolean algebra with |S| <= kappa has |BooleanSubalgebra.closure S| <= kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinality of a generated Boolean subalgebra",
+    "pages": [
+      46,
+      60
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-8.6-generated-size",
+    "mathlib-cardinal-range-le"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Map every element of S into its Boolean closure. The image has cardinality at most |S|.",
+      "uses": [
+        "mathlib-cardinal-range-le"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Inside the closure subtype, the image generates the entire algebra: induction on membership in the ambient closure proves containment in the internal closure. The generator, bottom, join and complement cases use the corresponding Boolean-subalgebra closure operations.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply the existing generated-algebra cardinal theorem to this image inside the closure subtype.",
+      "uses": [
+        "paper-8.6-generated-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinality of a generated Boolean subalgebra",
+    "pages": [
+      46,
+      60
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.GeneratedSubalgebraSize",
+    "declaration": "Paper.cardinal_mk_booleanSubalgebra_closure_le",
+    "declarations": [
+      "Paper.cardinal_mk_booleanSubalgebra_closure_le"
+    ],
+    "statement": "theorem cardinal_mk_booleanSubalgebra_closure_le {B : Type u} [BooleanAlgebra B]\n    (S : Set B) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hpow : κ ^ ℵ₀ = κ)\n    (hS : Cardinal.mk S ≤ κ) : Cardinal.mk (BooleanSubalgebra.closure S) ≤ κ",
+    "imports": [
+      "Paper.BooleanAlgebra.GeneratedSize"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "New supporting theorem, fully proved; no existing declaration, definition or hypothesis changes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

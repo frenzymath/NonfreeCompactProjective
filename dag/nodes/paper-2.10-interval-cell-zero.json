@@ -1,0 +1,105 @@
+{
+  "id": "paper-2.10-interval-cell-zero",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "presentationTerm_inf_zero_iff_cells",
+  "statement": "A Boolean presentation term value met with q is bottom iff every signed cell selected by its Bool evaluation, also met with q, is bottom.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15",
+    "mathlib-boolean-algebra",
+    "mathlib-finset-inf-fold"
+  ],
+  "proof_deps": [
+    "paper-2.7-term-eval-coe",
+    "paper-2.7-cell-coe",
+    "paper-2.10-presentation-cell-zero"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Restrict each input b_s to BooleanInterval q and apply presentationTerm_zero_iff_cells in that Boolean algebra.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-2.7-term-eval-coe",
+        "paper-2.7-cell-coe",
+        "paper-2.10-presentation-cell-zero"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The interval term evaluation coerces to the ambient value met with q by booleanInterval_term_eval_coe. Each interval signed cell coerces to q meet the ambient signed cell by booleanInterval_signedCell_coe.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-2.7-term-eval-coe",
+        "paper-2.7-cell-coe",
+        "paper-2.10-presentation-cell-zero"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The subtype coercion is injective and carries relative bottom to ambient bottom. It therefore reflects and preserves every equality with bottom in the criterion, proving both directions.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-2.7-term-eval-coe",
+        "paper-2.7-cell-coe",
+        "paper-2.10-presentation-cell-zero"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.PresentationIntervalZero",
+    "declaration": "Paper.presentationTerm_inf_zero_iff_cells",
+    "statement": "lemma presentationTerm_inf_zero_iff_cells {S : Type v} {B : Type u} [BooleanAlgebra B]\n    [Fintype S] (q : B) (t : BooleanTerm S) (b : S → B) :\n    t.eval b ⊓ q = ⊥ ↔ ∀ ε : S → Bool, t.eval ε = true →\n      q ⊓ Finset.univ.inf (fun s ↦ if ε s then b s else (b s)ᶜ) = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.IntervalTermEval",
+      "Paper.BooleanAlgebra.IntervalCellCoe",
+      "Paper.BooleanAlgebra.PresentationCellZero"
+    ]
+  },
+  "edge_cases": [
+    "The unit q may vanish.",
+    "The symbol type may be empty.",
+    "The ambient Boolean algebra may be trivial."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

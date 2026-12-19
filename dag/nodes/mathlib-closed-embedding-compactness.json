@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-closed-embedding-compactness",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A closed subspace of a compact space is compact",
+  "statement": "If f : X → Y is a closed embedding and Y is compact, then X is compact.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean",
+    "label": "Topology.IsClosedEmbedding.compactSpace"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Topology.IsClosedEmbedding.compactSpace",
+      "results": "Apply the theorem to the character embedding Stone B → (B → Bool), whose range is closed and whose target is compact by the product compactness instance.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactness.Compact",
+    "declaration": "Topology.IsClosedEmbedding.compactSpace",
+    "adaptation": "Apply the theorem to the character embedding Stone B → (B → Bool), whose range is closed and whose target is compact by the product compactness instance."
+  }
+}

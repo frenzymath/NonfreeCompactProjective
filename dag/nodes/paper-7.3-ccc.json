@@ -1,0 +1,149 @@
+{
+  "id": "paper-7.3-ccc",
+  "kind": "statement",
+  "status": "proved",
+  "label": "ccc of one insertion",
+  "statement": "If C is ccc and G is Knaster, then the complete algebra C+ produced by a nonzero insertion below u is ccc.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: the ccc assertion",
+    "pages": [
+      44,
+      45
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.18-ccc",
+    "paper-6.14"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-7.2",
+    "paper-7.3-ccc-pullback",
+    "paper-7.3-ccc-dense-embedding"
+  ],
+  "proof": [
+    {
+      "step": "Apply isCCC_of_injective_inf_bot to the ambient subtype inclusion of each old relative interval. These inclusions preserve bottom and meets and are injective, so p.ccc gives ccc of both intervals. Use bottom != top in the interval below p.element to construct its nontriviality, and register p.nontrivial for G.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.3-ccc-pullback"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, ccc paragraph",
+        "pages": [
+          45
+        ]
+      }
+    },
+    {
+      "step": "The existing Bool-indexed insertionFactor has the old interval at false and G at true. Apply isCCC_of_ccc_knaster_coproduct to insertionCoproduct.inclusion and its isCoproduct proof, using the old-interval ccc and p.knaster.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.2"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, ccc paragraph; Lemma 7.2(2)",
+        "pages": [
+          44,
+          45
+        ]
+      }
+    },
+    {
+      "step": "Apply isCCC_of_dense_embedding to the embedding, injectivity and orderDense fields of insertionCompletion. The preceding coproduct ccc then gives ccc of the chosen completion.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.3-ccc-dense-embedding"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, ccc paragraph",
+        "pages": [
+          45
+        ]
+      }
+    },
+    {
+      "step": "Apply isCCC_prod to the complementary old interval and the completion. Identify booleanInsertion p with its explicit positive-branch record by simplifying booleanInsertion using hu. Rewrite by that whole-record equality, which also transports the dependent Boolean instance, and conclude with the product ccc. The complementary interval may be trivial.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.2"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Definition 7.1 and Proposition 7.3, ccc paragraph; Lemma 7.2(3)",
+        "pages": [
+          43,
+          44,
+          45
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "ccc completion dense subalgebra finite product Boolean algebra",
+      "results": "No Mathlib theorem for the paper's ccc predicate, Knaster algebras, or insertion completions; only generic finite-product lattice instances were found.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (pinned Mathlib and project sources), lean_leansearch",
+      "query": "Knaster; countable chain condition; ccc of completion and finite Boolean products; Boolean insertion",
+      "results": "No Mathlib theorem for the paper-specific insertion or ccc predicate. LeanSearch returned generic complete-lattice and Pi Boolean-algebra instances. Reused the existing BooleanInsertionParameters, booleanInsertion, IsCCC, and IsKnaster declarations.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg in the pinned Mathlib and shared project library; attempted lean_local_search",
+      "query": "IsCCC embeddings; inf/bottom homomorphisms; orderIsoRange; dense Boolean embedding ccc; Set.countable_of_injective_of_countable_image",
+      "results": "No existing theorem accepts a bottom/meet-preserving injective map or a dense injective Boolean homomorphism for the project IsCCC predicate. Existing CCCTransfer is a dense-subalgebra formulation; it does not accept an external algebra and its embedding. Reused Mathlib disjoint_iff, Set.countable_of_injective_of_countable_image, Function.Injective.countable and subtype countability. The LSP local-search server could not find rg on its PATH, so searches used the working shell rg and direct source inspection.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionCCC",
+    "declaration": "Paper.booleanInsertion_isCCC",
+    "statement": "theorem Paper.booleanInsertion_isCCC {C G : Type u} [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : Paper.BooleanInsertionParameters C G) (hu : p.element ≠ ⊥) :\n    Paper.BooleanAlgebra.IsCCC (Paper.booleanInsertion p).Carrier",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Paper.BooleanAlgebra.DenseEmbeddingCCC"
+    ]
+  },
+  "formalization_notes": [
+    "The frozen statement and docstring of Paper.booleanInsertion_isCCC are preserved exactly. BooleanInsertionParameters bundles ccc of C and nontriviality/Knaster of G; the only additional hypothesis is p.element != bottom. No completeness, nontriviality or ccc hypothesis is added, and in particular the complementary interval may be trivial.",
+    "Stage 3 replaces the sole sorry in Paper.booleanInsertion_isCCC by a proof with exactly the frozen signature and docstring. Two reusable transfer lemmas are fully proved in separate modules and new DAG nodes. The proof uses only the two ccc conclusions of Lemma 7.2, not its Knaster-coproduct assertion or finite-Pi formulation. It directly transfers through the completion embedding, so the previous direct proof dependency on paper-8.1-order-density is now owned by the dense-embedding helper; the statement dependencies on ccc and Knaster are retained.",
+    "The redundant direct imports CCC, Knaster and OrderDensity are pruned: Insertion publicly retains them. New direct imports are ChainConditions, CCCEmbedding and DenseEmbeddingCCC. Read-only submit_frozen.frozen_changes reports no frozen-interface changes; the normal delivery gate will additionally check the actual import set and isolated consumer build before publication. No shared library source is edited by the worker.",
+    "Verify.lean concatenates the exact bodies of the two new modules and the modified item, with their existing imports combined and only duplicate universe declarations removed. This checks all three proof bodies together before the helper modules are installed, through tools/lean_file.sh in 1.5 s. EdgeCases.lean adds no-sorry applications to the bottom and top intervals, identity dense embeddings without completeness/nontriviality, and insertion at the top (allowing a trivial complementary interval); it also passes in 1.5 s. Both new helpers have only propext, Classical.choice and Quot.sound. The main theorem still has sorryAx solely from the stated but unproved upstream Paper.isCCC_of_ccc_knaster_coproduct and Paper.isCCC_prod in paper-7.2; the completion-existence theorem has only permitted axioms. There is no new or remaining local sorry."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "docstring_unchanged": true,
+    "combined_compile": "SHEAF_GROUP=w018 tools/lean_file.sh lean/.sandbox/w018/s3-paper-7.3-ccc/Verify.lean: passed in 1.5 s",
+    "edge_cases_compile": "SHEAF_GROUP=w018 tools/lean_file.sh lean/.sandbox/w018/s3-paper-7.3-ccc/EdgeCases.lean: passed in 1.5 s",
+    "new_helpers_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remaining_upstream_placeholders": [
+      "Paper.isCCC_of_ccc_knaster_coproduct",
+      "Paper.isCCC_prod"
+    ],
+    "frozen_interface_check": "submit_frozen.frozen_changes returned []",
+    "sandbox_only": true
+  }
+}

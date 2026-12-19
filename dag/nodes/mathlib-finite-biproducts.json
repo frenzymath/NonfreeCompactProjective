@@ -1,0 +1,44 @@
+{
+  "id": "mathlib-finite-biproducts",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Finite biproducts, their inclusions and projections, and diagonal maps",
+  "statement": "For a finite family (M_a) in an abelian category, ⊕_a M_a is the object simultaneously realizing the product and coproduct, with inclusions ι_a and projections π_a satisfying π_a ∘ ι_a = id and π_a ∘ ι_b = 0 for a ≠ b. The two universal properties define diagonal maps ⊕_a h_a and diagonal isomorphisms ⊕_a e_a. The constant family on Fin m is denoted M^⊕m. Binary and empty families give the binary direct sum and zero object, respectively.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67,
+      71
+    ],
+    "label": "Definition 10.4 direct sum notation and proof of Theorem 10.14, Step 1 finite powers and summands"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "HasFiniteBiproducts; biproduct; biproduct.map; biproduct.mapIso; biprod.inl_fst; HasFiniteBiproducts.of_hasFiniteProducts",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "CategoryTheory/Limits/Shapes/Biproducts.lean defines HasFiniteBiproducts (line 370), biproduct, inclusions, projections, lift, desc, map (line 490), and mapIso (line 594). BinaryBiproducts.lean has biprod.inl_fst (line 521). CategoryTheory/Preadditive/Biproducts.lean line 189 constructs finite biproducts from finite products in a preadditive category, hence applies to an abelian category.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Preadditive.Biproducts",
+    "declarations": [
+      "CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteProducts",
+      "CategoryTheory.Limits.biproduct",
+      "CategoryTheory.Limits.biproduct.ι",
+      "CategoryTheory.Limits.biproduct.π",
+      "CategoryTheory.Limits.biproduct.map",
+      "CategoryTheory.Limits.biproduct.mapIso",
+      "CategoryTheory.Limits.biprod.inl_fst"
+    ],
+    "specialization": "Use the abelian sheaf category from paper-10.4 and finite indexing types. Take the family constant with value P to interpret P^⊕m."
+  },
+  "edge_cases": [
+    "Finite means including an empty index type; the empty biproduct is a zero object.",
+    "A clopen summand is split algebraically through this binary biproduct, even if the clopen is empty."
+  ]
+}

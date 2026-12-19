@@ -1,0 +1,129 @@
+{
+  "id": "paper-8.6",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 8.6 (Size and appearance in an insertion chain)",
+  "statement": "Let (lambda,E_gamma,G_gamma) be a test family as in Definition 7.5 and let (A_alpha,C_alpha) for alpha <= lambda be an insertion chain. If |A_0| <= lambda, then |C_alpha| <= lambda for every alpha <= lambda. In addition, after identifying along the compatible stage embeddings, every element of C_lambda lies in some C_beta with beta < lambda, that is C_lambda is the union of its earlier complete stages.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 8.6 (Size and appearance in an insertion chain)",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-8.6-stage-cardinal-bound",
+    "paper-8.6-appearance"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply stage_cardinal_mk_le to the original initial dense-size hypothesis. This proves the bound at every index, including top.",
+      "uses": [
+        "paper-8.6-stage-cardinal-bound"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply appears_before_top to each final-stage element and combine the two conclusions.",
+      "uses": [
+        "paper-8.6-appearance"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.6, with the finite-list count after Definition 7.5",
+    "pages": [
+      46,
+      60
+    ],
+    "note": "Follows the paper's dense-size induction, countable antichain representation, sequence count, regularity bound and complete-embedding argument in that order. The trivial initial algebra, idle steps, zero padding and transport along embeddings are expanded."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "A regular uncountable transfinite chain of complete ccc Boolean algebras with dense subalgebras size lambda lambda power aleph zero equals lambda every element appears before the final stage",
+      "results": "LeanSearch returned Cardinal.aleph0_power_aleph0 and generic CompleteBooleanAlgebra declarations, not the countable-antichain size/appearance result.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "ccc|countable.chain|countable.*antichain|antichain.*countable in Mathlib/Order and Mathlib/SetTheory; mk_arrow|mk_list|mk_iUnion_le|mul_eq_self|iSup_lt.*cof in Mathlib/SetTheory/Cardinal; matching source/statement search in dag/nodes",
+      "results": "No insertion-chain size/appearance theorem or Boolean dense-ccc countable-join theorem was found. Reused the existing chain, insertion, ccc, density, Boolean structure and cardinal-range nodes. Exact Mathlib leaves for infinite-cardinal square, indexed-union size, function-space size, cofinality bounds and Zorn are recorded in this delivery; generated-size and countable-dense-join arguments are explicit separate proof nodes. LeanSearch's old cofinality theorem names were checked against installed v4.35.0 sources and replaced with Ordinal.iSup_lt_of_lt_cof.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and installed pinned source inspection",
+      "query": "transfinite insertion chain of complete ccc Boolean algebras: cardinality at most lambda and final elements appearing earlier; InsertionChain, cardinal and ccc in Mathlib Order/SetTheory",
+      "results": "LeanSearch returned Cardinal.IsRegular, isRegular_aleph0, CompleteBooleanAlgebra and transfiniteCompositions, not this result. No local Mathlib insertion-chain theorem was found. Reused Paper.InsertionChain and TestFamily plus the already proved GeneratedSize and CountableDenseJoins nodes and the existing Mathlib cardinal/cofinality leaves.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "edge_cases": [
+    "If C_0 is trivial, every insertion is idle and every limit completion remains trivial; the single final element occurs at stage 0.",
+    "Idle insertions have u_alpha = 0 and introduce no generators; finite or empty maximal families cause no cardinal-count problem.",
+    "Specified generators are subsets of the algebras, not arbitrary oversized indexing types with repetitions.",
+    "Countable includes finite; zero padding gives sequences even when the chosen antichain is empty, especially x = 0.",
+    "The limit estimate at delta = lambda uses at most lambda earlier stages, not fewer than lambda stages.",
+    "Only the final stage lambda is claimed to be the union of earlier complete stages. No such assertion is made at limits of countable cofinality.",
+    "The last step requires preservation of arbitrary joins by the stage embeddings. Ordinary external homomorphisms q_alpha in Theorem 8.2 need not preserve them and are not used here.",
+    "The hypotheses of Definition 7.5 suffice; no extra omission property from Proposition 7.22 is used and no hypothesis was added to the statement.",
+    "A sandbox proof confirms every F.Index embeds strictly below top, and that the appearance existential is exactly the union of earlier complete-stage ranges.",
+    "A sandbox proof gives the earlier representative of final bottom at the zero index for an arbitrary chain, including a trivial chain.",
+    "The size clause was checked to imply bounds on K.initial.Carrier via K.stage_zero and on the final top carrier."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainSize",
+    "declaration": "Paper.InsertionChain.cardinal_mk_le_and_appears",
+    "declarations": [
+      "Paper.InsertionChain.cardinal_mk_le_and_appears"
+    ],
+    "statement": "universe u\n\ntheorem Paper.InsertionChain.cardinal_mk_le_and_appears {F : Paper.TestFamily.{u}} (K : Paper.InsertionChain F)\n    (hA0 : Cardinal.mk K.initial.dense ≤ F.lam) :\n    (∀ α : Paper.InsertionChainIndex F, Cardinal.mk (K.stage α).Carrier ≤ F.lam) ∧\n      ∀ x : (K.stage ⊤).Carrier, ∃ β : F.Index,\n        ∃ y : (K.stage (β : Paper.InsertionChainIndex F)).Carrier,\n          K.embedding le_top y = x",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChainCardinalBound",
+      "Paper.BooleanAlgebra.InsertionChainAppearance"
+    ]
+  },
+  "formalization_notes": [
+    "The frozen declaration signature and hypotheses are unchanged. No existing definition or target is changed.",
+    "Both clauses are now proved, with eight fully proved supporting modules and no new sorry. The cardinality clause is certified using only propext, Classical.choice and Quot.sound.",
+    "The appearance clause still has transitive sorryAx through the existing Paper.positiveInsertion_coordinates theorem, used by Proposition 7.3. That upstream theorem is outside this task; there are no local postponed theorems.",
+    "The prior plan treated paper-7-chain-wellformed as a universal theorem. Its delivered exists_wellFormedInsertionChain is existential and cannot be applied to arbitrary K. The new universal embedding_map_sSup theorem proves the needed invariant directly from the frozen chain record, without a new hypothesis.",
+    "The complete-stage induction bounds any old dense subalgebra chosen in successor parameters by its carrier, and any chosen factor generators by G_gamma. It therefore handles the known mismatch between designated dense stages and the parameter choices without modifying any frozen definition.",
+    "The proof uses all copied E_gamma elements as generators for G_gamma. This avoids proving a separate copied-specified-generators lemma and preserves the factor-size bound.",
+    "The original direct imports are pruned to the two proof modules. All former modules remain publicly reachable through those imports; the frozen-interface checker confirms no interface change. The old existential well-formedness dependency is no longer used by this node. The indexed-union leaf is replaced in the lower proof by the exact cardinal-sum bound on a sigma type.",
+    "Bottom, trivial initial carriers, finite or empty families and idle insertion branches are handled uniformly. Appearance does not require the initial cardinal bound."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "All nine actual modules compiled independently in dependency order, every file in 1.20--1.71 seconds. No warnings; frozen_changes reports no frozen interface change.",
+    "combined_check": "tools/lean_file.sh lean/.sandbox/w024/s3-paper-8.6/AllCheck.lean passed in 1.9 seconds, including all new proofs and axiom commands.",
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "size_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "appearance_and_combined_axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remaining_sorry_origin": "Paper.positiveInsertion_coordinates (existing upstream paper-7.3-coordinate)",
+    "final_check": "FinalCheck.lean imports the individually compiled candidate module, verifies the exact original theorem type and prints axioms. Passed. The final IndexFacts and InsertionChainSize files were recompiled after documentation/formatting edits with no warnings."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "paper-2.15-term-relabel-composition",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Composition of finite Boolean term renamings",
+  "statement": "For arbitrary symbol maps f:S→T and g:T→U, renaming a term first by f and then by g equals renaming it by g∘f.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15, finite syntax, p. 8; structural-induction elaboration"
+  },
+  "stmt_deps": [
+    "paper-2.15-term-relabel"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the finite syntax. The symbol case is definitionally function composition, and constants are unchanged. For complement, meet and join apply the induction hypotheses to their arguments.",
+      "uses": [
+        "paper-2.15-term-relabel"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.15, finite syntax, p. 8; structural-induction elaboration",
+    "written_by": "agent",
+    "note": "Detailed formal elaboration of the cited finite syntax or cell-test proof, using the existing definitions."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "target": false,
+  "module": "Paper.BooleanAlgebra.RelabelComposition",
+  "declaration": "Paper.BooleanTerm.relabel_relabel",
+  "declarations": [
+    "Paper.BooleanTerm.relabel_relabel"
+  ],
+  "lean_statement": "theorem BooleanTerm.relabel_relabel {S : Type u} {T : Type v} {U : Type w}\n    (t : BooleanTerm S) (f : S → T) (g : T → U) :\n    (t.relabel f).relabel g = t.relabel (g ∘ f)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelabelComposition",
+    "declaration": "Paper.BooleanTerm.relabel_relabel",
+    "declarations": [
+      "Paper.BooleanTerm.relabel_relabel"
+    ],
+    "statement": "theorem BooleanTerm.relabel_relabel {S : Type u} {T : Type v} {U : Type w}\n    (t : BooleanTerm S) (f : S → T) (g : T → U) :\n    (t.relabel f).relabel g = t.relabel (g ∘ f)",
+    "imports": [
+      "Paper.BooleanAlgebra.PresentationTermRelabel"
+    ]
+  },
+  "edge_cases": [
+    "The maps need not be injective or surjective.",
+    "All three symbol universes are independent."
+  ],
+  "formalization_notes": "No existing declaration is redefined or changed. This helper is separately named, sourced and represented by its own node and module.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed exact delivered source concatenation in dependency order; all new external imports are retained, internal imports are replaced by their exact delivered source. Also verified each module with only its transitive delivery dependencies.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext"
+    ]
+  }
+}

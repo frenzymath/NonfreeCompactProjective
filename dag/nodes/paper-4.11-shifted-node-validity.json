@@ -1,0 +1,123 @@
+{
+  "id": "paper-4.11-shifted-node-validity",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Validity and length preservation of shifted nodes",
+  "statement": "Fix a nonzero ordinal lambda, a set H of ordinals below lambda, and a tree K_xi over labels below lambda for each xi in H as in Definition 3.3. Let L_H contain every ordinal below lambda and every lambda*xi+a with xi in H and a<lambda. Define s_xi(o)=o; on a nonroot node shift every ordinal in its first coordinate by a ↦ lambda*xi+a, shifting all three entries when that coordinate is a triple and leaving later coordinates unchanged. Then s_xi(v) is a valid node over L_H of the same length as v.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 and the verification of node shapes",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11, p. 26, and the first verification paragraph on p. 27"
+  },
+  "proof": [
+    {
+      "step": "The root and branch cases are definitional reflexivity: shift preserves their constructors and their lengths are respectively zero and omega.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a terminal node, split its triple list into empty and nonempty cases. Unfold shift and RawNode.length; List.length_map shows that transporting the tail preserves its length, while the first triple and final scalar each retain their positions. Thus both ordinal lengths agree.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "node consisting of finite triples followed by scalar or infinite sequence, preserving validity after ordinal translation",
+      "results": "No exact node-shape declaration exists in Mathlib. Ordinal addition monotonicity and products are available, while the scalar/triple/branch language is paper-specific."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "strictMono ordinal addition fixed left argument",
+      "results": "General ordinal order lemmas are available; no one-line specialization to this node construction was found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection; Lean LSP goal inspection and tactic checks",
+      "query": "shift length preservation in Paper.Tree; RawNode.length; List.length_map",
+      "results": "No existing shifted-node length theorem. The exact shift and length definitions reduce to root, scalar-only terminal, nonempty terminal and branch cases; the standard List.length_map simplifier proves the only list-length calculation."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If H is empty, there are no subtype tags `xi : H`, so the theorem is vacuous; the ambient labels reduce to the original labels below lambda.",
+    "A terminal node with no triples has length one and its sole scalar is shifted.",
+    "A terminal node with a nonempty triple list shifts all three entries of its first triple and leaves later triples and the final scalar unchanged.",
+    "A branch shifts exactly its zeroth triple and transports every later triple; it remains a Nat-indexed branch of length omega.",
+    "The root is fixed and has length zero; it is valid independently of the tag and of the source tree membership proof."
+  ],
+  "scope_note": "The ambient label set L_H is included so that the shifted values, which may exceed lambda, are legitimate labels; this is the generic node validity needed before forming the tagged union.",
+  "module": "Paper.Tree.ShiftedNodeValidity",
+  "declaration": "Paper.TaggedSum.shifted_node_validity",
+  "lean": {
+    "module": "Paper.Tree.ShiftedNodeValidity",
+    "declaration": "Paper.TaggedSum.shifted_node_validity",
+    "declarations": [
+      "Paper.TaggedSum.shifted_node_validity"
+    ],
+    "statement": "theorem Paper.TaggedSum.shifted_node_validity {lam : Ordinal.{u}} (hlam : lam ≠ 0)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : H → Paper.Tree (Set.Iio lam)) (xi : H)\n    (v : Paper.RawNode (Set.Iio lam)) (hv : v ∈ K xi) :\n    (Paper.TaggedSum.shift lam H xi v).length = v.length",
+    "supporting_statements": {},
+    "imports": [
+      "Paper.Tree.TaggedSumData"
+    ]
+  },
+  "formalization_notes": [
+    "Stage 3 complete. The frozen theorem signature and existing docstrings are unchanged. Direct case analysis on RawNode and the terminal triple list proves shifted_node_validity, with no auxiliary declaration, new node, axiom or remaining sorry.",
+    "Validity remains enforced by the codomain RawNode (labels lam H). The proof uses only the accepted shift and RawNode.length definitions plus the standard list-length simplifier. The sole import Paper.Tree.TaggedSumData is necessary and sufficient. Actual project proof dependencies are paper-3.3 and paper-4.11-tagged-sum-data, so neither is pruned.",
+    "Lean LSP diagnostics of the final sandbox file report no errors and only the two expected unused-variable warnings for the frozen paper-setup hypotheses hlam and hH. Lean axiom verification reports exactly propext, Classical.choice and Quot.sound.",
+    "Process issue: tools/lean_file.sh was attempted but fails before elaboration because local/build/w013/Paper/Tree/TaggedSumData.olean is absent, although the submitted shared artifact lean/.lake/build/lib/lean/Paper/Tree/TaggedSumData.olean exists. This is the previously reported stale private-mirror refresh defect. No process script, mirror or shared library/build file was edited. Submission must compile through its normal accepted-library path."
+  ],
+  "verification": {
+    "file": "Paper/Tree/ShiftedNodeValidity.lean",
+    "sha256": "e29ffb51ded8d648d2837ccecbcde5a363e14d293d122b68e667bdab0a9e596f",
+    "method": "Lean LSP diagnostics and lean_verify on the final delivered source",
+    "errors": [],
+    "warnings": [
+      "Unused frozen hypothesis hlam",
+      "Unused frozen hypothesis hH"
+    ],
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "shell_compile": "tools/lean_file.sh attempted; import fails before elaboration because the w013 mirror lacks TaggedSumData.olean while its shared submitted artifact exists. No workaround was made.",
+    "source_scan": "Local source inspection: no sorry, axiom or unsafe declaration. The MCP source scanner could not run because its backend lacks rg; shell rg is available."
+  },
+  "lean_proof_uses": [
+    "Paper.RawNode.length",
+    "Paper.TaggedSum.shift",
+    "List.length_map",
+    "cases",
+    "rfl",
+    "simp"
+  ]
+}

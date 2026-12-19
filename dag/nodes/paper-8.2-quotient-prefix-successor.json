@@ -1,0 +1,119 @@
+{
+  "id": "paper-8.2-quotient-prefix-successor",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Successor extension retaining an exact quotient prefix",
+  "statement": "Every quotient prefix through gamma following the fixed seed, factor maps and killed-point rule extends through succ gamma, follows the same rule, and restricts literally to the supplied prefix.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Successor extension retaining an exact quotient prefix",
+    "pages": [
+      48,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-quotient-prefix"
+  ],
+  "proof_deps": [
+    "paper-8.2-quotient-prefix",
+    "paper-8.2-quotient-successor"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply exists_quotientInsertionSuccessor to the endpoint of P and the killed point selected from its exact history. Retain its new parameters, quotient, factor lift, ccc, density, complete old embedding and size. Its regular dense commuting square proves that the old embedding maps designated dense elements to designated dense elements.",
+      "uses": [
+        "paper-8.2-quotient-successor"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Index an auxiliary diagram by WithTop (Set.Iic gamma). The old indices retain all old data; the added top carries the successor stage. Maps between old indices are the original maps, maps into top are the successor old map composed with the old endpoint map, and the top identity is the identity. Verify completeness, identity, composition, dense membership and quotient compatibility by cases.",
+      "uses": [
+        "paper-8.2-quotient-prefix"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Classify each index at most succ gamma as its old index when it is at most gamma and otherwise as top. This function is monotone. Every earlier successor is either the new successor at gamma or an old successor. Keep the old insertion records, and use the supplied parameters at gamma; the adjacent old map is the successor embedding because the old endpoint map is the identity.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "A nonzero limit at most succ gamma is at most gamma by IsSuccLimit.le_succ_iff. The classifier restricted to the whole old interval is the coercion into WithTop. Substitute this function equality to retain the old limit-union witnesses without repeated dependent carrier transports. The same substitution identifies old stages, embeddings and quotients. Old insertion records agree heterogeneously; proof fields are irrelevant. Thus restriction is exactly P.",
+      "uses": [
+        "paper-8.2-quotient-prefix"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "The exact restriction equality preserves the old seed, factor lifts and local equations. At the new endpoint use the supplied factor lift. Restriction identifies the new endpoint local history with P.history gamma; the new parameters agree heterogeneously with the supplied parameters. Transporting both equalities gives the required arbitrary history-dependent point equation from p.element = (point gamma (P.history gamma)) complement.",
+      "uses": [
+        "paper-8.2-quotient-prefix"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Successor extension retaining an exact quotient prefix",
+    "pages": [
+      48,
+      61,
+      62
+    ],
+    "note": "Expands the source transfinite construction with explicit closed prefixes, exact restriction identities, and dependent carrier transports."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "query": "WithTop order cases, successor interval comparisons, IsSuccLimit.le_succ_iff, heterogeneous function extensionality and quotient prefix restriction",
+      "results": "Used Order.lt_succ_iff_of_not_isMax, Order.succ_le_iff_of_not_isMax, Order.IsSuccLimit.le_succ_iff, Function.hfunext and proof_irrel_heq. No direct use of InsertionChainIndex.cardinal_mk_le remains. A formal WithTop endpoint and equality of the entire restricted index function make all dependent transports explicit without changing frozen definitions."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientPrefixSuccessor",
+  "declaration": "Paper.exists_successorQuotientInsertionPrefix",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientPrefixSuccessor",
+    "declaration": "Paper.exists_successorQuotientInsertionPrefix",
+    "declarations": [
+      "Paper.exists_successorQuotientInsertionPrefix"
+    ],
+    "statement": "theorem exists_successorQuotientInsertionPrefix (F : TestFamily.{u})\n    {Q : Type v} [CompleteBooleanAlgebra Q] [Nontrivial Q]\n    (S : InsertionStage.{u}) (q0 : BoundedLatticeHom S.Carrier Q)\n    (iota : ∀ γ : F.Index, BoundedLatticeHom (F.G γ) Q)\n    (point : ∀ γ : F.Index, (H : QuotientInsertionHistory F Q γ) →\n      (H.stage ⟨(γ : InsertionChainIndex F), le_refl (γ : InsertionChainIndex F)⟩).Carrier)\n    (hpoint : ∀ (γ : F.Index) (H : QuotientInsertionHistory F Q γ),\n      H.quotient (point γ H) = ⊥)\n    (γ : F.Index) (P : QuotientInsertionPrefix F Q γ)\n    (hP : P.Follows S q0 iota point) :\n    ∃ P' : QuotientInsertionPrefix F Q (InsertionChainIndex.succ F γ),\n      P'.Follows S q0 iota point ∧ P'.restrict (Order.le_succ _) = P",
+    "imports": [
+      "Paper.BooleanAlgebra.QuotientInsertionPrefix",
+      "Paper.BooleanAlgebra.QuotientInsertionSuccessor"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "PASS: tools/lean_file.sh on the final candidate Audit.lean, SHEAF_GROUP=w002, 5.2 seconds, two compiler threads, 60-second limit, no warnings. The audit contains the complete candidate source followed by #print axioms Paper.exists_successorQuotientInsertionPrefix.",
+    "frozen_statement": "The complete source prefix through the theorem statement and := by is byte-identical to the accepted source. No existing definition or declaration type changed.",
+    "audit_file": "lean/.sandbox/w002/s3-paper-8.2-quotient-prefix-successor/Audit.lean"
+  },
+  "edge_cases": [
+    "The selected killed point may be zero, in which case the insertion is below one.",
+    "The returned restriction equality retains actual insertion parameter data, not only stage isomorphisms."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "paper-10.16-adjunction",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The extension functor is left adjoint to restriction",
+  "statement": "The construction F ↦ LF is left adjoint to restriction j* from sheaves on Cκ′ to sheaves on Cκ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, first paragraph",
+    "location": "p.72"
+  },
+  "stmt_deps": [
+    "paper-10.16-left-kan",
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-left-kan",
+    "paper-10.16-site-pair",
+    "mathlib-kan-extension-adjunction",
+    "mathlib-sheafification-adjunction",
+    "mathlib-adjunction-restrict-fully-faithful"
+  ],
+  "proof": [
+    {
+      "step": "Apply Functor.lanAdjunction to the opposite bounded-site inclusion. The pointwise-existence instance from BoundedLeftKan supplies the required left Kan extensions, giving an adjunction between presheaf extension and restriction.",
+      "uses": [
+        "paper-10.16-left-kan",
+        "paper-10.16-site-pair",
+        "mathlib-kan-extension-adjunction"
+      ]
+    },
+    {
+      "step": "Compose the presheaf adjunction with larger-site sheafification. The left functor is Kan extension followed by sheafification; the right functor forgets the larger sheaf condition and then restricts the presheaf.",
+      "uses": [
+        "mathlib-kan-extension-adjunction",
+        "mathlib-sheafification-adjunction"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Restrict this composite adjunction along the fully faithful inclusion of smaller sheaves into smaller presheaves and the identity functor on larger sheaves. Both commuting isomorphisms are identities: boundedSiteExtension is the displayed composite, and boundedSiteRestriction is the lift of presheaf restriction supplied by the site-pair sheaf theorem.",
+      "uses": [
+        "paper-10.16-left-kan",
+        "paper-10.16-site-pair",
+        "mathlib-adjunction-restrict-fully-faithful"
+      ]
+    },
+    {
+      "step": "Choose the constructed adjunction as the existential witness. Faithfulness of the smaller sheaf-to-presheaf functor reduces the unit equality to the underlying presheaf transformations. After unfolding the local witness, the equality is reflexive and agrees with boundedSiteExtensionUnit.",
+      "uses": [
+        "paper-10.16-left-kan",
+        "paper-10.16-site-pair"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"lanAdjunction|sheafificationAdjunction|restrictFullyFaithful\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory",
+      "results": "Mathlib provides the ordinary Kan-extension and sheafification adjunctions, and the fully faithful restriction constructor; the bounded-site composite is paper-specific.",
+      "date": "2026-11-15",
+      "match": "Generic adjunction ingredients found"
+    },
+    {
+      "tool": "rg and direct local source inspection",
+      "query": "Functor.lanAdjunction; Adjunction.comp; Adjunction.restrictFullyFaithful; sheafPullbackConstruction.sheafAdjunctionContinuous",
+      "scope": "Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean; Adjunction/Basic.lean; Adjunction/Restrict.lean; Sites/Pullback.lean",
+      "results": "Sites/Pullback.lean uses exactly the composite-and-restriction construction. The existing bounded restriction is definitionally the required sheaf-valued lift; no continuity instance or new mathematical lemma is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedSiteAdjunction",
+  "declaration": "Paper.boundedSiteExtensionAdjunction_exists",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteAdjunction",
+    "declaration": "Paper.boundedSiteExtensionAdjunction_exists",
+    "statement": "theorem Paper.boundedSiteExtensionAdjunction_exists\n    {κ κ' : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ') (hκκ' : κ < κ') :\n    ∃ adj : Paper.boundedSiteExtension hκ hκ' hκκ' ⊣ Paper.boundedSiteRestriction hκ hκ' hκκ',\n      ∀ F, adj.unit.app F = Paper.boundedSiteExtensionUnit hκ hκ' hκκ' F"
+  },
+  "formalization_notes": [
+    "All existing theorem statements, definition bodies, universes and hypotheses are unchanged. The only Lean change replaces boundedSiteExtensionAdjunction_exists’s proof hole.",
+    "The existential witness is constructed with Functor.lanAdjunction, Adjunction.comp, sheafificationAdjunction and Adjunction.restrictFullyFaithful. Both commuting isomorphisms are Iso.refl.",
+    "The unit equality is proved by faithfulness of sheafToPresheaf followed by dsimp only [adj] and rfl; no additional lemma or proof hole is introduced.",
+    "The chosen adjunction and its unit equality continue to follow from Classical.choose and Classical.choose_spec applied to the now-proved existential statement.",
+    "The module retains its sole original import Paper.CategoryTheory.BoundedLeftKan. An explicit Adjunction.Restrict import was tested and removed as redundant.",
+    "Axiom audit of the current compiled library reports sorryAx through the imported boundedSite_hasPointwiseLeftKanExtension and boundedSite_hasSheafify instances. Their current source bodies contain proofs; boundedTestSpaceCategory_essentiallySmall and boundedPresheafRestriction_isSheaf audit with only standard axioms. This delivery has no local sorry; the inherited compiled-axiom discrepancy is recorded in coord/changes/s3-paper-10.16-adjunction.md for the main agent."
+  ],
+  "edge_case_checks": [
+    "The statement quantifies over every smaller-site sheaf, including the zero sheaf and sheaves on empty test spaces; the Hom-equivalence remains valid in these cases.",
+    "The strict inequality κ < κ' is retained exactly from the paper. No nonemptiness of either site, regularity assumption, or coefficient-group cardinal bound is added.",
+    "The canonical unit is an equality in the sheaf category, so its underlying presheaf map is the Kan unit followed by sheafification and restriction; this matches the definition in BoundedLeftKan."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w012 tools/lean_file.sh lean/.sandbox/w012/s3-paper-10.16-adjunction/AxiomCheck.lean",
+    "result": "passed; the check file contains the exact final module followed by axiom queries",
+    "elapsed_seconds": 1.8,
+    "sorry_count": 0,
+    "sorries": [],
+    "warnings": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_limitation": "sorryAx is inherited from imported compiled instances Paper.boundedSite_hasPointwiseLeftKanExtension and Paper.boundedSite_hasSheafify; no local proof hole remains.",
+    "compile_gate": "Every Lean invocation used tools/lean_file.sh, acquiring tools/compile_slot.py and the 60-second file limit."
+  },
+  "declarations": [
+    "Paper.boundedSiteExtensionAdjunction_exists",
+    "Paper.boundedSiteExtensionAdjunction",
+    "Paper.boundedSiteExtensionAdjunction_unit_app"
+  ]
+}

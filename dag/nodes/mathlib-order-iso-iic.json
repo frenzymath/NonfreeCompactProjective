@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-order-iso-iic",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Order isomorphisms restrict to lower intervals",
+  "statement": "An order isomorphism e between lattices restricts to an order isomorphism Iic x -> Iic(e x). If e x=y, Set.orderIsoOfEq transports the endpoint to y.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2, final interval restriction",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct pinned Mathlib source inspection",
+      "query": "OrderIso.Iic; Set.orderIsoOfEq",
+      "results": "Exact declarations in Mathlib.Order.Hom.Set at lines 237 and 55.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Hom.Set",
+    "declaration": "OrderIso.Iic",
+    "supporting_declarations": [
+      "Set.orderIsoOfEq"
+    ],
+    "adaptation": "Apply at e.symm d and transport the endpoint using e.apply_symm_apply. The inherited interval orders are the orders of Paper.BooleanInterval. The order isomorphism coerces to a bounded lattice homomorphism."
+  }
+}

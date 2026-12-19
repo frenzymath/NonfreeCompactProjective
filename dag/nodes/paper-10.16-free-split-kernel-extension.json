@@ -1,0 +1,89 @@
+{
+  "id": "paper-10.16-free-split-kernel-extension",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The chosen global extension identifies free split kernels",
+  "statement": "For a retraction r : S → T with section i in the smaller bounded site, the chosen globalBoundedExtension sends kernel(Zκ[r]) isomorphically to kernel(Zμ[j(r)]) at any strictly larger uncountable strong-limit bound.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 and its application to Theorem 10.18",
+    "pages": [
+      73,
+      74
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category-presentation",
+    "mathlib-categorical-kernel"
+  ],
+  "proof_deps": [
+    "paper-10-bounded-comparison-witness",
+    "paper-10.16-free-extension-naturality",
+    "mathlib-preserves-kernel-iso",
+    "mathlib-kernel-map-iso"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "elementary": true,
+      "text": "Functoriality sends i ≫ r = id to Z[i] ≫ Z[r] = id, making Z[i] the specified section of Z[r]."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-bounded-comparison-witness",
+        "mathlib-preserves-kernel-iso"
+      ],
+      "text": "Extract split-kernel preservation from exactly the same existential witness used by globalBoundedExtension. Its chosen adjunction makes it preserve zero morphisms. The preservation isomorphism identifies the extension of kernel(Zκ[r]) with kernel(L.map Zκ[r])."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-free-extension-naturality",
+        "mathlib-kernel-map-iso"
+      ],
+      "text": "The canonical natural free-object comparison gives a commuting square between L.map Zκ[r] and Zμ[j(r)] with invertible vertical maps. Apply kernel.mapIso and compose with the preservation isomorphism."
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 10.16, pp.72–73; Theorem 10.18, p.74",
+    "expansion": "The split-kernel preservation and natural free comparison are composed using the standard unique-isomorphism property of kernels."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "date": "2026-11-15",
+      "query": "freeCondensedExtensionComparison; freeCondensedHomEquiv_naturality_left; freeCondensedMap_bracket; PreservesKernel.iso; kernel.mapIso; globalBoundedExtension",
+      "scope": "accepted project sources, dag/nodes, and pinned Mathlib CategoryTheory",
+      "results": "The existing comparison has canonical components but no naturality theorem in the generator space. Free evaluation and the bracket formula prove naturality. Mathlib supplies preservation and commuting-square kernel isomorphisms; no existing project declaration identifies the chosen global extension of this free split kernel."
+    }
+  ],
+  "edge_cases": [
+    "For i = r = id the kernel is zero and the same construction applies; checked in ProofChecks.lean.",
+    "No nonempty or extremal-disconnectedness assumption is required, and the bound is enlarged only strictly as required by the chosen global extension."
+  ],
+  "module": "Paper.CategoryTheory.FreeSplitKernelExtension",
+  "declaration": "Paper.globalBoundedExtension_freeKernelIso",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeSplitKernelExtension",
+    "declaration": "Paper.globalBoundedExtension_freeKernelIso",
+    "statement": "noncomputable def globalBoundedExtension_freeKernelIso\n    {κ μ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (hμ : IsUncountableStrongLimit μ) (h : κ < μ)\n    {S T : TestSpaceCategory κ} (i : T ⟶ S) (r : S ⟶ T)\n    (hir : i ≫ r = 𝟙 T) :\n    (globalBoundedExtension hκ hμ h).obj (kernel (freeCondensedMap hκ r)) ≅\n      kernel (freeCondensedMap hμ ((boundedSiteInclusion h.le).map r))"
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10.18/preflight.py Paper/CategoryTheory/FreeExtensionNaturality.lean Paper/CategoryTheory/FreeSplitKernelExtension.lean Targets/NonfreeCompactProjective.lean; then ProofChecks.lean",
+    "result": "passed",
+    "compiler_gate": "All Lean CLI invocations use tools/compile_slot.py with timeout 60 and LEAN_NUM_THREADS=2.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "formalization_notes": [
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ]
+}

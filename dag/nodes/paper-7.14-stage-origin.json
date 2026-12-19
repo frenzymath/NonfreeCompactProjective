@@ -1,0 +1,120 @@
+{
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.14, first induction paragraph",
+    "place": "printed p.52, using Definition 7.11 on pp.49–50"
+  },
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 7.14, printed p.52",
+    "note": "The source retention and first-appearance reduction are expanded into an interval induction and explicit transport through the bundled chain maps."
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w005/s3-paper-7.14/check_stage.py",
+    "scope": "Each Lean invocation goes through tools/compile_slot.py with a 60-second limit and two threads, using sandbox-local compiled outputs. The exact delivered modules and an importing axiom-check file compile without warnings.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "id": "paper-7.14-stage-origin",
+  "label": "Origins of dense elements and retained stage codes",
+  "statement": "In any restart interval zeta <= beta, every dense element is the dense image of an element of the base stage or of a genuinely new successor element at a stage at least zeta. Its code is exactly the retained Base code or its chosen successor-description code. Dense maps have identity and composition laws and preserve and reflect finite-term zero tests. Zero insertion steps have no new designated dense elements, so every genuinely new successor element has a nonzero insertion element.",
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-7.6",
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "paper-7-chain-index-facts",
+    "paper-2.15-term-hom-compatibility",
+    "paper-7.1"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a zero one-step insertion, eliminate the supplied stage identification and old-map identification. The concrete zero branch of booleanInsertion is the old carrier, oldDense, and the identity map. The oldDense agreement gives a dense preimage for every element. Hence a genuinely new dense element contradicts zero insertion.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.6",
+        "paper-7.11"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Take underlying subtype values in the identity and composition fields of the chain to obtain the dense-map identity and composition laws. The subtype coercions are bounded lattice homomorphisms; term/hom compatibility and injectivity of the stage embedding preserve and reflect the zero test.",
+      "uses": [
+        "paper-7.6",
+        "paper-2.15-term-hom-compatibility"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Induct on beta by zero/successor/nonzero-limit induction. At zero the bound forces zeta=zero. At a successor, if the restart is beyond its predecessor the bound forces equality with the restart, so use the identity map. Otherwise split on membership in the old dense image: apply induction and compose maps for an old element, or use the genuinely new element itself as the successor witness.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "paper-7.6"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "At a limit the dense-union axiom gives an earlier dense representative. If its stage is at least zeta, apply induction and compose. If it is before zeta, transport that representative to zeta and compose, obtaining a base representative. This also applies at the final top index.",
+      "uses": [
+        "paper-7.6"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Apply the dense-origin dichotomy. The assignment retention field identifies the final code with the origin code. In the base case apply base_code; in the new-successor case apply successor_code, with the identical chosen description. All equalities are exact, without interpreting or assuming any tree-type transfer.",
+      "uses": [
+        "paper-7.11"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "dense_origin; first appearance in restart interval; WithTop successor-limit induction; BooleanTerm.eval_hom",
+      "results": "No generic restart-interval dense origin classification exists in Mathlib or the project. Reuse the existing project index-induction theorem, chain compatibility and dense-union fields, and BooleanTerm.eval_hom. Paper.InsertionChain.appears_before_top concerns complete final-stage elements and does not imply the stated dense restart classification in one line.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.Codes.StageOrigin",
+  "declaration": "Paper.StageCodeAssignment.origin",
+  "lean": {
+    "module": "Paper.Codes.StageOrigin",
+    "declaration": "Paper.StageCodeAssignment.origin",
+    "declarations": [
+      "Paper.InsertionChainStep.dense_preimage_of_zero",
+      "Paper.InsertionChain.codeDenseMap_id",
+      "Paper.InsertionChain.codeDenseMap_comp",
+      "Paper.InsertionChain.codeDenseMap_eval_eq_bot_iff",
+      "Paper.InsertionChain.dense_origin",
+      "Paper.StageCodeParameters.element_ne_bot_of_new",
+      "Paper.StageCodeAssignment.origin"
+    ],
+    "statement": "theorem origin {F : TestFamily.{u}} {C : InsertionChain F} {J : Type v}\n    {P : StageCodeParameters.{u, v, w} C J} {A : CodeAlphabet.{x}} {J₀ : Type*}\n    {includeNode : J₀ → J} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A J₀}\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (β : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ)\n    (a : (C.stage β).dense) :\n    (∃ b : (C.stage ζ).dense, C.codeDenseMap hζβ b = a ∧\n      assignment.code β hζβ hβδ a = stageCodeBase includeNode (initialCode b)) ∨\n      ∃ (α : F.Index) (hζα : ζ ≤ (α : InsertionChainIndex F))\n        (hαβ : InsertionChainIndex.succ F α ≤ β)\n        (b : (C.stage (InsertionChainIndex.succ F α)).dense)\n        (hnew : ¬ ∃ c : (C.stage (α : InsertionChainIndex F)).dense,\n          C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) c = b),\n        C.codeDenseMap hαβ b = a ∧\n        assignment.code β hζβ hβδ a =\n          (assignment.description α hζα (hαβ.trans hβδ) b hnew).code\n            (assignment.code (α : InsertionChainIndex F) hζα\n              ((Order.le_succ (α : InsertionChainIndex F)).trans (hαβ.trans hβδ)))",
+    "imports": [
+      "Paper.Codes.Stage",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts",
+      "Paper.BooleanAlgebra.TermHomCompatibility"
+    ]
+  },
+  "formalization_notes": [
+    "All seven declarations are proved, with no local or inherited sorryAx. No source tree interpretation is assumed.",
+    "No frozen declaration or existing DAG binding is changed. The active paper-7.14-tree-transfer and assignment-existence proofs can import this generic module.",
+    "The task snapshot pointed at SourceStageOrdinary; a concurrent accepted correction moved paper-7.14 to Targets.StageCodes. This new helper node preserves that newer binding and does not claim that the outstanding tree-type induction is solved."
+  ],
+  "edge_cases": [
+    "zeta=beta, including zeta=top",
+    "a limit representative preceding the restart",
+    "final top limit",
+    "zero insertion, empty term-variable types, and repeated inputs"
+  ]
+}

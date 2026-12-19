@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-adjunction-restrict-fully-faithful",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Restricting an adjunction along fully faithful functors",
+  "statement": "An adjunction L′ ⊣ R′ restricts along fully faithful functors iC and iD whenever natural isomorphisms identify iC ⋙ L′ with L ⋙ iD and iD ⋙ R′ with R ⋙ iC. The restricted adjunction is L ⊣ R.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Adjunction.Restrict"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "restrictFullyFaithful; map_restrictFullyFaithful_unit_app",
+      "scope": "Mathlib/CategoryTheory/Adjunction/Restrict.lean; Mathlib/CategoryTheory/Sites/Pullback.lean",
+      "results": "Exact general constructor found; Sites/Pullback.lean applies it to the sheafified Kan-extension construction used here.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.restrictFullyFaithful"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Adjunction/Restrict.lean",
+    "declarations": [
+      "CategoryTheory.Adjunction.restrictFullyFaithful",
+      "CategoryTheory.Adjunction.map_restrictFullyFaithful_unit_app"
+    ]
+  }
+}

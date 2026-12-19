@@ -1,0 +1,87 @@
+{
+  "id": "paper-10.1-finite-cover-basis",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A covering sieve on the bounded site contains a finite covering family",
+  "statement": "For a cardinal κ with aleph0 ≤ κ, every covering sieve S on X in generatedTopology κ contains a finite jointly surjective family of test-space maps p_j : U_j → X. The family can be indexed by Fin k, allowing k = 0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65,
+      66,
+      69
+    ],
+    "label": "Definitions 10.1--10.2 and the finite-cover argument in the proof of Proposition 10.9"
+  },
+  "stmt_deps": [
+    "paper-10.1-generated-topology",
+    "paper-10.1-covering-family"
+  ],
+  "proof_deps": [
+    "paper-10.1-covering-coverage",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_origin": {
+    "kind": "agent",
+    "reason": "Explicit induction expanding the basis property of the finite-cover site used in the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Unfold generatedTopology and induct on Coverage.Saturate, which has the generating-presieve, top-sieve, and transitivity constructors."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-covering-coverage"
+      ],
+      "text": "For a generating presieve, unpack the finite jointly surjective family in its coveringCoverage certificate. Reindex by Fintype.equivFin and use Sieve.le_generate to show every arrow belongs to its generated sieve."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "text": "For the top sieve take Fin 1, the constant family X, and the identity arrow. Its joint surjectivity is witnessed by the same point."
+    },
+    {
+      "step": 4,
+      "elementary": true,
+      "text": "For transitivity choose a finite family p_j in the first covering sieve by induction. The other induction hypothesis provides, for each j, a finite cover q_ja in the pullback of the desired sieve along p_j. Form the composites q_ja followed by p_j, indexed by the finite dependent sum of their finite index types. Given a point x, first lift it through p_j, then lift that point through q_ja. This proves joint surjectivity of the composites. Pullback-sieve membership is definitionally membership of these composites in the desired sieve. Finally reindex the dependent sum by Fin of its cardinality."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection",
+      "query": "Coverage.Saturate; covering sieve finite family; mem_toGrothendieck; Sieve.le_generate",
+      "scope": "Current DAG and Paper library; Mathlib/CategoryTheory/Sites/{Coverage,Pretopology,PrecoverageToGrothendieck,Sieves/Basic}.lean",
+      "results": "Mathlib has the saturation induction principle and general pretopology criteria, but not the theorem for Paper.generatedTopology. No existing Paper theorem or DAG node extracts a finite cover from an arbitrary covering sieve. Direct saturation induction gives the specialized result without adding pretopology instances or changing the topology definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.Topology.FiniteCoverBasis",
+  "declaration": "Paper.exists_finiteCover_of_mem_generatedTopology",
+  "lean": {
+    "module": "Paper.Topology.FiniteCoverBasis",
+    "declaration": "Paper.exists_finiteCover_of_mem_generatedTopology",
+    "statement": "theorem Paper.exists_finiteCover_of_mem_generatedTopology {κ : Cardinal.{u}}\n    (hκ : Cardinal.aleph0 ≤ κ) {X : TestSpaceCategory κ} (S : Sieve X)\n    (hS : S ∈ generatedTopology κ hκ X) :\n    ∃ (k : ℕ) (U : Fin k → TestSpaceCategory κ) (p : ∀ j, U j ⟶ X),\n      IsCoveringFamily X U p ∧ ∀ j, S (p j)"
+  },
+  "edge_cases": [
+    "The top-sieve singleton identity family works for every X, including empty X.",
+    "The generating-presieve case permits an empty family over an empty target.",
+    "The transitivity proof uses finite dependent sums, so an empty outer family or empty inner families require no nonemptiness choices.",
+    "Only aleph0 ≤ κ is required; no uncountability, strong limit, or regularity is used beyond the existing topology construction."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "command": "tools/lean_file.sh lean/.sandbox/w016/s3-paper-10.9-local-lift/lean/Paper/Topology/FiniteCoverBasis.lean",
+    "seconds": 1.9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

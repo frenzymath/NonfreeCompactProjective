@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-cardinal-range-le",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "The range of a function has cardinality at most its domain",
+  "statement": "For types A and B in the same universe and a function f : A -> B, the cardinality of the subtype Set.range f is at most the cardinality of A.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean",
+    "label": "Cardinal.mk_range_le",
+    "line": 678,
+    "paper_use": "Lemma 4.14, passage from records to realized types, p. 30"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "The cardinality of the range of a function is at most the cardinality of its domain",
+      "results": "Exact match Cardinal.mk_range_le, with mk_range_le_lift for different universes."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "mk_range_le|mk_image_le in Mathlib/SetTheory/Cardinal/Basic.lean",
+      "results": "Verified the installed declaration at line 678 and the universe-lifted variant at line 681."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Basic",
+    "declaration": "Cardinal.mk_range_le",
+    "match": "exact",
+    "statement": "{A B : Type u} {f : A -> B} : Cardinal.mk (Set.range f) <= Cardinal.mk A",
+    "specialization": "Apply to the map from finite lists of cut nodes to realized one-node types obtained by choosing a node with that encoding, or choosing the root for an unused encoding. The lifted variant is available if formalization separates the universes."
+  }
+}

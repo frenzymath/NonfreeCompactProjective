@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-cardinal-lift-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Lifted cardinal comparisons give cross-universe embeddings",
+  "statement": "For types alpha and beta in independent universes, lift #alpha <= lift #beta iff there is an embedding alpha into beta.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.lift_mk_le'",
+    "line": 137
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "lift_mk_le'|lift_mk_le",
+      "results": "Exact theorem; no existing DAG leaf for this cross-universe embedding criterion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.lift_mk_le'",
+    "match": "exact"
+  }
+}

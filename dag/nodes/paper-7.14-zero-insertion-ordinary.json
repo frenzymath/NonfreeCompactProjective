@@ -1,0 +1,102 @@
+{
+  "id": "paper-7.14-zero-insertion-ordinary",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Ordinary stage codes for base-surjective and zero-insertion intervals",
+  "statement": "If every final designated dense element of a restart interval is an image of a base dense element, any StageCodeAssignment with an initial ordinary finite representation is ordinary, provided its node inclusion fixes the root and reflects finite tuple types. In particular this applies whenever every insertion in the interval has element bottom, including limit intervals and base-only intervals.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and Proposition 7.14, Base-code case",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-7.11-base-similarity",
+    "paper-7.14-stage-origin",
+    "paper-7.14-zero-tests"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14",
+    "note": "The source Base-code and finite-name arguments are expanded into explicit structural induction, address selection and compatible dense-map transport."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Reduce ordinary equation transfer to term zero tests. Choose base dense representatives of the compared final tuples using surjectivity of codeDenseMap.",
+      "uses": [
+        "paper-7.14-zero-tests",
+        "paper-7.11"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Retention followed by base_code identifies each final code with the Base wrapping of its chosen initial code. Base similarity reflection gives similarity of the two initial code tuples; initial ordinariness transfers the term zero test.",
+      "uses": [
+        "paper-7.11",
+        "paper-7.11-base-similarity",
+        "paper-3.22"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Dense-map evaluation compatibility and injectivity reflect term vanishing between the base and final stages. Compose the two embedding zero-test equivalences with the initial ordinary zero-test equivalence.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.14-zero-tests"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "When every interval insertion is zero, apply dense_origin. A genuinely new successor origin contradicts element_ne_bot_of_new and the zero-insertion hypothesis. Hence every final dense element has a base preimage, and the base-surjective theorem applies.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local source inspection",
+      "query": "StageCodeAssignment ordinary base surjective; zero insertions retain ordinary codes; dense_origin",
+      "results": "StageOrigin already proves the dense origin dichotomy, positivity of new origins and dense embedding zero-test reflection. CodeZeroTest supplies the equation reduction. Their combination with Base similarity was not previously stated."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.StageBaseOrdinary",
+    "declaration": "Paper.StageCodeAssignment.isOrdinary_of_zero_insertions",
+    "declarations": [
+      "Paper.StageCodeAssignment.isOrdinary_of_base_surjective",
+      "Paper.StageCodeAssignment.isOrdinary_of_zero_insertions"
+    ],
+    "statement": "{F : TestFamily.{u}} {C : InsertionChain F} {L₀ : Set (Ordinal.{v})} {I₀ : Tree L₀} {L : Set (Ordinal.{w})} {I : Tree L} {A : CodeAlphabet.{x}} {P : StageCodeParameters.{u, w + 1, y} C I.Node} {includeNode : I₀.Node → I.Node} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A I₀.Node} (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode) (hinitial : CodeRepresentation.IsOrdinary (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a))) (hroot : includeNode I₀.root = I.root) (htypes : ∀ {n : ℕ} (a b : Fin n → I₀.Node), Tree.qftp (includeNode ∘ a) = Tree.qftp (includeNode ∘ b) → Tree.qftp a = Tree.qftp b) (hzero : ∀ (α : F.Index), ζ ≤ (α : InsertionChainIndex F) → InsertionChainIndex.succ F α ≤ δ → (C.successor α).parameters.element = ⊥) : CodeRepresentation.IsOrdinary (fun a : (C.stage δ).dense ↦ Code.finite (assignment.code δ hζδ le_rfl a))",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeZeroTest",
+      "Paper.Codes.BaseSimilarity",
+      "Paper.Codes.StageOrigin"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py",
+    "scope": "Sandbox-local exact modules and Verification.lean; every Lean invocation runs through tools/compile_slot.py with two threads and a 60-second timeout.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "edge_cases": [
+    "zeta=delta including the final top index",
+    "zero-insertion intervals ending at a limit",
+    "empty term tuples and constant terms",
+    "trivial Boolean algebras",
+    "repeated elements and repeated code nodes"
+  ],
+  "formalization_notes": "All listed declarations are proved. There is no sorry, new axiom, or change to an existing statement or definition. These lemmas do not use the disputed unrestricted stage_codes_ordinary theorem."
+}

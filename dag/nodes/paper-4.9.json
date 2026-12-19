@@ -1,0 +1,227 @@
+{
+  "id": "paper-4.9",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 4.9 (Disjoint stationary sets)",
+  "statement": "Put c=2^{aleph_0}, theta=2^c and lambda=theta^+, viewing cardinals as initial ordinals. There exists a family S=(S_gamma)_{gamma<lambda} of sets of ordinals such that each S_gamma is stationary in lambda, every delta in S_gamma satisfies theta<delta<lambda and cof(delta)=aleph_0, and S_gamma and S_gamma' are disjoint whenever gamma and gamma' are distinct. Stationary means meeting every closed unbounded subset of lambda, and cof is ordinal cofinality.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.9",
+    "pages": [
+      25
+    ],
+    "context": "Definitions 4.2, 4.4 and 4.6 on pp. 22-24 specify cofinality, the fixed cardinal bounds, clubs and stationarity."
+  },
+  "stmt_deps": [
+    "paper-4.4-cardinals",
+    "mathlib-ordinal-cofinality",
+    "mathlib-stationary"
+  ],
+  "proof_deps": [
+    "paper-4.5",
+    "mathlib-cantor-cardinal",
+    "paper-4.7-countable-cofinality-stationary",
+    "paper-4.8-stationary-tail",
+    "mathlib-small-stationary-union",
+    "mathlib-cardinal-fibre-bound",
+    "mathlib-infinite-cardinal-square",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-cardinal-successor",
+    "mathlib-initial-cardinal-segment-bound",
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cantor gives aleph_0 <= c <= theta, and cardinal successor gives theta < lambda. Thus theta is infinite and lambda is uncountable. Reuse the first conjunct of Paper.cardinal_bounds for regularity. Ordinal.cof_toType and regularity identify Order.cof L with lambda, where L=lambda.ord.ToType. Let I=theta.ord.ToType; its cardinality is theta and that of L is lambda.",
+      "uses": [
+        "paper-4.4-cardinals",
+        "mathlib-cantor-cardinal",
+        "mathlib-cardinal-successor",
+        "paper-4.5",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-ordinal-cofinality"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Transfer theta.ord to an element b of L, using theta < lambda. The countable-cofinality stratum is stationary by Example 4.7. Apply stationary_tail at b to obtain the stationary set T of elements strictly above theta.ord with cofinality aleph_0.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal",
+        "paper-4.7-countable-cofinality-stationary",
+        "paper-4.8-stationary-tail"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For every beta in L, Cardinal.mk_Iio_lt applied to the initial-cardinal order L gives |Iio beta| < lambda. Since lambda=theta^+, this is |Iio beta| <= theta=|I|. Cardinal.le_def therefore supplies an embedding e_beta : Iio beta -> I, and choice selects these simultaneously. This uses inverse enumerations rather than the source bijections I -> beta; surjectivity and equality |beta|=theta are unnecessary.",
+      "uses": [
+        "mathlib-initial-cardinal-segment-bound",
+        "mathlib-cardinal-successor",
+        "mathlib-cardinal-initial-ordinal"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For alpha in L and i in I, define A(alpha,i)={beta in T : there exists h:alpha<beta with e_beta(alpha,h)=i}. A point beta of the tail T intersect Ioi alpha has the index e_beta(alpha,h), and every cell member belongs to that tail. Thus the union of the cells over I is precisely T intersect Ioi alpha. No enumeration data is needed outside its actual initial-segment domain.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "For every alpha, stationary_tail makes T intersect Ioi alpha stationary. Since |I|=theta<lambda=Order.cof L and lambda is uncountable, isStationary_iUnion_iff supplies i in I with A(alpha,i) stationary. Choice selects a function f:L->I with A(alpha,f(alpha)) stationary for every alpha; leastness is not needed.",
+      "uses": [
+        "paper-4.8-stationary-tail",
+        "mathlib-small-stationary-union",
+        "mathlib-ordinal-cofinality"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "If each fibre of f had cardinality at most theta, Cardinal.mk_le_mk_mul_of_mk_preimage_le would give lambda <= |I|*theta=theta*theta=theta, contradicting theta<lambda. The last equality is Cardinal.mul_eq_self since theta is infinite. Hence choose i in I whose fibre has cardinality greater than theta.",
+      "uses": [
+        "mathlib-cardinal-fibre-bound",
+        "mathlib-infinite-cardinal-square"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "The chosen fibre is a subset of L, so its cardinality is at most lambda. Since it is greater than theta, cardinal successor gives the opposite bound lambda<=|fibre|. Thus |fibre|=|L|; Cardinal.eq and choice give an equivalence g:L equiv fibre.",
+      "uses": [
+        "mathlib-cardinal-successor",
+        "mathlib-cardinal-initial-ordinal"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 8,
+      "text": "Define S_gamma=A(g(gamma).val,i). The fibre membership of g(gamma) says f(g(gamma).val)=i, so the selected-cell property makes S_gamma stationary. Every member delta belongs to T, giving its countable cofinality and b<delta. The order isomorphism Ordinal.ToType.mk converts b<delta into theta.ord<(delta:Ordinal). Its upper bound is intrinsic to L.",
+      "uses": [
+        "mathlib-stationary",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-ordinal-cofinality"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 9,
+      "text": "If beta is in both S_gamma and S_gamma_prime, the two cell memberships give e_beta(g(gamma).val)=i=e_beta(g(gamma_prime).val), with both arguments in Iio beta. Injectivity of e_beta gives equality of the row labels, then subtype extensionality and injectivity of g give gamma=gamma_prime. Distinct indices therefore give disjoint sets.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "At the successor of an infinite cardinal there exist pairwise disjoint stationary subsets indexed by that successor cardinal, each consisting of ordinals of cofinality omega above a fixed bound.",
+      "results": "Returned Cardinal.isRegular_succ, Ordinal.exists_lsub_cof and regularity results for successor alephs. No stationary splitting theorem or one-line specialization producing the required disjoint family."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "Stationary|stationary|Ulam|Solovay|disjoint|partition in Mathlib/SetTheory, especially Cardinal/Cofinality/Club.lean; continuum|two_power_aleph0|cof|succ in the cardinal and ordinal modules",
+      "results": "The installed source provides IsClub, IsStationary, small-intersection club results, isStationary_iUnion_iff and exists_isStationary_preimage_singleton (Fodor). No Ulam-matrix stationary splitting theorem was found. Cardinal.continuum, cardinal powers, Order.succ on cardinals, Cardinal.ord and Ordinal.cof provide the primitive notation, but not the conclusion."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "Ulam|Solovay|disjoint.*stationar|stationar.*disjoint in Mathlib/SetTheory; IsClub.iInter; isStationary_iUnion_iff; Cardinal.mk_le_mk_mul_of_mk_preimage_le; infinite_pigeonhole_card_lt; Cardinal.card_le_iff; existing DAG same concepts",
+      "results": "No stationary splitting theorem was found. Exact leaves are IsClub.iInter (Club.lean 125), isStationary_iUnion_iff (310), Cardinal.mk_le_mk_mul_of_mk_preimage_le (Cardinal/Order.lean 487), Cardinal.ord and its comparison lemmas (Ordinal/Basic.lean 1013–1079), and Cardinal.cantor (Cardinal/Order.lean 335). Reuses existing paper-4.5 and mathlib-infinite-cardinal-square; the definition of the constants reuses mathlib-cardinal-function-space. The two short stationary prerequisites are proved from the local source in delivered nodes."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct inspection of the pinned Mathlib and accepted project modules",
+      "query": "disjoint stationary; Ulam; Solovay; IsStationary; Ordinal.ToType.mk; cardinal_bounds; countable_cofinality_stationary; stationary_tail",
+      "results": "No exact disjoint stationary splitting theorem was found in Mathlib.SetTheory. IsStationary in Cofinality/Club.lean quantifies over all clubs in its ambient linear order; isStationary_iUnion_iff is the small-union tool for the source proof. Ordinal.ToType.mk in Ordinal/Basic.lean identifies Iio lam.ord with lam.ord.ToType and the canonical ordinal coercion recovers each label. Reused the accepted constants and all three now-stated project proof prerequisites: Paper.cardinal_bounds, Paper.countable_cofinality_stationary and Paper.stationary_tail."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection; sandbox #check and tools/lean_file.sh",
+      "query": "Cardinal.mk_Iio_lt; Cardinal.le_def; isStationary_iUnion_iff; Cardinal.mk_le_mk_mul_of_mk_preimage_le; Cardinal.eq; Order.succ_le_iff; Ordinal.ToType.mk",
+      "results": "Proved the complete Ulam matrix with inverse-enumeration embeddings and no new theorem. The initial-segment bound already has node mathlib-initial-cardinal-segment-bound; all other exact leaves and project prerequisites are reused. The final proof compiles without errors or warnings."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "Stage 3 proves the exact frozen theorem Paper.exists_disjoint_stationary_family. The Ulam-matrix proof uses initial-segment embeddings, small stationary unions, and the uniform fibre cardinal bound. No sorry, auxiliary declaration, changed definition, custom axiom, additional hypothesis or weakened conclusion remains.",
+  "edge_cases": [
+    "The conclusion gives subsets, not necessarily a partition of all ordinals of countable cofinality.",
+    "The lower bound is strict: theta itself is excluded, as are all smaller ordinals.",
+    "Distinct indices must give disjoint sets, and each set must separately be stationary, not merely nonempty or unbounded.",
+    "The choice of lambda is its cardinal successor theta^+, rather than the ordinal successor theta+1.",
+    "The enumerations e_beta are arbitrary bijections, not increasing maps; imposing monotonicity would be false for most beta of cardinality theta.",
+    "The matrix is defined only using beta in S and uses an explicit alpha<beta membership condition; e_beta(i)=alpha is not assumed meaningful as an element of beta when alpha>=beta.",
+    "The first pigeonhole step uses theta<cf(lambda), not merely that the index set is infinite. The second uses the cardinal identity theta*theta=theta and the absence of a cardinal between theta and theta^+.",
+    "The proof of countable-cofinality stationarity requires the ambient cardinal to be uncountable; at omega the corresponding stratum is empty.",
+    "The index and element types are lam.ord.ToType, in universe u, and are order-isomorphic to all ordinals strictly below lam.ord. The intrinsic upper bound applies to every element, while theta.ord < delta remains an explicit strict lower bound.",
+    "IsStationary is applied in the bounded ambient order lam.ord.ToType. Applying it to sets in the entire type Ordinal would express the wrong stationarity notion.",
+    "The explicit cofinality equality excludes zero and all successor ordinals. No assertion that the family covers the whole countable-cofinality stratum is imposed.",
+    "Pairwise disjointness is required for distinct indices only. Each set is stationary and therefore nonempty, so the family automatically has no repeated sets."
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 4.9, complete proof, p. 25",
+    "note": "The compiled proof follows the source Ulam matrix and its two pigeonhole steps. It uses embeddings Iio(beta) into a theta-sized type (inverse enumerations), so only the initial-segment upper bound is required. Any stationary-cell choice suffices; leastness is omitted."
+  },
+  "module": "Paper.SetTheory.DisjointStationary",
+  "declaration": "Paper.exists_disjoint_stationary_family",
+  "lean": {
+    "module": "Paper.SetTheory.DisjointStationary",
+    "declaration": "Paper.exists_disjoint_stationary_family",
+    "statement": "theorem Paper.exists_disjoint_stationary_family :\n    ∃ S : (Cardinals.lam.{u}).ord.ToType → Set (Cardinals.lam.{u}).ord.ToType,\n      (∀ γ, IsStationary (S γ)) ∧\n      (∀ γ, ∀ δ ∈ S γ,\n        (Cardinals.theta.{u}).ord < (δ : Ordinal.{u}) ∧\n          (δ : Ordinal.{u}).cof = Cardinal.aleph0) ∧\n      Pairwise (fun γ γ' ↦ Disjoint (S γ) (S γ'))"
+  },
+  "formalization_notes": [
+    "The frozen theorem statement, universe, original docstrings and all five imports are unchanged; only the proof body changes.",
+    "The proof uses local L=lambda.ord.ToType, I=theta.ord.ToType, the strict countable-cofinality tail T, embeddings of every initial segment into I, matrix cells A, the stationary-cell choice f and an equivalence g onto a lambda-sized fibre. All data is chosen from proved existence statements, with no hollow definitions.",
+    "There are no reusable auxiliary declarations and no new modules or nodes. The exact existing Mathlib leaf mathlib-initial-cardinal-segment-bound is reused for Cardinal.mk_Iio_lt, together with the existing initial-ordinal and cardinal-successor leaves.",
+    "All original imports are directly used by the statement or proof and retained, resolving the earlier rejected delivery that removed frozen imports. No process workaround, shared-library edit or manual submission was performed.",
+    "The final single-file proof compiles in the assigned sandbox. A separate sandbox file contains the exact delivered source followed only by #print axioms; the theorem depends exactly on propext, Classical.choice and Quot.sound. The original countable-cofinality import mirror issue did not recur in this worker."
+  ],
+  "lean_proof_uses": [
+    "Cardinal.mk_ord_toType",
+    "Cardinal.aleph0_le_continuum",
+    "Cardinal.cantor",
+    "Paper.cardinal_bounds",
+    "Order.lt_succ",
+    "Ordinal.cof_toType",
+    "Cardinal.IsRegular.cof_ord",
+    "Ordinal.ToType.mk",
+    "Cardinal.ord_lt_ord",
+    "Paper.stationary_tail",
+    "Paper.countable_cofinality_stationary",
+    "Cardinal.le_def",
+    "Order.le_of_lt_succ",
+    "Cardinal.mk_Iio_lt",
+    "isStationary_iUnion_iff",
+    "Cardinal.lift_id",
+    "Cardinal.mk_le_mk_mul_of_mk_preimage_le",
+    "Cardinal.mul_eq_self",
+    "Cardinal.mk_set_le",
+    "Order.succ_le_iff",
+    "Cardinal.eq",
+    "Set.disjoint_left"
+  ],
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w009/s3-paper-4.9/lean/Paper/SetTheory/DisjointStationary.lean",
+    "axiom_check": "tools/lean_file.sh lean/.sandbox/w009/s3-paper-4.9/AxiomCheck.lean",
+    "checked_source": "Exact final delivered source followed solely by #print axioms Paper.exists_disjoint_stationary_family",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true,
+    "compile_seconds": 1.5
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "paper-7.21-chain-complement-iso",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The old map of a recorded insertion-chain step gives an order isomorphism from the old complementary interval onto the actual next complementary interval, commuting elementwise with the old map.",
+  "statement": "The old map of a recorded insertion-chain step gives an order isomorphism from the old complementary interval onto the actual next complementary interval, commuting elementwise with the old map.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      55,
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-2.7"
+  ],
+  "proof_deps": [
+    "paper-7.19",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Transport the successor stage and adjacent map along the two equalities recorded in the insertion-chain step.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a positive complement apply the zero-intersection assertion of Lemma 7.19, since not u meet u=0. For a zero complement both intervals are singletons, and the unique isomorphism commutes with the bottom-preserving old map.",
+      "uses": [
+        "paper-7.19"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      55,
+      56
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Includes zero complement.",
+    "Avoids inheriting unfinished bundled Proposition 7.3 conclusions."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChainComplement",
+  "declaration": "Paper.InsertionChainStep.complementary_interval_iso",
+  "lean_statement": "theorem InsertionChainStep.complementary_interval_iso {F : TestFamily.{u}}\n    {S T : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom S.Carrier T.Carrier} (step : InsertionChainStep S T γ f) :\n    ∃ e : BooleanInterval step.parameters.elementᶜ ≃o\n        BooleanInterval (f step.parameters.elementᶜ),\n      ∀ a : BooleanInterval step.parameters.elementᶜ, (e a : T.Carrier) = f (a : S.Carrier)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainComplement",
+    "declaration": "Paper.InsertionChainStep.complementary_interval_iso",
+    "declarations": [
+      "Paper.InsertionChainStep.complementary_interval_iso"
+    ],
+    "statement": "theorem InsertionChainStep.complementary_interval_iso {F : TestFamily.{u}}\n    {S T : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom S.Carrier T.Carrier} (step : InsertionChainStep S T γ f) :\n    ∃ e : BooleanInterval step.parameters.elementᶜ ≃o\n        BooleanInterval (f step.parameters.elementᶜ),\n      ∀ a : BooleanInterval step.parameters.elementᶜ, (e a : T.Carrier) = f (a : S.Carrier)",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.InsertionInterval"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

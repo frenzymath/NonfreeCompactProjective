@@ -1,0 +1,89 @@
+{
+  "id": "paper-3.10-generator-relations",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The defining relations on branch generators",
+  "statement": "For every tree I, node eta of length omega, and natural level n, the distinguished generators of BA(I) satisfy x_eta <= x_(eta.restrict n 0) and x_eta meet x_(eta.restrict n 1) meet x_(eta.restrict n 2) = 0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.10, equations (1)",
+    "place": "p. 15"
+  },
+  "stmt_deps": [
+    "paper-3.10",
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.10"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Each of the two displayed Boolean equations is in I.algebraRelations: use eta, its omega-length hypothesis and n as the existential witnesses, then select the corresponding disjunct.",
+      "uses": [
+        "paper-3.10"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Rewrite the presentation relation set by I.algebraData.presentation_relations. The generator_satisfies field gives the two evaluated equations on the distinguished generators.",
+      "uses": [
+        "paper-3.10"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For the first equation apply inf_eq_left.mp to change a meet b = a into a <= b. The second evaluated equation is already the claimed triple-meet equation.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_follows": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 3.10, equations (1), p. 15"
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "generator_branch, generator/restrict, algebraRelations in the accepted Lean library and DAG; map_inf and BooleanPresentation.generator_satisfies in the pinned Mathlib/project interfaces",
+      "results": "The custom tree algebra has no exported generator-relation theorem. CellCriterion has the two equations as local proof facts, which cannot be imported. The existing presentation satisfaction field and Mathlib inf_eq_left supply the proof; no Mathlib theorem is about this paper-specific presentation.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    }
+  ],
+  "module": "Paper.Tree.GeneratorRelations",
+  "declaration": "Paper.Tree.generator_branch_relations",
+  "declarations": [
+    "Paper.Tree.generator_branch_relations"
+  ],
+  "lean_statement": "theorem Tree.generator_branch_relations {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) (n : ℕ) :\n    I.generator η ≤ I.generator (η.restrict n 0) ∧\n      I.generator η ⊓ I.generator (η.restrict n 1) ⊓\n        I.generator (η.restrict n 2) = ⊥",
+  "lean": {
+    "module": "Paper.Tree.GeneratorRelations",
+    "declaration": "Paper.Tree.generator_branch_relations",
+    "declarations": [
+      "Paper.Tree.generator_branch_relations"
+    ],
+    "statement": "theorem Tree.generator_branch_relations {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) (n : ℕ) :\n    I.generator η ≤ I.generator (η.restrict n 0) ∧\n      I.generator η ⊓ I.generator (η.restrict n 1) ⊓\n        I.generator (η.restrict n 2) = ⊥",
+    "imports": [
+      "Paper.Tree.Algebra"
+    ]
+  },
+  "edge_cases": [
+    "If the tree has no branches, the required omega-length witness cannot be supplied, so the claim is vacuous.",
+    "The root and all finite nodes are excluded by the omega-length hypothesis.",
+    "The statement holds at n = 0 without an exceptional case.",
+    "No positivity or Nontrivial assumption is needed; both equations also hold in a trivial Boolean algebra."
+  ],
+  "formalization_notes": "A separately named, reusable theorem exposing the existing defining relations. It adds no definition, axiom, hypothesis or new presentation relation, and has no sorry. Other modules can reuse it instead of extracting these equations locally.",
+  "verification": {
+    "command": "SHEAF_GROUP=w014 tools/lean_file.sh lean/.sandbox/w014/s3-paper-3.27/Combined.lean",
+    "result": "Passed final exact-source concatenation in 2.1 s, with no errors or warnings. All external imports are retained; only the internal delivery import is replaced by its exact source. GeneratorRelations also passed standalone in 1.4 s. Lean LSP independently accepted the combined file. Frozen interface checker reports no changes, and the delivery DAG checker reports no errors.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Both delivered declarations, including all transitive axiom dependencies; verified by #print axioms."
+  }
+}

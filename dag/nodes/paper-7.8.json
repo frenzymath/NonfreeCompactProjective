@@ -1,0 +1,135 @@
+{
+  "id": "paper-7.8",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 7.8 (Reductions for regular inclusions)",
+  "statement": "If L is a Boolean subalgebra of M and the inclusion L -> M is regular, then every positive b in M has a reduction to L: there is a positive a in L such that every positive d in L with d <= a has d meet b > 0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.8 (Reductions for regular inclusions)",
+    "pages": [
+      47
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.18-regular"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-zorn-subset",
+    "paper-2.18-regular"
+  ],
+  "proof": [
+    {
+      "step": "Let P be the collection of sets F of positive elements of L that are pairwise disjoint and each disjoint from b in M. The empty set belongs to P. The union of an inclusion-chain in P is still in P: positivity and disjointness from b hold memberwise, and two members of the union lie together in some member of the chain. The subset-family form of Zorn therefore gives an inclusion-maximal F in P.",
+      "uses": [
+        "mathlib-zorn-subset",
+        "mathlib-boolean-algebra"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Lemma 7.8",
+        "pages": [
+          47
+        ]
+      }
+    },
+    {
+      "step": "The inclusion maps F to an antichain in M. Its image is not maximal there, since the positive b is disjoint from each member. If F were maximal in L, regularity would make its image maximal in M. Thus F is not maximal in L. Because F is an antichain, failure of the maximal-antichain compatibility criterion gives a positive a in L disjoint from every member of F.",
+      "uses": [
+        "paper-2.18-regular",
+        "mathlib-boolean-algebra"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Lemma 7.8",
+        "pages": [
+          47
+        ]
+      }
+    },
+    {
+      "step": "For positive d in L with d <= a, monotonicity of meet gives disjointness from every member of F. If d meet b were zero, adjoining d would preserve membership in P. Moreover d is not in F: otherwise d <= a and disjointness of d from a would give d = 0, contradicting positivity. Thus adjoining d strictly enlarges F, contradicting its maximality. Therefore d meet b is positive, so a is the required reduction.",
+      "uses": [
+        "mathlib-boolean-algebra"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Lemma 7.8",
+        "pages": [
+          47
+        ]
+      }
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.8",
+    "pages": [
+      47
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "regular Boolean embedding reduction below a new positive element; maximal disjoint family",
+      "results": "No paper-specific reduction theorem was found. Mathlib.Order.Zorn.zorn_subset supplies the maximal-family step and Mathlib Boolean-algebra order operations supply positivity and disjointness; the regularity argument is paper-specific.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg over the pinned Mathlib and project sources; lean_leansearch",
+      "query": "Boolean algebra regular embedding every nonzero element has a reduction to the subalgebra",
+      "results": "No matching theorem or pre-existing reduction predicate was found. LeanSearch returned Heyting regular elements and a Birkhoff embedding, which are different notions. The existing Paper.BooleanAlgebra.IsRegularEmbedding and Mathlib BooleanSubalgebra.subtype are reused. The LSP local-search backend could not find rg on its PATH; shell rg worked.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and inspection of pinned Mathlib sources",
+      "query": "zorn_subset; Maximal.mem_of_prop_insert; PairwiseDisjoint.insert; disjoint_iff; union of inclusion-chains",
+      "results": "zorn_subset supplies the maximal admissible family; Maximal.mem_of_prop_insert expresses that a member whose insertion preserves the property was already present. PairwiseDisjoint.insert and elementary meet monotonicity handle insertion. The chain-union check is written directly using IsChain comparability and Set.subset_sUnion_of_mem, so no extra imported chain API or reusable missing lemma is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The reduction a is required to be positive; b is assumed positive, so the family F can be enlarged by b in M.",
+    "The conclusion quantifies only over positive d below a; zero itself is not a reduction witness and imposes no condition.",
+    "Regularity is used contrapositive: a maximal antichain in L must remain maximal in M.",
+    "If b already belongs to L, including the identity inclusion L = top, the witness a = b satisfies the conclusion without regularity.",
+    "If b = bottom, no positive a can satisfy the reduction condition: instantiate d = a. Thus positivity of b is essential.",
+    "In the trivial Boolean algebra there is no positive b, so no Nontrivial assumption is needed.",
+    "For Bool and its smallest Boolean subalgebra, the positive element top is a reduction of the only positive ambient element."
+  ],
+  "module": "Paper.BooleanAlgebra.Reduction",
+  "declarations": [
+    "Paper.BooleanAlgebra.exists_reduction_of_regular"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.Reduction",
+    "declaration": "Paper.BooleanAlgebra.exists_reduction_of_regular",
+    "statement": "theorem Paper.BooleanAlgebra.exists_reduction_of_regular {M : Type*} [BooleanAlgebra M]\n    (L : BooleanSubalgebra M)\n    (hL : Paper.BooleanAlgebra.IsRegularEmbedding L.subtype) (b : M) (hb : ⊥ < b) :\n    ∃ a : L, ⊥ < a ∧ ∀ d : L, ⊥ < d → d ≤ a → ⊥ < (d : M) ⊓ b"
+  },
+  "formalization_notes": "The only sorry in Paper.BooleanAlgebra.exists_reduction_of_regular is replaced by a complete proof of the frozen statement. Its complete module prefix, existing source docstrings, theorem signature, imports and namespace commands are unchanged; leanindex.interface_changes returns an empty list. The proof takes a Zorn-maximal family F of positive elements of L disjoint from b, proves the union-chain bound directly, and uses preservation of maximal antichains to show F fails the compatibility criterion in L. Classical negation gives a positive a disjoint from every member of F. A positive d <= a disjoint from b would not already belong to F, but PairwiseDisjoint.insert and meet monotonicity make its insertion admissible; Maximal.mem_of_prop_insert then gives a contradiction. The actual proof dependencies are mathlib-boolean-algebra, mathlib-zorn-subset and paper-2.18-regular. No new theorem, definition, node, assumption, or sorry is introduced. All original imports are retained and no node is pruned: the three imported modules provide the Boolean order, Zorn maximality and the frozen regularity predicate. The normal single-file production-module check was attempted twice; both stopped before elaboration in 0.4 s because the w039 mirror lacks Regular.olean despite that object existing in the shared submitted library. This is the same directory-mtime mirror-refresh issue recorded in stage 2. No process script, mirror, compilation path, or shared source was modified or bypassed. An independent Mathlib-only sandbox check uses an explicit hypothesis spelling out the existing definitions of IsRegularEmbedding, IsMaximalAntichain, IsAntichain, IsCompatible and IsBooleanEmbedding. Its proof body is mechanically identical to the production proof except that the local IsAntichain type annotation is unfolded. That check compiled without warnings in 1.3 s and #print axioms reduction_proof_check reported exactly propext, Classical.choice and Quot.sound. It is scratch verification only and is not delivered as a library declaration; the normal submission checker must still compile the actual module with the current shared dependencies.",
+  "verification": {
+    "sorry_count": 0,
+    "frozen_interface_changes": [],
+    "signature_and_docstring_prefix_identical": true,
+    "production_single_file_compile": {
+      "result": "blocked before elaboration",
+      "attempts": 2,
+      "seconds_each": 0.4,
+      "reason": "stale w039 mirror lacks Paper/BooleanAlgebra/Regular.olean, which exists in shared build"
+    },
+    "mathlib_only_check": {
+      "path": "lean/.sandbox/w039/s3-paper-7.8/MathlibCheck.lean",
+      "result": "compiled without warnings in 1.3 s",
+      "proof_body_matches_except_unfolded_local_antichain_annotation": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

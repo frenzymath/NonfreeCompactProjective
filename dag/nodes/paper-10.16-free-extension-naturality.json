@@ -1,0 +1,90 @@
+{
+  "id": "paper-10.16-free-extension-naturality",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Naturality of the canonical free extension comparison",
+  "statement": "For any left adjoint L to a right adjoint identified with restriction between the two bounded sites, the identity-generator-normalized comparison L(Zκ[X]) → Zμ[jX] is natural in X. Its already invertible components therefore define a natural isomorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 and its application to Theorem 10.18",
+    "pages": [
+      73,
+      74
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.16-free-preservation"
+  ],
+  "proof_deps": [
+    "paper-10.16-free-preservation",
+    "paper-10.9-free-evaluation",
+    "paper-10.4-free-map-bracket"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "Apply the injective adjunction hom equivalence and then the smaller free evaluation equivalence to the desired square. Their naturality and the defining inverse equivalences reduce the two sides to values of the restricted identity generators."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.4-free-map-bracket",
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "Naturality of the restriction identification in the test-space map identifies restriction of the identity generator with the larger bracket [f]. Naturality in the sheaf morphism identifies the other side with the image of the identity generator under Zμ[f], which is also [f] by the bracket formula. This proves the square."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-free-preservation"
+      ],
+      "text": "Use the existing canonical component isomorphisms and the proved naturality square in NatIso.ofComponents."
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 10.16, p.73, naturality of the free-object identification",
+    "expansion": "The identity-generator calculation spells out the naturality implicit in the representability argument."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "date": "2026-11-15",
+      "query": "freeCondensedExtensionComparison; freeCondensedHomEquiv_naturality_left; freeCondensedMap_bracket; PreservesKernel.iso; kernel.mapIso; globalBoundedExtension",
+      "scope": "accepted project sources, dag/nodes, and pinned Mathlib CategoryTheory",
+      "results": "The existing comparison has canonical components but no naturality theorem in the generator space. Free evaluation and the bracket formula prove naturality. Mathlib supplies preservation and commuting-square kernel isomorphisms; no existing project declaration identifies the chosen global extension of this free split kernel."
+    }
+  ],
+  "edge_cases": [
+    "Every map of smaller test spaces is allowed, including maps involving empty spaces. No extremal disconnectedness or nonempty hypothesis is used.",
+    "The chosen L and R are arbitrary supplied adjoint data with the stated full restriction identification; no additional preservation assumption is needed."
+  ],
+  "module": "Paper.CategoryTheory.FreeExtensionNaturality",
+  "declaration": "Paper.freeCondensedExtensionComparison_naturality",
+  "declarations": [
+    "Paper.freeCondensedExtensionComparison_naturality",
+    "Paper.freeCondensedExtensionNatIso"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeExtensionNaturality",
+    "declaration": "Paper.freeCondensedExtensionComparison_naturality",
+    "context": "{κ μ : Cardinal.{u}}\n  (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ) (h : κ < μ)\n  (L : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n    Sheaf (generatedTopology μ hμ.1.le) AddCommGrpCat.{u+1})\n  (R : Sheaf (generatedTopology μ hμ.1.le) AddCommGrpCat.{u+1} ⥤\n    Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n  (adj : L ⊣ R)\n  (hR : R ⋙ sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat ≅\n    sheafToPresheaf (generatedTopology μ hμ.1.le) AddCommGrpCat ⋙\n      (Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj (boundedSiteInclusion h.le).op)",
+    "statement": "theorem freeCondensedExtensionComparison_naturality\n    {X Y : TestSpaceCategory κ} (f : X ⟶ Y) :\n    L.map (freeCondensedMap hκ f) ≫ freeCondensedExtensionComparison hκ hμ h L R adj hR Y =\n      freeCondensedExtensionComparison hκ hμ h L R adj hR X ≫\n        freeCondensedMap hμ ((boundedSiteInclusion h.le).map f)"
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10.18/preflight.py Paper/CategoryTheory/FreeExtensionNaturality.lean Paper/CategoryTheory/FreeSplitKernelExtension.lean Targets/NonfreeCompactProjective.lean; then ProofChecks.lean",
+    "result": "passed",
+    "compiler_gate": "All Lean CLI invocations use tools/compile_slot.py with timeout 60 and LEAN_NUM_THREADS=2.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

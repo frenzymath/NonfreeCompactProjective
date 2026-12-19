@@ -1,0 +1,50 @@
+{
+  "id": "paper-10.16-free-object",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Free condensed abelian group on a test space",
+  "statement": "For a test space X in either bounded site, Z[X] denotes the free condensed abelian group characterized by a natural equivalence Hom(Z[X], G) \u2243 G(X) for every sheaf G on that site.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.1 and the evaluation property used in Proposition 10.16",
+    "location": "\u00a710.1 and p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.4"
+  ],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"FreeAbelianGroup|free.*presheaf|free.*sheaf\" lean/.lake/packages/mathlib/Mathlib/Condensed lean/.lake/packages/mathlib/Mathlib/CategoryTheory",
+      "results": "Mathlib has FreeAbelianGroup and representable/sheaf constructions, but no declaration of the paper-specific free condensed abelian sheaf Z[X].",
+      "date": "2026-11-15",
+      "match": "No exact match"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FreeCondensed",
+  "declaration": "Paper.freeCondensedAbelian",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCondensed",
+    "declaration": "Paper.freeCondensedAbelian",
+    "statement": "noncomputable abbrev Paper.freeCondensedAbelian {\u03ba : Cardinal.{u}}\n    (h\u03ba : Paper.IsUncountableStrongLimit \u03ba)\n    (Y : Paper.TestSpaceCategory \u03ba) :\n    CategoryTheory.Sheaf\n      (Paper.generatedTopology \u03ba h\u03ba.1.le) AddCommGrpCat.{u+1} :=\n  (Paper.freeCondensedFunctor h\u03ba).obj Y"
+  },
+  "formalization_notes": [
+    "The free object is the single construction owned by paper-10.4: the lifted Yoneda presheaf followed by AddCommGrpCat.free and additive sheafification on the fixed bounded site.",
+    "This node is used for Proposition 10.16 at either bound and therefore reuses Paper.freeCondensedAbelian rather than defining a second free-object notion. The two bounds use the same declaration at their respective cardinal parameters.",
+    "The auxiliary coefficient universe AddCommGrpCat.{u+1} is the universe lift already recorded in paper-10.4; it changes no test-space bound and imposes no bound on section groups.",
+    "The natural Hom/evaluation equivalence in the node statement is the separate paper-10.9-free-evaluation statement, which is the named universal-property dependency for later proofs."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w021 tools/lean_file.sh lean/Paper/CategoryTheory/FreeCondensed.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reuse_check": "The declaration and module are already in the accepted library from paper-10.4; no duplicate definition is introduced."
+  }
+}

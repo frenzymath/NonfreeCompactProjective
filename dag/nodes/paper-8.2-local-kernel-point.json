@@ -1,0 +1,72 @@
+{
+  "id": "paper-8.2-local-kernel-point",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "The online local kernel selector",
+  "statement": "Select the current image of a candidate whose reserved turn is gamma, whose image is positive, and whose current quotient value is zero, if one exists. Otherwise select zero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The online local kernel selector",
+    "pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-local-quotient-history"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The online local kernel selector",
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+  "declaration": "Paper.QuotientInsertionHistory.kernelPoint",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+    "declaration": "Paper.QuotientInsertionHistory.kernelPoint",
+    "declarations": [
+      "Paper.QuotientInsertionHistory.kernelPoint"
+    ],
+    "statement": "def Paper.QuotientInsertionHistory.kernelPoint (H : QuotientInsertionHistory F Q γ) (τ : (F.Index × F.Index) ↪ F.Index) : (H.stage ⟨(γ : InsertionChainIndex F), le_refl (γ : InsertionChainIndex F)⟩).Carrier",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "Explicit dependent if and Classical.choose of an actual existential witness; no postponed data or hollow definition.",
+  "edge_cases": [
+    "At zero the earlier-image union is empty, so all initial-stage elements are new.",
+    "Unused turns and an empty candidate type select bottom.",
+    "A reserved turn may equal the birth stage: only beta<=gamma is used.",
+    "No infinite-join preservation by any quotient is assumed."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "paper-3.3-restriction-shape",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction length, fixed points, and successor reduction",
+  "statement": "A restriction at i has length min(length(v),i+1); it fixes v exactly when entry i is not a triple. Hence Suc_i,m(x,y) is equivalent to x=Res_i^m(y) and x!=y.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Restriction length, fixed points, and successor reduction",
+    "pages": [
+      11,
+      12,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a terminal with n preceding triples, split i<n. In this case restriction produces a terminal with i triples, whose length i+1 is the smaller length. Otherwise restriction fixes the terminal and n+1<=i+1. A branch always yields length i+1, below omega; the root stays at zero.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "At a terminal triple position the list of triples strictly shortens, so constructor injectivity and its length exclude equality to the input. At scalar or missing positions the input is fixed. Branch restrictions are terminal and cannot equal a branch. This gives the fixed-point characterization.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Under x=Res_i^m(y), the condition x!=y is exactly that this restriction not fix y. The fixed-point characterization gives the actual-triple condition in IsSuccessor.",
+      "uses": [
+        "paper-3.5"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Restriction length, fixed points, and successor reduction, pp. 11, 12, 30",
+    "note": "The source argument is expanded in the declaration docstrings. Only the named pending theorem, when present, uses sorry."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictionShape",
+  "declaration": "Paper.Tree.Node.restrict_length",
+  "lean": {
+    "module": "Paper.Tree.RestrictionShape",
+    "declaration": "Paper.Tree.Node.restrict_length",
+    "declarations": [
+      "Paper.Tree.Node.restrict_length",
+      "Paper.Tree.Node.restrict_eq_self_iff",
+      "Paper.Tree.Node.isSuccessor_iff"
+    ],
+    "statement": "namespace Paper.Tree.Node\n\ntheorem restrict_length {L : Set (Ordinal.{u})} {I : Tree L} (v : I.Node)\n    (i : ℕ) (m : Fin 3) :\n    (v.restrict i m).length = min v.length ((i + 1 : ℕ) : Ordinal.{u})\n\ntheorem restrict_eq_self_iff {L : Set (Ordinal.{u})} {I : Tree L} (v : I.Node)\n    (i : ℕ) (m : Fin 3) :\n    v.restrict i m = v ↔ ¬ ∃ t : Triple L, v.entry i = some (Sum.inl t)\n\ntheorem isSuccessor_iff {L : Set (Ordinal.{u})} {I : Tree L} (i : ℕ) (m : Fin 3)\n    (x y : I.Node) :\n    IsSuccessor i m x y ↔ x = y.restrict i m ∧ x ≠ y\n\nend Paper.Tree.Node",
+    "imports": [
+      "Paper.Tree.Language",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "edge_cases": [
+    "An empty label set and a root-only tree are allowed.",
+    "Scalar-only terminals are fixed at every index.",
+    "The final-scalar position and all missing positions are fixed.",
+    "Every branch restriction is finite."
+  ],
+  "verification": {
+    "method": "Exact-source concatenation in assigned sandbox; tools/lean_file.sh; #print axioms",
+    "sha256": "41726f50763591b877422b25ff8e56c5432abcc85f0da5d2b0e954c857134d4f",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Exact seven-source CheckAxioms.lean passed tools/lean_file.sh in 1.6 seconds; only the two named pending-theorem warnings. Root-only/empty-label specialization and cut-closure specializations at beta=0 also passed.",
+    "static_checks": "accept.check_nodes passed read-only; no missing dependency, DAG cycle, import cycle, declaration collision or duplicate library statement. All Lean lines are at most 100 characters. Original theorem signature and docstring are byte-for-byte unchanged. Pruned direct imports remain publicly reachable."
+  }
+}

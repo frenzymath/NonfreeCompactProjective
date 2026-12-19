@@ -1,0 +1,114 @@
+{
+  "id": "paper-7.21-constant-source-chain",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Every complete ccc stage with a designated dense Boolean subalgebra admits a constant full source-compatible insertion chain with all embeddings identities and all insertion points zero.",
+  "statement": "Every complete ccc stage with a designated dense Boolean subalgebra admits a constant full source-compatible insertion chain with all embeddings identities and all insertion points zero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      42,
+      43,
+      46,
+      47,
+      48,
+      49,
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.11-source-tree-parameters",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-7.11-source-tree-parameters",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the given pair at every index and identity embeddings. For each factor, take zero parameters, the given dense algebra, the prescribed generators and empty pieces. The original source-compatible parameters give factor nontriviality, Knaster, and generation. The zero bound makes maximality vacuous.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.11-source-tree-parameters"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The idle output is literally the given stage and its old map is the identity. Transport the identity along this literal stage equality to produce each recorded successor step.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "At a nonzero limit choose any proper earlier index, which exists because a successor limit is not minimal. The same dense element represents itself. Every other chain law is an identity law.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      42,
+      43,
+      46,
+      47,
+      48,
+      49,
+      56
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Trivial complete stages are allowed.",
+    "The factor generating set may be empty.",
+    "The final limit clause is included."
+  ],
+  "module": "Paper.BooleanAlgebra.ConstantInsertionChain",
+  "declaration": "Paper.exists_constant_sourceCompatible_chain",
+  "lean_statement": "theorem exists_constant_sourceCompatible_chain {F : TestFamily.{u}}\n    (C : InsertionChain F) (hC : C.IsSourceCompatible) (S : InsertionStage.{u})\n    (hccc : BooleanAlgebra.IsCCC S.Carrier) (hdense : IsDenseSubalgebra S.dense) :\n    ∃ R : InsertionChain F, R.IsSourceCompatible ∧\n      (∀ α, R.stage α = S) ∧ ∀ γ, (R.successor γ).parameters.element = ⊥",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ConstantInsertionChain",
+    "declaration": "Paper.exists_constant_sourceCompatible_chain",
+    "declarations": [
+      "Paper.exists_constant_sourceCompatible_chain"
+    ],
+    "statement": "theorem exists_constant_sourceCompatible_chain {F : TestFamily.{u}}\n    (C : InsertionChain F) (hC : C.IsSourceCompatible) (S : InsertionStage.{u})\n    (hccc : BooleanAlgebra.IsCCC S.Carrier) (hdense : IsDenseSubalgebra S.dense) :\n    ∃ R : InsertionChain F, R.IsSourceCompatible ∧\n      (∀ α, R.stage α = S) ∧ ∀ γ, (R.successor γ).parameters.element = ⊥",
+    "imports": [
+      "Paper.Codes.TreeStageParameters",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

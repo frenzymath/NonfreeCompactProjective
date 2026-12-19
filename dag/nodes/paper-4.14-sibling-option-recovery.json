@@ -1,0 +1,80 @@
+{
+  "id": "paper-4.14-sibling-option-recovery",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A case label and a parameter padded by any default recover the optional name.",
+  "statement": "A case label and a parameter padded by any default recover the optional name.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.14-sibling-cut-record-data"
+  ],
+  "proof_deps": [
+    "paper-4.14-sibling-cut-record-data"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "case two has no name, while cases zero and one each have a name. Equal case labels therefore make both options absent or both present. In the latter case, equality of their defaulted values is equality of the present names.",
+      "uses": [
+        "paper-4.14-sibling-cut-record-data"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SiblingRecordOptionRecovery",
+  "declaration": "Paper.Tree.SiblingCutRecord.option_eq_of_getD_eq",
+  "lean": {
+    "module": "Paper.Tree.SiblingRecordOptionRecovery",
+    "declaration": "Paper.Tree.SiblingCutRecord.option_eq_of_getD_eq",
+    "declarations": [
+      "Paper.Tree.SiblingCutRecord.option_eq_of_getD_eq"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} {K : Set I.Node} {r r' : I.Node} {c : Fin 3} {p p' : Option K} {q q' : K} (h : SiblingCutRecord K r c p) (h' : SiblingCutRecord K r' c p') (hp : p.getD q = p'.getD q') : p = p'\n\nend",
+    "imports": [
+      "Paper.Tree.SiblingCutRecord"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "ef7af6ec63b549683147ea2b52a9161eaf09024cdacf211d73fa8aff49fcc785"
+  }
+}

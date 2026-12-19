@@ -1,0 +1,73 @@
+{
+  "id": "paper-7.14-source-tag-order",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Order reflection for literal source insertion tags",
+  "statement": "The canonical source tag of an insertion index preserves and reflects its non-strict order, including index zero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility"
+  ],
+  "proof_deps": [],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51",
+    "note": "The outer induction uses the well-order of the first current stage; the local successor argument follows the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For an equality of cardinals, eliminate the equality to show that transport on their ordinal ToType carriers preserves and reflects order.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply order reflection of the canonical order isomorphism from the ordinal ToType to ordinals below the cardinal, then the preceding equality-transport fact.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SourceTagOrder",
+    "declaration": "Paper.stageCodeSourceTag_le_iff",
+    "declarations": [
+      "Paper.stageCodeSourceTag_le_iff"
+    ],
+    "statement": "theorem stageCodeSourceTag_le_iff {F : TestFamily.{u}}\n    (hlam : F.lam = Cardinals.lam.{u}) (α κ : F.Index) :\n    (stageCodeSourceTag hlam α).val ≤ (stageCodeSourceTag hlam κ).val ↔ α ≤ κ",
+    "imports": [
+      "Paper.Codes.SourceStage"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-positive-source-comparison/check.py Paper/Codes/SourceTagOrder.lean Paper/Codes/StageOriginPreimage.lean Paper/Codes/SourceOriginMarker.lean Paper/Codes/SourceJointOrigin.lean Paper/Codes/SourceSuccessorComparison.lean Paper/Codes/SourceStageComparison.lean Downstream.lean Verification.lean",
+    "scope": "Exact sandbox sources compiled into a private artifact mirror, then the current SourceStageOrdinary source and importing edge-case/axiom checks; every compiler goes through tools/compile_slot.py, two threads, timeout 60 seconds; no full build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "8fe81f4be01ce62b4b5e7b4496663dc093694c8481e331aa717799bb05cc61b5"
+  },
+  "edge_cases": [
+    "index zero",
+    "equal indices",
+    "arbitrary universe"
+  ],
+  "formalization_notes": "Fully proved without sorry or new axioms. Existing statements and definitions are unchanged."
+}

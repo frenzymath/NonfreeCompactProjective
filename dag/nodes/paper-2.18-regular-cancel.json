@@ -1,0 +1,88 @@
+{
+  "id": "paper-2.18-regular-cancel",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Reflect regularity through an injective second Boolean map",
+  "statement": "If g is an injective Boolean homomorphism and g composed with f is regular, then f is regular.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Reflect regularity through an injective second Boolean map",
+    "pages": [
+      9,
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Injectivity of the composite implies injectivity of f. Preservation of bottom and meets carries any source antichain to an antichain under f.",
+      "uses": [
+        "paper-2.18-regular",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a positive middle-algebra element b, injectivity of g makes g(b) positive. Maximality of the composite image gives a source antichain member whose image meets g(b) nontrivially. A zero meet in the middle algebra would map to zero, a contradiction.",
+      "uses": [
+        "paper-2.18-regular",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Reflect regularity through an injective second Boolean map",
+    "pages": [
+      9,
+      48
+    ],
+    "note": "Expands the source identification of stages with their images and the limit-stage construction, retaining all dependent carriers and commuting maps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.RegularEmbeddingTransport",
+  "declaration": "Paper.BooleanAlgebra.regularEmbedding_of_injective_comp",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularEmbeddingTransport",
+    "declaration": "Paper.BooleanAlgebra.regularEmbedding_of_injective_comp",
+    "declarations": [
+      "Paper.BooleanAlgebra.regularEmbedding_of_injective_comp"
+    ],
+    "statement": "theorem regularEmbedding_of_injective_comp {A : Type u} {B : Type v} {C : Type w}\n    [BooleanAlgebra A] [BooleanAlgebra B] [BooleanAlgebra C]\n    (f : BoundedLatticeHom A B) (g : BoundedLatticeHom B C)\n    (hg : Function.Injective g) (hgf : IsRegularEmbedding (g.comp f)) :\n    IsRegularEmbedding f",
+    "imports": [
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  },
+  "edge_cases": [
+    "The second map is only assumed injective, not regular or complete."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using sandbox/preflight.py, every compiler through tools/compile_slot.py, with sandbox-only artifacts, two Lean threads and a 60-second limit. Combined-import #print axioms audit passed with exactly the allowed axioms."
+  }
+}

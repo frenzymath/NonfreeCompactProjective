@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-first-order-structure",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Mathlib interpretation of a first-order language",
+  "statement": "For a first-order language L and a carrier type M, an L-structure on M assigns to every n-ary function symbol f an operation (Fin n -> M) -> M and to every n-ary relation symbol r a predicate (Fin n -> M) -> Prop. These assignments are the fields funMap and RelMap. No additional law is imposed on them.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Basic.lean",
+    "label": "FirstOrder.Language.Structure"
+  },
+  "stmt_deps": ["mathlib-first-order-language"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and installed-source inspection with rg/sed",
+      "query": "FirstOrder.Language.Structure interpretation function symbols and relation symbols indexed by arity",
+      "results": "Returned FirstOrder.Language.Structure, Structure.mk, Structure.funMap and Structure.RelMap in Mathlib.ModelTheory.Basic. The installed v4.35.0 source at Basic.lean lines 149-161 has exactly the stated two interpretation fields. No adaptation is needed."
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/ModelTheory/Basic.lean",
+    "declaration": "FirstOrder.Language.Structure"
+  }
+}

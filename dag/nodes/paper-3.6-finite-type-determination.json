@@ -1,0 +1,96 @@
+{
+  "id": "paper-3.6-finite-type-determination",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite subtuples determine arbitrary quantifier-free tree types",
+  "statement": "For two arbitrary-indexed tree tuples, possibly in different trees and universes, equality of qftp on every corresponding finite selection implies equality of their full qftp. Consequently a node map reflecting equality of finite tuple types reflects equality on arbitrary-indexed tuples as well.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and Proposition 7.14, Base-code case",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14"
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.8",
+    "aux-first-order-qf-restriction",
+    "mathlib-first-order-restrict-free-var-realization"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14",
+    "note": "The source Base-code and finite-name arguments are expanded into explicit structural induction, address selection and compatible dense-map transport."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix a quantifier-free formula on the arbitrary tuple names with no parameters. Enumerate its finite free-name support by Fintype.equivFin. Each support element is a tuple name because the other summand is Empty. The inverse enumeration defines a finite selection of original tuple positions.",
+      "uses": [
+        "paper-3.6"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Restrict the formula to those names, relabeled by the finite enumeration into Fin n plus Empty. Free-name restriction preserves quantifier-freeness, so this is a test in the qftp of the selected finite tuple.",
+      "uses": [
+        "aux-first-order-qf-restriction"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The finite-selection hypothesis gives agreement on this restricted formula. Mathlib realize_restrictFreeVar identifies each restricted realization with the original realization; the enumeration inverse laws give the required assignment equality. Extensionality over all formulas proves full qftp equality.",
+      "uses": [
+        "mathlib-first-order-restrict-free-var-realization",
+        "paper-3.6"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "For reflection by a node map, restrict equal image types to each finite selection by qftp_restrictions. Apply finite-type reflection there, then apply finite determination to the original tuples.",
+      "uses": [
+        "paper-3.8"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local source inspection",
+      "query": "qftp finite subtuples; qftp_restrictions; realize_restrictFreeVar; finite free-name support",
+      "results": "The project has qftp restriction and realization congruence but no converse finite-determination theorem or extension of finite tuple reflection to arbitrary address indices. Mathlib finite support restriction supplies the required realization equality."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Tree.FiniteTypeDetermination",
+    "declaration": "Paper.Tree.qftp_eq_of_finite_restrictions",
+    "declarations": [
+      "Paper.Tree.qftp_eq_of_finite_restrictions",
+      "Paper.Tree.qftp_eq_of_map_eq_of_finite"
+    ],
+    "statement": "{L : Set (Ordinal.{u})} {I : Tree L} {L' : Set (Ordinal.{u'})} {J : Tree L'} {ι : Type v} (a : ι → I.Node) (b : ι → J.Node) (h : ∀ (n : ℕ) (select : Fin n → ι), qftp (a ∘ select) = qftp (b ∘ select)) : qftp a = qftp b",
+    "imports": [
+      "Paper.ModelTheory.QFRestriction",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py",
+    "scope": "Sandbox-local exact modules and Verification.lean; every Lean invocation runs through tools/compile_slot.py with two threads and a 60-second timeout.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "edge_cases": [
+    "empty tuple and empty formula support",
+    "infinite address types",
+    "different ambient tree universes",
+    "repeated selected positions"
+  ],
+  "formalization_notes": "All listed declarations are proved. There is no sorry, new axiom, or change to an existing statement or definition. These lemmas do not use the disputed unrestricted stage_codes_ordinary theorem."
+}

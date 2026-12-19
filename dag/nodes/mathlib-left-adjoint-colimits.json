@@ -1,0 +1,26 @@
+{
+  "id": "mathlib-left-adjoint-colimits",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Left adjoints preserve colimits",
+  "statement": "A left adjoint preserves all colimits of every size for which the source and target categories have them.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Adjunction.Limits"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"leftAdjoint_preservesColimits\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction",
+      "results": "Found Adjunction.leftAdjoint_preservesColimits in Mathlib/CategoryTheory/Adjunction/Limits.lean.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.leftAdjoint_preservesColimits"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Adjunction/Limits.lean",
+    "declaration": "CategoryTheory.Adjunction.leftAdjoint_preservesColimits"
+  }
+}

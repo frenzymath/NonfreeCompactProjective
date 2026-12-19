@@ -1,0 +1,141 @@
+{
+  "id": "paper-9.2-maps",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The contravariant correspondence on Boolean homomorphisms",
+  "statement": "For Boolean algebras A and B, inverse image of ultrafilters is an equivalence from Boolean homomorphisms A → B to continuous maps Stone B → Stone A. Injective homomorphisms correspond exactly to surjective continuous maps; surjective homomorphisms correspond exactly to closed embeddings.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.2 and its proof",
+    "pages": [
+      63,
+      64
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "mathlib-boolean-hom",
+    "mathlib-continuous-map"
+  ],
+  "proof_deps": [
+    "paper-9.2-representation",
+    "mathlib-clopen-preimage",
+    "mathlib-compact-hausdorff-closed-map",
+    "mathlib-zero-dimensional-clopen-between"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 9.2, pp. 63–64",
+    "note": "A Lean proof of the paper statement. Auxiliary routes are spelled out below; no assertion is postponed."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a homomorphism f and ultrafilter U, compose the characteristic character of U with f and take its true-fiber ultrafilter. Membership in this ultrafilter is exactly f(a) ∈ U. Thus the preimage of [a] is [f(a)] and the map is continuous.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-clopen-preimage",
+        "mathlib-compact-hausdorff-closed-map",
+        "mathlib-zero-dimensional-clopen-between"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "A continuous map g pulls clopens back to clopens, preserving all Boolean operations. Conjugate this homomorphism by the canonical representations of A and B to obtain dualHom g. Its represented basic clopen is g-preimage of [a]. Separation of Boolean elements proves dualHom(comap f) = f, and membership separation of ultrafilters proves comap(dualHom g) = g. These maps are consequently an equivalence of the full hom-sets.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-clopen-preimage",
+        "mathlib-compact-hausdorff-closed-map",
+        "mathlib-zero-dimensional-clopen-between"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "Suppose f is injective and its map on points misses U. Its image is closed by compactness, so choose a basic [a] containing U and disjoint from the image. The inverse-image formula makes [f(a)] empty. Representation reflects zero, so f(a) = 0 and injectivity gives a = 0, contrary to U ∈ [a]. Conversely, if the point map is onto and f(a) = f(b), all ultrafilters agree on a and b by choosing a point preimage; basic clopens and their injectivity give a = b.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-clopen-preimage",
+        "mathlib-compact-hausdorff-closed-map",
+        "mathlib-zero-dimensional-clopen-between"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "text": "A surjective f yields an injective point map because every b in B is f(a), so equality of pulled-back ultrafilters determines membership of every b. Compactness and Hausdorffness make this a closed embedding. Conversely, for a closed embedding and b in B, the images of [b] and its complement are disjoint closed sets. Apply exists_clopen_of_closed_subset_open to the first image and the complement of the second. The separating clopen is [a] for some a in A. Pulling it back is exactly [b], so [f(a)] = [b] and injectivity of the Boolean representation proves f(a) = b.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-clopen-preimage",
+        "mathlib-compact-hausdorff-closed-map",
+        "mathlib-zero-dimensional-clopen-between"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "The contravariant correspondence on Boolean homomorphisms; paper-9.2-representation mathlib-clopen-preimage mathlib-compact-hausdorff-closed-map mathlib-zero-dimensional-clopen-between",
+      "results": "No existing arbitrary-Boolean-ultrafilter declaration matches this component. Existing objects and all exact Mathlib matches are reused through the recorded dependencies.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneMaps",
+    "declaration": "Paper.Stone.mapCorrespondence",
+    "declarations": [
+      "Paper.Stone.comap",
+      "Paper.Stone.mem_comap",
+      "Paper.Stone.preimage_comap_basic",
+      "Paper.Stone.continuous_comap",
+      "Paper.Stone.comapContinuous",
+      "Paper.Stone.clopenComap",
+      "Paper.Stone.dualHom",
+      "Paper.Stone.basic_dualHom",
+      "Paper.Stone.basic_injective",
+      "Paper.Stone.dualHom_comap",
+      "Paper.Stone.comap_dualHom",
+      "Paper.Stone.homEquiv",
+      "Paper.Stone.injective_iff_surjective_comap",
+      "Paper.Stone.surjective_iff_isClosedEmbedding_comap",
+      "Paper.Stone.mapCorrespondence"
+    ],
+    "statement": "theorem mapCorrespondence (A B : Type*) [BooleanAlgebra A] [BooleanAlgebra B] :\n    ∃ e : BoundedLatticeHom A B ≃ C(Stone B, Stone A),\n      (∀ (f : BoundedLatticeHom A B) (U : Stone B) (a : A),\n        a ∈ (e f U).val ↔ f a ∈ U.val) ∧\n      (∀ f : BoundedLatticeHom A B,\n        (Function.Injective f ↔ Function.Surjective (e f)) ∧\n        (Function.Surjective f ↔ IsClosedEmbedding (e f)))",
+    "imports": [
+      "Paper.Topology.StoneRepresentation"
+    ]
+  },
+  "formalization_notes": "The proof of the embedding-to-surjection direction uses closed image and a disjoint basic neighborhood instead of a second ultrafilter extension argument. The other converse reuses an exact Mathlib clopen separation theorem, now recorded as a leaf. Both correspondences are biconditionals, and all maps are fixed by the ultrafilter inverse-image formula. All supporting declarations are in this component module. There are no sorries, axioms or unproved data in it."
+}

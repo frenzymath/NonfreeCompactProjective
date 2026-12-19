@@ -1,0 +1,142 @@
+{
+  "id": "paper-4.5",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.5 (Cardinal bounds)",
+  "statement": "With c = 2^aleph_0, theta = 2^c, and lambda = theta^+, the cardinal lambda is regular and theta^c = theta and lambda^c = lambda; in particular theta^aleph_0 = theta and lambda^aleph_0 = lambda.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.5 (Cardinal bounds)",
+    "pages": [
+      23,
+      24
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-regular"
+  ],
+  "proof_deps": [
+    "mathlib-cardinal-cantor",
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-indexed-union-bound",
+    "mathlib-cardinal-power-product",
+    "mathlib-cardinal-regular",
+    "mathlib-infinite-cardinal-ordinal-limit",
+    "mathlib-infinite-cardinal-square",
+    "mathlib-initial-cardinal-segment-bound",
+    "mathlib-ordinal-small-family-bound",
+    "mathlib-successor-cardinal-regular"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Cardinal choices and product identity, p. 23; proof of Lemma 4.5, p. 24",
+    "note": "The compiled proof follows the subset-family/currying calculation, bounded-image union count and countable-power sandwich. It invokes the exact Mathlib successor-regularity theorem for the first assertion. Same-universe representatives C and L avoid raising the universe when counting the bounded function sets."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cantor gives aleph_0 < c < theta, and the cardinal successor gives theta < lambda. Thus c, theta and lambda are infinite and c < lambda. Cardinal.isRegular_succ applied to theta gives lambda.IsRegular, whose cofinality equality is cf(lambda.ord) = lambda. This directly reuses Mathlib for the first assertion instead of re-proving the cofinal-union argument.",
+      "uses": [
+        "mathlib-cardinal-cantor",
+        "mathlib-cardinal-regular",
+        "mathlib-successor-cardinal-regular"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply the cardinal currying identity and the infinite square identity: theta^c = (2^c)^c = 2^(c*c) = 2^c = theta.",
+      "uses": [
+        "mathlib-cardinal-power-product",
+        "mathlib-infinite-cardinal-square"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Use C = c.out and L = lambda.ord.ToType, both in the original universe, so |C| = c and |L| = lambda. For b in L let F_b be the subset of C -> L consisting of the functions f with f(i) < b for every i. For any f, apply Ordinal.iSup_lt_of_lt_cof to the C-indexed ordinals (f(i)).toOrd: their supremum s lies below lambda.ord because |C| = c < cf(lambda.ord). Since lambda.ord is an infinite initial limit ordinal, s+1 still lies below it. Transfer this ordinal through Ordinal.ToType.mk to get b in L. Every value f(i) is at most s in ordinal coordinates and hence strictly below b. Thus the union of the F_b is the entire function space. Applying the supremum theorem directly to the domain avoids a separate range-cardinality bound.",
+      "uses": [
+        "mathlib-cardinal-function-space",
+        "mathlib-cardinal-regular",
+        "mathlib-ordinal-small-family-bound",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For b in L, the initial-order-type identity for L lets Cardinal.mk_Iio_lt show |Iio(b)| < lambda. Since lambda is the cardinal successor of theta, this implies |Iio(b)| <= theta. Send f in F_b to the function i -> (f(i), proof that f(i)<b) with codomain Iio(b). This map is injective: equality at every i implies equality of the underlying values, then equality of functions and of their subtype elements. Consequently |F_b| <= |C -> Iio(b)| = |Iio(b)|^c <= theta^c = theta. The middle inequality is cardinal-power monotonicity in its base, equivalently composition with an injection of Iio(b) into a set of size theta.",
+      "uses": [
+        "mathlib-initial-cardinal-segment-bound",
+        "mathlib-cardinal-function-space"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Use the cover from step 3 and the bounds from step 4 in Cardinal.mk_iUnion_le. It gives lambda^c = |C -> L| <= |L| * sup_b |F_b| <= lambda*theta <= lambda*lambda = lambda. Constant functions give lambda <= lambda^c since 1 <= c. Antisymmetry proves lambda^c = lambda.",
+      "uses": [
+        "mathlib-cardinal-function-space",
+        "mathlib-cardinal-indexed-union-bound",
+        "mathlib-infinite-cardinal-square"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "For kappa = theta and for kappa = lambda, the cardinal is nonzero and aleph_0 <= c. Cardinal-power monotonicity in the exponent gives kappa^aleph_0 <= kappa^c = kappa, by the identities proved in steps 2 and 5. The reverse inequality follows from constant functions on the nonempty countable domain, as Cardinal.self_le_power kappa one_le_aleph0. Therefore theta^aleph_0 = theta and lambda^aleph_0 = lambda. No additional hypotheses or definitions enter the frozen statement.",
+      "uses": [
+        "mathlib-cardinal-function-space"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "successor cardinal regularity and cardinal exponent identities theta^c = theta, lambda^c = lambda",
+      "results": "Mathlib contains general Cardinal arithmetic primitives, but no one-line declaration matching the paper's selected c, theta, lambda and proof of regularity.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "isRegular_succ; power_mul; mul_eq_self; power.*succ|succ.*power; iSup_lt_of_lt_cof; card_le_iff; mk_iUnion_le; existing cardinal nodes in dag/nodes",
+      "results": "The regularity conjunct has the exact match Cardinal.isRegular_succ. The first exponent follows from power_mul and mul_eq_self. No single theorem in the searched cardinal arithmetic, regularity, or cofinality modules states the complete selected-parameter lemma or the required lambda^c identity; the latter is proved by the paper's bounded-image union count. Reused the existing cardinal-function-space, infinite-cardinal-square, ordinal-cardinality-below-successor, ordinal-small-family-bound, cardinal-indexed-union-bound and cardinal-range-le nodes, including nodes that landed concurrently with this task. The finite-list result used later in Proposition 7.22 already has its own node mathlib-infinite-list-cardinality and is not an assertion of Lemma 4.5."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, LSP hover, rg and installed-source inspection",
+      "query": "A successor-cardinal exponent fixed below its cofinality; initial-segment cardinalities in a cardinal initial well-order; mk_Iio_lt; mk_iUnion_le",
+      "results": "No direct successor-power theorem was found. Completed the bounded-function cover and union count with the existing Mathlib leaves. The precise initial-segment result in the Lean proof is Cardinal.mk_Iio_lt; added its exact leaf after checking no existing DAG node had that match. Direct domain-indexed cofinality bounds made Cardinal.mk_range_le unnecessary."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The selected cardinals are all nonzero and infinite. No continuum hypothesis, generalized continuum hypothesis, or regularity of theta is assumed.",
+    "The successor operation theta^+ is cardinal successor, not ordinal successor theta.ord+1; lambda is then represented by its initial ordinal when discussing bounds.",
+    "The strict domain-size bound c < lambda is essential to the regularity argument for function images; no lambda^lambda = lambda claim is made.",
+    "An initial segment alpha used in the union may be zero or finite; only the upper bound |alpha| <= theta is needed.",
+    "The initial segments and bounded-function sets in the two union counts need not be disjoint.",
+    "The countable-power extension is injective because a left inverse is given by restriction; kappa has a distinguished available value 0 and the countable domain is nonempty."
+  ],
+  "lean": {
+    "module": "Paper.Cardinal.Bounds",
+    "declaration": "Paper.cardinal_bounds",
+    "statement": "theorem Paper.cardinal_bounds :\n    let c : Cardinal.{u} := 2 ^ ℵ₀\n    let θ : Cardinal.{u} := 2 ^ c\n    let lam : Cardinal.{u} := Order.succ θ\n    lam.IsRegular ∧ θ ^ c = θ ∧ lam ^ c = lam ∧\n      θ ^ ℵ₀ = θ ∧ lam ^ ℵ₀ = lam"
+  },
+  "formalization_notes": "Paper.cardinal_bounds proves the original universe-polymorphic five-part statement without any signature or docstring change. The parameter lets are cardinals, every exponent is cardinal exponentiation, and Order.succ is cardinal successor. No hypotheses or definitions were added. There are no sorries or new helper declarations. The local bounded-function sets are specific to the selected c, theta and lambda. The only import Mathlib.SetTheory.Cardinal.Regular remains necessary for IsRegular and successor regularity, and supplies the other Mathlib primitives transitively. The final proof uses the domain-indexed ordinal supremum directly and Cardinal.mk_Iio_lt on the same-universe initial-order representative. Accordingly mathlib-cardinal-range-le and mathlib-ordinal-cardinality-below-successor are no longer proof dependencies. The latter is replaced with the exact Mathlib leaf mathlib-initial-cardinal-segment-bound. Elementary injections and power monotonicity are spelled out in the natural-language proof. All original edge cases and the absence of continuum hypotheses are preserved.",
+  "verification": {
+    "single_file_compile": "tools/lean_file.sh lean/.sandbox/w012/s3-paper-4.5/lean/Paper/Cardinal/Bounds.lean passed in 1.6 seconds without warnings.",
+    "lsp_diagnostics": "No errors or warnings.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_check": "lean_verify on the completed sandbox theorem Paper.cardinal_bounds.",
+    "sorry_count": 0,
+    "source_scan": "Workspace rg found no sorry, admit, axiom, unsafe or native_decide tokens. The LSP optional source scan could not find rg on its backend; its axiom check succeeded."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "paper-3.19",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 3.19 (Shape and parameter lists)",
+  "statement": "The shape of a code replaces each node occurrence by a slot; its parameter list records the nodes filling those slots in reading order, including repetitions. For a tuple of codes, concatenate the parameter lists in tuple order.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.19",
+    "place": "p. 18"
+  },
+  "stmt_deps": [
+    "paper-3.18",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and source inspection",
+      "query": "finite/countable code shapes, parameter-slot fillings, and tuple concatenation in Mathlib",
+      "results": "No paper-specific code-shape or parameter-list declaration exists in Mathlib. Mathlib's FirstOrder.Language.Term supplies the finite-code syntax through Paper.FiniteCode; the slot and countable-pair shape declarations are paper-specific.",
+      "date": "2026-11-15",
+      "mathlib_match": "FirstOrder.Language.Term is reused transitively by Paper.Codes.Basic"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.Shape",
+    "declaration": "Paper.CodeShape",
+    "declarations": [
+      "Paper.FiniteCodeShape",
+      "Paper.CountableCodeShape",
+      "Paper.CodeShape",
+      "Paper.FiniteCodeShape.ParameterList",
+      "Paper.CountableCodeShape.ParameterList",
+      "Paper.CodeShape.ParameterList",
+      "Paper.FiniteCode.shape",
+      "Paper.FiniteCode.parameterList",
+      "Paper.CountableCode.shape",
+      "Paper.CountableCode.parameterList",
+      "Paper.Code.shape",
+      "Paper.Code.parameterList",
+      "Paper.CodeParameterBlock",
+      "Paper.Code.jointParameterList"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\ninductive FiniteCodeShape (A : CodeAlphabet.{u}) : Type u\n  | slot\n  | app {n : ℕ} (s : A.language.Functions n) (inputs : Fin n → FiniteCodeShape A)\n\nstructure CountableCodeShape (A : CodeAlphabet.{u}) where\n  pairs : ℕ → FiniteCodeShape A × FiniteCodeShape A\n\ninductive CodeShape (A : CodeAlphabet.{u}) : Type u\n  | finite (shape : FiniteCodeShape A)\n  | countable (shape : CountableCodeShape A)\n\ndef FiniteCodeShape.ParameterList (shape : FiniteCodeShape A) (J : Type v) : Type v :=\n  match shape with\n  | .slot => J\n  | .app _ inputs => ∀ i, ParameterList (inputs i) J\n\ndef CountableCodeShape.ParameterList (shape : CountableCodeShape A) (J : Type v) : Type v :=\n  ∀ n, FiniteCodeShape.ParameterList (shape.pairs n).1 J × FiniteCodeShape.ParameterList (shape.pairs n).2 J\n\ndef CodeShape.ParameterList (shape : CodeShape A) (J : Type v) : Type v :=\n  match shape with\n  | .finite shape => FiniteCodeShape.ParameterList shape J\n  | .countable shape => CountableCodeShape.ParameterList shape J\n\ndef FiniteCode.shape (code : FiniteCode A J) : FiniteCodeShape A := ...\ndef FiniteCode.parameterList (code : FiniteCode A J) : FiniteCodeShape.ParameterList code.shape J := ...\ndef CountableCode.shape (code : CountableCode A J) : CountableCodeShape A := ...\ndef CountableCode.parameterList (code : CountableCode A J) : CountableCodeShape.ParameterList code.shape J := ...\ndef Code.shape (code : Code A J) : CodeShape A := ...\ndef Code.parameterList (code : Code A J) : CodeShape.ParameterList code.shape J := ...\nabbrev CodeParameterBlock (A : CodeAlphabet.{u}) (J : Type v) := Σ shape : CodeShape A, CodeShape.ParameterList shape J\ndef Code.jointParameterList (codes : List (Code A J)) : List (CodeParameterBlock A J) :=\n  codes.map fun code => ⟨code.shape, code.parameterList⟩\n\nend Paper"
+  },
+  "formalization_notes": "The finite shape is an inductive syntax with a slot constructor and the same arity-indexed alphabet symbols as Paper.FiniteCode. A parameter list is a dependent filling of the shape's slots: an application stores one filling for each ordered Fin input, so repeated equal nodes still occupy distinct positions. A countable shape stores the ordered Nat-indexed pairs of finite shapes, and its parameter list stores the corresponding ordered pairs of finite fillings. Code.shape and Code.parameterList preserve the outer finite/countable tag. CodeParameterBlock existentially packages one shape with its filling; Code.jointParameterList maps a tuple to these blocks in tuple order, which is the ordinal-sum/block presentation of concatenation and retains every occurrence. No tree operations, node equalities, or quantifier-free types are introduced here.",
+  "edge_cases": [
+    "A node has shape slot and a one-entry parameter filling.",
+    "A nullary application has an empty Fin-indexed input family and therefore no node slots.",
+    "Repeated occurrences are represented by separate positions in the dependent filling, even when values are equal.",
+    "A countable code preserves both pair order and natural-index order; a constant or empty sequence is still countable by its outer tag.",
+    "The tuple joint list preserves empty tuples, mixed finite/countable entries, and tuple order through its list of ordered blocks."
+  ]
+}

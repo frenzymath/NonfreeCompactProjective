@@ -1,0 +1,79 @@
+{
+  "id": "paper-10.7-locally-closed-nowhere-dense",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A locally closed subset with empty interior is nowhere dense",
+  "statement": "Let A be a locally closed subset of an arbitrary topological space X. If the interior of A is empty, then A is nowhere dense.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "label": "Proof of Lemma 10.7, first paragraph"
+  },
+  "stmt_deps": [
+    "mathlib-locally-closed-subset",
+    "mathlib-nowhere-dense-subset"
+  ],
+  "proof_deps": [
+    "mathlib-nowhere-dense-disjoint"
+  ],
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "label": "Proof of Lemma 10.7, first paragraph"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-locally-closed-subset"
+      ],
+      "elementary": true,
+      "text": "Write A = U ∩ F with U open and F closed. Minimality of closure implies closure(A) ⊆ F."
+    },
+    {
+      "step": 2,
+      "uses": [],
+      "elementary": true,
+      "text": "The open set U ∩ interior(closure(A)) is contained in U ∩ F = A, so it is contained in interior(A), which is empty. Every point of A lies in U, and therefore no point of A lies in interior(closure(A))."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-nowhere-dense-disjoint"
+      ],
+      "text": "The preceding step says A is disjoint from interior(closure(A)); the Mathlib disjointness criterion gives nowhere density."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct Mathlib source inspection; Lean LSP lean_leansearch",
+      "query": "IsNowhereDense; IsNowhereDense.iUnion; isNowhereDense_iff_disjoint; locally closed empty interior nowhere dense",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/GDelta/Basic.lean; existing Paper library and dag/nodes",
+      "results": "Located the definition, finite-union theorem, and disjointness criterion in Mathlib. No existing node or Mathlib theorem for locally closed sets with empty interior being nowhere dense was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.LocallyClosedNowhereDense",
+    "declaration": "IsLocallyClosed.isNowhereDense_of_interior_eq_empty",
+    "statement": "theorem IsLocallyClosed.isNowhereDense_of_interior_eq_empty {X : Type u} [TopologicalSpace X] {A : Set X} (hA : IsLocallyClosed A) (hinterior : interior A = ∅) : IsNowhereDense A"
+  },
+  "edge_cases": [
+    "The empty set satisfies both hypotheses in every ambient space, including the empty space.",
+    "The whole space satisfies the empty-interior hypothesis only when the space is empty.",
+    "Local closedness is necessary: the rationals in the reals have empty interior but are dense."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

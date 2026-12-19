@@ -1,0 +1,109 @@
+{
+  "id": "paper-4.16-small-family-cut-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Small families of omitted-tree nodes fit one proper cut",
+  "statement": "Fix gamma<lambda. For any small index type iota with |iota|<lambda, family w:iota -> J_gamma, and scalar a<lambda, there exists r<lambda with a<r and every w(i) in the support cut J_gamma[r].",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Common support bound in the proof of Lemma 4.16",
+    "pages": [
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-4.4"
+  ],
+  "proof_deps": [
+    "paper-4.11",
+    "paper-4.11-support-shift",
+    "paper-4.5",
+    "paper-4.18-terminal-support-finite",
+    "mathlib-ordinal-small-family-bound",
+    "mathlib-infinite-cardinal-ordinal-limit",
+    "mathlib-cardinal-cantor"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Every raw node over ordinals below lambda has support bounded strictly below lambda. The root has empty support. For a terminal node the existing finite-support theorem makes the support finite, and the maximum followed by its ordinal successor gives a strict bound below the infinite initial ordinal lambda. For a branch, take the supremum of the labels indexed by Nat times Fin 3; this index has cardinality aleph_0<cf(lambda)=lambda, so regularity bounds the supremum below lambda. Its successor is still below lambda and strictly bounds every scalar.",
+      "uses": [
+        "paper-4.18-terminal-support-finite",
+        "paper-4.5",
+        "mathlib-ordinal-small-family-bound",
+        "mathlib-infinite-cardinal-ordinal-limit",
+        "mathlib-cardinal-cantor"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Each omitted-tree node is either the shared root or a displayed nonroot tagged summand node. The root has empty support and lies in the zero cut. For a displayed node, the support-shift formula identifies its support as the tag together with the unshifted scalar support. Bound the latter by step 1 and take the successor of the maximum with the tag. It is still below lambda and puts the entire node in the corresponding cut. Thus every individual node has some proper cut bound.",
+      "uses": [
+        "paper-4.11",
+        "paper-4.11-support-shift",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Choose an individual cut bound b(w) for every omitted-tree node. Take the supremum S of the bounds b(w(i)) over the given index type. Since its cardinality is below lambda=cf(lambda), S<lambda. The ordinal d=max(a,S) is below lambda; the successor d+1 remains below the infinite initial ordinal lambda. Choose r=d+1. It exceeds a, and each support ordinal of w(i) is below b(w(i))<=S<=d<r. The cut criterion gives all required memberships. For an empty index type the supremum is zero and the same construction applies.",
+      "uses": [
+        "paper-4.11",
+        "paper-4.5",
+        "mathlib-ordinal-small-family-bound",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.16, printed page 31",
+    "note": "Extracts and generalizes the source common support bound from the selected three short tuples to any family of cardinality below lambda. It bounds each countable support first and then the family of bounds."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned Mathlib/project source inspection, compiled declaration checks",
+      "query": "common cut bound; scalar support bounded; terminal_scalarSupport_finite; iSup_lt_of_lt_cof; lift_iSup_lt_of_lt_cof; IsRegular.cof_ord",
+      "scope": [
+        "Paper/Tree",
+        "dag/nodes",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+        "Mathlib/SetTheory/Cardinal/Regular.lean"
+      ],
+      "results": "No existing omitted-tree common cut-bound theorem was found. Reused RawNode.terminal_scalarSupport_finite, TaggedSum.support_shift, mem_omittedTreeCut_iff and the exact Mathlib supremum/cofinality bounds. Mathlib has no theorem for this paper-specific tagged-tree support."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SmallFamilyCutBound",
+  "declaration": "Paper.omittedTree_small_family_cut_bound",
+  "lean": {
+    "module": "Paper.Tree.SmallFamilyCutBound",
+    "declaration": "Paper.omittedTree_small_family_cut_bound",
+    "statement": "theorem omittedTree_small_family_cut_bound\n    (γ : (Cardinals.lam.{u}).ord.ToType) {ι : Type u}\n    (hι : Cardinal.mk ι < Cardinals.lam.{u})\n    (w : ι → (omittedStationaryTree γ).Node)\n    (a : Set.Iio (Cardinals.lam.{u}).ord) :\n    ∃ r : (Cardinals.lam.{u}).ord.ToType,\n      a.val < (r : Ordinal.{u}) ∧ ∀ i, w i ∈ omittedTreeCut γ (r : Ordinal.{u})"
+  },
+  "edge_cases": [
+    "An empty index type is admitted; its supremum is zero.",
+    "The shared root has empty support and needs no tag.",
+    "Terminal prefixes may be empty or repeat triples; only finite support is used.",
+    "Branch labels need no increase across different triples.",
+    "The required endpoint is strictly above the supplied scalar, including scalar zero."
+  ],
+  "verification": {
+    "single_file_compile": "tools/lean_file.sh and the sandbox-only dependency-order compile passed without warnings.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "edge_check": "Compiled empty-family specialization."
+  }
+}

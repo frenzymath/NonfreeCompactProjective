@@ -1,0 +1,134 @@
+{
+  "id": "paper-10.16-unit-iso",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The unit is an isomorphism after restricting the extension",
+  "statement": "For every sheaf F on Cκ, the unit ηF : F → (LF)|Cκ is an isomorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, paragraphs beginning “We show that the unit”",
+    "location": "pp.72-73"
+  },
+  "stmt_deps": [
+    "paper-10.16-left-kan",
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-bounded-smallness",
+    "paper-10.16-inclusion-cocontinuous",
+    "mathlib-fully-faithful-left-kan-unit",
+    "mathlib-essentially-small-local-bijections",
+    "mathlib-cocontinuous-local-bijections",
+    "mathlib-sheaf-locally-bijective-iso",
+    "mathlib-sheafification-local-properties"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.16-bounded-smallness",
+        "mathlib-essentially-small-local-bijections",
+        "mathlib-sheafification-local-properties"
+      ],
+      "text": "Use the essentially u-small model of the larger site to transport WEqualsLocallyBijective for AddCommGrpCat.{u} to the original site. The required structured-arrow limits exist by essential smallness. The sheafification unit of the extended presheaf is therefore locally injective and locally surjective with the original coefficient universe."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.16-inclusion-cocontinuous",
+        "mathlib-cocontinuous-local-bijections"
+      ],
+      "text": "Cocontinuity of the site inclusion preserves both local properties after precomposition by j.op. This is exactly the restricted sheafification-unit factor of the canonical boundedSiteExtensionUnit."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-site-pair",
+        "mathlib-fully-faithful-left-kan-unit"
+      ],
+      "text": "The existing fully faithful site inclusion, its opposite, and the pointwise Kan-existence instance give IsIso of the entire presheaf Kan unit directly from Mathlib. Its component at F.obj is locally injective and locally surjective."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.16-left-kan",
+        "mathlib-sheaf-locally-bijective-iso"
+      ],
+      "text": "Unfold the canonical unit only to its displayed composite of the Kan unit and the restricted sheafification unit. Composition preserves both local properties. Since both endpoints are sheaves and the forgetful functor on abelian groups reflects isomorphisms, Mathlib's locally-bijective sheaf criterion gives the required IsIso."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"local equality|local existence|sheafification.*unit|sheaf.*glue\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites",
+      "results": "Mathlib provides the sheafification unit and local equality/existence APIs, but no theorem for the bounded-site refinement argument.",
+      "date": "2026-11-15",
+      "match": "General sheafification APIs only"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "boundedSiteExtensionUnit; lanUnit; IsIso of the Kan adjunction unit; sheafification local equality and local existence; finite covering sieves",
+      "scope": "Existing Paper.CategoryTheory modules, dag/nodes, and Mathlib/CategoryTheory/{Sites,Functor/KanExtension}",
+      "results": "Reused boundedSiteExtensionUnit from BoundedLeftKan, the SitePair definitions, exists_small_cover_refinement, and the proved exists_finiteCover_of_mem_generatedTopology. Mathlib has the generic fully faithful Kan-unit isomorphism and local injectivity/surjectivity APIs for sheafification, but no direct theorem for the composite unit on these bounded sites.",
+      "date": "2026-11-15",
+      "match": "Generic APIs only; the bounded-site unit theorem is paper-specific."
+    },
+    {
+      "tool": "rg, direct source inspection, and gated sandbox compilation",
+      "query": "IsCocontinuous; isLocallyInjective_whisker; isLocallySurjective_whisker; WEqualsLocallyBijective.ofEssentiallySmall; isLocallyBijective_iff_isIso; fully faithful lanUnit",
+      "results": "These generic APIs give the source local equality/existence argument without manual section gluing. Essential-small-site transport handles the original small coefficient universe. No cover-density hypothesis is used. Four Mathlib leaves record the newly used generic results; the paper-specific cocontinuity result has its own proved node and module.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedSiteUnitIso",
+  "declaration": "Paper.boundedSiteExtensionUnit_isIso",
+  "declarations": [
+    "Paper.boundedSiteExtensionUnit_isIso"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteUnitIso",
+    "declaration": "Paper.boundedSiteExtensionUnit_isIso",
+    "statement": "theorem Paper.boundedSiteExtensionUnit_isIso\n    {κ κ' : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ') (hκκ' : κ < κ')\n    (F : CondensedAbelianGroups κ hκ) :\n    IsIso (boundedSiteExtensionUnit hκ hκ' hκκ' F)"
+  },
+  "formalization_notes": [
+    "Paper.boundedSiteExtensionUnit_isIso is proved without changing its frozen statement, module docstring, or declaration docstring. There are no remaining sorry expressions in either delivered Lean file.",
+    "The reusable theorem Paper.boundedSiteInclusion_isCocontinuous is delivered in its own module and node. It uses the already proved finite-cover-basis and small-cover-refinement declarations.",
+    "The separate paper-10.16-pointwise-small proof dependency is pruned: the current proof obtains the Kan-unit IsIso directly from Mathlib after installing the existing full and faithful instances. This avoids the still-postponed paper specialization entirely.",
+    "Direct imports SitePair, FiniteCoverBasis, and SmallCoverRefinement are removed from the main module; their required declarations remain imported through BoundedLeftKan and the new cocontinuity helper. The finite-cover and refinement nodes remain reachable through that helper.",
+    "The only coefficient category remains AddCommGrpCat.{u}. WEqualsLocallyBijective is transported from a u-small model, so no new hypothesis or enlarged coefficient universe is introduced.",
+    "The initial imported axiom summaries for BoundedLeftKan still contained sorryAx after bounded-site smallness had been proved. An unchanged copy of its current source was recompiled only inside the assigned sandbox, after which both new declarations printed exactly the three allowed axioms. This unchanged dependency copy is not part of the delivery."
+  ],
+  "edge_case_checks": [
+    "Empty smaller test space: the empty covering family forces both sheaf values to be zero groups, so the unit is an isomorphism there; the proof permits an empty refinement and empty gluing family.",
+    "Zero sheaf: pointwise left Kan extension of zero group diagrams is zero and sheafification preserves the initial object; the canonical unit is therefore an isomorphism, including empty indexing categories.",
+    "No nonempty, nonzero, extremal-disconnectedness, or upper cardinality condition on the groups is imposed. Small overlaps remain in the smaller site by its established finite-fiber-product construction.",
+    "The source explicitly excludes equal bounds and countable bounds. Singular uncountable strong-limit cardinals remain allowed because only the strong-limit cover refinement and finite constructions are used; no regularity is needed."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "sorries": [],
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.16-unit-iso/compile.py Paper/CategoryTheory/BoundedSiteCocontinuous.lean Paper/CategoryTheory/BoundedSiteUnitIso.lean Verify.lean",
+    "compiler_gate": "Every Lean CLI invocation was launched by tools/compile_slot.py or tools/lean_file.sh, with two threads and a 60-second timeout. No Mathlib or whole-library build was run.",
+    "axioms_by_declaration": {
+      "Paper.boundedSiteInclusion_isCocontinuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.boundedSiteExtensionUnit_isIso": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axiom_verification": "Verify.lean imported the exact compiled candidate module. An isolated recompile of the byte-identical canonical BoundedLeftKan source refreshed stale imported axiom summaries before the final successful verification.",
+    "frozen_interface_changes": [],
+    "module_docstring_unchanged": true,
+    "declaration_docstring_unchanged": true
+  },
+  "proof_origin": {
+    "kind": "agent",
+    "description": "Package the source local equality and existence proof using Mathlib local-bijection APIs; the finite refinement step is the separate proved cocontinuity helper."
+  }
+}

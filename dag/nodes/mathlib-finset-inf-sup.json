@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-finset-inf-sup",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Finite distributive expansion over all choices",
+  "statement": "In a bounded distributive lattice, for a finite index set s, a finite choice set t_i for each index, and factors f(i,j), the meet over i in s of the join over j in t_i of f(i,j) equals the join over all dependent choices g in s.pi(t) of the meet over i in s of f(i,g(i)). Empty joins and meets use bottom and top respectively.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Lattice/Pi.lean",
+    "label": "Finset.inf_sup, pinned Mathlib v4.35.0"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the pinned Mathlib and shared library/DAG",
+      "query": "signedCell|BooleanTerm|eval_inf_signedCell; finite cell restriction; Finset.inf_sup, Finset.inf_attach, Finset.sup_ite and Finset.sup_eq_bot_iff",
+      "results": "No existing project helper or Mathlib theorem states evaluation of this paper-specific BooleanTerm syntax on a signed cell. Mathlib.Data.Finset.Lattice.Pi provides Finset.inf_sup, the exact general finite distribution theorem. Fold.lean provides the finite-fold bounds, attachment, meet distribution, conditional join and zero test. Mathlib.Order.BooleanAlgebra.Basic supplies inf_compl_eq_bot, compl_inf, inf_sup_right and the other elementary Boolean identities used in structural induction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Finset.Lattice.Pi",
+    "declaration": "Finset.inf_sup",
+    "adaptation": "Use s = univ on Fin r, t_i = univ on Bool, and f(i,e) = if e then b_i else complement(b_i). Every inner join is top. A dependent choice on univ gives a sign function by evaluating at the canonical univ-membership proof; Finset.inf_attach removes the attached membership index."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "paper-7.21-relative-interval-recursion",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Given a source-compatible original chain, eta<=zeta, an old bound c at eta, and a complete stage with a dense algebra isomorphic to the actual interval below the image of c at zeta, there is a source-compatible full chain with exactly that seed stage at zeta and final carrier isomorphic to the original final interval below the image of c.",
+  "statement": "Given a source-compatible original chain, eta<=zeta, an old bound c at eta, and a complete stage with a dense algebra isomorphic to the actual interval below the image of c at zeta, there is a source-compatible full chain with exactly that seed stage at zeta and final carrier isomorphic to the original final interval below the image of c.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.11-source-tree-parameters",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.21-relative-interval-diagram",
+    "paper-7.21-relative-interval-stages",
+    "paper-7.21-relative-interval-sequence",
+    "paper-7.6",
+    "paper-7-chain-index-facts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the concrete well-founded relative-stage sequence with the given seed and comparison isomorphism. Its seed equations identify stage zero and stage zeta literally with S.",
+      "uses": [
+        "paper-7.21-relative-interval-sequence",
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For each stage take the sequence stage. Its comparison isomorphism to an actual original interval gives ccc, and its state supplies density. Define all direct embeddings by conjugating the clipped relative maps; their injectivity, identity and composition laws are already established.",
+      "uses": [
+        "paper-7.21-relative-interval-stages",
+        "paper-7.21-relative-interval-diagram"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Choose each adjacent recorded step from sequence_successor, retaining exactly the previous designated dense algebra and F.GGenerators. Use sequence_map_dense and sequence_limit_union for the remaining chain fields. This assembles an actual InsertionChain without placeholders.",
+      "uses": [
+        "paper-7.21-relative-interval-sequence",
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "At the final stage compose its comparison isomorphism with the equal-index interval isomorphism max(zeta,top)=top. The seed equality proves R.stage zeta=S, and the chosen oldDense and generator equations prove source compatibility.",
+      "uses": [
+        "paper-7.21-relative-interval-diagram",
+        "paper-7.21-relative-interval-sequence"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero bound: included in the full recursion without a special assumption.",
+    "Final-stage seed: every stage is the literal seed and all insertions are idle.",
+    "Zero restricted insertion points: handled by the insertion construction.",
+    "The seed is only isomorphic to the actual interval; successor outputs remain literal."
+  ],
+  "module": "Paper.BooleanAlgebra.RelativeIntervalRecursion",
+  "declaration": "Paper.exists_relative_interval_restart",
+  "lean_statement": "theorem exists_relative_interval_restart\n    {F : TestFamily.{u}} (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (η ζ : InsertionChainIndex F) (hηζ : η ≤ ζ) (c : (C.stage η).Carrier)\n    (S : InsertionStage.{u})\n    (seedIso : S.Carrier ≃o BooleanInterval (C.embedding hηζ c))\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (R : InsertionChain F)\n      (e : (R.stage ⊤).Carrier ≃o BooleanInterval (C.embedding (β := ⊤) le_top c)),\n      R.IsSourceCompatible ∧ R.stage ζ = S",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelativeIntervalRecursion",
+    "declaration": "Paper.exists_relative_interval_restart",
+    "declarations": [
+      "Paper.exists_relative_interval_restart"
+    ],
+    "statement": "theorem exists_relative_interval_restart\n    {F : TestFamily.{u}} (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (η ζ : InsertionChainIndex F) (hηζ : η ≤ ζ) (c : (C.stage η).Carrier)\n    (S : InsertionStage.{u})\n    (seedIso : S.Carrier ≃o BooleanInterval (C.embedding hηζ c))\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (R : InsertionChain F)\n      (e : (R.stage ⊤).Carrier ≃o BooleanInterval (C.embedding (β := ⊤) le_top c)),\n      R.IsSourceCompatible ∧ R.stage ζ = S",
+    "imports": [
+      "Paper.BooleanAlgebra.RebasedIntervalInsertionStep",
+      "Paper.BooleanAlgebra.ConstantInsertionChain",
+      "Paper.BooleanAlgebra.IntervalChainLimitDensity",
+      "Paper.BooleanAlgebra.InsertionProperties",
+      "Paper.BooleanAlgebra.RelativeIntervalSequence"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "60595e606065d16ef6f968da08f48928b6a8e9572dd96a7f9d633b6039f49492"
+  },
+  "formalization_notes": "The general transfinite assembly is fully proved. No sorry remains in this module or its six new helper modules. Reused and independently recompiled the complete construction retained from the previous attempt. The original frozen theorem statement, docstring, and all four original imports are preserved. Added only the import of RelativeIntervalSequence. All comparison states, recursion branches, stage carriers and dense algebras contain concrete data. The final theorem and the checked helpers use only propext, Classical.choice and Quot.sound. No downstream module required adaptation. ConstantInsertionChain and IntervalChainLimitDensity are no longer mathematical proof dependencies; their imports remain because the library export environment is frozen. The clipped predecessor-only density theorem fits the recursion directly."
+}

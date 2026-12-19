@@ -1,0 +1,41 @@
+{
+  "id": "paper-8.1-kernel",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 8.1 (Kernel)",
+  "statement": "For a Boolean homomorphism f : B -> C, its kernel is the subset {b in B | f(b) = 0}. In the theorem only this zero fiber and order density of it are required; a Boolean kernel is not a Boolean subalgebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 8.1 (Kernel)",
+    "pages": [
+      58
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "BoundedLatticeHom in Mathlib/Order/Hom/BoundedLattice.lean",
+      "results": "Homomorphisms are available; use the literal zero-fiber set for this definition.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "ker|kernel|zeroFiber in Mathlib/Order/Hom and Mathlib/Order",
+      "results": "BoundedLatticeHom has no zero-fiber kernel definition. Setoid.ker and LatticeCon.ker are equality-fiber congruences, not the required subset. Use a Set B with predicate f b = ⊥.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.Kernel",
+  "declaration": "Paper.booleanKernel",
+  "lean_statement": "def Paper.booleanKernel {B C : Type*} [BooleanAlgebra B] [BooleanAlgebra C] (f : BoundedLatticeHom B C) : Set B := {b | f b = ⊥}",
+  "edge_cases": [
+    "No Nontrivial assumption is required for either Boolean algebra.",
+    "The identity map has kernel {⊥}, and every Boolean homomorphism sends ⊥ to ⊥.",
+    "For a homomorphism to the one-element Boolean algebra PUnit, the kernel is all of B."
+  ]
+}

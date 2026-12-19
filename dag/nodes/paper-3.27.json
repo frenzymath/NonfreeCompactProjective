@@ -1,0 +1,105 @@
+{
+  "id": "paper-3.27",
+  "kind": "statement",
+  "label": "Lemma 3.27 (Passing to a positive part of a branch image)",
+  "statement": "Let I be a tree and h : BA(I) → C a Boolean homomorphism. Fix a branch η, a level n<ω, and d>0 with d≤h(x_η). Put y_m=h(x_{Res^m_n(η)}) for m=0,1,2. If C has an ordinary representation c, the three code pairs (c(d),c(y_m)) cannot all be similar.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 3.27",
+    "place": "p. 20"
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.10",
+    "paper-3.22",
+    "paper-2.5"
+  ],
+  "proof_deps": [
+    "paper-3.10-generator-relations",
+    "paper-3.1",
+    "paper-3.22",
+    "paper-2.5"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply generator_branch_relations to eta, its omega-length witness and n. Monotonicity of h gives d <= h(x_eta) <= y_0. Monotonicity of meet gives d meet y_1 meet y_2 <= h(x_eta) meet y_1 meet y_2. Preservation of meet and bottom identifies the latter expression with zero.",
+      "uses": [
+        "paper-3.10-generator-relations",
+        "paper-2.5"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Assume pair0 is similar to both pair1 and pair2. For an arbitrary two-variable Boolean equation e, apply ordinariness to the two element tuples and the terms e.lhs and e.rhs. Distribute c over each conditional indexing expression to identify the assumed code tuples. This proves SameFiniteBooleanEquations d y_0 y_1 y_2.",
+      "uses": [
+        "paper-3.22",
+        "paper-3.1"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Apply finiteThreePairObstruction to positivity of d and the transferred equations. Its forbidden conjunction is exactly d <= y_0 and d meet y_1 meet y_2 = bottom from step 1, yielding a contradiction.",
+      "uses": [
+        "paper-3.1"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "BooleanAlgebra, BoundedLatticeHom, Boolean subalgebra in lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra and Mathlib/Order/BooleanSubalgebra",
+      "results": "Mathlib provides BooleanAlgebra and BoundedLatticeHom structures, but no exact paper-specific tree-algebra/ordinary-representation notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Category.BoolAlg; Mathlib.Order.BooleanSubalgebra"
+    },
+    {
+      "tool": "rg",
+      "query": "ordinary representation, finite/countable codes, similar tuples, quantifier-free code shapes in lean/.lake/packages/mathlib/Mathlib",
+      "results": "No matching paper-specific code or similarity representation found.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    }
+  ],
+  "proof_follows": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 3.27 proof, p. 21"
+  },
+  "status": "proved",
+  "lean": {
+    "module": "Paper.Tree.PositivePartObstruction",
+    "declaration": "Paper.Tree.positivePart_codePairs_not_all_similar",
+    "declarations": [
+      "Paper.Tree.positivePart_codePairs_not_all_similar"
+    ],
+    "statement": "universe u v w z\n\nnamespace Paper\n\ntheorem Tree.positivePart_codePairs_not_all_similar\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    {M : Set (Ordinal.{v})} {J : Tree M} {A : CodeAlphabet.{w}}\n    {C : Type z} [BooleanAlgebra C]\n    (h : BoundedLatticeHom I.Algebra C)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) (n : ℕ)\n    (d : C) (hd : ⊥ < d) (hdη : d ≤ h (I.generator η))\n    (c : CodeRepresentation.Assignment J A C) (hc : CodeRepresentation.IsOrdinary c) :\n    ¬ (CodeTupleSimilarFin\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 0))))\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 1)))) ∧\n      CodeTupleSimilarFin\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 0))))\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 2)))))\n\nend Paper",
+    "imports": [
+      "Paper.Tree.GeneratorRelations",
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.FiniteThreePair"
+    ]
+  },
+  "formalization_notes": "The frozen theorem statement and its source docstring are unchanged. The complete proof uses the existing finiteThreePairObstruction and the ordinary-representation interface, after transporting the two defining tree-algebra relations along the homomorphism. The reusable generator relation calculation is proved in the new module Paper.Tree.GeneratorRelations and represented by paper-3.10-generator-relations. Removed redundant direct imports Paper.Tree.Basic, Paper.Tree.Algebra and Paper.BooleanAlgebra.Hom: the first two remain publicly reachable through GeneratorRelations, and Hom through CodeRepresentation. No original DAG dependency is discarded as mathematically unneeded: paper-3.10 is now reached through the helper, and paper-3.1, paper-3.22 and paper-2.5 are still used. There is no sorry, axiom, new definition, changed statement, or adaptation of another worker module.",
+  "edge_cases": [
+    "A tree with no branches has no eta with length omega0, so this implication is vacuous.",
+    "A trivial target Boolean algebra has no d with bottom < d; no Nontrivial instance is assumed.",
+    "Positivity is essential: with d=0 the two relation consequences do not yield a contradiction.",
+    "The three code pairs retain exactly the same first entry c(d); repeated entries and parameters are allowed.",
+    "Neither the homomorphism nor the code assignment is assumed injective, and codes may be countable.",
+    "The source tree and code-parameter tree need not be equal or share an ordinal universe."
+  ],
+  "module": "Paper.Tree.PositivePartObstruction",
+  "declaration": "Paper.Tree.positivePart_codePairs_not_all_similar",
+  "lean_statement": "universe u v w z\n\nnamespace Paper\n\ntheorem Tree.positivePart_codePairs_not_all_similar\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    {M : Set (Ordinal.{v})} {J : Tree M} {A : CodeAlphabet.{w}}\n    {C : Type z} [BooleanAlgebra C]\n    (h : BoundedLatticeHom I.Algebra C)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) (n : ℕ)\n    (d : C) (hd : ⊥ < d) (hdη : d ≤ h (I.generator η))\n    (c : CodeRepresentation.Assignment J A C) (hc : CodeRepresentation.IsOrdinary c) :\n    ¬ (CodeTupleSimilarFin\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 0))))\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 1)))) ∧\n      CodeTupleSimilarFin\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 0))))\n        (fun i : Fin 2 ↦ if i = 0 then c d else c (h (I.generator (η.restrict n 2)))))\n\nend Paper",
+  "verification": {
+    "command": "SHEAF_GROUP=w014 tools/lean_file.sh lean/.sandbox/w014/s3-paper-3.27/Combined.lean",
+    "result": "Passed final exact-source concatenation in 2.1 s, with no errors or warnings. All external imports are retained; only the internal delivery import is replaced by its exact source. GeneratorRelations also passed standalone in 1.4 s. Lean LSP independently accepted the combined file. Frozen interface checker reports no changes, and the delivery DAG checker reports no errors.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Both delivered declarations, including all transitive axiom dependencies; verified by #print axioms."
+  }
+}

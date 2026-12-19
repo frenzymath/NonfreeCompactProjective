@@ -1,0 +1,66 @@
+{
+  "id": "paper-2.5",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.5 (Homomorphism, embedding and subalgebra)",
+  "statement": "A Boolean homomorphism f : B → C preserves 0, 1, meet, join, and complement. An embedding is an injective Boolean homomorphism. A subalgebra contains 0 and 1 and is closed under meet, join, and complement.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.5",
+    "place": "p. 4"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "BooleanAlgebra, BoundedLatticeHom, Boolean subalgebra in lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra and Mathlib/Order/BooleanSubalgebra",
+      "results": "Mathlib provides BooleanAlgebra and BoundedLatticeHom structures, but no exact paper-specific tree-algebra/ordinary-representation notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Category.BoolAlg; Mathlib.Order.BooleanSubalgebra"
+    },
+    {
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "BoundedLatticeHom; map_compl'; BooleanSubalgebra; BooleanEmbedding; BoundedLatticeEmbedding",
+      "results": "BoundedLatticeHom is exactly a Boolean homomorphism: it preserves bottom, top, inf and sup, and map_compl' proves complement preservation. BooleanSubalgebra is the exact subalgebra structure; top_mem derives membership of top from bot_mem and compl_mem, and instBooleanAlgebraCoe gives the inherited algebra. No dedicated Boolean-embedding predicate was found, so the only new definition is injectivity of a BoundedLatticeHom. The existing mathlib-boolean-hom and mathlib-boolean-subalgebra nodes already record both reusable Mathlib notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "BoundedLatticeHom; map_compl'; BooleanSubalgebra"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.Hom",
+    "declaration": "Paper.IsBooleanEmbedding",
+    "declarations": [
+      "Paper.IsBooleanEmbedding"
+    ],
+    "statement": "def Paper.IsBooleanEmbedding {B C : Type*} [BooleanAlgebra B] [BooleanAlgebra C]\n    (f : BoundedLatticeHom B C) : Prop :=\n  Function.Injective f",
+    "supporting_declarations": [
+      "BoundedLatticeHom",
+      "map_compl'",
+      "BooleanSubalgebra",
+      "BooleanSubalgebra.top_mem",
+      "BooleanSubalgebra.instBooleanAlgebraCoe",
+      "BooleanSubalgebra.subtype"
+    ],
+    "notion_map": {
+      "Boolean homomorphism B to C": "BoundedLatticeHom B C",
+      "Boolean embedding f": "Paper.IsBooleanEmbedding f (definitionally Function.Injective f)",
+      "Boolean subalgebra of B": "BooleanSubalgebra B",
+      "endomorphism of B": "BoundedLatticeHom B B",
+      "Boolean isomorphism B to C": "B ≃o C"
+    }
+  },
+  "formalization_notes": "Definition 2.5 is implemented using Mathlib notions, without duplicating its homomorphism or subalgebra structures. The module imports Mathlib.Order.BooleanSubalgebra, which also supplies BoundedLatticeHom. Only the paper's embedding predicate receives a new name. No nontriviality or infinite-join preservation assumption is added. The unused direct BooleanAlgebra edge is replaced by the two existing exact Mathlib leaves; BooleanAlgebra remains a transitive dependency. No theorem, axiom, hollow definition, or sorry is introduced.",
+  "edge_cases": [
+    "Compiled checks instantiate all five homomorphism identities, including map_compl'.",
+    "Compiled checks instantiate bottom/top membership, meet/join/complement closure, the inherited BooleanAlgebra instance, and the injectivity of a subalgebra inclusion.",
+    "The identity homomorphism is an embedding for every Boolean algebra, including the trivial Boolean algebra Set Empty.",
+    "An explicitly constructed unital homomorphism Set PUnit -> Set Empty is not injective, so homomorphisms are not silently treated as embeddings.",
+    "There is no unital homomorphism from a subsingleton Boolean algebra to a nontrivial Boolean algebra, since preservation of bottom and top would force them equal."
+  ]
+}

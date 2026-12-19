@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-sheaf-empty-cover-terminal",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A sheaf takes any object with an empty covering sieve to a terminal object",
+  "statement": "For any category C with Grothendieck topology J, target category A, sheaf F : Sheaf J A, and object X of C, if the bottom (empty) sieve belongs to J X, then F(X) is terminal in A. No existence of terminal objects in A needs to be assumed separately.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib/CategoryTheory/Sites/Sheaf.lean, Sheaf.isTerminalOfBotCover"
+  },
+  "stmt_deps": [
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Sheaf.isTerminalOfBotCover",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Sheaf.lean:454",
+      "results": "Exact general theorem: Sheaf.isTerminalOfBotCover F X H constructs IsTerminal (F.1.obj (op X)) from H : bottom sieve belongs to J X.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Sheaf.isTerminalOfBotCover"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.Sheaf"
+    ],
+    "specialization": "Take J = Paper.generatedTopology κ hκ, A = AddCommGrpCat, F = the sheaf bundled from M and hM, and X = an empty bounded compact Hausdorff test space."
+  },
+  "edge_cases": [
+    "The assumption is that the empty sieve covers X; X is not required to be a chosen initial object.",
+    "For AddCommGrpCat a terminal value group is isomorphic to the zero group, hence is a zero object."
+  ]
+}

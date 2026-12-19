@@ -1,0 +1,135 @@
+{
+  "id": "paper-6.10",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 6.10 (Countable joins from a dense algebra)",
+  "statement": "Let A be a Boolean subalgebra of a Boolean algebra C, assume A is dense in C and A is ccc. Then C is ccc. If C is complete, for every x in C there is a countable set M of pairwise disjoint positive elements of A below x with join x in C. Equivalently every x is a countable join of old elements; the family can be enumerated as a Nat-indexed sequence by padding finite families with 0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10 (Countable joins from a dense algebra)",
+    "pages": [
+      39
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.28",
+    "paper-2.18-ccc",
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-6.10-ccc-transfer",
+    "paper-8.6-countable-dense-joins",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply isCCC_of_dense_subalgebra to the given A, its density and its ccc hypothesis. This proves the unconditional ambient ccc conjunct without any completeness assumption.",
+      "uses": [
+        "paper-6.10-ccc-transfer"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For the conditional part, assume that every subset S of the given Boolean order has a least upper bound. Choose one such bound for each S to define SupSet C. Mathlib completeLatticeOfSup supplies all complete-lattice fields from these chosen least upper bounds. Combine it with the original BooleanAlgebra structure, placing the original BooleanAlgebra first so its finite operations and order are retained definitionally. This yields a compatible local CompleteBooleanAlgebra instance, without changing A, its ccc predicate, or the density hypothesis.",
+      "uses": [
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the existing proved countable-disjoint-dense-join theorem to the compatible complete structure, the ambient ccc from step 1, the same dense A, and x. It supplies both the countable positive pairwise-disjoint set M with ambient sSup M = x and the zero-padded sequence a in A with ambient iSup a = x. This theorem follows the same Zorn, positive-remainder and ccc argument as Lemma 6.10, with the empty and finite cases handled by its decoder construction.",
+      "uses": [
+        "paper-8.6-countable-dense-joins"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Keep all membership, countability, positivity, bound and disjointness components unchanged. Convert sSup M = x to IsLUB M x using isLUB_iff_sSup_eq. For the sequence, rewrite x by its iSup equality and apply isLUB_iSup. The local complete structure has exactly the original Boolean order, so these are the required IsLUB assertions in the frozen statement.",
+      "uses": [
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10, p. 39, reusing the identical countable-antichain construction in the proof of Lemma 8.6, p. 60",
+    "pages": [
+      39,
+      60
+    ],
+    "note": "The ccc transfer is delegated to its existing node. The complete-family part reuses the already proved source argument in paper-8.6-countable-dense-joins. A local compatible complete structure and Mathlib least-upper-bound conversions connect that theorem to the frozen IsLUB formulation."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib v4.35.0 source",
+      "query": "ccc|countable_chain_condition|exists_countable.*(sup|join)|countable.*antichain in Mathlib/Order",
+      "results": "No Boolean ccc dense-subalgebra countable-decomposition theorem was found. CompleteBooleanAlgebra supplies arbitrary joins, while the ccc predicate, density predicate, and maximal-family argument are project-specific.",
+      "mathlib_match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "In a complete Boolean algebra with a dense ccc Boolean subalgebra every element is a countable supremum of elements of the subalgebra",
+      "results": "Results include BooleanSubalgebra.iSup_mem, biSup_mem, sSup_mem with finite hypotheses and generic atomistic results. No direct match.",
+      "mathlib_match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the pinned Mathlib, current library, and DAG; lean_local_search; lean_leansearch",
+      "query": "IsCompleteLattice; completeLatticeOfSup; isLUB_sSup; IsLUB.sSup_eq; IsLUB.iSup_eq; ccc/countable-chain-condition/antichain countability in Mathlib/Order and Mathlib/SetTheory",
+      "results": "No direct Boolean dense-ccc theorem found. Mathlib uses CompleteBooleanAlgebra for compatible Boolean and complete-lattice structures; isLUB_sSup supplies completeness, while IsLUB.sSup_eq and IsLUB.iSup_eq identify the join conclusions with ambient joins. LeanSearch returned completeLatticeOfSup, CompleteBooleanAlgebra, and conditionally complete-lattice constructors. The local LSP search failed because rg is absent from its PATH; shell rg was used instead. The current density abbreviation Paper.IsDenseSubalgebra reuses Paper.IsOrderDense. The existing paper-8.6-countable-dense-joins requires ambient ccc and therefore does not state the unconditional ccc transfer."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and existing project sources/DAG",
+      "query": "completeLatticeOfSup; isLUB_iff_sSup_eq; isLUB_iSup; existing countable dense join theorem and compatible complete Boolean structure",
+      "results": "Reused the existing proved paper-8.6-countable-dense-joins node. completeLatticeOfSup is at Mathlib/Order/CompleteLattice/Defs.lean:218; isLUB_iff_sSup_eq at line 99; isLUB_iSup at Mathlib/Order/CompleteLattice/Basic.lean:218. A checked local structure with the original BooleanAlgebra parent first preserves the original instance definitionally."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "The original frozen statement and docstrings are unchanged. The Lean proof uses ccc transfer and the already proved countable dense-join result, so paper-6.10-maximal-family is no longer a direct DAG proof dependency. Its original import must currently remain because the frozen submission checker rejects import removal as an interface change.",
+  "edge_cases": [
+    "For x = 0 use the empty positive family, or the all-zero sequence.",
+    "A finite maximal family is countable; zero padding is allowed only for the sequence, not as a positive member of the antichain.",
+    "The subalgebra A need not be complete or countable.",
+    "The ccc of C does not require C to be complete; completeness is used only for the countable-join assertion."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseCCCJoins",
+    "declaration": "Paper.BooleanAlgebra.ccc_and_countable_joins_of_dense_subalgebra",
+    "statement": "theorem Paper.BooleanAlgebra.ccc_and_countable_joins_of_dense_subalgebra {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : Paper.IsDenseSubalgebra A) (hccc : Paper.BooleanAlgebra.IsCCC A) :\n    Paper.BooleanAlgebra.IsCCC C ∧\n      ((∀ S : Set C, ∃ y : C, IsLUB S y) →\n        ∀ x : C,\n          (∃ M : Set C, M ⊆ (A : Set C) ∧ M.Countable ∧\n            (∀ b ∈ M, ⊥ < b ∧ b ≤ x) ∧ M.PairwiseDisjoint id ∧ IsLUB M x) ∧\n          ∃ a : ℕ → A, (∀ n, (a n : C) ≤ x) ∧\n            Pairwise (fun m n ↦ Disjoint (a m : C) (a n : C)) ∧\n            IsLUB (Set.range (fun n ↦ (a n : C))) x)"
+  },
+  "formalization_notes": "The bundled statement retains unconditional ccc transfer for arbitrary BooleanAlgebra C, with completeness assumed only in the conditional countable-join conclusion. The proof selects sSup from the literal all-subsets-IsLUB premise and uses completeLatticeOfSup to construct a local complete structure. The original BooleanAlgebra is the first structure parent; an independent sandbox theorem checks by rfl that the resulting toBooleanAlgebra is exactly the original one. Thus no order, subalgebra, density, positivity or disjointness interpretation changes. The existing proved Paper.BooleanAlgebra.exists_countable_disjoint_dense_join supplies the full positive-set and zero-padded sequence representations, including all empty, finite and subsingleton cases. isLUB_iff_sSup_eq and isLUB_iSup finish the frozen conclusions. The proof is complete in this module with no new declarations, sorry or axioms. It still uses the separately owned ccc-transfer theorem, whose current library proof contains a named sorry. All original module and theorem docstrings and the declaration signature are textually unchanged, and leanindex.interface_changes returns no changes. The sole added import is Paper.BooleanAlgebra.CountableDenseJoins. The logically sufficient import set is CCCTransfer and CountableDenseJoins; the five other original imports are retained because submit_frozen.py rejects import removal as an interface change, contrary to the pruning step. This process limitation is reported rather than bypassed. A separate process limitation prevents the production-module local gate from reaching elaboration: w035 has a stale private mirror missing CCCTransfer.olean despite that compiled object being in the shared submitted library. No tool, cache, mirror or live library was changed. StructureCheck.lean compiled in 1.8 s and proves definitional preservation of the original BooleanAlgebra. ProofCheck.lean compiled in 1.3 s: it verifies the full new composition against an explicit input of exactly the existing countable-join theorem type and the ambient ccc conclusion, using only available base imports. It introduces neither sorry nor axioms and its printed axioms are propext, Classical.choice and Quot.sound. This conditional composition check is not represented as a successful production-module compile; that gate remains for the regular shared-library submission checker.",
+  "verification": {
+    "sorry_count": 0,
+    "statement_changed": false,
+    "docstrings_changed": false,
+    "frozen_interface_changes": [],
+    "structure_check": {
+      "command": "SHEAF_GROUP=w035 tools/lean_file.sh lean/.sandbox/w035/s3-paper-6.10/StructureCheck.lean",
+      "result": "passed in 1.8 seconds; rfl proves preservation of the original BooleanAlgebra instance"
+    },
+    "conditional_composition_check": {
+      "command": "SHEAF_GROUP=w035 tools/lean_file.sh lean/.sandbox/w035/s3-paper-6.10/ProofCheck.lean",
+      "result": "passed in 1.3 seconds; only unused-input-name warnings in the sandbox checker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "The full new proof composition, conditional on ambient ccc and the exact existing countable-disjoint-dense-join theorem type; not the final production module."
+    },
+    "production_module_gate": {
+      "command": "SHEAF_GROUP=w035 tools/lean_file.sh lean/.sandbox/w035/s3-paper-6.10/lean/Paper/BooleanAlgebra/DenseCCCJoins.lean",
+      "result": "blocked before elaboration: stale worker mirror lacks CCCTransfer.olean although the shared compiled library has it",
+      "needs": "Regular submission compile against the shared library; transitive axiom check once separately owned ccc transfer is proved."
+    }
+  }
+}

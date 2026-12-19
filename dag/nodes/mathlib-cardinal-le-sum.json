@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-cardinal-le-sum",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Each cardinal summand is bounded by the cardinal sum",
+  "statement": "For a family of cardinals in the same universe as its index type, each member of the family is at most its cardinal sum.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.le_sum",
+    "line": 464
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.le_sum",
+    "match": "specialization",
+    "statement": "{ι : Type u} (bounds : ι → Cardinal.{u}) (i : ι) : bounds i ≤ Cardinal.sum bounds",
+    "specialization": "Take the index and summands in the same universe u."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "date": "2026-11-15",
+      "query": "Cardinal.le_sum; Cardinal.lift_le_sum; common bound of a small family",
+      "results": "Exact summand inequality is in pinned Cardinal/Order.lean; no existing DAG node records it. The existing cardinal-sum-bound node instead records an upper bound on the whole sum."
+    }
+  ]
+}

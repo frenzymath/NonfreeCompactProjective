@@ -1,0 +1,112 @@
+{
+  "id": "paper-7.22-tree-algebra-size",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Cardinal bound for a bounded-label tree algebra",
+  "statement": "Let β>0, let I be any tree on the ordinal labels below β, and let κ be an infinite cardinal in the raw-node universe. If |Iio β|≤κ and κ^aleph_0=κ, then |BA(I)|≤κ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinal and carrier arguments in Proposition 7.22",
+    "pages": [
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.10"
+  ],
+  "proof_deps": [
+    "paper-4.11-bounded-support-cardinality",
+    "paper-8.6-generated-size",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-cardinal-range-le",
+    "paper-3.10"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Inspect the root, terminal and branch constructors. The root has empty scalar support. The final scalar of a terminal and every triple coordinate already belong to Iio β by their label subtype. Hence every raw node has scalar support below β.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Send a node of I to its raw node together with this support proof. Projecting equality of those subtype values gives equality of the original nodes, so this is injective. The bounded-support counting theorem gives |I.Node|≤κ.",
+      "uses": [
+        "paper-4.11-bounded-support-cardinality",
+        "mathlib-cardinal-injection-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The range of the distinguished generator map has cardinality at most the node type. Apply the presentation generation field to the Boolean closure of this range; it contains the generators and is closed under bottom, complement, meet and join. Thus the closure is top.",
+      "uses": [
+        "paper-3.10",
+        "mathlib-cardinal-range-le"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply the existing generated-Boolean-algebra cardinal bound to this generator range to obtain |BA(I)|≤κ.",
+      "uses": [
+        "paper-8.6-generated-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      57
+    ],
+    "note": "Extracted as a reusable helper for Proposition 7.22. The docstring supplies the complete argument, including edge cases and universe bookkeeping; the theorem is fully proved."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "Tree algebra cardinality; RawNode scalarSupport; boundedSupport cardinal count; cardinal_mk_le_of_booleanSubalgebra_closure_eq_top; BooleanSubalgebra closure",
+      "results": "No duplicate tree-algebra cardinal theorem was found. Reused the proved bounded-support count and proved GeneratedSize theorem. Mathlib supplies injection/range bounds and closure operations; no separate Boolean syntax count was introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The root is included even if the tree has no finite terminal nodes or branches.",
+    "Terminal nodes with zero triples have their scalar in the label interval.",
+    "No Nontrivial, stationary, regularity or Knaster assumption is used.",
+    "β>0 is inherited only from the padding requirement of the reused bounded-support theorem."
+  ],
+  "module": "Paper.Tree.AlgebraSize",
+  "declaration": "Paper.Tree.cardinal_algebra_le",
+  "declarations": [
+    "Paper.Tree.cardinal_algebra_le"
+  ],
+  "lean": {
+    "module": "Paper.Tree.AlgebraSize",
+    "declaration": "Paper.Tree.cardinal_algebra_le",
+    "declarations": [
+      "Paper.Tree.cardinal_algebra_le"
+    ],
+    "statement": "theorem therefore bounds the node type by `κ`.\nThe generator range has no larger cardinality. The presentation says that this range\ngenerates the entire algebra; the finite-expression cardinal bound finishes the proof.\nThe root and scalar-only terminal nodes are included, and no branch is required.\n-/\ntheorem Tree.cardinal_algebra_le {β : Ordinal.{u}} (I : Tree (Set.Iio β))\n    (hβ : 0 < β) (κ : Cardinal.{u + 1})\n    (hB : Cardinal.mk (Set.Iio β) ≤ κ) (hκ : Cardinal.aleph0 ≤ κ)\n    (hpow : κ ^ Cardinal.aleph0 = κ) : Cardinal.mk I.Algebra ≤ κ",
+    "imports": [
+      "Paper.Tree.BoundedSupportCardinality",
+      "Paper.Tree.Algebra",
+      "Paper.BooleanAlgebra.GeneratedSize"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w019/s3-paper-7.22/lean/Paper/Tree/AlgebraSize.lean",
+    "note": "Standalone module compiled without warnings; exact-source combined Check.lean also compiled, and #print axioms returned exactly the three permitted axioms.",
+    "static_checks": "accept.check_nodes returned []; all four import_prune_check.py invocations exited 0; leanindex.interface_changes for the frozen main module returned []; all delivered Lean lines are at most 100 characters."
+  }
+}

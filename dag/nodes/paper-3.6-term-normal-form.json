@@ -1,0 +1,96 @@
+{
+  "id": "paper-3.6-term-normal-form",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Uniform semantic normal form of a tree-language term",
+  "statement": "For every tree-language term and tree I, either it evaluates to the root under every assignment, or to one fixed free name under every assignment, or to one fixed restriction of one fixed free name under every assignment.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Uniform semantic normal form of a tree-language term",
+    "pages": [
+      13,
+      29
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.5",
+    "mathlib-first-order-terms"
+  ],
+  "proof_deps": [
+    "paper-3.5",
+    "paper-3.6-restriction-composition",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the term. A variable selects its name and the root constant always evaluates to the root.",
+      "uses": [
+        "paper-3.5",
+        "mathlib-first-order-terms"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "A restriction of a root-valued term is root-valued, and a restriction of a name-valued term gives the third alternative.",
+      "uses": [
+        "paper-3.6-restriction-composition"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For a restriction of a restriction-valued term, compare the two fixed natural indices. Restriction composition leaves the smaller index, retaining the inner choice when the indices are equal. This choice is uniform across all assignments.",
+      "uses": [
+        "paper-3.6-restriction-composition"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Uniform semantic normal form of a tree-language term, pp. 13, 29",
+    "note": "The complete natural-language proof is also in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.TermNormalForm",
+  "declaration": "Paper.Tree.term_realize_normal_form",
+  "lean": {
+    "module": "Paper.Tree.TermNormalForm",
+    "declaration": "Paper.Tree.term_realize_normal_form",
+    "declarations": [
+      "Paper.Tree.term_realize_normal_form"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem term_realize_normal_form {L : Set (Ordinal.{u})} (I : Paper.Tree L)\n    {α : Type v} (t : language.Term α) :\n    (∀ a : α → I.Node, t.realize a = I.root) ∨\n      (∃ x : α, ∀ a : α → I.Node, t.realize a = a x) ∨\n      ∃ (x : α) (i : ℕ) (m : Fin 3),\n        ∀ a : α → I.Node, t.realize a = (a x).restrict i m\n\nend Paper.Tree",
+    "imports": [
+      "Mathlib.ModelTheory.Semantics",
+      "Paper.Tree.Language",
+      "Paper.Tree.RestrictionComposition"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in the assigned sandbox",
+    "source_sha256": "8b25bc2dcb6ee2857db27ff73227f038508f72067d58083a167ba88569bdbf36",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed; only the named geometric theorem has the intended sorry warning.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "paper-8.2-kernel-cover-density",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Let q : B -> Q be a Boolean homomorphism with B complete",
+  "statement": "Let q : B -> Q be a Boolean homomorphism with B complete. If a family a_i has supremum one and q(a_i)=0 for every i, then ker q is order dense in B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-hom",
+    "paper-8.1-kernel",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [
+    "paper-6.2"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For positive x, distribute meet across the join: x=x meet 1=sup_i(x meet a_i). If every meet were zero this would force x=0, a contradiction.",
+      "uses": [
+        "paper-6.2"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose a nonzero meet x meet a_i. It is positive and below x, and its q-image is q(x) meet q(a_i)=0 by binary-meet preservation. It witnesses order density.",
+      "uses": [
+        "paper-8.1-kernel",
+        "paper-8.1-order-density",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ],
+    "note": "The corresponding paragraph of the supplied source proof is expanded with explicit range, compatibility and order arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and shared library",
+      "query": "Boolean completion dense lifting section; split Boolean quotient image retraction; order dense kernel containing a family of supremum one; scheduled insertion quotient",
+      "results": "LeanSearch found BooleanSubalgebra.subtype, comap and generic lattice kernels, not any of these packaged theorems. Local searches found no duplicate construction or generic statement. Reused the existing proved ccc pullback theorem, Sikorski extension, dense-fixing lemma, BooleanSubalgebra.map, Equiv.ofBijective, inf_iSup_eq, and OrderIso.Iic with Set.orderIsoOfEq. The transfinite construction is specific to the paper and has no Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The index type is arbitrary and may be empty; in that case the domain is forced trivial.",
+    "Neither Q nor q needs completeness or arbitrary-join preservation.",
+    "The family elements need not be positive, disjoint, or distinct."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.KernelJoinDensity",
+    "declaration": "Paper.isOrderDense_kernel_of_iSup_eq_top",
+    "declarations": [
+      "Paper.isOrderDense_kernel_of_iSup_eq_top"
+    ],
+    "statement": "theorem isOrderDense_kernel_of_iSup_eq_top {B Q ι : Type*} [CompleteBooleanAlgebra B] [BooleanAlgebra Q] (q : BoundedLatticeHom B Q) (a : ι → B) (ha : (⨆ i, a i) = ⊤) (hzero : ∀ i, q (a i) = ⊥) : IsOrderDense (booleanKernel q)",
+    "imports": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Paper.BooleanAlgebra.Kernel",
+      "Paper.BooleanAlgebra.OrderDensity"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using SHEAF_GROUP=w022 tools/lean_file.sh.",
+    "combined_compile": "Passed together with the exact target proof in 2.1 s."
+  },
+  "formalization_notes": "Fully proved; no new axioms or sorry. Source and a complete natural-language proof are in the docstring. Existing declarations are unchanged."
+}

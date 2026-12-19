@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-first-order-terms",
+  "kind": "definition",
+  "status": "mathlib",
+  "statement": "FirstOrder.Language.Term L J is the inductive type of finite terms over variables J, with constructors var and func; a function symbol of arity n takes an ordered Fin n-indexed family of subterms, including the nullary case.",
+  "source": {
+    "document": "Mathlib.ModelTheory.Syntax",
+    "label": "FirstOrder.Language.Term"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib": {
+    "module": "Mathlib.ModelTheory.Syntax",
+    "declaration": "FirstOrder.Language.Term",
+    "kind": "inductive definition"
+  },
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Syntax",
+    "declaration": "FirstOrder.Language.Term",
+    "kind": "inductive definition"
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and source inspection",
+      "query": "inductive Term; FirstOrder.Language.Term; finite/countable code syntax",
+      "results": "Mathlib.ModelTheory.Syntax defines FirstOrder.Language.Term with var and func (Fin n-indexed ordered inputs). This exactly supplies finite codes for the purely functional arity-indexed alphabet language, so FiniteCode is an abbreviation. The separate Sup wrapper for sequences of ordered pairs is paper-specific. The earlier negative search for finite-code syntax was too broad.",
+      "date": "2026-11-15",
+      "mathlib_match": "FirstOrder.Language.Term"
+    }
+  ]
+}

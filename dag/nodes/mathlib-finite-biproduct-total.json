@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-finite-biproduct-total",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Total identity of a finite biproduct",
+  "statement": "For a finite family (M_k) in a preadditive category, with biproduct B, inclusions ι_k : M_k → B and projections p_k : B → M_k, the sum Σ_k ι_k ∘ p_k equals id_B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [71],
+    "label": "Proof of Theorem 10.14, Step 2, expansion over the intermediate copies"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [{
+    "tool": "rg and direct source inspection",
+    "query": "biproduct.total; biproduct.lift_desc; sum over finite biproduct components",
+    "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Preadditive/Biproducts.lean",
+    "results": "biproduct.total is the stated identity, written using Lean's forward composition convention. The same file has biproduct.lift_desc for composing a componentwise lift and desc.",
+    "date": "2026-11-15"
+  }],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Preadditive.Biproducts",
+    "declarations": ["CategoryTheory.Limits.biproduct.total"],
+    "specialization": "Specialize the finite indexing type to Fin m and the family to the constant family P. Compose the identity on either side to expand b ∘ a as Σ_k (b ∘ ι_k) ∘ (p_k ∘ a)."
+  },
+  "edge_cases": ["For the empty indexing type, the identity of the zero biproduct is the empty sum, hence zero."]
+}

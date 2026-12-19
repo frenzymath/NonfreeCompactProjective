@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-first-order-term-countable",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Finite terms in countably many symbols and variables are countable",
+  "statement": "For a first-order language L, if the variables and the dependent sum of its finite-arity function symbols are countable, then L.Term of those variables is countable.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/ModelTheory/Encoding.lean",
+    "label": "FirstOrder.Language.Term.instCountableOfSigmaNatFunctions"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Countable (L.Term α); instance [h1 : Countable α] [h2 : Countable (Σ l, L.Functions l)]",
+      "results": "The exact Countable instance occurs at line 150. The existing mathlib-first-order-terms node records the syntax only; no existing node records its countability. For a code alphabet the dependent sum of function symbols is countable by the subtype and sigma instances.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Encoding",
+    "declaration": "FirstOrder.Language.Term.instCountableOfSigmaNatFunctions",
+    "match": "exact"
+  }
+}

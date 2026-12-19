@@ -1,0 +1,87 @@
+{
+  "id": "paper-4.14-first-exit-record-packing",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "For a restriction-closed set containing the root, a first-exit record has three case labels and at most 3k+3 cut-node parameters, and determines all mixed primitive tests once the starting length and exit level are fixed.",
+  "statement": "For a restriction-closed set containing the root, a first-exit record has three case labels and at most 3k+3 cut-node parameters, and determines all mixed primitive tests once the starting length and exit level are fixed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-mixed-recovery",
+    "paper-4.14-sibling-cut-record",
+    "paper-4.14-sibling-option-recovery"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "choose the three sibling records at each exit; first-exit shape guarantees that the exit nodes are finite of length k+1. List the k earlier restrictions with choice zero, then those with choice one, then those with choice two, followed by the three optional exit parameters, padding an absent parameter with the root. There are exactly 3k+3 entries. This counting record does not need the extra q: equality of earlier restrictions already recovers the common prefix before k. Equality of exit levels makes the three initial blocks have equal lengths, so list cancellation recovers all earlier names and the three padded parameters. Equality of the case labels identifies which optional parameters are absent, therefore recovers the optional parameters themselves. Apply the mixed-test recovery theorem. Padding only repeats an existing cut node and changes no test.",
+      "uses": [
+        "paper-4.14-first-exit-mixed-recovery",
+        "paper-4.14-sibling-cut-record",
+        "paper-4.14-sibling-option-recovery"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitRecordPacking",
+  "declaration": "Paper.Tree.firstExit_mixed_record",
+  "lean": {
+    "module": "Paper.Tree.FirstExitRecordPacking",
+    "declaration": "Paper.Tree.firstExit_mixed_record",
+    "declarations": [
+      "Paper.Tree.firstExit_mixed_record"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} (K : Set I.Node) (hroot : I.root ∈ K) (hclosed : ∀ y ∈ K, ∀ (i : ℕ) (m : Fin 3), y.restrict i m ∈ K) (k : {w : I.Node // w ∉ K} → ℕ) (hk : ∀ w, (∃ m : Fin 3, w.val.restrict (k w) m ∉ K) ∧ ∀ i < k w, ∀ m : Fin 3, w.val.restrict i m ∈ K) : ∃ cases : {w : I.Node // w ∉ K} → Fin 3 × Fin 3 × Fin 3, ∃ params : {w : I.Node // w ∉ K} → List K, (∀ w, (params w).length ≤ 3 * k w + 3) ∧ ∀ w w', w.val.length = w'.val.length → k w = k w' → cases w = cases w' → params w = params w' → ∀ s : RestrictionIndex, ∀ y ∈ K, ∀ test : PrimitiveTest, (test.Holds (w.val.restrictionValue s) y ↔ test.Holds (w'.val.restrictionValue s) y) ∧ (test.Holds y (w.val.restrictionValue s) ↔ test.Holds y (w'.val.restrictionValue s))\n\nend",
+    "imports": [
+      "Paper.Tree.FirstExitMixedRecovery",
+      "Paper.Tree.SiblingCutRecordExists",
+      "Paper.Tree.SiblingRecordOptionRecovery",
+      "Mathlib.Tactic.FinCases"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "dd9c2ab04dfa0bfc2ac3d7da7a8e3eb26e1b8ece3e2a4e4ecb3f55200a48d9b0"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "paper-2.7",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.7 (Relative algebra on an interval)",
+  "statement": "For a Boolean algebra B and b in B, the relative Boolean algebra B restricted to b has carrier {a in B | a <= b}, bottom 0, top b, inherited finite meets and joins, and relative complement a |-> b meet complement(a). Its homomorphisms preserve these relative units. In particular the interval below 0 is trivial.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.7 (Relative algebra on an interval)",
+    "pages": [
+      5
+    ],
+    "place": "p. 5"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "BooleanAlgebra.*Iic|Iic.*BooleanAlgebra|booleanAlgebra in Order/LatticeIntervals.lean and Order/BooleanAlgebra",
+      "results": "Set.Iic has lattice and bounded-order instances in Mathlib/Order/LatticeIntervals.lean, but no relative BooleanAlgebra instance was found; construct the complement b meet complement(a).",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "Boolean algebra interval Iic generalized Boolean algebra relative complement",
+      "results": "LeanSearch returned le_sdiff and sdiff_compl, not an existing interval BooleanAlgebra structure.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "When b = 0, every carrier element a satisfies a ≤ 0 and hence a = 0; the interval is subsingleton and its relative top and bottom both coerce to ambient 0.",
+    "When b = 1, Set.Iic 1 is the whole ambient Boolean algebra; the relative top coerces to ambient 1 and the relative complement specializes to ambient complement.",
+    "For arbitrary b, an interval element has ambient coercion at most b; the explicit complement b ∧ aᶜ remains below b, and the Boolean structure uses inherited finite meets and joins.",
+    "A BoundedLatticeHom whose domain is BooleanInterval b preserves the interval bottom and top by map_bot and map_top, so these map to ambient 0 and b respectively."
+  ],
+  "statement_notes": [
+    "The carrier is Mathlib Set.Iic b, definitionally the subtype {a : B // a ≤ b}.",
+    "The interval BooleanAlgebra instance is explicit: compl a is ⟨b ∧ (a : B)ᶜ, inf_le_left⟩; finite lattice operations and units are inherited from Set.Iic.",
+    "The helper simp declarations booleanInterval_coe_compl, booleanInterval_coe_top and booleanInterval_coe_bot expose the ambient formulas used by downstream interval arguments.",
+    "The zero interval is recorded as a Subsingleton instance; this does not add a nontriviality hypothesis."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.Interval",
+    "declaration": "Paper.BooleanInterval",
+    "declarations": [
+      "Paper.BooleanInterval",
+      "Paper.booleanIntervalBooleanAlgebra",
+      "Paper.booleanInterval_coe_compl",
+      "Paper.booleanInterval_coe_top",
+      "Paper.booleanInterval_coe_bot",
+      "Paper.booleanIntervalZeroSubsingleton"
+    ],
+    "statement": "abbrev Paper.BooleanInterval {B : Type u} [BooleanAlgebra B] (b : B) := Set.Iic b",
+    "imports": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Order.LatticeIntervals"
+    ]
+  },
+  "formalization_notes": "Definition 2.7 is implemented with the existing Mathlib lower interval Set.Iic b, whose inherited subtype lattice operations give the carrier, order, finite meets and finite joins. The module supplies an explicit BooleanAlgebra instance with top b, bottom 0 and complement a ↦ b ⊓ (a : B)ᶜ, so the relative complement is definitionally the paper's formula. The helper coercion lemmas expose these formulas, and the zero interval gets a Subsingleton instance. Ordinary BoundedLatticeHom already preserves the interval units through map_bot and map_top; no duplicate homomorphism notion or infinite-join preservation is introduced. The module uses no hollow data or sorry."
+}

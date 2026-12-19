@@ -1,0 +1,124 @@
+{
+  "id": "paper-3.17",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Corollary 3.17 (Nonzero and distinct generators)",
+  "statement": "For a tree I, every generator x_v of BA(I) is nonzero, and generators attached to distinct nodes are distinct.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Corollary 3.17",
+    "place": "Section 3.5, p. 17"
+  },
+  "stmt_deps": [
+    "paper-3.10"
+  ],
+  "proof_deps": [
+    "paper-3.14",
+    "paper-3.13",
+    "paper-3.3-branch-restrictions"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Corollary 3.17, Section 3.5, p. 17"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a singleton positive set {v}, unfold the forced-set definition: z is forced exactly when z=v or v is a branch and z is a zeroth restriction of v. For a positive branch, its first restriction at every level has finite length and therefore differs from the branch itself. Joint injectivity of its restrictions shows that this first restriction also differs from every zeroth restriction. Thus the second cell-test condition holds for every singleton positive set.",
+      "uses": [
+        "paper-3.13",
+        "paper-3.3-branch-restrictions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply cell_nonzero_iff to positive set {v} and empty negative set. The negative avoidance condition is vacuous and Step 1 supplies the branch condition. Simplifying the singleton positive meet and empty negative meet gives generator(v) nonzero.",
+      "uses": [
+        "paper-3.14",
+        "paper-3.13"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For distinct nodes v and w, orient them so that v being a branch implies w being a branch: use v as the positive node if it is finite, and otherwise swap the two nodes. The negative node w is not v. If it were a forced zeroth restriction of a positive branch v, the orientation makes w a branch, contradicting the finite length of the restriction. Hence w is outside the forced set of {v}.",
+      "uses": [
+        "paper-3.13",
+        "paper-3.3-branch-restrictions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply cell_nonzero_iff to the disjoint singleton sets {v} and {w}. Step 3 verifies negative avoidance and Step 1 verifies the branch condition. The resulting nonzero cell is generator(v) meet complement(generator(w)). Equality of the two generators would simplify that cell to bottom, a contradiction. Undoing any swap proves injectivity.",
+      "uses": [
+        "paper-3.14",
+        "paper-3.13"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection of the installed Mathlib library",
+      "query": "nonzero and pairwise distinct generators in a Boolean algebra presented by tree relations",
+      "results": "No exact Mathlib theorem found. Mathlib provides BooleanAlgebra operations and homomorphisms, but not the paper-specific tree-algebra presentation, forced-set cell test, or generator-separation corollary.",
+      "match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection; Lean LSP goal and diagnostics",
+      "query": "generator_nonzero|generator.*injective|forcedSet|branch restriction injectivity; Finset.disjoint_singleton; Finset.inf_singleton",
+      "results": "No existing proof of this corollary or joint branch-restriction injectivity was found. Reused the stated Tree.cell_nonzero_iff, the existing signedCell and forcedSet definitions, and Mathlib singleton finite-meet and disjointness simp lemmas. The reusable branch restriction argument is extracted into paper-3.3-branch-restrictions.",
+      "match": null
+    }
+  ],
+  "edge_cases": [
+    "The root is finite, so its forced set is the singleton containing the root and its generator is nonzero.",
+    "For a branch v, the forced zeroth restrictions are finite and cannot equal v or either of the first two restrictions at any level.",
+    "When both nodes are branches, choosing either as v still leaves the other branch outside the forced set.",
+    "For distinct nodes, the nonzero signed cell x_v ∧ ¬x_w directly separates the generators.",
+    "The statement allows trees with no branches; then every node has singleton forced set and the same argument applies."
+  ],
+  "module": "Paper.Tree.Generators",
+  "declaration": "Paper.Tree.generator_nonzero_and_injective",
+  "lean_statement": "theorem Paper.Tree.generator_nonzero_and_injective {L : Set (Ordinal.{u})} (I : Tree L) :\n    (∀ v : I.Node, I.generator v ≠ ⊥) ∧ Function.Injective I.generator",
+  "lean": {
+    "module": "Paper.Tree.Generators",
+    "declaration": "Paper.Tree.generator_nonzero_and_injective",
+    "statement": "theorem Paper.Tree.generator_nonzero_and_injective {L : Set (Ordinal.{u})} (I : Tree L) :\n    (∀ v : I.Node, I.generator v ≠ ⊥) ∧ Function.Injective I.generator",
+    "imports": [
+      "Paper.Tree.BranchRestrictions",
+      "Paper.Tree.CellTest"
+    ]
+  },
+  "formalization_notes": "The frozen theorem statement and source docstring are unchanged. The proof follows Corollary 3.17: establish the branch condition for every singleton positive set; use the cell test for nonzeroness and for an oriented separating signed cell. A new proved lemma in Paper.Tree.BranchRestrictions supplies finite restriction lengths and joint injectivity in level and choice. The direct import Paper.Tree.Algebra is unnecessary and is replaced by Paper.Tree.CellTest, which imports it transitively, together with the helper module. No previous proof dependency is pruned: the proof still uses paper-3.14 and explicitly records the signed-cell and forced-set definitions paper-3.13. There are no local sorry declarations. The imported cell_nonzero_iff is still postponed, so the corollary axiom audit inherits sorryAx; this delivery completes the present module proof, not that dependency or the global completion criterion.",
+  "verification": {
+    "single_file_compile": "The helper alone passed tools/lean_file.sh in 1.7 seconds. Verify.lean, containing the exact helper and corollary sources together with their imports, passed in 1.5 seconds without warnings. The helper is new and not yet in the compiled library, so the combined sandbox check avoids importing an unpublished module; submit_frozen.py will check the delivered modules separately in import order.",
+    "command": "tools/lean_file.sh lean/.sandbox/w007/s3-paper-3.17/Verify.lean",
+    "lsp": "lean_diagnostic_messages success=true for both helper and combined source, no warnings or errors",
+    "sorry_count": 0,
+    "expected_sorries": [],
+    "axiom_check": {
+      "Paper.Tree.branch_restriction_properties": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.Tree.generator_nonzero_and_injective": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "sorryAx is inherited from the already stated Tree.cell_nonzero_iff; no local sorry or axiom is introduced."
+    },
+    "source_check": "Read the supplied paper text at Corollary 3.17, p. 17, directly; the proof uses its singleton cell and reordering argument.",
+    "edge_cases": "Root and finite inputs are treated by a vacuous branch condition; no-branch trees and empty label sets require no extra hypotheses. The new restriction lemma handles all three choices and all natural levels, including zero, and does not assume different triples have different labels.",
+    "delivery_validation": "Read-only accept.check_nodes passed: all node dependencies exist and the combined DAG is acyclic. The frozen corollary signature and docstring are preserved exactly. Both delivered Lean sources contain zero sorry and no new axiom declarations; all lines fit 100 characters."
+  }
+}

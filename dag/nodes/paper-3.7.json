@@ -1,0 +1,141 @@
+{
+  "id": "paper-3.7",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Proposition 3.7 (Computing a type from its atomic tests)",
+  "statement": "Let I be a tree, iota a tuple index set, and P a set of named nodes of I. For v,v' : iota -> I, give the name set A = iota disjoint-union P the assignments sending tuple names to the corresponding tuple entries and parameter names p to p. Then qftp(v/P) = qftp(v'/P) if and only if every atomic test in these names has the same truth value for the two assignments. In the tree language each such atomic test depends on at most two names, counting tuple and parameter names together.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 3.7",
+    "pages": [
+      14
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.5",
+    "mathlib-first-order-terms",
+    "mathlib-first-order-quantifier-free",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Proposition 3.7, p. 14"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "A term starts from a tuple name, a parameter name, or the root, and then applies a finite sequence of restrictions. Each restriction is unary, so induction on the sequence shows that the term depends on at most one name. A level predicate has one term argument, every other predicate and equality have two, so an atomic test depends on at most two names. This claim is about syntactic dependence; the root has no variable or parameter name. The Lean proof classifies every term support as empty or a singleton. It then explicitly enumerates a union of two such supports by Fin 0, Fin 1 or Fin 2, so repeated names and empty name types are included without a cardinality theorem.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.5",
+        "mathlib-first-order-terms"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If all atomic answers agree, prove agreement for every quantifier-free formula by structural induction. The atomic case is the hypothesis. Negation of two equal truth values has equal truth values. For conjunction and disjunction, the two induction hypotheses give agreement of both operands and hence agreement of the result. These are exactly the formation rules of a quantifier-free formula. Therefore the records defining the two quantifier-free types agree. With Mathlib syntax, the induction uses its primitive falsum, atomic and implication constructors: falsum has the same truth value on both assignments, and equivalent antecedents and equivalent consequents give equivalent implications. These primitives express exactly the Boolean formulas of Definition 3.6.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-quantifier-free",
+        "mathlib-first-order-formula-realization"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely, each atomic test is a quantifier-free formula. Equality of the records defining the types therefore implies agreement on each atomic test.",
+      "uses": [
+        "paper-3.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "quantifier free type of tuple determined by atomic formulas in language with only unary function symbols and binary relation symbols",
+      "results": "Returned FirstOrder.Language, IsAtomic constructors, and IsAtomic.isQF. No result includes both the paper's qftp equality and its two-name arity bound."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection of Mathlib/ModelTheory/Complexity.lean",
+      "query": "IsQF|IsAtomic|induction_on_sup_not|induction_on_inf_not|realize",
+      "results": "FirstOrder.Language.BoundedFormula.IsQF and its recursor support the Boolean-induction argument; induction_on_sup_not and induction_on_inf_not are available too. These are implementation building blocks, not a one-line specialization proving the two-name bound for a custom tree language."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned local Mathlib and project sources",
+      "query": "IsQF constructors and induction; IsAtomic equality and relation constructors; Formula.realize_imp; Term.var/func; Fin range enumeration",
+      "results": "Reused the existing Mathlib leaves for finite terms, quantifier-free formulas and realization. The IsQF recursor gives direct truth agreement from atomic agreement. The paper-specific tree language has only the root and unary functions, so support is empty or singleton by term induction; Matrix range lemmas for zero-, one- and two-element vectors finish the bound. No additional Mathlib import or new auxiliary declaration is needed."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Empty tuples or no named parameters cause no problem: root-only tests are fixed.",
+    "The two-name bound includes equality, repeated names, and either order of a binary predicate's arguments.",
+    "The index set may be infinite; each formula is a finite expression."
+  ],
+  "module": "Paper.Tree.AtomicType",
+  "declaration": "Paper.Tree.qftpOver_eq_iff_atomic",
+  "lean": {
+    "module": "Paper.Tree.AtomicType",
+    "declaration": "Paper.Tree.qftpOver_eq_iff_atomic",
+    "declarations": [
+      "FirstOrder.Language.Term.freeNameSupport",
+      "FirstOrder.Language.BoundedFormula.freeNameSupport",
+      "Paper.Tree.qftpOver_eq_iff_atomic",
+      "Paper.Tree.atomicTest_usesAtMostTwo"
+    ],
+    "statement": "namespace FirstOrder.Language\n\nuniverse u v w u' v'\n\ndef Term.freeNameSupport {L : Language.{u, v}} {α : Type u'} {β : Type v'} :\n    L.Term (α ⊕ β) → Set α :=\n  | .var (Sum.inl a) => {a}\n  | .var (Sum.inr _) => ∅\n  | .func _ ts => ⋃ i, (ts i).freeNameSupport\n\ndef BoundedFormula.freeNameSupport {L : Language.{u, v}} {α : Type u'} {n : ℕ} :\n    L.BoundedFormula α n → Set α :=\n  | .falsum => ∅\n  | .equal t₁ t₂ => t₁.freeNameSupport ∪ t₂.freeNameSupport\n  | .rel _ ts => ⋃ i, (ts i).freeNameSupport\n  | .imp φ ψ => φ.freeNameSupport ∪ ψ.freeNameSupport\n  | .all φ => φ.freeNameSupport\n\nend FirstOrder.Language\n\nnamespace Paper\n\nuniverse u v w\n\nnamespace Tree\n\ntheorem qftpOver_eq_iff_atomic\n    {L : Set (Ordinal.{u})} {I : Tree L} {ι : Type v} (P : Set I.Node)\n    (v v' : ι → I.Node) :\n    Tree.qftpOver v P = Tree.qftpOver v' P ↔\n      ∀ (φ : Tree.QFFormula ι P), φ.val.IsAtomic →\n        (φ.val.Realize (Sum.elim v Subtype.val) ↔\n          φ.val.Realize (Sum.elim v' Subtype.val))\n\ntheorem atomicTest_usesAtMostTwo\n    {ι : Type v} {π : Type w} (φ : Tree.QFFormula ι π) (hφ : φ.val.IsAtomic) :\n    ∃ n : ℕ, n ≤ 2 ∧ ∃ names : Fin n → (ι ⊕ π),\n      φ.val.freeNameSupport = Set.range names\n\nend Tree\n\nend Paper",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "formalization_notes": "Both frozen theorem statements, both free-name-support definitions and all original docstrings are unchanged. qftpOver_eq_iff_atomic is proved by set extensionality and induction on Mathlib IsQF; its atomic case is the supplied agreement hypothesis, falsum is reflexive, and implication uses imp_congr. atomicTest_usesAtMostTwo is proved by induction on terms in the exact bounded-formula variable type ((ι ⊕ π) ⊕ Fin 0). The free-name support of each term is empty or a singleton; root contributes none, and each restriction preserves the support of its sole argument. A union of two supports is explicitly enumerated by a vector of length 0, 1 or 2. Equality has two terms; case analysis on every tree relation reduces its support to one term or the union of two terms. All intermediate observations are local steps of the original two claims, with no separate reusable theorem introduced. The sole import remains Paper.Tree.QuantifierFreeType and is necessary for the frozen statement. The actual proof dependencies additionally name the already-existing tree-language, term-syntax, IsQF and realization nodes directly; no previous proof dependency is pruned, no new node is added, and no other module is changed. The final module passes tools/lean_file.sh in 2.6 seconds. Verification.lean checks the exact delivered declarations together with empty names/root-only atoms, disjoint slot and parameter names in independent universes, repeated names, nested restrictions, empty tuples and parameter sets over an arbitrary tree, and Nat-indexed infinite name sets. #print axioms reports no axioms for either support definition and exactly propext, Classical.choice and Quot.sound for each theorem. There is no sorry or admit. The frozen-interface and import-pruning checks pass. No process defect was encountered; the prescribed single-file compile works.",
+  "lean_proof_uses": [
+    "Paper.Tree.qftpOver",
+    "Paper.Tree.qftpWith",
+    "Paper.Tree.QFFormula",
+    "Paper.Tree.FunctionSymbol",
+    "Paper.Tree.RelationSymbol",
+    "FirstOrder.Language.Term.rec",
+    "FirstOrder.Language.BoundedFormula.IsQF.rec",
+    "FirstOrder.Language.BoundedFormula.IsAtomic.isQF",
+    "FirstOrder.Language.Formula.realize_imp",
+    "Set.ext",
+    "Set.ext_iff",
+    "imp_congr",
+    "Set.mem_iUnion",
+    "Set.iUnion_const",
+    "Fin.eq_zero",
+    "Fin.cases",
+    "Fin.elim0",
+    "Matrix.range_cons_cons_empty",
+    "Set.range_const",
+    "Set.range_eq_empty"
+  ],
+  "verification": {
+    "file": "Paper/Tree/AtomicType.lean",
+    "sha256": "4e71c0e341ea3d344ba7a06832a19273c53354b5f3ab64424dd0acaa77076ead",
+    "command": "SHEAF_GROUP=w003 tools/lean_file.sh lean/.sandbox/w003/s3-paper-3.7/lean/Paper/Tree/AtomicType.lean",
+    "compile_seconds": 2.6,
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "definitions_axiom_free": true,
+    "frozen_interface_changes": [],
+    "import_prune_check": "passed",
+    "edge_and_axiom_check": "lean/.sandbox/w003/s3-paper-3.7/Verification.lean"
+  }
+}

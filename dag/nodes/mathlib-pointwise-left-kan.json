@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-pointwise-left-kan",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Mathlib pointwise left Kan extension",
+  "statement": "For a functor whose relevant colimits exist, Mathlib constructs the pointwise left Kan extension and its universal unit, with the expected colimit formula.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Functor.KanExtension.Pointwise"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"pointwiseLeftKanExtension|pointwiseLeftKanExtensionUnit\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/KanExtension lean/.lake/packages/mathlib/Mathlib/Condensed",
+      "results": "Found pointwiseLeftKanExtension, pointwiseLeftKanExtensionUnit, and pointwiseLeftKanExtensionIsUniversal.",
+      "date": "2026-11-15",
+      "match": "Functor.pointwiseLeftKanExtension and Functor.pointwiseLeftKanExtensionUnit"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Functor/KanExtension/Pointwise.lean",
+    "declarations": [
+      "Functor.pointwiseLeftKanExtension",
+      "Functor.pointwiseLeftKanExtensionUnit",
+      "Functor.pointwiseLeftKanExtensionIsUniversal"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "paper-4.4",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 4.4 (Cardinal parameters)",
+  "statement": "Fix c=2^aleph0, theta=2^c and lambda=theta^+. Cardinal powers count functions, and whenever these cardinals bound ordinals or tuple lengths they are read as initial ordinals. The notation <c J denotes the disjoint union, over ordinals rho<c, of functions rho -> J with rho retained as the tuple length.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.4 (Cardinal powers), and §4.3 tuple notation",
+    "pages": [
+      23,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.2-cardinals",
+    "paper-3.2-ordinals"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "cardinal cardinality initial ordinal successor and powers",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Defs.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean"
+      ],
+      "results": "Exact Mathlib support for Cardinal, Cardinal.mk, Cardinal.ord, Cardinal.succ and cardinal exponentiation; the paper-specific package c, theta, lambda is not one declaration."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct Mathlib source inspection (Lean LSP local search unavailable: server cannot find rg)",
+      "query": "Cardinal.continuum; Order.succ Cardinal; Cardinal.ord; Ordinal.ToType; ordinal-indexed short tuples",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Continuum.lean",
+        "Mathlib/SetTheory/Cardinal/Order.lean",
+        "Mathlib/SetTheory/Ordinal/Basic.lean",
+        "Mathlib/SetTheory",
+        "Mathlib/Data"
+      ],
+      "results": "Cardinal.continuum is exactly 2 ^ aleph0. Cardinal successor is Order.succ (the earlier search note’s Cardinal.succ spelling is not the API). Cardinal.ord and Ordinal.ToType reuse the initial-ordinal bound and the ordered position type. No existing paper-specific theta/lambda package or ordinal-length short-tuple declaration was found."
+    }
+  ],
+  "lean": {
+    "module": "Paper.SetTheory.CardinalParameters",
+    "declaration": "Paper.ShortTuple",
+    "declarations": [
+      "Paper.theta",
+      "Paper.lambda",
+      "Paper.ShortTuple",
+      "Paper.ShortTuple.mk",
+      "Paper.ShortTuple.length",
+      "Paper.ShortTuple.length_lt",
+      "Paper.ShortTuple.entries"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\n/-- The cardinal `θ = 2^c` of Definition 4.4, p. 23, where\n`c = Cardinal.continuum = 2 ^ Cardinal.aleph0`. Use `theta.ord` for ordinal bounds. -/\ndef theta : Cardinal.{u} :=\n  2 ^ Cardinal.continuum.{u}\n\n/-- The cardinal `λ = θ⁺` of Definition 4.4, p. 23. This is the successor\ncardinal of `theta`, not its ordinal successor. Its initial ordinal is `lambda.ord`. -/\nnoncomputable def lambda : Cardinal.{u} :=\n  Order.succ theta.{u}\n\n/-- A tuple in the paper's `<c J` (§4.3, p. 27): an ordinal length `ρ < c` and\na function `ρ → J`. Here a cardinal used as a length bound is its initial ordinal\n(Definition 3.2, pp. 10–11). The length is retained, including for empty tuples. -/\nstructure ShortTuple (J : Type v) : Type (max (u + 1) v) where\n  /-- The ordinal length `ρ` of the tuple (§4.3, p. 27). -/\n  length : Ordinal.{u}\n  /-- The strict bound `ρ < c`, read as an initial-ordinal bound (§4.3, p. 27). -/\n  length_lt : length < Cardinal.continuum.{u}.ord\n  /-- The ordered entries of the tuple, indexed by `ρ` (§4.3, p. 27). -/\n  entries : length.ToType → J\n\nend Paper\n"
+  },
+  "formalization_notes": "Reuse Mathlib Cardinal.continuum for c (no second definition); Paper.theta is the cardinal power 2 ^ Cardinal.continuum, and Paper.lambda is its successor cardinal Order.succ Paper.theta. Cardinal.ord is used wherever a cardinal bounds ordinals. Paper.ShortTuple.{u,v} J is a dependent structure with length : Ordinal.{u}, length_lt : length < Cardinal.continuum.{u}.ord, and entries : length.ToType → J. It is the disjoint union over all ordinal lengths below c; rho.ToType is Mathlib’s small well-ordered representative of rho. In particular, equally large but different ordinal lengths are not identified. No custom axioms or sorry proofs are introduced; axiom checks show only propext, Classical.choice and Quot.sound. The only explicitly noncomputable declaration is the cardinal successor parameter. The source’s title for Definition 4.4 is Cardinal powers, while the node groups its fixed parameters together with the subsequent short-tuple notation on p. 27.",
+  "edge_cases_checked": [
+    "The length bound is strict: length = c.ord is excluded by length_lt.",
+    "Length zero is allowed, even for the empty entry type: 0.ToType is empty and c.ord is positive.",
+    "For nonempty ordinal lengths the entries field is a genuine function on every position; no inhabitant of the entry type is assumed.",
+    "Lengths omega and omega+1 both lie below c.ord and have cardinality aleph0, but constant Unit tuples with these lengths remain different.",
+    "Cardinal successor is Order.succ theta, whose initial ordinal is lambda.ord; it is not the ordinal successor theta.ord+1.",
+    "The ordinal universe and the entry universe are independent; ShortTuple.{u,v} J lives in Type (max (u+1) v)."
+  ]
+}

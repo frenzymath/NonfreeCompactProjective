@@ -1,0 +1,93 @@
+{
+  "id": "paper-7.21-idle-insertion-step",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A source-compatible literal idle insertion step",
+  "statement": "Given a source-compatible original chain and any complete ccc stage S with a dense designated algebra, each factor index admits an insertion step S to itself with identity old map, exactly S.dense as old algebra, and exactly the specified factor generators.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.11-source-tree-parameters",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-7.11-source-tree-parameters"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take oldDense=S.dense, element=bottom, an empty label set and empty piece family, and the specified factor generators. Factor nontriviality, Knaster and generation follow from the recorded original step and source compatibility.",
+      "uses": [
+        "paper-7.11-source-tree-parameters"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "All piece requirements are vacuous; maximality follows because a positive element cannot lie below bottom. The zero branch of booleanInsertion has exactly the original carrier, dense algebra and identity old map. Transport the old-map equality using stage equality to obtain the recorded literal step.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "S may be the one-element Boolean algebra.",
+    "The piece label family is empty."
+  ],
+  "module": "Paper.BooleanAlgebra.IdleInsertionStep",
+  "declaration": "Paper.RelativeStageData.exists_idle_step",
+  "lean_statement": "theorem exists_idle_step (hC : C.IsSourceCompatible) (S : InsertionStage.{u})\n    (hccc : BooleanAlgebra.IsCCC S.Carrier) (hS : IsDenseSubalgebra S.dense) (γ : F.Index) :\n    ∃ step : InsertionChainStep S S γ (BoundedLatticeHom.id S.Carrier),\n      step.parameters.oldDense = S.dense ∧ step.parameters.generators = F.GGenerators γ",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IdleInsertionStep",
+    "declaration": "Paper.RelativeStageData.exists_idle_step",
+    "declarations": [
+      "Paper.RelativeStageData.exists_idle_step"
+    ],
+    "statement": "theorem exists_idle_step (hC : C.IsSourceCompatible) (S : InsertionStage.{u})\n    (hccc : BooleanAlgebra.IsCCC S.Carrier) (hS : IsDenseSubalgebra S.dense) (γ : F.Index) :\n    ∃ step : InsertionChainStep S S γ (BoundedLatticeHom.id S.Carrier),\n      step.parameters.oldDense = S.dense ∧ step.parameters.generators = F.GGenerators γ",
+    "imports": [
+      "Paper.Codes.TreeStageParameters",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "45fd9f019ee02004d1cca388dd7e70bf044dd5ded61e03cae0e912f706560396"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-cardinal-product-lt",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A product of two cardinals below an infinite bound stays below the bound",
+  "statement": "For cardinals a, b, κ with ℵ₀ ≤ κ, a < κ, and b < κ, one has a·b < κ. In particular a finite multiple of the cardinality of a κ-small set is still strictly below an uncountable κ, even when κ is singular.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65,
+      71
+    ],
+    "label": "Definition 10.1 size bound and proof of Theorem 10.14, Step 1 finite union of branch domains"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Cardinal.mul_lt_of_lt; finite cardinal product below κ",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "SetTheory/Cardinal/Arithmetic.lean, line 110, states exactly Cardinal.mul_lt_of_lt (hc : ℵ₀ ≤ c) (ha : a < c) (hb : b < c) : a * b < c. No regularity or strong-limit hypothesis is present.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.mul_lt_of_lt",
+    "specialization": "Use c = κ. For a finite branch index set A and a κ-small X, use a = #A and b = #X."
+  },
+  "edge_cases": [
+    "Either factor may be zero.",
+    "κ need not be regular; this lemma concerns a finite product of fixed smaller cardinals."
+  ]
+}

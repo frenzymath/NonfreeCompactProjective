@@ -1,0 +1,90 @@
+{
+  "id": "paper-7.15-dense-extension",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Extend ordinary codes from a concrete dense subalgebra",
+  "statement": "If a dense ccc Boolean subalgebra S of a complete Boolean algebra C has ordinary finite codes, then C has ordinary codes over the same alphabet and tree which agree literally with the old codes and remain finite on S.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.15 and its application at the end of Proposition 7.21",
+    "pages": [
+      53,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.22",
+    "paper-3.28",
+    "paper-2.18-ccc",
+    "paper-6.1-completion"
+  ],
+  "proof_deps": [
+    "paper-7.15",
+    "paper-6.1-completion",
+    "paper-3.28",
+    "paper-3.22"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Bundle the ambient C as BooleanCompletionData for S, with embedding S.subtype. Subtype value is injective. For a positive ambient x, density supplies a positive a in S below x; the subtype element with value a shows that a lies in the range of the embedding.",
+      "uses": [
+        "paper-6.1-completion",
+        "paper-3.28"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply completion_code_representation to the given finite ordinary codes, ccc of S, and this specified completion. It gives an ordinary ambient assignment agreeing with every original code along the subtype embedding.",
+      "uses": [
+        "paper-7.15"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For an ambient element a belonging to S, use its subtype representative in the agreement equality. Its extended code equals the original finite code. Thus the extension is finite on exactly the required dense subalgebra.",
+      "uses": [
+        "paper-3.22"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.15 and its application at the end of Proposition 7.21",
+    "pages": [
+      53,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib and Paper sources",
+      "query": "ordinary code representation; countable nullary codes; finite-on-dense completion extension; complementary interval finite codes",
+      "results": "No existing theorem packages this statement. Reuses the accepted CodeRepresentation predicates, BooleanSubalgebra, and the recorded paper dependencies."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The ambient algebra and subalgebra may be subsingleton.",
+    "No new symbol or tree node is introduced by this interface.",
+    "The finite-on-subalgebra conclusion quantifies ambient elements together with membership, while the input codes are on the subtype."
+  ],
+  "module": "Paper.BooleanAlgebra.DenseCodeExtension",
+  "declaration": "Paper.CodeRepresentation.exists_extension_from_dense_subalgebra",
+  "lean_statement": "theorem exists_extension_from_dense_subalgebra\n    {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}}\n    {C : Type w} [CompleteBooleanAlgebra C]\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hccc : BooleanAlgebra.IsCCC S)\n    (c : Assignment I A S) (hfinite : ∀ a, (c a).IsFinite)\n    (hordinary : IsOrdinary c) :\n    ∃ cHat : Assignment I A C,\n      IsOrdinary cHat ∧ (∀ a : S, cHat a = c a) ∧ IsFiniteOnSubalgebra cHat S",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseCodeExtension",
+    "declaration": "Paper.CodeRepresentation.exists_extension_from_dense_subalgebra",
+    "statement": "theorem exists_extension_from_dense_subalgebra\n    {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}}\n    {C : Type w} [CompleteBooleanAlgebra C]\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hccc : BooleanAlgebra.IsCCC S)\n    (c : Assignment I A S) (hfinite : ∀ a, (c a).IsFinite)\n    (hordinary : IsOrdinary c) :\n    ∃ cHat : Assignment I A C,\n      IsOrdinary cHat ∧ (∀ a : S, cHat a = c a) ∧ IsFiniteOnSubalgebra cHat S",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionCodeRepresentation"
+    ]
+  },
+  "formalization_notes": "The interface proof is complete and has no own sorry. It depends on the existing theorem Paper.completion_code_representation, whose proof is still postponed; consequently its transitive axiom list contains sorryAx. The ambient completion record uses genuine data C and S.subtype; no hollow definition is introduced. Agreement and finiteness are both retained literally. The production module compiles independently through the prescribed compile-slot gate."
+}

@@ -1,0 +1,132 @@
+{
+  "id": "paper-10.11",
+  "kind": "target",
+  "target": true,
+  "status": "stated",
+  "label": "Lemma 10.11",
+  "statement": "The free condensed abelian group on Y evaluates at a point as the ordinary free abelian group on Y; maps out of a free object on an extremally disconnected X have finite branch representations with the stated pointwise formula.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.11",
+    "place": "pp. 69–70"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-finite-branch",
+    "paper-9.3",
+    "paper-10.11-part-i",
+    "paper-10.11-point-maps",
+    "paper-10.11-clopen-test-space",
+    "mathlib-free-abelian-group"
+  ],
+  "proof_deps": [
+    "paper-10.11-part-i",
+    "paper-10.11-part-ii"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.11-part-i"
+      ],
+      "text": "Use Paper.freeCondensedPointLift_bijective hκ Y for the first conjunct."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11-part-ii"
+      ],
+      "text": "Given hX : ExtremallyDisconnected X.obj, pass it as the explicit instance argument to Paper.finiteBranchRepresentation_exists_and_pointwise hκ X Y. Its universally quantified morphism and entire conclusion are exactly the second conjunct."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 10.11 and its proof, pp. 69–70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "condensed free abelian group finite branch representation",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "no direct Mathlib match; the target is the paper's Lemma 10.11",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "finiteBranch; freeCondensedPoint; FiniteBranchRepresentation; FreeAbelianGroup; AddEquiv.symm; point maps",
+      "path": "lean/Paper, lean/Targets, dag/nodes, literature/nonfree_tree_algebra_lecture.txt",
+      "result": "Reused the accepted bounded-site finite-branch data, actual clopen domains, singleton point maps, and the newly stated canonical point-value lift and additive equivalence. No existing target combines both parts of Lemma 10.11.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Targets.FiniteBranchRepresentations",
+  "declaration": "Paper.finiteBranchRepresentations",
+  "lean": {
+    "module": "Targets.FiniteBranchRepresentations",
+    "declaration": "Paper.finiteBranchRepresentations",
+    "declarations": [
+      "Paper.finiteBranchRepresentations"
+    ],
+    "statement": "theorem Paper.finiteBranchRepresentations {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (X Y : TestSpaceCategory κ) :\n    Function.Bijective (freeCondensedPointLift hκ Y) ∧\n      (ExtremallyDisconnected X.obj →\n        ∀ φ : freeCondensedAbelian hκ X ⟶ freeCondensedAbelian hκ Y,\n          Nonempty (FiniteBranchRepresentation hκ φ) ∧\n            ∀ (R : FiniteBranchRepresentation hκ φ) (i : Fin R.pieceCount)\n              (x : (clopenTestSpace X (R.piece i)).obj),\n              (freeCondensedPointEquiv hκ Y).symm\n                  (φ.hom.app (op (pointTestSpace hκ))\n                    (freeCondensedBracket hκ X (pointTestSpace hκ)\n                      (testSpacePointMap hκ X x.val))) =\n                ∑ a, R.coeff i a • FreeAbelianGroup.of ((R.branch i a).hom x))"
+  },
+  "formalization_notes": [
+    "The first conjunct is bijectivity of the canonical additive homomorphism freeCondensedPointLift, whose value on the ordinary free generator y is the sheaf bracket of the actual point map at y. This specifies the generator-preserving ordinary free-group identification, rather than merely an equivalence of underlying sets.",
+    "The second conjunct assumes extremal disconnectedness only for X. For every morphism it states both the existence of a FiniteBranchRepresentation and the pointwise formula for every such representation. The formula is read in FreeAbelianGroup Y.obj using the inverse of the canonical additive equivalence from part (i).",
+    "The left side is exactly the component of the sheaf morphism at the one-point test space applied to the source point bracket. The right side uses the coefficients and continuous branches of the representation, evaluated on the actual induced clopen subtype.",
+    "The fixed uncountable strong-limit bound κ, its strict test-space cardinal bound, and the existing auxiliary coefficient universe are retained. No regularity, inaccessibility, nonemptiness, or hypothesis on Y beyond being a test space is added.",
+    "Stage 3 removes the sole local sorry by combining Paper.freeCondensedPointLift_bijective and Paper.finiteBranchRepresentation_exists_and_pointwise, explicitly supplying the existing extremal-disconnectedness hypothesis. No auxiliary result, new hypothesis, data, or axiom is introduced.",
+    "The target statement and both existing module/theorem docstrings are byte-for-byte unchanged. No frozen definition or statement is edited, so no downstream adaptation or statement-change record is required.",
+    "The direct imports are pruned to Paper.CategoryTheory.FiniteBranchExistence, which publicly reaches all seven former direct imports and provides both proof dependencies. The static import-pruning check passes. No DAG dependency is removed; the proof uses exactly the existing part-i and part-ii nodes.",
+    "The target module now contains no sorry, but #print axioms still reports sorryAx through the two independently scheduled intermediate theorem proofs. The node remains stated, with proof_status body_complete_dependencies_pending, because AGENTS.md §5 does not count a target as proved before its transitive axioms close."
+  ],
+  "edge_cases": [
+    "Part (i) remains available without assuming X is extremally disconnected; a sandbox check extracts it with X the singleton and arbitrary Y.",
+    "The canonical inverse sends every actual point bracket at y to FreeAbelianGroup.of y; this generator formula is typechecked directly from freeCondensedPointEquiv and FreeAbelianGroup.lift.",
+    "Empty Y is allowed: its ordinary free group is zero, so every element of Z[Y](∗) is zero. This consequence is typechecked in the sandbox without choosing a point of Y.",
+    "Empty X permits the empty partition already supported and checked by the finite-branch definition. There are no points of any piece at which the pointwise equality must be checked.",
+    "A piece with branchCount equal to zero has an empty sum; the target specializes to a zero point value without requiring any branch map or point of Y. This is typechecked in the sandbox.",
+    "Empty pieces, zero coefficients, repeated branches, and cancellation remain allowed. The formula uses the entire integral sum and makes no assertion that any individual contribution is nonzero."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w019 tools/lean_file.sh lean/.sandbox/w019/s3-paper-10.11/AxiomCheck.lean",
+    "result": "passed",
+    "compiler_gate": "Every Lean CLI invocation uses tools/lean_file.sh, which invokes tools/compile_slot.py.",
+    "sorry_count": 0,
+    "sorries": [],
+    "transitive_sorry_dependencies": [
+      "Paper.freeCondensedPointLift_bijective",
+      "Paper.finiteBranchRepresentation_exists_and_pointwise"
+    ],
+    "axioms": {
+      "Paper.finiteBranchRepresentations": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "target_axiom_complete": false,
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "docstrings_unchanged": true,
+    "statement_sha256": "c43795f5fa7671007bb67a35257b3c8404ed22e77ff6518ede71ab30d6667289",
+    "maximum_line_width": 84,
+    "import_prune_command": "python3 tools/import_prune_check.py Targets.FiniteBranchRepresentations lean/Targets/FiniteBranchRepresentations.lean lean/.sandbox/w019/s3-paper-10.11/lean/Targets/FiniteBranchRepresentations.lean",
+    "import_prune_result": "passed",
+    "remaining_direct_imports": [
+      "Paper.CategoryTheory.FiniteBranchExistence"
+    ],
+    "removed_direct_imports_still_publicly_reachable": [
+      "Mathlib.GroupTheory.FreeAbelianGroup",
+      "Paper.CategoryTheory.FreeCondensed",
+      "Paper.CategoryTheory.FreeCondensedPoint",
+      "Paper.CategoryTheory.FiniteBranch",
+      "Paper.Topology.PointMaps",
+      "Paper.Topology.ClopenTestSpace",
+      "Paper.Topology.ExtremallyDisconnected"
+    ],
+    "node_check": "accept.check_nodes passed without submitting or publishing anything.",
+    "seconds": 1.8
+  },
+  "proof_status": "body_complete_dependencies_pending"
+}

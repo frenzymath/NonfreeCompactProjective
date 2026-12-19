@@ -1,0 +1,106 @@
+{
+  "id": "paper-7.14-common-last-origin",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Common maximal outside origins for similar stage-code tuples",
+  "statement": "Similar tuples in any two stages of one restart interval, with some nonbase entry on the first side, admit representatives at corresponding maximal outside-origin successor stages. Every input is retained from the selected successor, there is a genuinely new entry on both sides, and the old/new predecessor-preimage partition agrees position by position.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-7.11",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-7.14-source-tag-order",
+    "paper-7.14-origin-preimage-test",
+    "paper-7.14-positive-origin-marker",
+    "paper-7.14-base-tuple-comparison",
+    "paper-7.14-marker-stage-pattern",
+    "paper-7.14-stage-origin"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51",
+    "note": "The outer induction uses the well-order of the first current stage; the local successor argument follows the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Equal code shapes give identical base-preimage status on both sides. Index the nonbase positions by a finite nonempty subtype and choose positive successor origins with literal markers at every such position.",
+      "uses": [
+        "paper-7.14-base-tuple-comparison",
+        "paper-7.14-positive-origin-marker"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Select the common outside address [0] in those positions. Similarity gives equal types of the literal marker tuples; their tag equality and strict-order patterns agree, and a common maximal slot exists. Source tag order reflection converts this to the order of actual insertion indices.",
+      "uses": [
+        "paper-7.14-marker-stage-pattern",
+        "paper-7.14-source-tag-order"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Base representatives transport through the restart to the selected successor. Every other origin is at most the selected origin and its representative transports to that successor. Choose the resulting finite representative tuples.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Injectivity and dense-map composition identify predecessor preimages of the selected representatives with predecessor preimages in the original current stage. The new-origin preimage criterion says exactly that a nonbase position is old when its origin is strictly smaller than the maximum. Marker order reflection gives the same answer on both sides. Base positions are old on both sides; the maximum slot is new on both sides.",
+      "uses": [
+        "paper-7.14-origin-preimage-test",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SourceJointOrigin",
+    "declaration": "Paper.StageCodeAssignment.exists_common_last_origin",
+    "declarations": [
+      "Paper.StageCodeAssignment.exists_common_last_origin"
+    ],
+    "statement": "variable {F : TestFamily.{u}} {C : InsertionChain F}\n    {hlam : F.lam = Cardinals.lam.{u}}\n    {H₀ H : Set (Ordinal.{u})}\n    {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {A : CodeAlphabet.{x}}\n    {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node}\n    {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node}\n    {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node}\n\ntheorem exists_common_last_origin\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P)\n    (β γ : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ)\n    (hζγ : ζ ≤ γ) (hγδ : γ ≤ δ)\n    {n : ℕ} (a : Fin n → (C.stage β).dense) (b : Fin n → (C.stage γ).dense)\n    (hsim : CodeTupleSimilarFin\n      (fun i ↦ Code.finite (assignment.code β hζβ hβδ (a i)))\n      (fun i ↦ Code.finite (assignment.code γ hζγ hγδ (b i))))\n    (hnonbase : ¬ ∀ i, ∃ a₀ : (C.stage ζ).dense, C.codeDenseMap hζβ a₀ = a i) :\n    ∃ (α κ : F.Index) (_hζα : ζ ≤ (α : InsertionChainIndex F))\n      (hαβ : InsertionChainIndex.succ F α ≤ β)\n      (_hζκ : ζ ≤ (κ : InsertionChainIndex F))\n      (hκγ : InsertionChainIndex.succ F κ ≤ γ)\n      (a' : Fin n → (C.stage (InsertionChainIndex.succ F α)).dense)\n      (b' : Fin n → (C.stage (InsertionChainIndex.succ F κ)).dense),\n      (∀ i, C.codeDenseMap hαβ (a' i) = a i) ∧\n      (∀ i, C.codeDenseMap hκγ (b' i) = b i) ∧\n      (∃ i, ¬ ∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n        C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a' i) ∧\n      (∃ i, ¬ ∃ z : (C.stage (κ : InsertionChainIndex F)).dense,\n        C.codeDenseMap (Order.le_succ (κ : InsertionChainIndex F)) z = b' i) ∧\n      (∀ i, (∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n          C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a' i) ↔\n        ∃ z : (C.stage (κ : InsertionChainIndex F)).dense,\n          C.codeDenseMap (Order.le_succ (κ : InsertionChainIndex F)) z = b' i)",
+    "imports": [
+      "Paper.Codes.SourceTagOrder",
+      "Paper.Codes.StageOriginPreimage",
+      "Paper.Codes.SourceOriginMarker",
+      "Paper.Codes.StageBaseTuples"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-positive-source-comparison/check.py Paper/Codes/SourceTagOrder.lean Paper/Codes/StageOriginPreimage.lean Paper/Codes/SourceOriginMarker.lean Paper/Codes/SourceJointOrigin.lean Paper/Codes/SourceSuccessorComparison.lean Paper/Codes/SourceStageComparison.lean Downstream.lean Verification.lean",
+    "scope": "Exact sandbox sources compiled into a private artifact mirror, then the current SourceStageOrdinary source and importing edge-case/axiom checks; every compiler goes through tools/compile_slot.py, two threads, timeout 60 seconds; no full build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "66ea71bd44294c05d107509930701714312302afad5f5b19d4e0aca1ce72a5f1"
+  },
+  "edge_cases": [
+    "empty tuple contradicts premise",
+    "restart tuple contradicts premise",
+    "repeated elements and repeated outside stages",
+    "different last stages on the two sides",
+    "current stage may be final top"
+  ],
+  "formalization_notes": "Fully proved without sorry or new axioms. Existing statements and definitions are unchanged."
+}

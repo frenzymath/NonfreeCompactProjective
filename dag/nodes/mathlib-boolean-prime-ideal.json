@@ -1,0 +1,39 @@
+{
+  "id": "mathlib-boolean-prime-ideal",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Prime and maximal Boolean ideals and the complement decision property",
+  "statement": "For a proper ideal I of a Boolean algebra, primality is equivalent to maximality and to containing at least one of x and complement(x) for every x. Primality means that membership of a meet implies membership of at least one factor.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/PrimeIdeal.lean",
+    "label": "IsMaximal.isPrime, isPrime_iff_mem_or_compl_mem, and IsPrime.isMaximal",
+    "paper_use": "Lemma 2.13, ultrafilter decision and characteristic homomorphism, p. 7"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-order-filter"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "IsMaximal.isPrime; IsPrime.mem_or_mem; isPrime_of_mem_or_compl_mem; IsPrime.isMaximal",
+      "results": "Mathlib.Order.PrimeIdeal has the exact prime/maximal equivalence for Boolean ideals and the complement-decision characterization. Maximal implies prime already for distributive lattices. Applying these to dual Boolean algebras gives the corresponding filter facts.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.PrimeIdeal",
+    "declaration": "Order.Ideal.isPrime_iff_mem_or_compl_mem",
+    "supporting_declarations": [
+      "Order.Ideal.IsPrime",
+      "Order.Ideal.IsMaximal.isPrime",
+      "Order.Ideal.IsPrime.mem_or_mem",
+      "Order.Ideal.isPrime_of_mem_or_compl_mem",
+      "Order.Ideal.IsPrime.isMaximal"
+    ],
+    "match": "exact",
+    "specialization": "Apply to U.dual in Bᵒᵈ. The ideal prime meet condition becomes the filter join condition. For the inverse fiber construction, map_compl' gives the decision property, which implies prime and then maximal."
+  }
+}

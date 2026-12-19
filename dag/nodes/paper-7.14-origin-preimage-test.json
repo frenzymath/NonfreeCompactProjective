@@ -1,0 +1,79 @@
+{
+  "id": "paper-7.14-origin-preimage-test",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Intermediate preimages of genuinely new successor elements",
+  "statement": "A new element at successor alpha, mapped to beta, has a preimage at theta <= beta if and only if successor alpha <= theta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51",
+    "note": "The outer induction uses the well-order of the first current stage; the local successor argument follows the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "If successor alpha <= theta, transport the chosen new representative to theta and compose dense maps.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Otherwise theta < successor alpha, hence theta <= alpha. Transport a purported theta representative to alpha. Composition and injectivity of the map from successor alpha to beta show that it maps to the new element, contradicting newness.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.StageOriginPreimage",
+    "declaration": "Paper.InsertionChain.preimage_iff_of_new_origin",
+    "declarations": [
+      "Paper.InsertionChain.preimage_iff_of_new_origin"
+    ],
+    "statement": "theorem preimage_iff_of_new_origin {F : TestFamily.{u}} (C : InsertionChain F)\n    {α : F.Index} {β θ : InsertionChainIndex F}\n    (hαβ : InsertionChainIndex.succ F α ≤ β) (hθβ : θ ≤ β)\n    (a : (C.stage (InsertionChainIndex.succ F α)).dense)\n    (hnew : ¬ ∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n      C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a) :\n    (∃ z : (C.stage θ).dense, C.codeDenseMap hθβ z = C.codeDenseMap hαβ a) ↔\n      InsertionChainIndex.succ F α ≤ θ",
+    "imports": [
+      "Paper.Codes.StageOrigin"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-positive-source-comparison/check.py Paper/Codes/SourceTagOrder.lean Paper/Codes/StageOriginPreimage.lean Paper/Codes/SourceOriginMarker.lean Paper/Codes/SourceJointOrigin.lean Paper/Codes/SourceSuccessorComparison.lean Paper/Codes/SourceStageComparison.lean Downstream.lean Verification.lean",
+    "scope": "Exact sandbox sources compiled into a private artifact mirror, then the current SourceStageOrdinary source and importing edge-case/axiom checks; every compiler goes through tools/compile_slot.py, two threads, timeout 60 seconds; no full build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "f965eea371fe237d46829b0169ec9613f8a718a562ffeb29a9cc3b902fab4e0f"
+  },
+  "edge_cases": [
+    "theta equals origin successor",
+    "theta equals origin predecessor",
+    "beta may be the final top",
+    "arbitrary restart"
+  ],
+  "formalization_notes": "Fully proved without sorry or new axioms. Existing statements and definitions are unchanged."
+}

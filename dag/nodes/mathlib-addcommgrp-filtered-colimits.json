@@ -1,0 +1,39 @@
+{
+  "id": "mathlib-addcommgrp-filtered-colimits",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Small colimits of abelian groups and preservation of filtered colimits by forgetting",
+  "statement": "AddCommGrpCat has colimits of every diagram whose object type is small in the coefficient universe. The underlying-set forgetful functor preserves small filtered colimits.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Algebra/Category/Grp/{Colimits,FilteredColimits}.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg, direct Mathlib source inspection, and gated Lean #check",
+      "date": "2026-11-15",
+      "query": "AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits; AddCommGrpCat.hasColimitsOfShape; AddCommGrpCat.hasColimitsOfSize",
+      "scope": "Mathlib/Algebra/Category/Grp/{Colimits,FilteredColimits}.lean",
+      "results": "These exact declarations supply the pointwise abelian colimit and the colimit cocones on underlying sets. Their generated additive names were checked by tools/lean_file.sh in LeafCheck.lean."
+    }
+  ],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.Algebra.Category.Grp.Colimits",
+      "Mathlib.Algebra.Category.Grp.FilteredColimits"
+    ],
+    "declarations": [
+      "AddCommGrpCat.hasColimitsOfShape",
+      "AddCommGrpCat.hasColimitsOfSize",
+      "AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits"
+    ],
+    "specialization": "Take the diagram and coefficient universes both equal to v, as in Paper.filteredColimitPresheaf_isSheaf."
+  },
+  "edge_cases": [
+    "No cardinality bound below κ is placed on coefficient groups.",
+    "Filteredness is required only for preservation by the forgetful functor."
+  ]
+}

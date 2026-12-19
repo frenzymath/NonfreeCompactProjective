@@ -1,0 +1,136 @@
+{
+  "id": "paper-7.14-paired-successor-expansion",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Common syntactic expansion of mixed successor tuples",
+  "statement": "Similar successor tuples with the same predecessor-preimage partition admit one expanded insertion term with shared counts, syntax and copy labels, matching natural piece labels, similar concatenated old-and-used-piece codes, equal joint tagged-node types, and exact value equations for the original tested term. No old-comparison or ordinariness hypothesis is used.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15; Definition 7.11; Lemma 7.13; proof of Proposition 7.14",
+    "place": "printed pp.8,49–52; shift and tree-factor tests use pp.26–27 and 16–17"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.20",
+    "paper-7.14-description-zero-comparison"
+  ],
+  "proof_deps": [
+    "paper-7.11",
+    "paper-7.14-insertion-subcode-comparison",
+    "paper-3.20-application-children",
+    "paper-7.14-marker-stage-pattern",
+    "paper-2.15-substitution-and-folds",
+    "paper-2.15-term-relabel-evaluation",
+    "paper-2.15-term-hom-compatibility"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "proof of Proposition 7.14, printed p.52",
+    "note": "Formal elaboration of the source substitution, old-entry or copied-factor argument."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose predecessor preimages for old slots, and the assignment descriptions for new slots, using the common partition on both sides. Retention identifies old codes, while successor_code identifies new insertion applications. Project equal shapes to their outer symbols, recovering the same counts, terms and ordered natural piece/copy lists; transport the second descriptions along those equalities.",
+      "uses": [
+        "paper-7.11",
+        "paper-7.14-insertion-subcode-comparison"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Concatenate retained old inputs and all description old blocks, and concatenate all description new blocks, in corresponding slot order. Rename each slot description into those blocks and substitute in the tested term; use an old variable for a retained slot. The resulting term and copy list are common and natural labels match.",
+      "uses": [
+        "paper-7.11",
+        "paper-2.15-substitution-and-folds",
+        "paper-2.15-term-relabel-evaluation"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Append one actual piece per new slot. Every such label occurs in the sorted distinct-piece list of its original description, so choose its common index; subtype extensionality identifies that selected piece with the original one. At retained slots select the whole code, and at described slots select the matching old or piece child. Prefix parameter addresses by the selected child paths. Shape equality and joint qftp restriction prove similarity of the entire old-and-piece tuple, retaining repetitions and root padding. Select generator argument addresses to obtain equal joint node types.",
+      "uses": [
+        "paper-7.11",
+        "paper-3.20-application-children",
+        "paper-7.14-marker-stage-pattern"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Evaluation commutes with substitution and renaming. Use description_value at new slots, and the adjacent chain old_eq at old slots. Inclusion of the dense subalgebra preserves Boolean operations, proving both exact value equations. These constructions give every field of PairedSuccessorExpansion; no zero-test transfer is assumed.",
+      "uses": [
+        "paper-7.11",
+        "paper-2.15-substitution-and-folds",
+        "paper-2.15-term-relabel-evaluation",
+        "paper-2.15-term-hom-compatibility"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of accepted library, DAG and pinned Mathlib",
+      "query": "BooleanTerm substitute/bind, finite list inf/sup evaluation; matching insertion tests; StageCodeSourceCompatibility copied-factor transfer; mixed old/new insertion expansion",
+      "results": "Reused insertion_zero_iff, TaggedSum.qftp_shift, Tree.signedProduct_zero_iff_of_qftp_eq, the insertion subcode selectors, BooleanTerm.eval_hom and eval_relabel, Fin.append_comp_sumElim, Finset.forall_mem_image, inf_attach, sup_image, map_finset_inf, map_compl', and List.foldr_inf/sup_eq_inf/sup_toFinset. The existing TreeStageTypeTransfer theorem is for the concrete InsertionTreeFamily.codeParameters API, not an arbitrary assignment with StageCodeSourceCompatibility. No existing declaration supplies the common mixed-tuple expansion or the project-syntax substitution."
+    },
+    {
+      "date": "2026-11-16",
+      "tool": "rg and direct project/Mathlib source inspection",
+      "query": "FiniteCode.app_parameterAt, CodeTupleSimilarFin.qftp_selected_parameters, Fin.append, Fintype.equivFin, BooleanTerm.eval_substitute, eval_relabel, eval_hom, List.idxOf_get, Fin casts and dependent HEq",
+      "results": "Reused the accepted application-child address lemma, joint qftp restriction, syntax-symbol injectivity, finite equivalences, sorted-piece membership and Boolean evaluation lemmas. All additional proof-local cast and lookup facts are elementary transports for this construction; no new public declaration or axiom is introduced."
+    }
+  ],
+  "module": "Paper.Codes.SourceSuccessorExpansion",
+  "declaration": "Paper.StageCodeAssignment.exists_paired_successor_expansion",
+  "lean": {
+    "module": "Paper.Codes.SourceSuccessorExpansion",
+    "declaration": "Paper.StageCodeAssignment.exists_paired_successor_expansion",
+    "declarations": [
+      "Paper.StageCodeAssignment.PairedSuccessorExpansion",
+      "Paper.StageCodeAssignment.exists_paired_successor_expansion"
+    ],
+    "statement": "theorem exists_paired_successor_expansion (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode) (α κ : F.Index) (hζα : ζ ≤ (α : InsertionChainIndex F)) (hαδ : InsertionChainIndex.succ F α ≤ δ) (hζκ : ζ ≤ (κ : InsertionChainIndex F)) (hκδ : InsertionChainIndex.succ F κ ≤ δ) {n : ℕ} (a : Fin n → (C.stage (InsertionChainIndex.succ F α)).dense) (b : Fin n → (C.stage (InsertionChainIndex.succ F κ)).dense) (hsim : CodeTupleSimilarFin (fun i ↦ Code.finite (assignment.code (InsertionChainIndex.succ F α) (hζα.trans (Order.le_succ _)) hαδ (a i))) (fun i ↦ Code.finite (assignment.code (InsertionChainIndex.succ F κ) (hζκ.trans (Order.le_succ _)) hκδ (b i)))) (hmatch : ∀ i, (∃ z : (C.stage (α : InsertionChainIndex F)).dense, C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a i) ↔ ∃ z : (C.stage (κ : InsertionChainIndex F)).dense, C.codeDenseMap (Order.le_succ (κ : InsertionChainIndex F)) z = b i) (t : FiniteBooleanTerm n) : Nonempty (PairedSuccessorExpansion assignment α κ hζα hαδ hζκ hκδ a b t)",
+    "context": [
+      "universe u x y",
+      "variable {F : TestFamily.{u}} {C : InsertionChain F} {H₀ H : Set (Ordinal.{u})} {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord} {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord} {A : CodeAlphabet.{x}} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node} {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node} {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node}"
+    ],
+    "imports": [
+      "Paper.Codes.StageDescriptionComparison",
+      "Paper.Codes.InsertionSimilarity",
+      "Paper.BooleanAlgebra.FiniteTerms",
+      "Paper.BooleanAlgebra.TermSubstitution"
+    ]
+  },
+  "verification": {
+    "command": "SHEAF_GROUP=w001 tools/lean_file.sh lean/.sandbox/w001/s3-paper-7.14-paired-successor-expansion/Verification.lean",
+    "scope": "Verification.lean is byte-for-byte the delivered source followed by #print axioms for the assigned theorem. The gated compile completed without warnings or errors in 6.6 seconds. The submit_frozen.frozen_changes read-only preflight returns [].",
+    "compiler_gate": "Every Lean CLI invocation used tools/lean_file.sh and therefore tools/compile_slot.py, with the 60-second limit and two Lean threads.",
+    "local_sorry_count": 0,
+    "sorry": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_sha256": "6296428e2fbad668dc18a761313075fbce32a58ca5ab51abd526986738e4014d",
+    "log": "lean/.sandbox/w001/s3-paper-7.14-paired-successor-expansion/verification.log",
+    "frozen_interface_changes": [],
+    "statement_unchanged": true,
+    "structure_unchanged": true,
+    "checked_at": "2026-11-15T17:02:47.366065+00:00"
+  },
+  "edge_cases": [
+    "Empty old, piece and new blocks; constant terms",
+    "Repeated old elements, piece labels, copy labels and generator nodes",
+    "Opposite signs on equal generator nodes; empty signed products",
+    "Different successor indices and arbitrary restart intervals"
+  ],
+  "formalization_notes": "The assigned theorem is fully proved with no sorry or custom axiom. Finite sigma and sum index types concatenate retained preimages, description old slots and description new slots, then Fintype.equivFin supplies the record counts. Equal insertion symbols recover the dependent common syntax. Explicit parameter-address selections prove the joint old/piece similarity and node-type equality. Substitution, renaming and homomorphism evaluation establish both exact value equations. The frozen theorem statement, record, definitions and docstrings are unchanged. The obsolete finite-sum-term-relabel proof dependency is pruned; no existing import is removed. Rework repair: the transparency option is scoped inside the theorem proof instead of changing the module environment; the actual frozen-interface preflight passes.",
+  "complete_natural_language_proof": "Choose predecessor preimages for old slots, and the assignment descriptions for new slots, using the common partition on both sides. Retention identifies old codes, while successor_code identifies new insertion applications. Project equal shapes to their outer symbols, recovering the same counts, terms and ordered natural piece/copy lists; transport the second descriptions along those equalities.\n\nConcatenate retained old inputs and all description old blocks, and concatenate all description new blocks, in corresponding slot order. Rename each slot description into those blocks and substitute in the tested term; use an old variable for a retained slot. The resulting term and copy list are common and natural labels match.\n\nAppend one actual piece per new slot. Every such label occurs in the sorted distinct-piece list of its original description, so choose its common index; subtype extensionality identifies that selected piece with the original one. At retained slots select the whole code, and at described slots select the matching old or piece child. Prefix parameter addresses by the selected child paths. Shape equality and joint qftp restriction prove similarity of the entire old-and-piece tuple, retaining repetitions and root padding. Select generator argument addresses to obtain equal joint node types.\n\nEvaluation commutes with substitution and renaming. Use description_value at new slots, and the adjacent chain old_eq at old slots. Inclusion of the dense subalgebra preserves Boolean operations, proving both exact value equations. These constructions give every field of PairedSuccessorExpansion; no zero-test transfer is assumed."
+}

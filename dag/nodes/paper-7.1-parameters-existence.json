@@ -1,0 +1,108 @@
+{
+  "id": "paper-7.1-parameters-existence",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Insertion parameters at any prescribed point",
+  "statement": "Given a dense Boolean subalgebra A of a complete ccc Boolean algebra C, a nontrivial Knaster Boolean algebra G with specified generating set X, and any u in C, there exist BooleanInsertionParameters with oldDense=A, generators=X, and element=u.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Insertion parameters at any prescribed point",
+    "pages": [
+      42,
+      43,
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.6-countable-dense-joins",
+    "paper-7.1",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Express u as a countable pairwise disjoint join of members of A, allowing zero terms.",
+      "uses": [
+        "paper-8.6-countable-dense-joins"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Use as labels exactly the natural numbers whose terms are positive, and retain those terms as pieces. Membership, positivity, disjointness and the upper bound by u follow from the chosen join representation.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "If a positive dense d below u were disjoint from all retained pieces, it would be disjoint from every term, since omitted terms are zero. It would then be disjoint from their join u, although d is below u, forcing d=0. This proves the required maximality.",
+      "uses": [
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Fill the parameter record with exactly A, X and u and the chosen piece family.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Insertion parameters at any prescribed point",
+    "pages": [
+      42,
+      43,
+      60
+    ],
+    "note": "Expands the indicated source construction with explicit transport and compatibility arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, shared library, and DAG",
+      "query": "Insertion parameters at any prescribed point; BooleanSubalgebra; BoundedLatticeHom; directed union; ccc; insertion parameters",
+      "results": "No duplicate paper-specific theorem was found. Reused the declarations listed in the proof dependencies and Mathlib BooleanSubalgebra.map/inclusion, bounded lattice homomorphisms, cardinal countability, and order isomorphism APIs.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "When u=0 all labels are omitted and maximality is vacuous.",
+    "Finite antichains and zero padding are handled by the positive-index subtype.",
+    "The old algebra may be trivial, and u=top is allowed."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionParametersExistence",
+  "declaration": "Paper.exists_insertionParameters",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionParametersExistence",
+    "declaration": "Paper.exists_insertionParameters",
+    "declarations": [
+      "Paper.exists_insertionParameters"
+    ],
+    "statement": "theorem exists_insertionParameters {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G] [Nontrivial G]\n    (A : BooleanSubalgebra C) (hA : IsOrderDense (A : Set C))\n    (hC : BooleanAlgebra.IsCCC C) (hG : IsKnaster G)\n    (X : Set G) (hX : BooleanSubalgebra.closure X = ⊤) (u : C) :\n    ∃ p : BooleanInsertionParameters C G,\n      p.oldDense = A ∧ p.generators = X ∧ p.element = u",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.CountableDenseJoins"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py; actual import graph and downstream BooleanRetractionObstruction also compiled."
+  },
+  "formalization_notes": "Fully proved; the old dense algebra and generator identities are explicit, addressing the missing identifications in the frozen chain record without changing that record."
+}

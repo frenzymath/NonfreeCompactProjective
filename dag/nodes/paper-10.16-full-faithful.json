@@ -1,0 +1,108 @@
+{
+  "id": "paper-10.16-full-faithful",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Full faithfulness of the extension",
+  "statement": "The left adjoint L : Sh(Cκ, Ab) → Sh(Cκ′, Ab) is fully faithful.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, final sentence of the unit argument",
+    "location": "p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-adjunction",
+    "paper-10.16-unit-iso",
+    "mathlib-adjunction-unit-fully-faithful",
+    "mathlib-left-adjoint-unique",
+    "mathlib-fully-faithful-of-natural-iso"
+  ],
+  "proof": [
+    {
+      "step": "Obtain an adjunction adj₀ for the canonical boundedSiteExtension, together with the equality of each unit component to boundedSiteExtensionUnit, from boundedSiteExtensionAdjunction_exists.",
+      "uses": [
+        "paper-10.16-adjunction"
+      ]
+    },
+    {
+      "step": "Rewrite each component of adj₀.unit by that equality and apply boundedSiteExtensionUnit_isIso. NatIso.isIso_of_isIso_app then makes the whole unit an isomorphism.",
+      "uses": [
+        "paper-10.16-unit-iso"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Apply Adjunction.fullyFaithfulLOfIsIsoUnit to obtain full faithfulness of the canonical extension.",
+      "uses": [
+        "mathlib-adjunction-unit-fully-faithful"
+      ]
+    },
+    {
+      "step": "Adjunction.leftAdjointUniq adj₀ adj gives a natural isomorphism from the canonical extension to L. Transfer full faithfulness using Functor.FullyFaithful.ofIso and return its full and faithful projections.",
+      "uses": [
+        "mathlib-left-adjoint-unique",
+        "mathlib-fully-faithful-of-natural-iso"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"fullyFaithfulLOfIsIsoUnit\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction",
+      "results": "Found the exact generic criterion Adjunction.fullyFaithfulLOfIsIsoUnit.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit"
+    },
+    {
+      "tool": "rg",
+      "query": "rg -n \"leftAdjointUniq|ofIso\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Unique.lean lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Functor/FullyFaithful.lean",
+      "results": "Adjunction.leftAdjointUniq constructs the unique natural isomorphism between left adjoints to one right adjoint; Functor.FullyFaithful.ofIso transfers full faithfulness along a natural isomorphism. Functor.Full and Functor.Faithful are Props, and FullyFaithful.full / FullyFaithful.faithful recover them from the invertible-unit criterion.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.leftAdjointUniq; CategoryTheory.Functor.FullyFaithful.ofIso"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedSiteFullyFaithful",
+  "declaration": "Paper.boundedSite_leftAdjoint_full_faithful",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteFullyFaithful",
+    "declaration": "Paper.boundedSite_leftAdjoint_full_faithful",
+    "statement": "theorem Paper.boundedSite_leftAdjoint_full_faithful\n    {κ κ' : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    (L : Paper.CondensedAbelianGroups κ hκ ⥤ Paper.CondensedAbelianGroups κ' hκ')\n    (adj : L ⊣ Paper.boundedSiteRestriction hκ hκ' hκκ') :\n    L.Full ∧ L.Faithful"
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and existing docstrings are unchanged. The proof introduces no auxiliary declarations, no axiom, and no local sorry.",
+    "The proof eliminates the existing existential boundedSiteExtensionAdjunction_exists directly, so its unit equality is the equality supplied by the same adjunction witness. It does not assume a new unit-isomorphism hypothesis for the arbitrary adjunction.",
+    "Mathlib supplies both uniqueness of left adjoints and transfer of full faithfulness under a natural isomorphism; the two new Mathlib leaves record those proof dependencies.",
+    "The direct SitePair import is redundant through BoundedSiteUnitIso and BoundedSiteAdjunction and was removed. The added imports are exactly the two paper proof modules and Mathlib.CategoryTheory.Adjunction.Unique; Mathlib.CategoryTheory.Adjunction.FullyFaithful is retained for the criterion.",
+    "The item module has zero sorry. The current compiled upstream adjunction-existence and unit-isomorphism theorems still depend on sorryAx; therefore this proof is locally complete but its transitive axiom audit is not yet clean."
+  ],
+  "edge_case_checks": [
+    "Mathematical review: empty test spaces and the zero sheaf are included by the existing bounded-site definitions; full faithfulness concerns all Hom sets and introduces no nonemptiness or nonzero hypothesis. The trivial Hom sets for zero objects present no exceptional case.",
+    "The bounds κ = aleph0 and κ = κ' are excluded by the explicit source hypotheses, rather than by an accidental typeclass assumption. Singular uncountable strong-limit cardinals remain allowed.",
+    "Changing the choice of adjunction or left adjoint cannot change the conclusion: uniqueness of left adjoints gives a natural isomorphism, and bijectivity on Hom sets is invariant under it."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w018 tools/lean_file.sh lean/.sandbox/w018/s3-paper-10.16-full-faithful/lean/Paper/CategoryTheory/BoundedSiteFullyFaithful.lean",
+    "result": "passed",
+    "elapsed_seconds": 1.8,
+    "sorry_count": 0,
+    "sorries": [],
+    "warnings": [],
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "frozen_interface_check": "tools.submit_frozen.frozen_changes returned []",
+    "axiom_check": "Verify.lean contains the exact delivered source followed by #print axioms for the item and its two paper proof dependencies; gated compile passed in 1.8 s.",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transitive_sorry_dependencies": [
+      "Paper.boundedSiteExtensionAdjunction_exists",
+      "Paper.boundedSiteExtensionUnit_isIso"
+    ],
+    "module_compile_gate": "tools/lean_file.sh via tools/compile_slot.py"
+  }
+}

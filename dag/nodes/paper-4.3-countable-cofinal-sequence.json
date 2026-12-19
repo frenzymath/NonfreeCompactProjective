@@ -1,0 +1,115 @@
+{
+  "id": "paper-4.3-countable-cofinal-sequence",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Example 4.3 (Countable increasing cofinal sequence)",
+  "statement": "If cf(delta)=aleph0, there is a strictly increasing sequence c:omega->delta cofinal in delta, with sup_n c_n=delta; such a delta is a nonzero limit ordinal.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 4.3 (Countable increasing cofinal sequence)",
+    "pages": [
+      23
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.2"
+  ],
+  "proof_deps": [
+    "paper-4.2",
+    "mathlib-order-cofinal-subset"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose a countable cofinal subset and enumerate it as h_0,h_1,... . A successor ordinal has a singleton cofinal subset, so cf(delta)=aleph0 implies that delta has no last element and is a limit ordinal.",
+      "uses": [
+        "paper-4.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Recursively choose c_0 above h_0 and, for n+1, choose c_(n+1) above both h_(n+1) and c_n. Limitness of delta keeps every chosen c_n below delta, and the sequence is strictly increasing.",
+      "uses": [
+        "paper-4.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For every a<delta, cofinality gives n with a<=h_n<c_n. Hence the c_n are cofinal and no ordinal below delta bounds them, so their supremum is delta.",
+      "uses": [
+        "paper-4.2"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Example 4.3, p. 23"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "Ordinal.cof, Order.cof, IsCofinal, StrictMono and ordinal supremum of countable sequences",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+        "Mathlib/Order/Cofinal.lean"
+      ],
+      "results": "Mathlib provides the cofinality definition and the \u2264-cofinal predicate used by Paper.Ordinal.BoundsCofinality. It has no paper-specific theorem packaging the strictly increasing countable sequence, its supremum equality, and the limit-ordinal conclusion."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "Ordinal.ToType and Order.IsSuccLimit",
+      "scope": [
+        "Mathlib/SetTheory/Ordinal/Basic.lean",
+        "Mathlib/Order/SuccPred/Limit.lean"
+      ],
+      "results": "Ordinal.ToType is the canonical same-universe type of ordinals below \u03b4, and Order.IsSuccLimit is Mathlib\u2019s nonzero limit-ordinal predicate; both match the formal components of Example 4.3."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.CountableCofinalSequence",
+    "declaration": "Paper.countable_cofinal_sequence",
+    "statement": "theorem Paper.countable_cofinal_sequence {\u03b4 : Ordinal.{u}}\n    (h\u03b4 : Paper.cofinality \u03b4 = Cardinal.aleph0) :\n    \u2203 c : \u2115 \u2192 \u03b4.ToType,\n      StrictMono c \u2227\n      Paper.IsCofinalIn \u03b4 (Set.range c) \u2227\n      (\u2a06 n : \u2115, (c n : Ordinal)) = \u03b4 \u2227\n      Order.IsSuccLimit \u03b4"
+  },
+  "mathlib_match": null,
+  "formalization_notes": "The theorem is proved directly from the cofinal-subset characterization of order cofinality. Order.exists_cof_eq supplies a cofinal set s in \u03b4.ToType with cardinality cf(\u03b4); the hypothesis makes s countable, and Set.Countable.exists_eq_range enumerates it by h : \u2115 \u2192 \u03b4.ToType. The cofinality equality also gives Order.IsSuccLimit \u03b4 via Ordinal.one_lt_cof_iff. This yields Nonempty and NoMaxOrder instances for \u03b4.ToType. Define c by primitive recursion, starting at h 0 and taking Order.succ of the maximum of the previous value and h (n+1). Then c is strictly increasing and h n \u2264 c n, so its range is cofinal. Every c n is below \u03b4 by its codomain. For the reverse supremum inequality, apply le_of_forall_lt: for a<\u03b4, cofinality gives c n \u2265 a, and strict growth gives c n < c (n+1) \u2264 sup c. No auxiliary declarations or new nodes are needed; the existing Mathlib order-cofinal-subset leaf is the only additional proof dependency beyond the statement dependency.",
+  "edge_cases": [
+    "The hypothesis excludes \u03b4=0 because Ordinal.cof 0 = 0.",
+    "The hypothesis excludes successor ordinals because every successor has a singleton cofinal subset and cofinality 1.",
+    "The codomain \u03b4.ToType makes every sequence value strictly below \u03b4 by construction.",
+    "The cofinality conjunct uses \u2264, as in Definition 4.2; on the resulting limit ordinal this agrees with unboundedness.",
+    "The supremum is taken in Ordinal, so the statement explicitly identifies the supremum with \u03b4 rather than only asserting cofinality."
+  ],
+  "lean_proof_uses": [
+    "Ordinal.one_lt_cof_iff",
+    "Order.exists_cof_eq",
+    "Set.Countable.exists_eq_range",
+    "Cardinal.mk_le_aleph0_iff",
+    "Ordinal.cof_toType",
+    "Ordinal.nonempty_toType_iff",
+    "Ordinal.isSuccPrelimit_type_lt_iff",
+    "Order.IsSuccLimit.succ_lt",
+    "strictMono_nat_of_lt_succ",
+    "Ordinal.ToType.mk",
+    "Ordinal.ToType.toOrd",
+    "Ordinal.iSup_le",
+    "Ordinal.le_iSup",
+    "le_of_forall_lt"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "Direct compilation of an exact source copy with #print axioms Paper.countable_cofinal_sequence",
+    "compile_seconds": 2.5,
+    "note": "The delivered module compiled in the sandbox with tools/lean_file.sh using the stated BoundsCofinality dependency; the exact source copy reports only the permitted axioms and no sorryAx."
+  }
+}

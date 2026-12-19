@@ -1,0 +1,103 @@
+{
+  "id": "paper-3.5-initial-segment-shape",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A node initial segment is the root or the whole node",
+  "statement": "For any tree and nodes v,w, v is an initial segment of w exactly when v is the root or v=w.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, mixed atomic checks; Definitions 3.3 and 3.6",
+    "pages": [
+      11,
+      13,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The root is an initial segment of every node by its zero length.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "A terminal node cannot extend properly: at its last position it has a scalar whereas a longer terminal or branch has a triple. Matching terminals therefore have equal lengths, equal final scalars, and pointwise equal lists of triples.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "A branch cannot extend a finite node, and two branches with matching entries have the same triple function. Equality gives the other direction immediately.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29\u201330; Definitions 3.3 and 3.6, pp. 11, 13",
+    "note": "The complete natural-language proof is in the declaration docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the project, DAG and pinned Mathlib; direct source inspection; Lean LSP local search",
+      "query": "IsInitialSegment; first-exit cut values; mixed definitions; IsQF substitution and Boolean closure; realize_subst; list named equality",
+      "results": "No duplicate project statement found. Reused restriction_composition, isSuccessor_iff, omittedTreeCut_root_mem, omittedTreeCut_restrict_mem and IsQF.subst. Mathlib supplies IsQF.inf/sup/not, realize_subst, and List.mem_iff_get. Lean LSP local search failed because its server PATH lacks rg; shell rg and direct source reads were used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.InitialSegmentShape",
+  "declaration": "Paper.Tree.Node.isInitialSegment_iff_root_or_eq",
+  "lean": {
+    "module": "Paper.Tree.InitialSegmentShape",
+    "declaration": "Paper.Tree.Node.isInitialSegment_iff_root_or_eq",
+    "declarations": [
+      "Paper.Tree.Node.isInitialSegment_iff_root_or_eq"
+    ],
+    "statement": "namespace Paper.Tree.Node\n\ntheorem isInitialSegment_iff_root_or_eq {L : Set (Ordinal.{u})} {I : Tree L}\n    (v w : I.Node) : v.IsInitialSegment w \u2194 v = I.root \u2228 v = w\n\nend Paper.Tree.Node",
+    "imports": [
+      "Paper.Tree.Language",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "edge_cases": [
+    "Empty label sets and root-only trees are allowed.",
+    "Scalar-only terminals are covered.",
+    "Branches require equality of all entries; no finite truncation assumption is made."
+  ],
+  "verification": {
+    "method": "Dependency-ordered sandbox compilation through tools/compile_slot.py; 60-second limit, 2 threads; separate CheckAxioms.lean",
+    "source_sha256": "2a6e2c94a9b3cf60e17adebae895c3d81e8975636840580566643f7d4924fe91",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed. The only sorry warning is in FirstExitPrimitiveDefinability.lean.",
+    "boundary_checks": "CheckAxioms.lean passed: root-only/empty-label initial segments, initial segments of the root, empty parameter-list assembly, and a first exit at k=0.",
+    "static_checks": "Read-only accept.check_nodes returned no errors. No duplicate local declaration was found. Source lines are at most 100 characters."
+  }
+}

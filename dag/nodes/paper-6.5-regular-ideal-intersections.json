@@ -1,0 +1,118 @@
+{
+  "id": "paper-6.5-regular-ideal-intersections",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Intersections of regular ideals",
+  "statement": "For every family (I_j) of double-annihilator-fixed order ideals of a Boolean algebra A, the intersection of the underlying ideals is again an order ideal fixed by double annihilation. Under inclusion it is the greatest lower bound of the family. The empty intersection is A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning The intersection of any collection of fixed ideals is fixed",
+    "pages": [
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.5-regular-ideals",
+    "paper-6.4-annihilator",
+    "mathlib-order-ideal"
+  ],
+  "proof_deps": [
+    "paper-6.5-regular-ideals",
+    "paper-6.4-annihilator",
+    "mathlib-order-ideal",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let K be the indexed infimum of the underlying Order.Ideal values. Mathlib supplies a complete lattice of order ideals; unfolding iInf and applying Order.Ideal.coe_sInf identifies the carrier of K with the indexed set intersection, including an empty family.",
+      "uses": [
+        "mathlib-order-ideal"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For extensivity, if a belongs to K and b annihilates K, then b meet a is bottom; commutativity gives a meet b equal to bottom. Conversely, K is included in every I j by iInf_le. Applying upperPolar_anti twice shows that the double annihilator of K is included in the double annihilator of I j, which equals I j by its subtype property. Membership in every I j gives membership in K. The same argument works for an empty family because the membership condition is vacuous.",
+      "uses": [
+        "paper-6.5-regular-ideals",
+        "paper-6.4-annihilator",
+        "mathlib-order-ideal",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Package K and its fixed-point equality as a RegularIdeal. Its greatest-lower-bound property is exactly le_iInf_iff on the underlying ideals, since the regular-ideal order is the inherited subtype order.",
+      "uses": [
+        "paper-6.5-regular-ideals",
+        "mathlib-order-ideal"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and local source inspection; Lean LSP goal/diagnostic/axiom inspection",
+      "query": "Order.Ideal coe_sInf mem_sInf CompleteLattice; upperPolar_anti; indexed infimum le_iInf_iff; existing regular-ideal declarations",
+      "results": "Order.Ideal has a CompleteLattice instance and coe_sInf; simp identifies the indexed-infimum carrier. upperPolar_anti from Mathlib.Order.Concept supplies double-annihilator monotonicity. This avoids both project annihilator_closure and annihilator_isIdeal; no auxiliary theorem is needed. The LSP local-search tool could not run because its server cannot find rg, so source searches used the available shell rg.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, paragraph beginning The intersection of any collection of fixed ideals is fixed",
+    "pages": [
+      37
+    ]
+  },
+  "edge_cases": [
+    "The empty meet is A.",
+    "The argument works when A is the one-element Boolean algebra."
+  ],
+  "module": "Paper.BooleanAlgebra.RegularIdealIntersections",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularIdealIntersections",
+    "declaration": "Paper.BooleanAlgebra.exists_regularIdeal_iInter",
+    "statement": "theorem Paper.BooleanAlgebra.exists_regularIdeal_iInter {A : Type*} [BooleanAlgebra A] {ι : Type*}\n    (I : ι → Paper.BooleanAlgebra.RegularIdeal A) :\n    ∃ K : Paper.BooleanAlgebra.RegularIdeal A,\n      ((K.val : Order.Ideal A) : Set A) = ⋂ j, ((I j).val : Set A) ∧\n      ∀ L : Paper.BooleanAlgebra.RegularIdeal A, (L ≤ K ↔ ∀ j, L ≤ I j)"
+  },
+  "formalization_notes": [
+    "The frozen declaration Paper.BooleanAlgebra.exists_regularIdeal_iInter is fully proved with exactly its original type. Both original imports are retained: RegularIdeal supplies the carrier and subtype order, while the proof directly uses Mathlib.Order.Ideal and its complete-lattice carrier theorem.",
+    "The witness is the indexed infimum of the underlying ideals. Extensivity is a pointwise meet-commutativity calculation; the reverse inclusion uses upperPolar_anti twice and each family member's fixed-point property. The universal property is le_iInf_iff.",
+    "Removed proof dependencies paper-6.5-annihilator-closure and paper-6.5-annihilator-ideal. No new nodes, helper modules, definitions, assumptions or sorries remain. The empty family and the trivial Boolean algebra require no separate branch.",
+    "Lean LSP reports no errors or warnings for the exact delivered source. Its axiom check lists only propext, Classical.choice and Quot.sound. The frozen interface comparison returns no changes.",
+    "PROCESS ISSUE: tools/lean_file.sh failed because local/build/w040 lacks Paper/BooleanAlgebra/RegularIdeal.olean although lean/.lake/build/lib/lean contains it. The group mirror and .stamp date from 19:40, while the shared RegularIdeal artifact dates from 19:48. refresh_mirror gates synchronization on the shared top-level build directory mtime, which does not necessarily change when submit_frozen.py adds files in an existing subdirectory. No tool, mirror, shared source or shared artifact was modified to bypass this failure; acceptance should compile against the shared artifacts normally.",
+    "TOOL ISSUE: Lean LSP local search and source-pattern scanning cannot find rg on the server PATH, although shell rg is available. Declaration discovery used shell rg and direct source reads; the final source has no sorry, axiom or unsafe declaration."
+  ],
+  "proof_lean_declarations": [
+    "Order.Ideal",
+    "Order.Ideal.coe_sInf",
+    "upperPolar",
+    "upperPolar_anti",
+    "inf_comm",
+    "iInf_le",
+    "le_iInf_iff",
+    "Set.Subset.antisymm",
+    "Set.mem_iInter"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_lsp_diagnostics": "passed; no errors or warnings",
+    "single_file_compile": "tools/lean_file.sh attempted; failed before elaboration because the w040 build mirror lacks the existing shared RegularIdeal.olean",
+    "axiom_check": "Lean LSP lean_verify: only propext, Classical.choice, Quot.sound",
+    "frozen_interface_changes": []
+  }
+}

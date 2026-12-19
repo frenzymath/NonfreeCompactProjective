@@ -1,0 +1,108 @@
+{
+  "id": "paper-7.11-base-similarity",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Base wrapping reflects similarity and preserves ordinariness",
+  "statement": "Suppose a node map f from I0 to I fixes the root and reflects equality of all finite tuple qftp records. Similar finite tuples of stageCodeBase f c have similar original code tuples c. In particular an ordinary finite-code assignment remains ordinary after inclusion into the stage alphabet and Base wrapping. Shape and address lemmas retain the original symbols and slot positions exactly.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and Proposition 7.14, Base-code case",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-3.6-finite-type-determination",
+    "paper-3.8"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14",
+    "note": "The source Base-code and finite-name arguments are expanded into explicit structural induction, address selection and compatible dense-map transport."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Read original symbols back from an included finite-code shape. This is a left inverse on included code shapes by structural induction; slots and ordered subshapes are unchanged.",
+      "uses": [
+        "paper-7.11",
+        "paper-3.19"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Induction on finite codes shows that the optional node at an included path is Option.map f of the original optional node. Invalid paths remain invalid. For Base, prefixing an application path by zero recovers the mapped original parameter at every canonical address, using root preservation on padding addresses.",
+      "uses": [
+        "paper-7.11",
+        "paper-3.20"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Equal Base shapes give equal included inner shapes; apply the shape left inverse to recover equal original shapes. Select all addresses prefixed by zero from the equal joint parameter types. By the address identity these selected tuples are exactly f of the original joint parameter tuples.",
+      "uses": [
+        "paper-3.19",
+        "paper-3.20",
+        "paper-3.8"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Reflect qftp of the arbitrary address tuple using the finite-determination corollary. Together with recovered shapes this proves original code tuple similarity. Apply the initial ordinary property to the same Boolean elements and equations to prove ordinariness of Base wrapping.",
+      "uses": [
+        "paper-3.6-finite-type-determination",
+        "paper-3.22"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local source inspection",
+      "query": "stageCodeBase similarity reflection; stageCodeInclude shape and parameterAt; IsOrdinary Base",
+      "results": "The existing Stage module defines the inclusion and Base syntax but supplies no shape, address, similarity, or ordinary-representation lemmas for them. No project or Mathlib theorem duplicates these stage-alphabet results."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.BaseSimilarity",
+    "declaration": "Paper.stageCodeBase_similar_reflect",
+    "declarations": [
+      "Paper.FiniteCodeShape.readStageOriginal",
+      "Paper.stageCodeInclude_read_shape",
+      "Paper.stageCodeInclude_parameterAt",
+      "Paper.stageCodeBase_parameterAt",
+      "Paper.stageCodeBase_similar_reflect",
+      "Paper.CodeRepresentation.IsOrdinary.stageCodeBase"
+    ],
+    "statement": "{L₀ : Set (Ordinal.{v})} {I₀ : Tree L₀} {L : Set (Ordinal.{w})} {I : Tree L} {A : CodeAlphabet.{u}} (f : I₀.Node → I.Node) (hroot : f I₀.root = I.root) (htypes : ∀ {n : ℕ} (a b : Fin n → I₀.Node), Tree.qftp (f ∘ a) = Tree.qftp (f ∘ b) → Tree.qftp a = Tree.qftp b) {n : ℕ} (a b : Fin n → FiniteCode A I₀.Node) (h : CodeTupleSimilarFin (fun i ↦ Code.finite (stageCodeBase f (a i))) (fun i ↦ Code.finite (stageCodeBase f (b i)))) : CodeTupleSimilarFin (fun i ↦ Code.finite (a i)) (fun i ↦ Code.finite (b i))",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.Codes.Stage",
+      "Paper.Tree.FiniteTypeDetermination"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py",
+    "scope": "Sandbox-local exact modules and Verification.lean; every Lean invocation runs through tools/compile_slot.py with two threads and a 60-second timeout.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "edge_cases": [
+    "nullary original symbols and codes with no nodes",
+    "invalid addresses and the countable-address half",
+    "empty and repeated code tuples",
+    "arbitrary source and destination tree universes",
+    "trivial Boolean algebras"
+  ],
+  "formalization_notes": "All listed declarations are proved. There is no sorry, new axiom, or change to an existing statement or definition. These lemmas do not use the disputed unrestricted stage_codes_ordinary theorem."
+}

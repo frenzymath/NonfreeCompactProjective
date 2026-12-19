@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-sheafification-adjunction",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Mathlib sheafification adjunction",
+  "statement": "For a Grothendieck topology, Mathlib provides sheafification as a left adjoint to the inclusion of sheaves into presheaves; its unit has the usual local existence and local equality characterization.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Sites.Sheafification"
+  },
+  "stmt_deps": [
+    "mathlib-grothendieck-topology"
+  ],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"def sheafificationAdjunction|sheafificationAdjunction\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites",
+      "results": "Found GrothendieckTopology.sheafificationAdjunction in Mathlib/CategoryTheory/Sites/Sheafification.lean and its uses in sheafification proofs.",
+      "date": "2026-11-15",
+      "match": "GrothendieckTopology.sheafificationAdjunction"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Sites/Sheafification.lean",
+    "declaration": "CategoryTheory.GrothendieckTopology.sheafificationAdjunction"
+  }
+}

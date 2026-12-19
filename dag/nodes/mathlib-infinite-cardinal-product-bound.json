@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-infinite-cardinal-product-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Products of cardinals bounded by one infinite cardinal preserve the bound",
+  "statement": "For cardinals a, b and kappa, if aleph_0 <= kappa, a <= kappa and b <= kappa, then a*b <= kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.mul_le_of_le",
+    "line": 106,
+    "paper_use": "The tag and label-record count after Definition 4.11, page 27"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP goal inspection and verification; shell rg and pinned-source inspection",
+      "query": "boundedSupport cardinality; raw-node counts; Cardinal.mul_le_of_le, power_nat_le, mk_arrow, mk_sum, mk_prod, mk_option; existing DAG cardinal leaves",
+      "results": "No existing theorem counts these bounded RawNode values. Reused function-space, injection, finite-power and sum-bound leaves. Cardinal.mul_le_of_le is the exact product-bound lemma at Arithmetic.lean:106 and has no existing DAG match. The LSP local-search backend lacks rg, so declaration searches used shell rg; LSP goals, diagnostics and axiom checks work."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.mul_le_of_le",
+    "match": "exact",
+    "statement": "{a b c : Cardinal} (hc : Cardinal.aleph0 ≤ c) (ha : a ≤ c) (hb : b ≤ c) : a * b ≤ c",
+    "specialization": "Take c = lift theta and take a,b to be the tag, finite-length, scalar or sequence cardinalities."
+  },
+  "edge_cases": [
+    "Either factor may be zero or finite; the bounding cardinal is infinite."
+  ]
+}

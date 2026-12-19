@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-well-founded-fix",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Dependent recursion and induction along a well-founded relation",
+  "statement": "A well-founded relation supports dependent recursion from all strict predecessors, with the fix_eq computation rule and well-founded induction.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/WellFounded.lean",
+    "label": "WellFounded.fix and WellFounded.fix_eq, imported from Lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.WellFounded",
+    "declaration": "WellFounded.fix",
+    "match": "exact",
+    "statement": "(hwf : WellFounded r) (F : \u2200 x, (\u2200 y, r y x \u2192 C y) \u2192 C x) : \u2200 x, C x",
+    "supporting_declarations": [
+      "WellFounded.fix_eq",
+      "WellFoundedLT.induction",
+      "wellFounded_lt"
+    ],
+    "specialization": "Recurse with Option (A i), and prove by induction that the fallback none branch is never reached."
+  }
+}

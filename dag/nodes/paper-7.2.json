@@ -1,0 +1,228 @@
+{
+  "id": "paper-7.2",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 7.2 (Chain conditions at a successor stage)",
+  "statement": "(1) A countable Boolean coproduct of nontrivial Knaster algebras is Knaster. (2) If L is nontrivial and ccc and G is nontrivial and Knaster, then L * G is ccc. (3) A finite direct product of ccc Boolean algebras is ccc. (4) If a Boolean algebra has a dense ccc Boolean subalgebra, then it is ccc.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.2 (Chain conditions at a successor stage)",
+    "pages": [
+      44
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "paper-2.17",
+    "paper-2.18-ccc",
+    "paper-6.14",
+    "paper-8.1-order-density",
+    "paper-2.6"
+  ],
+  "proof_deps": [
+    "paper-2.17",
+    "paper-6.14-arbitrary-family",
+    "paper-2.18-compatible-pair",
+    "paper-2.18-ccc",
+    "paper-6.14",
+    "paper-2.6",
+    "paper-6.10-ccc-transfer",
+    "mathlib-countable-injection",
+    "mathlib-countable-set-unions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For (1), choose a positive rectangle below each member of an uncountable indexed family. There are countably many finite supports, so a countable-union argument gives an uncountable fiber with fixed support F0. The rectangle test makes each supported entry positive.",
+      "uses": [
+        "paper-2.17",
+        "mathlib-countable-set-unions"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 7.2 proof, step 1",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "Induct over the finite subsets of F0. Maintain an uncountable type and an injective map into the original fixed-support fiber. At each new coordinate, use the arbitrary-universe Knaster subfamily theorem and restrict to its uncountable subtype. This preserves injectivity and compatibility at every earlier coordinate. After all factors are processed, the coordinatewise meet rectangle is positive by the rectangle test and lies below both original elements. Its injective image gives the required uncountable compatible index set.",
+      "uses": [
+        "paper-6.14-arbitrary-family",
+        "paper-2.17",
+        "mathlib-countable-injection"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 7.2 proof, step 2",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "For (2), choose positive rectangles below an uncountable positive antichain and fix one support on an uncountable fiber. If the true coordinate is present, Knaster selects an uncountable subfamily compatible there. If the false coordinate is present, ccc selects two distinct indices compatible there; if it is absent, choose any two distinct indices. The same argument applies without the true coordinate. Empty support requires no coordinate condition. In all cases the positive coordinatewise-meet rectangle lies below two distinct antichain elements, contradicting disjointness.",
+      "uses": [
+        "paper-2.17",
+        "paper-6.14-arbitrary-family",
+        "paper-2.18-compatible-pair",
+        "mathlib-countable-set-unions"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 7.2 proof, step 3",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "text": "For (3), choose a nonzero coordinate of each positive tuple. An uncountable antichain has an uncountable fiber at one coordinate because the index type is finite. The ccc compatible-pair theorem gives two distinct tuples with nonzero meet in that coordinate, contradicting their disjointness. For a binary product in independent carrier universes, split the antichain into the subsets with nonzero first and second coordinate; one subset is uncountable, and the same compatible-pair argument applies.",
+      "uses": [
+        "paper-2.18-compatible-pair",
+        "paper-2.6",
+        "mathlib-countable-set-unions"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 7.2 proof, step 4",
+        "pages": [
+          44
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "text": "Part (4) is exactly the existing proved theorem Paper.BooleanAlgebra.isCCC_of_dense_subalgebra. Its density hypothesis is definitionally the paper order-density predicate, so it is reexported through the retained import without a duplicate declaration.",
+      "uses": [
+        "paper-6.10-ccc-transfer"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 7.2 proof, step 5",
+        "pages": [
+          44
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "Knaster Boolean algebra free product ccc finite product dense subalgebra",
+      "results": "No Mathlib theorem combines the paper's Boolean coproduct, Knaster, or ccc predicates. Generic finite-product complete-lattice results do not provide these chain-condition arguments.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg in the pinned Mathlib and project library; lean_leansearch",
+      "query": "Knaster; Boolean coproduct ccc; finite direct product countable chain condition; order-dense ccc subalgebra",
+      "results": "LeanSearch returned Pi.instBooleanAlgebra, Prod.instBooleanAlgebra, complete variants and AsBoolAlg; none proves the chain conditions. Local library search found the exact proved part (4) as Paper.BooleanAlgebra.isCCC_of_dense_subalgebra, node paper-6.10-ccc-transfer, which is reused. The exact product instances are already exposed by paper-2.6. No existing theorem for parts (1), (2), or (3) was found.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-Mathlib inspection; Lean #check",
+      "query": "Knaster coproduct; ccc finite product; arbitrary universe positive families; Set.countable_iUnion; Function.Injective.countable; Finset.inf_le; map_inf",
+      "results": "No direct preservation theorem exists. The proofs use the accepted rectangle test, two newly extracted family-selection helpers, countable unions and images, finite infimum bounds, and bounded-lattice-hom preservation of meet. No cardinal resizing or omega-one theorem is required."
+    }
+  ],
+  "mathlib_match": null,
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.2 (Chain conditions at a successor stage), statement and full proof",
+    "pages": [
+      44
+    ],
+    "note": "Checked against the supplied page-numbered local paper text. Part (4) repeats the already proved first assertion of Lemma 6.10, p. 39, so the existing theorem is reused."
+  },
+  "module": "Paper.BooleanAlgebra.ChainConditions",
+  "declaration": "Paper.isKnaster_of_countable_coproduct",
+  "declarations": [
+    "Paper.isKnaster_of_countable_coproduct",
+    "Paper.isCCC_of_ccc_knaster_coproduct",
+    "Paper.isCCC_finite_pi",
+    "Paper.isCCC_prod",
+    "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra"
+  ],
+  "lean_statement": "theorem Paper.isKnaster_of_countable_coproduct {ι : Type u} [Countable ι]\n    {B : ι → Type v} [∀ i, BooleanAlgebra (B i)] [∀ i, Nontrivial (B i)]\n    {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : IsBooleanCoproduct B inclusion) (hB : ∀ i, IsKnaster (B i)) :\n    IsKnaster H",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ChainConditions",
+    "declaration": "Paper.isKnaster_of_countable_coproduct",
+    "declarations": [
+      "Paper.isKnaster_of_countable_coproduct",
+      "Paper.isCCC_of_ccc_knaster_coproduct",
+      "Paper.isCCC_finite_pi",
+      "Paper.isCCC_prod",
+      "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra"
+    ],
+    "statement": "theorem Paper.isKnaster_of_countable_coproduct {ι : Type u} [Countable ι]\n    {B : ι → Type v} [∀ i, BooleanAlgebra (B i)] [∀ i, Nontrivial (B i)]\n    {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : IsBooleanCoproduct B inclusion) (hB : ∀ i, IsKnaster (B i)) :\n    IsKnaster H",
+    "supporting_statements": {
+      "Paper.isCCC_of_ccc_knaster_coproduct": "theorem Paper.isCCC_of_ccc_knaster_coproduct {B : Bool → Type v}\n    [∀ i, BooleanAlgebra (B i)] [∀ i, Nontrivial (B i)]\n    {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : IsBooleanCoproduct B inclusion)\n    (hL : BooleanAlgebra.IsCCC (B false)) (hG : IsKnaster (B true)) :\n    BooleanAlgebra.IsCCC H",
+      "Paper.isCCC_finite_pi": "theorem Paper.isCCC_finite_pi {ι : Type u} [Finite ι] {B : ι → Type v}\n    [∀ i, BooleanAlgebra (B i)] (hB : ∀ i, BooleanAlgebra.IsCCC (B i)) :\n    BooleanAlgebra.IsCCC (∀ i, B i)",
+      "Paper.isCCC_prod": "theorem Paper.isCCC_prod {L : Type u} {G : Type v} [BooleanAlgebra L] [BooleanAlgebra G]\n    (hL : BooleanAlgebra.IsCCC L) (hG : BooleanAlgebra.IsCCC G) :\n    BooleanAlgebra.IsCCC (L × G)",
+      "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra": "theorem Paper.BooleanAlgebra.isCCC_of_dense_subalgebra {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : Paper.IsDenseSubalgebra A)\n    (hA_ccc : Paper.BooleanAlgebra.IsCCC A) : Paper.BooleanAlgebra.IsCCC C"
+    },
+    "imports": [
+      "Paper.BooleanAlgebra.RectangleTest",
+      "Paper.BooleanAlgebra.CCCCompatiblePair",
+      "Paper.BooleanAlgebra.KnasterSubfamily",
+      "Paper.BooleanAlgebra.DirectProduct",
+      "Paper.BooleanAlgebra.CCCTransfer"
+    ],
+    "parts": {
+      "1": "Paper.isKnaster_of_countable_coproduct",
+      "2": "Paper.isCCC_of_ccc_knaster_coproduct",
+      "3": [
+        "Paper.isCCC_finite_pi",
+        "Paper.isCCC_prod"
+      ],
+      "4": "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra"
+    },
+    "reused_declarations": {
+      "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra": {
+        "node": "paper-6.10-ccc-transfer",
+        "module": "Paper.BooleanAlgebra.CCCTransfer",
+        "reason": "Exactly part (4); Paper.IsDenseSubalgebra A is an abbreviation for Paper.IsOrderDense (A : Set C)."
+      }
+    }
+  },
+  "edge_cases": [
+    "Countable in (1) includes finite and empty factor index types. Empty support gives the unit rectangle, and no Nontrivial H or Nonempty index hypothesis is added.",
+    "The factor assumptions in (1) and (2) apply to every factor. A trivial factor collapses a unital coproduct; it is excluded exactly where the source excludes it.",
+    "Knaster is the existing indexed-family predicate; repeated values are allowed and pairwise compatibility compares distinct indices.",
+    "In (2), B false is the ccc old factor and B true the Knaster new factor, matching insertionFactor; the old factor need not be Knaster and neither factor need be complete.",
+    "The finite direct product in (3) is a dependent function type with the existing Pi Boolean algebra; binary products use the existing Prod Boolean algebra.",
+    "Trivial factors are allowed in (3). In particular the complementary interval in an insertion with insertion point equal to the unit may be trivial.",
+    "The empty finite direct product is a subsingleton with no positive elements, hence ccc.",
+    "In (4), positivity and order density are measured in the ambient Boolean order; no completeness, nontriviality, or properness of the subalgebra is assumed. Density is vacuous in a subsingleton algebra."
+  ],
+  "formalization_notes": [
+    "All four declarations in this module are fully proved with unchanged frozen statements: Paper.isKnaster_of_countable_coproduct, Paper.isCCC_of_ccc_knaster_coproduct, Paper.isCCC_finite_pi and Paper.isCCC_prod. Part (4) reuses the existing proved Paper.BooleanAlgebra.isCCC_of_dense_subalgebra. There are no postponed proofs.",
+    "Two reusable indexed-family facts have their own modules and nodes: Paper.IsKnaster.uncountable_subfamily (paper-6.14-arbitrary-family) and Paper.BooleanAlgebra.IsCCC.exists_compatible_pair (paper-2.18-compatible-pair). Both support index universes independent of the algebra carrier. The Knaster helper uses the family range and its fibers instead of cardinal resizing.",
+    "The coproduct proofs first fix one finite support on an uncountable fiber. The countable coproduct proof thins by finite induction, retaining an injective map to the original indices. The binary proof handles each possible support; missing coordinates impose no compatibility condition. Positive coordinatewise-meet rectangles are bounded directly below both original elements using Finset.inf_le and map_inf.",
+    "The product proofs use the shared compatible-pair theorem. Empty index types and trivial factors require no extra hypotheses. Repeated family values are handled by the helpers.",
+    "Pruned the redundant direct imports Coproduct, CCC, Knaster and OrderDensity; all remain publicly reachable through retained imports. DirectProduct records the intended product instances, and CCCTransfer provides the reused part (4). No frozen signature, definition, or existing docstring was changed. No shared library source was edited by the worker."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "postponed_theorems": [],
+    "reused_proved_theorem": "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile": "All three exact modules compiled without warnings in import order in the sandbox-only compiled cache, with a compile slot and 60-second limit for each file: KnasterSubfamily 1.15 s, CCCCompatiblePair 1.15 s, ChainConditions 1.51 s.",
+    "axiom_check": "The imported new modules expose only the three permitted axioms for both helpers, all four main theorems, and the reused density-transfer theorem. The exact-source combined Check.lean also passed tools/lean_file.sh in 1.6 s.",
+    "frozen_interface": "submit_frozen.frozen_changes returned []; all removed imports are publicly reachable.",
+    "dag_check": "accept.check_nodes returned []; all dependency nodes exist and no cycle closes.",
+    "line_width": "All three delivered Lean files have at most 100 characters per line.",
+    "frozen_library_edited": false,
+    "compilation_scope": "Single files in the assigned sandbox, through the prescribed slot system; no shared source/compiled artifact writes and no global build or Mathlib rebuild."
+  }
+}

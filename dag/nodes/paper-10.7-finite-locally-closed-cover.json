@@ -1,0 +1,94 @@
+{
+  "id": "paper-10.7-finite-locally-closed-cover",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Finite locally closed cover has a member with nonempty interior",
+  "statement": "Let X be a nonempty topological space and let (A_j) indexed by a finite set J be locally closed subsets of X whose union is X. Then there is j in J such that the interior of A_j in X is nonempty.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "label": "Lemma 10.7, first assertion"
+  },
+  "stmt_deps": [
+    "mathlib-locally-closed-subset"
+  ],
+  "proof_deps": [
+    "paper-10.7-locally-closed-nowhere-dense",
+    "mathlib-finite-union-nowhere-dense"
+  ],
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "location": "Proof of Lemma 10.7, first paragraph; the closure notation is made explicit below."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.7-locally-closed-nowhere-dense"
+      ],
+      "text": "Assume no cover member has nonempty interior. Each interior is therefore empty, and the locally closed nowhere-dense lemma shows every A j is nowhere dense."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-finite-union-nowhere-dense"
+      ],
+      "text": "The index type is finite, so IsNowhereDense.iUnion makes the union of all A j nowhere dense."
+    },
+    {
+      "step": 3,
+      "uses": [],
+      "elementary": true,
+      "text": "The cover identifies that union with X. Both the closure and the interior of X are X, so nowhere density would force X to be empty, contradicting Nonempty X."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "Lean LSP lean_leansearch",
+      "query": "A finite family of locally closed subsets covers a nonempty topological space. At least one of these subsets has nonempty interior.",
+      "results": "The closest result was nonempty_interior_of_iUnion_of_closed in Mathlib.Topology.Baire.Lemmas. It assumes a Baire space and closed sets, so it is not the same statement on arbitrary spaces. No exact result returned.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct source inspection",
+      "query": "If a subset is locally closed and its interior is empty then it is nowhere dense; IsLocallyClosed; interior_iUnion; dense_sInter",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology",
+      "results": "Found IsClosed.isNowhereDense_iff and IsNowhereDense.iUnion in Topology/GDelta/Basic.lean, Set.Finite.dense_sInter in Topology/Baire/Lemmas.lean before the BaireSpace assumption, and isLocallyClosed_tfae in Topology/LocallyClosed.lean. None is the complete finite-locally-closed-cover statement or a one-line specialization; the paper's elementary proof is recorded.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct source inspection",
+      "query": "A finite family of locally closed sets covering a nonempty topological space has a member with nonempty interior.",
+      "results": "No exact result returned. nonempty_interior_of_iUnion_of_closed assumes BaireSpace and closedness. Verified IsLocallyClosed and interior in Mathlib.Topology.Defs.Basic and searched the existing Paper library and DAG. LSP local search failed because its server PATH lacks rg; shell rg worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Nonemptiness of X is necessary: on the empty space every interior is empty.",
+    "An empty indexing set cannot cover nonempty X.",
+    "No Hausdorffness, compactness, Baire property, or extremal disconnectedness is used.",
+    "Locally closed cannot be dropped: Q and its complement cover R but both have empty interior.",
+    "Empty cover members and repeated members are allowed; nonemptiness is required only of the interior of the member supplied by the conclusion.",
+    "A singleton family covering X has its sole member equal to X, whose interior is nonempty. In an indiscrete nonempty space the locally closed sets are just empty and X, so the statement also holds there."
+  ],
+  "lean": {
+    "module": "Paper.Topology.FiniteLocallyClosedCover",
+    "declaration": "Paper.exists_nonempty_interior_of_finite_locally_closed_cover",
+    "statement": "theorem Paper.exists_nonempty_interior_of_finite_locally_closed_cover {X : Type u} [TopologicalSpace X] [Nonempty X] {J : Type v} [Finite J] (A : J → Set X) (hA : ∀ j, IsLocallyClosed (A j)) (hcover : (⋃ j, A j) = Set.univ) : ∃ j, (interior (A j)).Nonempty"
+  },
+  "formalization_notes": "The frozen theorem statement is unchanged. The proof follows the first paragraph of Lemma 10.7 using an extracted, independently reusable locally-closed nowhere-density lemma, followed by Mathlib IsNowhereDense.iUnion. No Baire or separation hypotheses are used. Both original direct imports are retained because the frozen submission interface rejects removal of imports, even when transitively provided by the new helper import. The proof has no sorry and uses only the three permitted axioms.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "paper-10.14-finite-branch-pairs-clopen",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Finite continuous branch pairs give a clopen surjection off a closed set",
+  "statement": "Let S and T be zero-dimensional spaces, with T nonempty and Hausdorff, let R be closed in S, and let J be finite. Given continuous f_j : T -> S and g_j : S -> T such that every t has some j with f_j(t) outside R and g_j(f_j(t)) = t, there exist nonempty clopens C in S and V in T, with C disjoint from R, and a continuous surjection C -> V.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Theorem 10.14, Step 2; elementary formalization ingredient"
+  },
+  "stmt_deps": [
+    "mathlib-clopen-subset"
+  ],
+  "proof_deps": [
+    "paper-10.7-finite-locally-closed-cover",
+    "mathlib-extremally-disconnected-clopen-neighborhood",
+    "mathlib-hausdorff-closed-equalizer",
+    "mathlib-clopen-preimage",
+    "mathlib-locally-closed-subset"
+  ],
+  "proof": [
+    {
+      "text": "For each j let A_j be the set where f_j(t) is outside R and g_j(f_j(t))=t. The first condition is open by continuity and closedness of R. The second is closed by the Hausdorff equalizer theorem. Thus A_j is locally closed.",
+      "uses": [
+        "mathlib-hausdorff-closed-equalizer",
+        "mathlib-locally-closed-subset"
+      ],
+      "step": 1
+    },
+    {
+      "text": "The assumed pointwise property makes the finite union of A_j all of T. The finite locally closed cover theorem supplies a member with nonempty interior. Choose t0 in that interior.",
+      "uses": [
+        "paper-10.7-finite-locally-closed-cover"
+      ],
+      "step": 2
+    },
+    {
+      "text": "Choose a clopen C0 containing f_j(t0) and contained in the open complement of R. Choose a clopen V containing t0 inside the intersection of the interior of A_j and f_j^{-1}(C0). This intersection is open and contains t0.",
+      "uses": [
+        "mathlib-extremally-disconnected-clopen-neighborhood"
+      ],
+      "step": 3
+    },
+    {
+      "text": "Let C = C0 intersect g_j^{-1}(V). It is clopen and disjoint from R. Restrict g_j to C and its codomain to V. For v in V, the point f_j(v) lies in C0 and g_j(f_j(v))=v, so it lies in C and maps to v. This proves surjectivity and, using t0 in V, nonemptiness of C.",
+      "uses": [
+        "mathlib-clopen-preimage"
+      ],
+      "step": 4
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "location": "Elementary auxiliary argument inserted by the formalizer, used in the finite-branch proof on p. 71."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection; Lean LSP lean_leansearch for clopen extensions",
+      "query": "finite continuous branch pair locally closed cover clopen surjection; isClosed_eq; exists_isClopen_mem_of_isOpen; IsClopen.preimage",
+      "scope": "lean/.lake/packages/mathlib/Mathlib; lean/Paper; dag/nodes",
+      "results": "No exact theorem or existing node found. Reused the existing finite locally closed cover theorem and the Mathlib equalizer, clopen basis, and preimage lemmas.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "An empty indexing type cannot cover nonempty T.",
+    "Empty working sets and repeated branch pairs are allowed.",
+    "The target being nonempty is essential to nonempty V.",
+    "Compactness of either space is unnecessary in this formulation: choose C0 first and then shrink V inside f^{-1}(C0)."
+  ],
+  "lean": {
+    "module": "Paper.Topology.FiniteBranchClopenSurjection",
+    "declaration": "Paper.exists_clopen_surjection_of_finite_branch_pairs",
+    "statement": "theorem Paper.exists_clopen_surjection_of_finite_branch_pairs\n    {S T J : Type*} [TopologicalSpace S] [TopologicalSpace T]\n    [ZeroDimensionalSpace S] [ZeroDimensionalSpace T] [T2Space T]\n    [Nonempty T] [Finite J] (R : Set S) (hR : IsClosed R)\n    (f : J \u2192 C(T, S)) (g : J \u2192 C(S, T))\n    (hcover : \u2200 t, \u2203 j, f j t \u2209 R \u2227 g j (f j t) = t) :\n    \u2203 (C : Set S) (V : Set T),\n      IsClopen C \u2227 C.Nonempty \u2227 IsClopen V \u2227 V.Nonempty \u2227\n        Disjoint C R \u2227 \u2203 q : C(C, V), Function.Surjective q"
+  },
+  "verification": {
+    "command": "bash lean/.sandbox/w012/s3-paper-10.14-factorization-clopen/compile.sh Paper/Topology/FiniteBranchClopenSurjection",
+    "result": "passed, no warnings",
+    "compiler_gate": "tools/compile_slot.py, with timeout 60 and two Lean threads",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

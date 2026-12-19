@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-nowhere-dense-disjoint",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Nowhere density via disjointness from the interior of the closure",
+  "statement": "For any subset A of a topological space, A is nowhere dense if and only if A is disjoint from the interior of its closure.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "label": "Proof of Lemma 10.7, first paragraph"
+  },
+  "stmt_deps": [
+    "mathlib-nowhere-dense-subset"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct Mathlib source inspection; Lean LSP lean_leansearch",
+      "query": "IsNowhereDense; IsNowhereDense.iUnion; isNowhereDense_iff_disjoint; locally closed empty interior nowhere dense",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/GDelta/Basic.lean; existing Paper library and dag/nodes",
+      "results": "Located the definition, finite-union theorem, and disjointness criterion in Mathlib. No existing node or Mathlib theorem for locally closed sets with empty interior being nowhere dense was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.GDelta.Basic",
+    "declarations": [
+      "isNowhereDense_iff_disjoint"
+    ],
+    "specialization": "The ambient topological space is arbitrary; no Baire or separation assumption is required."
+  }
+}

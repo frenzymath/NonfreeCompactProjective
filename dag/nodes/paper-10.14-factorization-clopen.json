@@ -1,0 +1,156 @@
+{
+  "id": "paper-10.14-factorization-clopen",
+  "kind": "statement",
+  "status": "stated",
+  "label": "A finite split factorization gives a clopen surjection off the section",
+  "statement": "Fix an uncountable strong-limit cardinal \u03ba and the category of Definition 10.4 at \u03ba. Let S and T be nonempty extremally disconnected compact Hausdorff test spaces, with continuous i : T \u2192 S and r : S \u2192 T satisfying r \u2218 i = id_T. Set P = ker(Z[r]). If a natural number m and morphisms a : Z[T] \u2192 P^\u2295m and b : P^\u2295m \u2192 Z[T] satisfy b \u2218 a = id_Z[T], then there exist nonempty clopen subsets C \u2286 S and V \u2286 T with C \u2229 i(T) = \u2205 and a continuous surjection C \u2192 V. Neither density of S \\ i(T) nor the clopen obstruction is a hypothesis of this lemma. All finite powers are finite biproducts in the same bounded category.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, Step 2"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.13",
+    "mathlib-categorical-kernel"
+  ],
+  "proof_deps": [
+    "paper-10.14-finite-identity-clopen",
+    "paper-10.4-free-map-bracket",
+    "paper-10.11-point-maps",
+    "mathlib-categorical-kernel",
+    "mathlib-finite-biproduct-total",
+    "mathlib-compact-hausdorff-closed-map"
+  ],
+  "proof": [
+    {
+      "text": "Write F=Z[r], I=Z[i], P=kernel F and j=kernel.\u03b9 F. Functoriality and the retraction identity give I followed by F equal to id. The kernel lift of id-F followed by I defines pi, with pi followed by j equal to id-F followed by I. Cancel the monic j and use the kernel condition to prove j followed by pi = id_P and I followed by pi = 0.",
+      "uses": [
+        "paper-10.4",
+        "mathlib-categorical-kernel"
+      ],
+      "step": 1
+    },
+    {
+      "text": "For k in Fin m set alpha_k = a followed by biproduct projection_k followed by j, and beta_k = pi followed by biproduct injection_k followed by b. The equality j followed by pi = id_P and the finite biproduct total identity give sum_k alpha_k followed by beta_k = a followed by b = id. Also I followed by beta_k = 0.",
+      "uses": [
+        "mathlib-finite-biproduct-total"
+      ],
+      "step": 2
+    },
+    {
+      "text": "For a point s=i(t), postcomposition of the point bracket by Z[i] gives the bracket of the composed point map. Point-map injectivity identifies it with [i(t)]. Evaluating I followed by beta_k = 0 at [t] therefore proves beta_k[i(t)] = 0.",
+      "uses": [
+        "paper-10.4-free-map-bracket",
+        "paper-10.11-point-maps"
+      ],
+      "step": 3
+    },
+    {
+      "text": "The image R=range i is closed because i is continuous from compact T to Hausdorff S. Apply the finite identity decomposition extraction theorem to R, alpha and beta. Its conclusion is exactly the required nonempty clopens and continuous surjection.",
+      "uses": [
+        "mathlib-compact-hausdorff-closed-map",
+        "paper-10.14-finite-identity-clopen"
+      ],
+      "step": 4
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "finite branch; clopen; kernel in Mathlib/Condensed; IsLocallyClosed and clopen basis in Mathlib/Topology",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No theorem turning a split factorization of free condensed abelian groups into an off-section clopen surjection found. Topology/Defs/Basic.lean has IsLocallyClosed; Topology/ExtremallyDisconnected.lean and Topology/InductiveDimension/Classes.lean provide ingredients for clopen neighborhoods. Lemma 10.11 and Lemma 10.7 of the paper are the natural next dependencies of this statement.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct source inspection",
+      "query": "finite locally closed cover nonempty interior; extremally disconnected clopen basis; IsClopen.preimage; Continuous.isClosedMap; isClosed_eq; biproduct.total",
+      "scope": "lean/.lake/packages/mathlib/Mathlib; dag/nodes; lean/Paper.lean",
+      "results": "No existing DAG node or Mathlib theorem matches the extraction lemma. Reused paper-10.11, paper-10.4, paper-10.13, and mathlib-categorical-kernel. Added a separate proved decomposition of Lemma 10.7(i), plus exact Mathlib leaves for locally closed subsets, clopen neighborhoods, closed maps, closed equalizers, clopen preimages, and the finite biproduct total identity. Semantic-search names for clopen bases were checked against the installed v4.35.0 source; the current theorem is exists_isClopen_mem_of_isOpen in Topology/InductiveDimension/Classes.lean. Lean LSP local search failed because rg is absent from that server PATH; shell rg and source reads worked.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct source inspection",
+      "query": "A split factorization of the identity on a free condensed abelian group through a finite direct sum of a split kernel produces a continuous surjection between nonempty clopen subsets disjoint from the section image.",
+      "scope": "Mathlib, accepted Paper library, and DAG",
+      "results": "No exact theorem found. Semantic results concern linear-map splittings or Condensed.epi_iff_surjective_on_stonean, neither of which is the bounded-site extraction lemma. Reused freeCondensedAbelian and freeCondensedMap, genuine Mathlib kernel and biproduct, the existing finite locally closed cover theorem, and the recorded topology leaves. Source inspection confirms sheaves inherit finite limits and preadditivity; HasFiniteBiproducts.of_hasFiniteProducts supplies the needed existence without an extra hypothesis.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "At a point t, first combine coefficients of equal s in each copy of S. A nonzero coefficient of [t] in the composite then forces a copy and s off i(T) having both a nonzero incoming coefficient and a nonzero outgoing coefficient at [t]. Cancellations therefore do not invalidate the choice of a branch pair.",
+    "Pairs of branches must use the same intermediate copy of S.",
+    "The working sets for branch pairs are locally closed, not necessarily open or closed. Their finite cover of nonempty T is the point at which Lemma 10.7 is needed.",
+    "For g : W \u2192 T, the inverse image g\u207b\u00b9(V) is first a clopen subset of the clopen subspace W, hence clopen in S. This is needed in forming C = C\u2080 \u2229 g\u207b\u00b9(V).",
+    "If m = 0, the coefficient identity 0 = [t] is impossible for nonempty T; the implication has no exceptional zero-power case.",
+    "No claim is made when T is empty; the nonempty conclusion would otherwise be false.",
+    "If i is surjective (in particular i = r = id), then \u03c0 = 0 and every \u03b2_k vanishes; the supposed factorization contradicts the coefficient 1 at any t. No clopen conclusion is asserted without the factorization premise.",
+    "Once V is chosen, f restricted to V is a section of q. This proves both nonemptiness of C and surjectivity onto V, even if other branch coefficients or branch pairs cancel.",
+    "The finite locally closed cover lemma applies to T itself and does not require the working sets to be clopen.",
+    "The premise can hold without density: for discrete S = {s\u2080,s\u2081}, singleton T, i(*) = s\u2080 and constant r, P is generated by [s\u2081] \u2212 [s\u2080] and is isomorphic to Z[T]. With m = 1 the factorization exists, and C = {s\u2081}, V = T give the conclusion, although S \\ i(T) is not dense."
+  ],
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      70,
+      71
+    ],
+    "location": "Split-kernel paragraph before Theorem 10.14 and Step 2 of its proof. The coefficient, subspace, and nonemptiness arguments are expanded below without using density or the obstruction."
+  },
+  "formalization_notes": [
+    "The frozen theorem statement, original module docstring, and original theorem docstring are unchanged. No existing definition or declaration type is modified.",
+    "The proof uses the actual kernel and actual finite biproduct in the fixed bounded sheaf category. The local finite-biproduct instance is unchanged.",
+    "Four reusable ingredients are extracted to their own modules and nodes: clopen-domain extension, finite global branch-pair topology, free-map bracket naturality, and finite identity-decomposition extraction.",
+    "The branch extraction proves coverage by assuming no good pair at t and showing every contribution to the coefficient of [t] is zero. This handles repeated branch values and cancellations without choosing an individual term that might cancel.",
+    "Branches are extended by constants from clopen domains. The topological argument first chooses a clopen C0 about the chosen image point off R and then shrinks V inside f^{-1}(C0). This avoids the compact-thickening step while producing exactly the original conclusion.",
+    "The direct import of RetractClopenObstruction is retained to preserve the existing public import environment. All other removed direct imports remain transitively publicly available through the new helper imports.",
+    "All five delivered Lean files have no sorry. The assigned theorem and finite identity-decomposition helper still depend on sorryAx only through the existing Lemma 10.11 point identification and finite-branch existence proofs. No transitive completeness claim is made.",
+    "Rework w012: the new finite-branch import exposes namespace Paper.CategoryTheory. The existing downstream Targets.TopologicalCriterion is adapted by moving its unchanged open CategoryTheory CategoryTheory.Limits command before namespace Paper. This preserves its exact theorem header, proof, definitions, and docstrings; frozen_changes returns no changes. The consumer and TargetsCheck are single-file checked against the new proof modules. No other existing DAG node is changed."
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FactorizationClopen",
+    "declaration": "Paper.exists_clopen_surjection_of_split_kernel_factorization",
+    "statement": "theorem Paper.exists_clopen_surjection_of_split_kernel_factorization\n    {\u03ba : Cardinal.{u}} (h\u03ba : IsUncountableStrongLimit \u03ba)\n    (S T : TestSpaceCategory \u03ba)\n    [Nonempty S.obj] [Nonempty T.obj]\n    [ExtremallyDisconnected S.obj] [ExtremallyDisconnected T.obj]\n    (i : T \u27f6 S) (r : S \u27f6 T) (hir : i \u226b r = \ud835\udfd9 T)\n    (m : \u2115)\n    (a : freeCondensedAbelian h\u03ba T \u27f6\n      biproduct (fun _ : Fin m \u21a6 kernel (freeCondensedMap h\u03ba r)))\n    (b : biproduct (fun _ : Fin m \u21a6 kernel (freeCondensedMap h\u03ba r)) \u27f6\n      freeCondensedAbelian h\u03ba T)\n    (hab : a \u226b b = \ud835\udfd9 (freeCondensedAbelian h\u03ba T)) :\n    \u2203 (C : Set S.obj) (V : Set T.obj),\n      IsClopen C \u2227 C.Nonempty \u2227 IsClopen V \u2227 V.Nonempty \u2227\n        Disjoint C (Set.range i.hom) \u2227\n          \u2203 q : C(C, V), Function.Surjective q"
+  },
+  "verification": {
+    "command": "bash lean/.sandbox/w012/s3-paper-10.14-factorization-clopen/compile.sh FactorizationClopenCheck",
+    "result": "All five proof modules and the adapted consumer compile; combined import/axiom check passed. No local sorry. Lemma 10.11 transitive dependencies remain pending.",
+    "compiler_gate": "Every Lean CLI invocation uses tools/lean_file.sh or tools/compile_slot.py.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transitive_sorry_dependencies": [
+      "Paper.freeCondensedPointLift_bijective",
+      "Paper.finiteBranchRepresentation_exists_and_pointwise"
+    ],
+    "target_axiom_complete": false,
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "docstrings_unchanged": true,
+    "statement_sha256": "99d9995a0753ec2b43c9cb8926ab539e4284efdf79c91d1428426a9cf86fd504",
+    "maximum_line_width": 93,
+    "import_prune_result": "tools/import_prune_check.py passed; acceptance will rerun its isolated consumer build with the adapted Targets.TopologicalCriterion.",
+    "new_proved_helpers_standard_axioms": [
+      "Paper.exists_continuousMap_extension_of_isClopen",
+      "Paper.exists_clopen_surjection_of_finite_branch_pairs",
+      "Paper.freeCondensedMap_bracket"
+    ],
+    "node_check": "accept.check_nodes passed in read-only preflight",
+    "consumer_modules": [
+      "Targets.TopologicalCriterion",
+      "TargetsCheck"
+    ],
+    "consumer_adaptation": "Move the existing open command before namespace Paper; no declaration or command text changes.",
+    "frozen_interface_result": "Actual submit_frozen.frozen_changes returns [] for both existing delivered modules."
+  },
+  "proof_status": "body_complete_dependencies_pending"
+}

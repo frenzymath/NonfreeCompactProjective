@@ -1,0 +1,192 @@
+{
+  "id": "paper-10.14",
+  "kind": "target",
+  "target": true,
+  "status": "stated",
+  "label": "Theorem 10.14",
+  "statement": "A retraction of nonempty extremally disconnected compact Hausdorff spaces satisfying the density and clopen obstruction conditions has a nonzero compact projective split kernel that is not free at that size bound.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Theorem 10.14",
+    "pages": [
+      70,
+      71
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.13",
+    "paper-10.4",
+    "paper-10.5",
+    "mathlib-categorical-kernel"
+  ],
+  "proof_deps": [
+    "paper-10.4",
+    "paper-10.13",
+    "paper-10.16-split-kernel",
+    "paper-10.9",
+    "mathlib-projective-retract",
+    "mathlib-compact-retract",
+    "paper-10.14-free-factorization",
+    "paper-10.14-factorization-clopen",
+    "paper-10.4-finite-coproducts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.4",
+        "paper-10.13",
+        "paper-10.16-split-kernel"
+      ],
+      "text": "The retract field gives i ≫ r = id_T by extensionality. Functoriality gives Z[i] ≫ Z[r] = id. Use this specified section in splitKernelProjection to obtain π : Z[S] → ker Z[r]. The existing split-kernel equations give kernel.ι ≫ π = id and π ≫ kernel.ι = id - Z[r] ≫ Z[i], hence a Retract of Z[S]."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.9",
+        "mathlib-projective-retract",
+        "mathlib-compact-retract"
+      ],
+      "text": "Proposition 10.9 gives IsFinitelyPresentable.{u+1} Z[S] and Projective Z[S]. Apply Retract.isCardinalPresentable at Cardinal.aleph0.{u+1}, using the named regularity fact for aleph0 locally, and Retract.projective to the retract from Step 1."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.13",
+        "paper-10.14-free-factorization"
+      ],
+      "text": "Suppose ker Z[r] ≅ Z[X] for an extremally disconnected X at the same bound. Invert that isomorphism. Apply free_kernel_finite_split_factorization with the original retraction identity and dense-complement field, obtaining m and maps a : Z[T] → P^⊕m, b : P^⊕m → Z[T] with a ≫ b = id."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.14-factorization-clopen"
+      ],
+      "text": "Apply exists_clopen_surjection_of_split_kernel_factorization to those exact maps and identity. It supplies nonempty clopens C ⊆ S, V ⊆ T, disjointness of C from range i, and a continuous surjection q : C → V."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "paper-10.13"
+      ],
+      "text": "The no_clopen_surjection field applied to C, V, q and their supplied properties contradicts surjectivity. Thus no such free presentation exists, including presentations on empty X."
+    },
+    {
+      "step": 6,
+      "uses": [
+        "paper-10.4-finite-coproducts"
+      ],
+      "elementary": true,
+      "text": "For nonzeroness use the empty case of the nonfreeness conclusion from Step 5. Form E as the bounded finite disjoint union of the Empty-indexed family. Its carrier is a sigma type over ULift (Fin (card Empty)), hence empty; every empty space is extremally disconnected. The empty-family free-object theorem gives IsZero Z[E]. If P were zero, the canonical isomorphism between zero objects would give P ≅ Z[E], contradicting Step 5. This elementary deduction replaces the separate point-coefficient calculation and leaves all hypotheses and conclusions unchanged."
+    }
+  ],
+  "statement_details": "Fix an uncountable strong-limit cardinal κ as in Definition 10.1. Let S and T be nonempty extremally disconnected compact Hausdorff test spaces, so |S|, |T| < κ. Let continuous i : T → S and r : S → T satisfy r ∘ i = id_T, Dense(S \\ i(T)), and the clopen obstruction of Definition 10.13(ii). In the abelian sheaf category at this bound, P = ker(Z[r] : Z[S] → Z[T]) is nonzero, compact, projective, and a direct summand of Z[S]. For every extremally disconnected compact Hausdorff test space X with |X| < κ, there is no isomorphism P ≅ Z[X]. The statement field is retained verbatim; this field specifies its fixed-bound quantifiers and notation.",
+  "proof_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      70,
+      71
+    ],
+    "location": "Paragraph before Theorem 10.14 and its proof",
+    "note": "The split-kernel, compact-projective, and nonfreeness arguments follow pp. 70–71. The final nonzeroness deduction is an elementary alternative using the empty-family formula after Definition 10.4 on p. 67 and the already established nonfreeness conclusion; it is explicitly recorded in Step 6."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "finite branch; clopen obstruction; projective|compact in Condensed; Retract.projective; Retract.isCardinalPresentable; kernel.lift",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No topological nonfreeness criterion found. Kernel lifts, retract preservation of projectivity, and retract preservation of compactness are covered by the exact leaves in this delivery. The pointwise free-group identification is the existing target paper-10.11. The two nonfreeness steps are separated at their actual intermediate finite split factorization, following page 71.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "kernel; IsZero; IsFinitelyPresentable; Retract.projective; Retract.isCardinalPresentable; sheaf finite limits; topological nonfreeness criterion",
+      "scope": "lean/Paper; lean/Targets; dag/nodes; lean/.lake/packages/mathlib/Mathlib",
+      "results": "Reused the existing bounded free-object functor and RetractClopenObstruction predicate. Mathlib supplies the actual categorical kernel and sheaf finite limits, Projective, and IsFinitelyPresentable with its filtered-colimit characterization. The stated Mathlib retract dependencies are imported; the four paper-specific proof dependencies have no Lean declarations yet. No existing topological nonfreeness criterion was found. The already accepted SplitKernel module provides reusable projection equations for a later proof, without needing a new notion of kernel or an additional definition here.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg, direct source inspection, and gated sandbox compilation",
+      "query": "splitKernelProjection; Retract.isCardinalPresentable; Retract.projective; freeCondensedFiniteCoproduct_isZero_of_isEmpty; IsZero.iso; empty extremally disconnected space",
+      "scope": "lean/Paper; lean/Targets; dag/nodes; lean/.lake/packages/mathlib/Mathlib",
+      "results": "Reused Paper.CategoryTheory.SplitKernel and the existing empty-family free-object theorem. Mathlib supplies retract preservation and the unique isomorphism of zero objects. No new declarations are needed. lean_local_search was unavailable because its tool environment did not find rg; direct local rg searches succeeded.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "If T were empty then the claimed conclusion would fail for a nonempty S, because ker(Z[S] → 0) is free. The stated nonemptiness of T is therefore retained.",
+    "If the density assumption were dropped, choosing i = r = id would give a zero kernel; the hypothesis is essential.",
+    "The empty X is included in the no-isomorphism quantifier and is already excluded by nonzeroness of P.",
+    "All isomorphisms and finite biproducts are in the category at the original fixed κ; passage to arbitrary larger bounds belongs to the separate target paper-10.16 and is not assumed here.",
+    "The proof does not assume nonzero individual branch coefficients survive cancellation; the factorization-clopen node states the required combined-coefficient argument explicitly."
+  ],
+  "lean": {
+    "module": "Targets.TopologicalCriterion",
+    "declaration": "Paper.topologicalCriterion",
+    "statement": "theorem topologicalCriterion {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (S T : TestSpaceCategory κ)\n    [ExtremallyDisconnected S.obj] [ExtremallyDisconnected T.obj]\n    (i : T ⟶ S) (r : S ⟶ T)\n    (h : RetractClopenObstruction\n      (S := Stonean.of S.obj) (T := Stonean.of T.obj)\n      (ConcreteCategory.hom (C := CompHaus) i.hom)\n      (ConcreteCategory.hom (C := CompHaus) r.hom)) :\n    let f := freeCondensedMap hκ r\n    let P := kernel f\n    ¬ IsZero P ∧ IsFinitelyPresentable.{u+1} P ∧ Projective P ∧\n      (∃ π : freeCondensedAbelian hκ S ⟶ P,\n        kernel.ι f ≫ π = 𝟙 P ∧\n          π ≫ kernel.ι f =\n            𝟙 (freeCondensedAbelian hκ S) - f ≫ freeCondensedMap hκ i) ∧\n      ∀ X : TestSpaceCategory κ, ExtremallyDisconnected X.obj →\n        ¬ Nonempty (P ≅ freeCondensedAbelian hκ X)"
+  },
+  "formalization_notes": [
+    "The target statement, its elaborated parameters, definitions, existing docstring, universe command and open command are unchanged. No global or local command outside the theorem body is added. All instances needed by the proof are declared inside its tactic body, resolving the previous frozen-command rejection.",
+    "The complementary projection and its two equations are reused from Paper.CategoryTheory.SplitKernel with the supplied section, rather than reproved. Compactness is transported at the original diagram universe u+1, and projectivity is transported along the same Retract.",
+    "Nonfreeness is proved first using the two previously stated extraction lemmas and the actual obstruction fields. Nonzeroness then follows from the empty case of the same no-isomorphism quantifier, using the existing empty finite-coproduct free-object result. The original explanatory docstring is preserved; the alternative proof route is recorded in the inline comment, DAG and change report.",
+    "No new declarations, definitions, DAG nodes, or sorries are introduced. The direct proof dependency on paper-10.11 is removed; the factorization lemmas still reach their own point-evaluation and finite-branch prerequisites.",
+    "The theorem body is complete, but its existing paper dependencies remain unproved. The axiom check still contains sorryAx, so this delivery makes no final target-completeness claim."
+  ],
+  "proof_status": "body_complete_dependencies_pending",
+  "verification": {
+    "command": "SHEAF_GROUP=w011 tools/lean_file.sh lean/.sandbox/w011/s3-paper-10.14/lean/Targets/TopologicalCriterion.lean",
+    "result": "passed without warnings after import pruning",
+    "seconds": 2.0,
+    "compiler_gate": "Every Lean CLI invocation used tools/lean_file.sh, which invokes tools/compile_slot.py.",
+    "sorry_count": 0,
+    "sorries": [],
+    "direct_dependencies_with_existing_sorries": [
+      "Paper.freeCondensedAbelian_compact_projective",
+      "Paper.free_kernel_finite_split_factorization",
+      "Paper.exists_clopen_surjection_of_split_kernel_factorization",
+      "Paper.freeCondensedFiniteCoproduct_isIso"
+    ],
+    "axiom_check_command": "SHEAF_GROUP=w011 tools/lean_file.sh lean/.sandbox/w011/s3-paper-10.14/Verify.lean",
+    "axioms": {
+      "Paper.topologicalCriterion": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "target_axiom_complete": false,
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "docstrings_unchanged": true,
+    "statement_sha256": "bfd449f474831fa63e831bf2470d6cb62a712c920cc25c368814b7675309cb15",
+    "frozen_interface_check": "tools.submit_frozen.frozen_changes returned [] after import pruning.",
+    "import_prune_check": "tools/import_prune_check.py returned exit 0.",
+    "remaining_direct_imports": [
+      "Mathlib.CategoryTheory.Presentable.Retracts",
+      "Paper.CategoryTheory.FactorizationClopen",
+      "Paper.CategoryTheory.FreeCompactProjective",
+      "Paper.CategoryTheory.FreeCondensedFiniteCoproducts",
+      "Paper.CategoryTheory.FreeKernelFactorization",
+      "Paper.CategoryTheory.SplitKernel"
+    ],
+    "removed_direct_imports_still_publicly_reachable": [
+      "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+      "Mathlib.CategoryTheory.Preadditive.Projective.Basic",
+      "Mathlib.CategoryTheory.Presentable.Finite",
+      "Mathlib.CategoryTheory.Sites.Limits",
+      "Paper.CategoryTheory.FreeCondensed",
+      "Paper.Topology.RetractClopenObstruction"
+    ],
+    "files_touched": [
+      "lean/Targets/TopologicalCriterion.lean",
+      "dag/nodes/paper-10.14.json",
+      "coord/changes/s3-paper-10.14.md"
+    ],
+    "scratch_files_created": [
+      "lean/.sandbox/w011/s3-paper-10.14/Verify.lean"
+    ],
+    "node_check": "accept.check_nodes passed with no errors, without submitting or publishing."
+  }
+}

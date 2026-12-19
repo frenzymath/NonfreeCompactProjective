@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-finite-union-nowhere-dense",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Finite unions of nowhere dense sets are nowhere dense",
+  "statement": "For any finite index type J and family A of subsets of a topological space, if every A j is nowhere dense, then their indexed union is nowhere dense.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68
+    ],
+    "label": "Proof of Lemma 10.7, first paragraph"
+  },
+  "stmt_deps": [
+    "mathlib-nowhere-dense-subset"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct Mathlib source inspection; Lean LSP lean_leansearch",
+      "query": "IsNowhereDense; IsNowhereDense.iUnion; isNowhereDense_iff_disjoint; locally closed empty interior nowhere dense",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/GDelta/Basic.lean; existing Paper library and dag/nodes",
+      "results": "Located the definition, finite-union theorem, and disjointness criterion in Mathlib. No existing node or Mathlib theorem for locally closed sets with empty interior being nowhere dense was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.GDelta.Basic",
+    "declarations": [
+      "IsNowhereDense.iUnion"
+    ],
+    "specialization": "The ambient topological space is arbitrary; no Baire or separation assumption is required."
+  }
+}

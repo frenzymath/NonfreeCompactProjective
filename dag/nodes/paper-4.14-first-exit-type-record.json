@@ -1,0 +1,116 @@
+{
+  "id": "paper-4.14-first-exit-type-record",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Outside singleton types from the source first-exit record",
+  "statement": "Let theta<=beta<=lambda and let O be the nodes outside J_gamma[beta]. Fix for every w in O its least exit level k(w), witnessed by an outside restriction there and all restrictions inside at earlier levels. There are functions assigning three case labels in Fin 3 and a finite list of cut nodes to every outside node, such that equality of the ordinal lengths, exit levels, case labels and lists implies equality of their singleton quantifier-free types over the cut.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-mixed-record",
+    "paper-4.14-pure-restriction-tests",
+    "paper-3.7-restriction-tests",
+    "paper-4.11-cut-closure"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Obtain the source case function and named-node lists from the mixed primitive record theorem. Its length bound is not needed by this frozen conclusion.",
+      "uses": [
+        "paper-4.14-first-exit-mixed-record"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For nodes with equal metadata, pure normalized primitive tests agree by their common length; mixed tests agree by the record theorem.",
+      "uses": [
+        "paper-4.14-pure-restriction-tests",
+        "paper-4.14-first-exit-mixed-record"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The cut contains the root and is closed under restriction. Apply the proved primitive-test-to-qftp theorem, which normalizes arbitrary terms, handles levels by length, and reduces successors to equality.",
+      "uses": [
+        "paper-4.11-cut-closure",
+        "paper-3.7-restriction-tests"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The source construction and primitive checks are now split into explicit pure and mixed obligations; the generic normalization and atomic-to-QF transfer are proved."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitTypeRecord",
+  "declaration": "Paper.omittedTree_first_exit_type_record",
+  "lean": {
+    "module": "Paper.Tree.FirstExitTypeRecord",
+    "declaration": "Paper.omittedTree_first_exit_type_record",
+    "declarations": [
+      "Paper.omittedTree_first_exit_type_record"
+    ],
+    "statement": "theorem Paper.omittedTree_first_exit_type_record (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β) (hβ : β ≤ (Cardinals.lam.{u}).ord) (k : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} → ℕ) (hk : ∀ w, (∃ m : Fin 3, w.val.restrict (k w) m ∉ omittedTreeCut γ β) ∧ ∀ i < k w, ∀ m : Fin 3, w.val.restrict i m ∈ omittedTreeCut γ β) : ∃ cases : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} → Fin 3 × Fin 3 × Fin 3, ∃ params : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} → List (omittedTreeCut γ β), ∀ w w', w.val.length = w'.val.length → k w = k w' → cases w = cases w' → params w = params w' → Tree.qftpOver (fun _ : Unit ↦ w.val) (omittedTreeCut γ β) = Tree.qftpOver (fun _ : Unit ↦ w'.val) (omittedTreeCut γ β)",
+    "imports": [
+      "Paper.Tree.FirstExit",
+      "Paper.Tree.AtomicRestrictionTests",
+      "Paper.Tree.FirstExitMixedRecord",
+      "Paper.Tree.PureRestrictionTests"
+    ]
+  },
+  "edge_cases": [
+    "The outside domain may be empty, including when beta=lambda.ord.",
+    "At k=0 the prefix witness q can use another surviving tag because every length-one node has the empty prefix.",
+    "The record includes every earlier restriction and case-(a) value; repetitions remain in their ordered slots.",
+    "The three case labels and k determine slot roles.",
+    "The length metadata separates finite nodes and branches; pure-node tests depend only on that length.",
+    "No upper cardinality bound on the cut is assumed."
+  ],
+  "verification": {
+    "method": "Exact seven-source concatenation in assigned sandbox; tools/lean_file.sh and #print axioms",
+    "sha256": "c3cf5fe11fab68b928ecb968f8b9d96a84a0ff4a2da89d56e047c75c0e4a8824",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "inherited_sorry_declarations": [
+      "Paper.Tree.primitiveTests_restrictions_of_length_eq",
+      "Paper.omittedTree_first_exit_mixed_record"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "note": "The frozen theorem has a complete proof term, but still inherits sorryAx from exactly the two new named source obligations. This is not a completed proof of the global mathematical result.",
+    "compile": "Exact seven-source CheckAxioms.lean passed tools/lean_file.sh in 1.6 seconds; only the two named pending-theorem warnings. Root-only/empty-label specialization and cut-closure specializations at beta=0 also passed.",
+    "static_checks": "accept.check_nodes passed read-only; no missing dependency, DAG cycle, import cycle, declaration collision or duplicate library statement. All Lean lines are at most 100 characters. Original theorem signature and docstring are byte-for-byte unchanged. Pruned direct imports remain publicly reachable."
+  },
+  "scope_note": "The frozen statement and docstring are unchanged. Its formal proof now follows from a proved generic primitive-test transfer, proved cut closure, and two separately stated source obligations: pure restriction tests from common length and mixed-test first-exit construction. Those two theorems each retain one named sorry with a complete proof docstring and DAG node. No target or existing definition changed. FirstExit remains imported to preserve its existing public export; AtomicType, RestrictionComposition and SupportRestriction remain reachable through the new imports."
+}

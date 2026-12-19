@@ -1,0 +1,68 @@
+{
+  "id": "paper-4.14-sibling-cut-record-data",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "The three sibling-fibre cases of Lemma 4.14, p. 29, with at most one named cut node. Case one uses the least strictly larger cut sibling.",
+  "statement": "The three sibling-fibre cases of Lemma 4.14, p. 29, with at most one named cut node. Case one uses the least strictly larger cut sibling.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.5"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SiblingCutRecord",
+  "declaration": "Paper.Tree.SiblingCutRecord",
+  "lean": {
+    "module": "Paper.Tree.SiblingCutRecord",
+    "declaration": "Paper.Tree.SiblingCutRecord",
+    "declarations": [
+      "Paper.Tree.SiblingCutRecord"
+    ],
+    "statement": "namespace Paper.Tree\n\ndef {L : Set (Ordinal.{u})} {I : Tree L} (K : Set I.Node) (r : I.Node) (c : Fin 3) (p : Option K) : Prop\n\nend",
+    "imports": [
+      "Paper.Tree.Language"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "3854aebbb8fc0d669e041ea4f97758c8a93254edfbd5b33d0a5f9243e181ba59"
+  }
+}

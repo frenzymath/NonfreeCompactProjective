@@ -1,0 +1,42 @@
+{
+  "id": "paper-10.5",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Compact projective objects",
+  "statement": "In the abelian category under consideration, an object P is projective if every morphism P → N lifts along every categorical epimorphism M → N. It is compact if, for every small filtered diagram (M_j) with colimit, the natural map colim_j Hom(P, M_j) → Hom(P, colim_j M_j) is bijective. A compact projective object satisfies both conditions; compact here means preservation of filtered colimits by Hom(P, −), not merely preservation of arbitrary direct sums.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67
+    ],
+    "label": "Definition 10.5"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "class Projective; IsFinitelyPresentable; isFinitelyPresentable_iff_preservesFilteredColimits",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "CategoryTheory.Projective is the lifting definition in CategoryTheory/Preadditive/Projective/Basic.lean. CategoryTheory.IsFinitelyPresentable and isFinitelyPresentable_iff_preservesFilteredColimitsOfSize in CategoryTheory/Presentable/Finite.lean give exactly the compactness definition, with the diagram-size universe made explicit.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Projective",
+      "CategoryTheory.IsFinitelyPresentable",
+      "CategoryTheory.isFinitelyPresentable_iff_preservesFilteredColimitsOfSize"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Preadditive.Projective.Basic",
+      "Mathlib.CategoryTheory.Presentable.Finite"
+    ],
+    "specialization": "Use Projective P and IsFinitelyPresentable P, or their conjunction, in the bounded sheaf category. Choose the universe of small diagrams consistently."
+  },
+  "edge_cases": [
+    "The zero object is both compact and projective.",
+    "The filtered indexing category is nonempty, as in the paper."
+  ]
+}

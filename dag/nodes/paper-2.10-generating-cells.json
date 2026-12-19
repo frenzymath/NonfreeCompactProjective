@@ -1,0 +1,117 @@
+{
+  "id": "paper-2.10-generating-cells",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite nonzero cells below elements of generated Boolean algebras",
+  "statement": "Let x:S→B generate a Boolean algebra B. For every b≠bottom there are a finite subset F of S and a Boolean homomorphism f:B→Bool sending b to true such that the meet of x(s) when f(x(s)) is true and complement(x(s)) otherwise, over s in F, is nonzero and lies below b.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10, Lemma 2.13, and the generation condition of Definition 2.15",
+    "pages": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.15",
+    "paper-2.13",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-sets-and-functions",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a finite F and a homomorphism f, let C(F,f) be the meet of the signed generators selected by f. Enlarging F decreases C(F,f), since every old factor is retained. Let U be the set of elements a having some finite F such that C(F,f) lies below a or its complement according to f(a), for every f.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Each generator belongs to U using its singleton support, and bottom belongs using the empty support. Complement preserves a support and reverses its truth value. For meet and join take the union of the two supports; monotonicity gives both original bounds, and the four Boolean truth-table cases give the required bound for the compound operation. The generation hypothesis therefore puts every b in U. This is the finite signed-cell argument written using the closure formulation of generation rather than an enumeration of term symbols.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Lemma 2.13 supplies a Boolean homomorphism f sending the given nonzero b to true. Its deciding cylinder C(F,f) lies below b. Every factor of that cylinder maps to true, including a complemented factor whose unsigned value maps to false. Preservation of finite meets sends the cylinder to true, so it cannot be bottom. The empty meet maps to true as well.",
+      "uses": [
+        "paper-2.13",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10, Lemma 2.13, and the generation condition of Definition 2.15",
+    "pages": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, then shell rg and direct installed-source inspection",
+      "query": "finite signed cell below nonzero element; deciding support; IsBooleanGenerating; existsTwoValuedHomSeparating; finiteExpansionIntoCells; map_finset_inf; Finset.inf_le and Finset.le_inf",
+      "results": "No exact finite-subset cell extraction theorem was found for IsBooleanGenerating. Existing Lemma 2.10 is expressed in enumerated finite slots; this proof instead uses generation and the already proved final conjunct of Paper.twoValuedPoints directly. It introduces no new term or cell definition. Mathlib supplies the finite-meet bounds and homomorphism preservation laws."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The generating symbol type may be empty; constants still generate the two-element algebra, and the empty cylinder is top.",
+    "The carrier may be trivial, in which case b≠bottom is impossible.",
+    "Generator values may repeat, and signs are taken from one homomorphism, so equal generator values cannot acquire opposite signs."
+  ],
+  "module": "Paper.BooleanAlgebra.GeneratingCells",
+  "declaration": "Paper.exists_finiteSignedCell_below",
+  "declarations": [
+    "Paper.exists_finiteSignedCell_below"
+  ],
+  "lean_statement": "theorem exists_finiteSignedCell_below {S B : Type*} [BooleanAlgebra B]\n    (x : S → B) (hgen : IsBooleanGenerating x) (b : B) (hb : b ≠ ⊥) :\n    ∃ (F : Finset S) (f : BoundedLatticeHom B Bool),\n      f b = true ∧\n      (F.inf (fun s ↦ if f (x s) then x s else (x s)ᶜ)) ≠ ⊥ ∧\n      (F.inf (fun s ↦ if f (x s) then x s else (x s)ᶜ)) ≤ b",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.GeneratingCells",
+    "declaration": "Paper.exists_finiteSignedCell_below",
+    "declarations": [
+      "Paper.exists_finiteSignedCell_below"
+    ],
+    "statement": "namespace Paper\n\ntheorem exists_finiteSignedCell_below {S B : Type*} [BooleanAlgebra B]\n    (x : S → B) (hgen : IsBooleanGenerating x) (b : B) (hb : b ≠ ⊥) :\n    ∃ (F : Finset S) (f : BoundedLatticeHom B Bool),\n      f b = true ∧\n      (F.inf (fun s ↦ if f (x s) then x s else (x s)ᶜ)) ≠ ⊥ ∧\n      (F.inf (fun s ↦ if f (x s) then x s else (x s)ᶜ)) ≤ b\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.Presentation",
+      "Paper.BooleanAlgebra.TwoValuedPoints",
+      "Mathlib.Data.Finset.Lattice.Fold"
+    ]
+  },
+  "formalization_notes": "The complete proof is delivered without sorry, axioms, new definitions, or changes to frozen statements. Every reusable helper is recorded in the DAG and has its own module. The LSP search backend lacked rg; shell rg and direct pinned-source inspection supplied the searches.",
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-6.17/RefinementCheck.lean",
+    "exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_sorry": []
+  }
+}

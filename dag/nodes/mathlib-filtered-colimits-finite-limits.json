@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-filtered-colimits-finite-limits",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Filtered colimits commute with finite limits of types",
+  "statement": "For a filtered indexing category K, a finite indexing category J, and a diagram F : J × K → Type, the canonical comparison from the filtered colimit of the finite limit to the finite limit of the filtered colimits is an isomorphism. In particular, finite tuples and finite systems of equalities can be represented and checked at a common stage of a filtered colimit of underlying sets.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9, filtered-colimit argument"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "colimitLimitIso; colimitLimitToLimitColimit_isIso; filtered colimits finite limits",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/FilteredColimitCommutesFiniteLimit.lean",
+      "results": "Mathlib develops the filtered-colimit/finite-limit comparison for Type and provides CategoryTheory.Limits.colimitLimitIso (with the corresponding isomorphism theorem). This is the exact underlying-set fact used for the finite equalizer calculations in the sheaf condition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit",
+    "declarations": [
+      "CategoryTheory.Limits.colimitLimitToLimitColimit_isIso",
+      "CategoryTheory.Limits.colimitLimitIso"
+    ],
+    "specialization": "Use the finite equalizer diagram encoding one finite covering family and take underlying types of abelian groups."
+  },
+  "edge_cases": [
+    "The filtered index is required to be nonempty, as in the definition of filteredness used for compactness.",
+    "Only finitely many sections and compatibility equations are involved for each covering family; no regularity or cardinal assumption on κ is used here."
+  ]
+}

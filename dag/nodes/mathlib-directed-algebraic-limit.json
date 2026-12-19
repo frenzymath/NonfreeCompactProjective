@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-directed-algebraic-limit",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Directed-system quotient and ring structure",
+  "statement": "A directed system of types has a quotient of tagged representatives by eventual equality. It has representative induction, injective canonical maps for injective transitions, and compatible ring structure when the stages and transition maps are rings and ring homomorphisms.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/DirectedInverseSystem.lean",
+    "label": "DirectLimit"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Directed-system quotient and ring structure; existing DAG duplicates",
+      "results": "Found and inspected these exact Mathlib declarations; no matching DAG node exists.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.DirectedInverseSystem",
+    "declaration": "DirectLimit",
+    "match": "exact",
+    "supporting_declarations": [
+      "DirectLimit.mk_injective",
+      "DirectLimit.exists_eq_mk",
+      "DirectLimit.Ring.of",
+      "DirectLimit.mul_def"
+    ],
+    "supporting_modules": [
+      "Mathlib.Algebra.Colimit.DirectLimit"
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "paper-7.15",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 7.15",
+  "statement": "A ccc Boolean algebra with an ordinary representation by finite codes over J has a completion carrying an ordinary representation over J extending the original one.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.15 (Codes for the completion)",
+    "pages": [
+      53
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-3.22",
+    "paper-6.1-completion"
+  ],
+  "proof_deps": [
+    "paper-6.10",
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.22",
+    "paper-2.8",
+    "paper-7.15-finite-component",
+    "paper-2.10-equation-cell-zero",
+    "paper-7.15-finite-join-distribution"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Work with the supplied completion and identify the old algebra with the Boolean-subalgebra image of its injective embedding. Transfer the old ccc to this image by the inverse map on the range. Fix the original code assignment.",
+      "uses": [
+        "paper-6.1-completion",
+        "paper-3.22",
+        "paper-2.18-ccc"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For each x in C outside A use the maximal-disjoint-family construction of Lemma 6.10 below x, and independently below its complement. These are disjoint families of positive old elements, countable because A is ccc. If s is the join of the first family and s < x, density gives an old element 0 < a <= x meet complement(s), disjoint from every chosen member, contradicting maximality. Thus their joins are x and complement(x), respectively. Enumerate them as p_n(x), q_n(x) for n in Nat, padding any finite family by zeros. This includes the empty-family convention. Make these choices simultaneously for all new x.",
+      "uses": [
+        "paper-6.10",
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Define c_hat(a) = c(a) for a in A. For a new element x put c_hat(x) = Sup((c(p_n(x)), c(q_n(x)))_n). Every component is a finite old code, so this is a countable code of Definition 3.18 over the same tree J. The first list describes x and the second its complement. Sup is a separate outer constructor, so its shape cannot equal the shape of an old finite code. No nodes outside J are introduced and the original codes are literally unchanged.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Fix a finite tuple z = (z_j)_(j<k) in C and a sign list epsilon in {0,1}^k. Its signed cell is the meet of z_j at positive signs and complement(z_j) at negative signs. Let N be the set of positions occupied by new elements. At an old position keep the signed old factor unchanged. For j in N let r_(j,n) = p_n(z_j) when epsilon_j = 1 and q_n(z_j) when epsilon_j = 0. For each index choice f : N -> Nat define M_f to be the meet of all unchanged old signed factors together with r_(j,f(j)) for j in N. Every M_f lies in A, since A is closed under Boolean operations.",
+      "uses": [
+        "paper-2.8",
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "The signed cell from step 4 equals the join in C of the M_f. Prove this by induction on the finite number of new positions, distributing a meet over one countable join at each step using Lemma 6.2. If N is empty there is exactly one index choice, the empty function, and M_f is the original old cell. For any such join, it is zero exactly when every M_f is zero: every summand is below the join; conversely if all summands are zero then zero is an upper bound, so the least upper bound is zero. The inclusion of A into C preserves and reflects zero, hence these are zero tests in A as well.",
+      "uses": [
+        "paper-7.15-finite-join-distribution",
+        "paper-2.8",
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "Take two finite tuples z,z_prime whose c_hat-code tuples are similar, and fix a sign list epsilon. By equality of corresponding shapes, exactly the same positions are old or new; at each new position the same side of the Sup pair and every same numerical index can be selected. Thus the two expansions have the same index-choice set f : N -> Nat. For each f form an ordered tuple of OLD INPUTS consisting of the original old entries (without taking their complements) and the selected summands r_(j,f(j)). The corresponding input codes on both sides have the same shapes, since they are corresponding finite subcodes of the two similar original code tuples. Their parameter lists are the same ordered selections of slots in the original joint lists, possibly with repeated selected slots. Lemma 3.8 therefore gives equality of their joint quantifier-free types. These finite input-code tuples are similar. This uses the entire joint type, including comparisons between slots in different codes.",
+      "uses": [
+        "paper-7.15-finite-component",
+        "paper-3.18",
+        "paper-3.19",
+        "paper-3.20"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "The two M_f are values of the same Boolean term on the corresponding old-input tuples of step 6: use the fixed signs for the unchanged old inputs and positive signs for the selected summands. The original representation c on A transfers the equation M_f = 0 in both directions. It is essential to keep negative old factors in this term; no similarity of newly chosen codes for complements is assumed. Step 5 now shows that the two original signed cells vanish together. This holds for every sign list, including when there are no new positions.",
+      "uses": [
+        "paper-3.22",
+        "paper-2.8",
+        "paper-7.15-finite-join-distribution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 8,
+      "text": "By Lemma 2.10, an equation t(z) = t_prime(z) holds exactly when every signed cell whose bit assignment makes t and t_prime differ is zero. Indeed the cells are pairwise disjoint, join to the unit, and the restriction of each term to a cell is either that cell or zero according to its two-valued evaluation. The sign lists on which the two terms differ depend only on the terms. Step 7 makes exactly these cells vanish on both original tuples, so every Boolean equation transfers in both directions. This is the ordinary-representation condition of Definition 3.22 for c_hat. By step 3 it extends c and stays finite on A, proving the lemma.",
+      "uses": [
+        "paper-2.10-equation-cell-zero",
+        "paper-3.22"
+      ],
+      "elementary": true
+    }
+  ],
+  "precise_statement": "Let J be a tree and let c assign a finite code over J to each element of a Boolean algebra A, with c an ordinary representation. Assume A is ccc. For any completion (C, i) of A there is an ordinary representation c_hat of C over the same J with c_hat(i(a)) = c(a) for every a in A. The old finite-symbol alphabet is retained and the reserved, separate outer constructor Sup is used for new elements. In particular c_hat is finite on i(A); existence of such a completion follows from Proposition 6.5.",
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 7.15, p. 53; the countable dense-join construction is also Lemma 6.10, p. 39",
+    "note": "The supplied lecture gives the entire proof. The empty-choice convention, use of raw old inputs for negative factors, and transfer of zero tests across the dense embedding are written out explicitly."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib v4.35.0 source",
+      "query": "ordinary representation|finite codes|countable codes|code similarity|completion Boolean algebra",
+      "results": "No exact ordinary-representation or completion-code theorem is present. Reuse the project definitions and source lemmas, rather than treating this paper-specific assertion as a Mathlib leaf."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib v4.35.0 source",
+      "query": "ccc|exists_countable.*(sup|join)|countable.*antichain in Mathlib/Order; inf_iSup_eq and iSup_eq_bot",
+      "results": "CompleteBooleanAlgebra and inf_iSup_eq provide arbitrary-join distribution; iSup_eq_bot provides the elementary zero test. No ccc dense-subalgebra countable-join theorem found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "In a complete Boolean algebra with a dense ccc Boolean subalgebra every element is a countable supremum of elements of the subalgebra",
+      "results": "LeanSearch returned BooleanSubalgebra.iSup_mem, biSup_mem and sSup_mem only for finite index sets, and generic atomistic-lattice results; none gives the needed dense ccc decomposition."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The completion can be the trivial Boolean algebra; the statement still applies and the old representation is preserved along the embedding.",
+    "The tuple in the ordinary-representation condition may be empty, and entries may repeat; the signed-cell argument includes the unique empty choice and repeated selected summands.",
+    "A maximal family below an element may be empty or finite; indexing by Nat uses zero padding, whose old code remains finite.",
+    "Positive and negative occurrences of a new element use the first and second ordered lists respectively; negative old occurrences use Boolean complementation in the old algebra.",
+    "The completion carrier and the code alphabet/tree have independent universe levels, as in the underlying definitions.",
+    "No countability of the set of new completion elements, the old algebra, or the tree is assumed; ccc is used only to make each selected disjoint family countable."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionCodeRepresentation",
+    "declaration": "Paper.completion_code_representation",
+    "declarations": [
+      "Paper.completion_code_representation"
+    ],
+    "statement": "universe u v w x\n\nnamespace Paper\n\n\ntheorem completion_code_representation\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {Acode : CodeAlphabet.{v}} {B : Type w} [BooleanAlgebra B]\n    (c : CodeRepresentation.Assignment I Acode B)\n    (hfinite : ∀ b : B, (c b).IsFinite)\n    (hordinary : CodeRepresentation.IsOrdinary c)\n    (hccc : BooleanAlgebra.IsCCC B)\n    (C : BooleanCompletionData.{w, x} B) :\n    ∃ cHat : CodeRepresentation.Assignment I Acode C.Carrier,\n      CodeRepresentation.IsOrdinary cHat ∧\n        (∀ b : B, cHat (C.embedding b) = c b) := by\n  sorry\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.DenseCCCJoins",
+      "Paper.BooleanAlgebra.FiniteCellEquation",
+      "Paper.BooleanAlgebra.FiniteJoinDistribution",
+      "Paper.Codes.FiniteComponent"
+    ]
+  },
+  "formalization_notes": "Compatible replacement binding for the frozen completion ordinary-representation theorem. The supplied completion, independent universes, ccc assumption, finiteness on every old element, ordinary condition, literal extension equation, tree and alphabet are preserved exactly, using CodeRepresentation.Assignment and CodeRepresentation.IsOrdinary. No finiteness on all new elements is required. The existing full source proof docstring is retained. All stated statement/proof dependency modules are imported, including the now-compatible FiniteExpansion. The single postponed proof is Paper.completion_code_representation. Frozen legacy source and declaration remain untouched; the DAG binding uses the new compatible declaration. Stage 3 proves the active compatible declaration completely. Old entries retain their original finite codes; new entries use pairs of chosen finite old codes of countable dense joins of the element and its complement. The finite-component and signed-cell lemmas are public reusable results in separate modules with their own nodes. The proof uses the supplied completion, so completion existence (paper-6.5) is pruned as a proof dependency; its legacy import is retained to preserve the frozen public environment. The old legacy CompletionOrdinaryRepresentation declaration is untouched.",
+  "module": "Paper.BooleanAlgebra.CompletionCodeRepresentation",
+  "declaration": "Paper.completion_code_representation",
+  "lean_statement": "universe u v w x\n\nnamespace Paper\n\n\ntheorem completion_code_representation\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {Acode : CodeAlphabet.{v}} {B : Type w} [BooleanAlgebra B]\n    (c : CodeRepresentation.Assignment I Acode B)\n    (hfinite : ∀ b : B, (c b).IsFinite)\n    (hordinary : CodeRepresentation.IsOrdinary c)\n    (hccc : BooleanAlgebra.IsCCC B)\n    (C : BooleanCompletionData.{w, x} B) :\n    ∃ cHat : CodeRepresentation.Assignment I Acode C.Carrier,\n      CodeRepresentation.IsOrdinary cHat ∧\n        (∀ b : B, cHat (C.embedding b) = c b) := by\n  sorry\n\nend Paper",
+  "verification": {
+    "command": "python3 lean/.sandbox/w012/s3-paper-7.15/preflight.py",
+    "result": "All four delivered modules compiled separately under their actual names against a sandbox artifact mirror; the final theorem and every new public theorem use only standard axioms.",
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Single-file compiles with the project compile-slot gate and 60-second per-file timeout. No shared-library source or artifact writes, full-library build, Mathlib rebuild, accept or submit call."
+  }
+}

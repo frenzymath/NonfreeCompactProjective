@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-continuous-map",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Continuous maps of topological spaces",
+  "statement": "For topological spaces X and Y, a continuous map X → Y is a function whose inverse image of every open subset of Y is open in X. This also applies to subsets equipped with their subspace topologies.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Defs.lean",
+    "label": "ContinuousMap, lines 27–37; Continuous in Topology/Defs/Basic.lean, lines 150–156"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "structure ContinuousMap; structure Continuous; continuous map",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "ContinuousMap in Topology/ContinuousMap/Defs.lean bundles a function and its continuity proof; the notation is C(X, Y). Continuous in Topology/Defs/Basic.lean states openness of preimages. Existing DAG nodes were searched by continuous map: no standalone definition node was present.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.ContinuousMap.Defs",
+    "declaration": "ContinuousMap",
+    "specialization": "Use C(X, Y), or a function f : X → Y with Continuous f. In the obstruction use C(C, V), where C and V denote the subtype spaces of the chosen clopen subsets, and impose Function.Surjective on the underlying function."
+  },
+  "edge_cases": [
+    "The function from an empty source is continuous, but cannot surject onto a nonempty target.",
+    "Surjectivity onto V means every point of the subtype V has a preimage; it does not mean surjectivity onto the whole ambient T."
+  ]
+}

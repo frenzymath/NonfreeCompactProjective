@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-left-adjoint-unique",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Uniqueness of left adjoints",
+  "statement": "If F and F′ are left adjoint to the same functor G, then F and F′ are naturally isomorphic.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Adjunction.leftAdjointUniq",
+    "location": "Mathlib/CategoryTheory/Adjunction/Unique.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "rg -n \"leftAdjointUniq\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Unique.lean",
+      "results": "Exact Mathlib construction, successfully used by the compiled bounded-site full-faithfulness proof.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.leftAdjointUniq"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Adjunction/Unique.lean",
+    "declaration": "CategoryTheory.Adjunction.leftAdjointUniq"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "paper-8.2-quotient-prefix-limit",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Limit extension of a compatible family of exact quotient prefixes",
+  "statement": "At a nonzero limit delta, any restriction-compatible family of prefixes through every alpha<delta, each following the fixed seed, factor maps and local point rule, extends to a prefix through delta following the same rule and restricting to each supplied prefix.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Limit extension of a compatible family of exact quotient prefixes",
+    "pages": [
+      49,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-quotient-prefix"
+  ],
+  "proof_deps": [
+    "paper-8.2-quotient-limit-stage",
+    "paper-7-chain-index-facts",
+    "paper-7.3-dense-regular-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Form the lower-index diagram from the endpoint of each supplied prefix. Transport earlier carriers using restriction compatibility; identity and composition reduce to the corresponding laws in one old prefix. Restrict complete embeddings to the dense subalgebras and transfer the old limit-union witnesses to prove continuity.",
+      "uses": [
+        "paper-7.3-dense-regular-restriction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The lower interval is nonempty and its cardinality is at most the index cardinality, hence at most lambda. The dense-stage sizes are bounded by the old carrier bounds. Apply exists_quotientLimitStage with the test-family cardinal hypotheses to obtain the complete ccc endpoint, compatible cone maps and quotient, and dense-cone coverage.",
+      "uses": [
+        "paper-8.2-quotient-limit-stage",
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Adjoin this endpoint to the lower diagram, using the cone maps into it and the identity there. Prove the complete-embedding, composition, density, and quotient equations by cases on the endpoint. Package stages, embeddings and quotients in a dependent sum; prove that restriction of these data equals each old prefix. Transport the old insertion records along this equality. Earlier limits inherit their old union witnesses and the endpoint union follows from dense-cone coverage.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Prove exact restriction equality by dependent structure extensionality, using compatibility of the old insertion records. The seed clauses follow from restriction at zero. Every successor below the limit is strictly below it, so factor lifts and the arbitrary history-dependent point equation follow from restriction at that successor.",
+      "uses": [
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Limit extension of a compatible family of exact quotient prefixes",
+    "pages": [
+      49,
+      62
+    ],
+    "note": "Expands the source transfinite construction with explicit closed prefixes, exact restriction identities, and dependent carrier transports."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and sandbox proof attempts",
+      "query": "Dependent function extensionality, Sigma equality, heterogeneous transport, nonzero limit subtype continuity and successor exclusion",
+      "results": "Used Function.hfunext, Sigma.ext, Sigma.mk.inj, cast_heq, Order.IsSuccLimit.subtypeVal, and the successor-limit isMax obstruction. No replacement for the project-specific prefix construction was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientPrefixLimit",
+  "declaration": "Paper.exists_limitQuotientInsertionPrefix",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientPrefixLimit",
+    "declaration": "Paper.exists_limitQuotientInsertionPrefix",
+    "declarations": [
+      "Paper.exists_limitQuotientInsertionPrefix"
+    ],
+    "statement": "theorem exists_limitQuotientInsertionPrefix (F : TestFamily.{u})\n    {Q : Type v} [CompleteBooleanAlgebra Q]\n    (S : InsertionStage.{u}) (q0 : BoundedLatticeHom S.Carrier Q)\n    (iota : ∀ γ : F.Index, BoundedLatticeHom (F.G γ) Q)\n    (point : ∀ γ : F.Index, (H : QuotientInsertionHistory F Q γ) →\n      (H.stage ⟨(γ : InsertionChainIndex F), le_refl (γ : InsertionChainIndex F)⟩).Carrier)\n    (δ : InsertionChainIndex F) (hδ : Order.IsSuccLimit δ)\n    (P : ∀ α, α < δ → QuotientInsertionPrefix F Q α)\n    (hP : ∀ α hα, (P α hα).Follows S q0 iota point)\n    (hcompat : ∀ α β (hα : α < δ) (hβ : β < δ) (hαβ : α < β),\n      (P β hβ).restrict hαβ.le = P α hα) :\n    ∃ P' : QuotientInsertionPrefix F Q δ,\n      P'.Follows S q0 iota point ∧ ∀ α (hα : α < δ), P'.restrict hα.le = P α hα",
+    "imports": [
+      "Paper.BooleanAlgebra.QuotientInsertionPrefix",
+      "Paper.BooleanAlgebra.QuotientLimitStage"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Complete sandbox proof passed via tools/lean_file.sh in 9.0 seconds. After removing the unused simp argument, an exact-source audit copy compiled via the same gated command in 8.9 seconds without warnings. #print axioms Paper.exists_limitQuotientInsertionPrefix returned only propext, Classical.choice and Quot.sound. The frozen theorem header was compared textually with the accepted source and is unchanged."
+  },
+  "edge_cases": [
+    "The limit may be top; no separate final-limit theorem is needed.",
+    "No hpoint or nontriviality assumption on Q is needed at a limit.",
+    "All old histories are retained literally, so arbitrary functions on them retain their values."
+  ]
+}

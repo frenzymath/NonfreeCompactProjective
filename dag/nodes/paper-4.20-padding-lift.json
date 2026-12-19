@@ -1,0 +1,121 @@
+{
+  "id": "paper-4.20-padding-lift",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Shape padding with independent alphabet and ordinal universes",
+  "statement": "For an arbitrary countable code alphabet A in universe v and a tree I on labels Ordinal.{u}, there is an injective assignment ell of code shapes to ordinals between omega and continuum.{u}.ord, with shape-dependent initial slot indices and padded values preserving all actual code parameters and filling every other position with the root. The shapes have lifted cardinality at most the lifted continuum. The alphabet and ordinal universes are independent.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20, proof",
+    "place": "printed p. 34; shape reading rule on pp. 18-19"
+  },
+  "stmt_deps": [
+    "paper-4.20-shape-padding"
+  ],
+  "proof_deps": [
+    "paper-4.20-shape-cardinality",
+    "paper-4.20-slot-initial-index",
+    "mathlib-cardinal-lift-embedding",
+    "mathlib-continuum-universe-lift",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-ordinal-cardinality-arithmetic",
+    "mathlib-cardinal-product-lt",
+    "mathlib-infinite-cardinal-add-lt",
+    "mathlib-continuum-countable-arithmetic"
+  ],
+  "proof": [
+    {
+      "step": "Lift the accepted shape-count inequality to the common universe. Cardinal lifting preserves inequalities and the continuum, so the same count holds against the continuum of the label universe.",
+      "uses": [
+        "paper-4.20-shape-cardinality",
+        "mathlib-continuum-universe-lift"
+      ]
+    },
+    {
+      "step": "The lifted comparison and the cardinality of continuum.ord.ToType give an injection xi from shapes into that ordinal type. Fix one injection and put ell(sigma)=omega*(xi(sigma)+1). Nonzero left ordinal multiplication and ordinal successor cancel, so ell is injective.",
+      "uses": [
+        "mathlib-cardinal-lift-embedding",
+        "mathlib-cardinal-initial-ordinal"
+      ]
+    },
+    {
+      "step": "Every length is at least omega. The cardinality of xi+1 is below the continuum, and so is its product with aleph0. The cardinality formulas for ordinal sum and product and initiality of continuum.ord give ell<continuum.ord without assuming regularity of the continuum.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-ordinal-cardinality-arithmetic",
+        "mathlib-cardinal-product-lt",
+        "mathlib-infinite-cardinal-add-lt",
+        "mathlib-continuum-countable-arithmetic"
+      ]
+    },
+    {
+      "step": "An ordinal below omega in either universe is a unique natural ordinal. Read that natural and cast it into ell.ToType. This map is injective and strictly increasing; downward closure transfers because every predecessor of a finite ordinal is another finite ordinal.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Fill each shape recursively with roots. Structural induction on finite shapes proves that every HasSlot address has an actual parameter value. The reading order AddressBefore implies the existing lexicographic address order by induction on paths.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Apply the existing initial-slot enumeration theorem in the alphabet universe at omega. Transfer this enumeration to ell in the label universe using the preceding natural-ordinal map. It remains injective, reading-order-preserving and initial.",
+      "uses": [
+        "paper-4.20-slot-initial-index"
+      ]
+    },
+    {
+      "step": "Choose one slot index function for each shape. Extend each code parameter function along that injection and assign the root off its range. Function.extend recovers the original value on every slot and the root at every remaining position. Package the resulting length, bound and values as a ShortTuple.",
+      "uses": [],
+      "kind": "elementary"
+    }
+  ],
+  "proof_origin": "Source padding argument with agent-written universe transport; no new mathematical hypothesis.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "lift_continuum; lift_mk_le'; lt_omega0; natCast_lt_omega0; code-shape padding across independent universes",
+      "results": "No Mathlib theorem states code-shape padding. The frozen exists_shape_padding and ShapeSlotRank.exists_initialSlotIndex tie their output ordinals to the alphabet universe. Reuse their count and enumeration without changing their declarations, and apply the exact general lift and natural-ordinal facts.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.CrossUniversePadding",
+    "declaration": "Paper.CrossUniversePadding.exists_shape_padding_lift",
+    "declarations": [
+      "Paper.CrossUniversePadding.generalized_shape_count",
+      "Paper.CrossUniversePadding.generalized_shape_embed",
+      "Paper.CrossUniversePadding.generalized_shape_length",
+      "Paper.CrossUniversePadding.generalized_shape_length_injective",
+      "Paper.CrossUniversePadding.generalized_shape_length_bounds",
+      "Paper.CrossUniversePadding.omegaNatOf",
+      "Paper.CrossUniversePadding.omegaNatOf_spec",
+      "Paper.CrossUniversePadding.omegaToU",
+      "Paper.CrossUniversePadding.transport_initial_index",
+      "Paper.CrossUniversePadding.exists_shape_padding_lift"
+    ],
+    "imports": [
+      "Paper.Codes.ShapePadding"
+    ]
+  },
+  "formalization_notes": "A new declaration generalizes the frozen same-universe padding interface. Its supporting length and ordinal transport declarations are public. No frozen statement or definition changes. All helper definitions have actual data and every proof is complete.",
+  "edge_cases_checked": [
+    "Empty/nullary slot sets extend to the constant root tuple.",
+    "A parameter equal to the root is recovered by its slot index.",
+    "Countably many slots still fit because every assigned length is at least omega.",
+    "The actual-module preflight specializes A to universe zero and label ordinals to universe one."
+  ],
+  "verification": {
+    "method": "Actual-module sandbox preflight using tools/compile_slot.py for every Lean CLI, plus combined tools/lean_file.sh check",
+    "command": "python3 lean/.sandbox/w004/s3-paper-4.20/preflight.py",
+    "result": "Passed without errors or warnings; module imports checked against sandbox-compiled delivery artifacts",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "2231840b386052476a7fb88bd1dcb277419c9338fe468dbc9c72c217a187fa24"
+  }
+}

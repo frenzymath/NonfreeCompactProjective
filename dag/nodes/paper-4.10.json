@@ -1,0 +1,115 @@
+{
+  "id": "paper-4.10",
+  "kind": "definition",
+  "target": false,
+  "status": "split",
+  "label": "Definition 4.10 (The trees I_gamma)",
+  "statement": "For each gamma below lambda, I_gamma contains the root and all finite nodes on labels below lambda, and contains exactly those infinite triples branches whose successive entries increase and whose ordinal supremum belongs to the assigned stationary set S_gamma.",
+  "precise_statement": "Put c = 2^{aleph_0}, theta = 2^c and lambda = theta^+, identifying cardinals with their initial ordinals when comparing labels. Fix a family (S_gamma)_{gamma<lambda} supplied by Lemma 4.9. For each gamma<lambda let I_gamma be the following collection of nodes of Definition 3.3 over L={a : a<lambda}: the root; every finite node (T_0,...,T_{k-1},a), with k a natural number, each T_i an internally strictly increasing triple from L and a any member of L; and precisely those infinite nodes eta(n)=(a_{n,0},a_{n,1},a_{n,2}) for which a_{n,0}<a_{n,1}<a_{n,2}<a_{n+1,0} for every n and sup_{n in Nat, m<3} a_{n,m} belongs to S_gamma. No inequalities between distinct positions are imposed on finite nodes. The restriction-closure theorem paper-4.10-tree-validity equips this explicit collection with the tree structure of Definition 3.3.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.10 and the restriction-closure paragraph immediately following it",
+    "pages": [
+      26
+    ],
+    "context": "The cardinal choices are immediately after Definition 4.4 on p. 23; the family of allowed suprema is supplied by Lemma 4.9 on p. 25."
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.9",
+    "paper-4.10-tree-validity"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "definition_components": [
+    {
+      "name": "ambient nodes and restrictions",
+      "uses": [
+        "paper-3.3"
+      ],
+      "text": "Use the root, finite lists of internally increasing triples ending in one scalar, infinite Nat-indexed triple sequences, and total Res_i^m operations of Definition 3.3, with every scalar label below lambda."
+    },
+    {
+      "name": "allowed suprema",
+      "uses": [
+        "paper-4.9"
+      ],
+      "text": "Choose once a family witnessed by Lemma 4.9. Its S_gamma are pairwise disjoint stationary subsets of {delta<lambda : cof(delta)=aleph_0}, and each member is strictly above theta. The data of I_gamma are the explicit membership predicate; only existence of the chosen family is supplied by the named theorem. Any family satisfying Lemma 4.9 may be fixed."
+    },
+    {
+      "name": "membership",
+      "uses": [
+        "paper-3.3",
+        "paper-4.9"
+      ],
+      "text": "Include the root and all finite nodes. For a branch include it exactly when all the displayed consecutive scalar inequalities hold and the ordinary ordinal supremum of its scalar entries belongs to S_gamma. This is a case distinction on the node shape, not closure under arbitrary raw prefixes."
+    },
+    {
+      "name": "tree packaging",
+      "uses": [
+        "paper-4.10-tree-validity"
+      ],
+      "text": "Apply the independent restriction-closure theorem with label bound lambda and allowed set S_gamma. It proves that the explicitly given collection contains the root and is closed under every total restriction. Stationarity, disjointness and countable cofinality are unnecessary for this closure proof."
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of installed Mathlib v4.35.0",
+      "query": "stationary|Stationary|triple|Triple|structure Tree|def tree in Mathlib/SetTheory/Descriptive/Tree.lean, Mathlib/Data/Tree/Basic.lean, Mathlib/Order/SuccPred/Tree.lean and Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+      "results": "No stationary-supremum tree of the paper's node type. Descriptive.tree is a prefix-closed collection of finite lists, BinaryTree is finite binary storage, and RootedTree uses predecessor orders. None has these finite scalar-terminal nodes together with infinite triple branches and total three-choice restrictions. General IsClub and IsStationary are available but do not define I_gamma."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Tree of finite sequences of increasing ordinal triples ending in a scalar together with infinite triple sequences, closed under restrictions replacing a triple by one of its entries",
+      "results": "Returned Ordinal.inductionOn₃, ordinal-notation fundamental-sequence results and Ordinal.exists_fundamental_sequence. No matching node type or tree construction; the installed tree modules were inspected separately."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "k=0 gives every length-one scalar node (a), for a<lambda; the root is a separate case.",
+    "A finite node such as ((5,6,7),0) is allowed. Global increase is imposed only on infinite branches.",
+    "Internally increasing triples with a repeated or decreasing entry inside a triple are not nodes of Definition 3.3, even in the finite part.",
+    "The Nat-indexed branch (3n,3n+1,3n+2) has scalar supremum omega and is not in any I_gamma, since every S_gamma lies strictly above theta; all of its finite restrictions nevertheless occur in every I_gamma.",
+    "Supremum means supremum of the labels themselves, exactly as in the paper. It need not be attained, and membership requires it to belong to S_gamma, hence to be strictly below lambda.",
+    "Restrictions fix the root and fix a finite node at or beyond its scalar position; they send a branch to a finite node. Raw prefixes ending in a triple are not thereby included as nodes."
+  ],
+  "scope_note": "One-level definition split complete. Reuses paper-3.3 without changing it, adds the immediate stationary-family prerequisite paper-4.9 for its own stage 1 split, and gives a source-based complete proof of the small independent tree-validity obligation. The cardinality calculation |I_gamma|=lambda in the later paragraph on p. 26 is a consequence, not additional data needed to define I_gamma, and is not silently assumed as part of this definition.",
+  "module": "Paper.Tree.Stationary",
+  "declaration": "Paper.stationaryTree",
+  "lean": {
+    "module": "Paper.Tree.Stationary",
+    "declaration": "Paper.stationaryTree",
+    "declarations": [
+      "Paper.stationaryFamily",
+      "Paper.stationaryFamily_spec",
+      "Paper.stationarySuprema",
+      "Paper.mem_stationarySuprema_iff",
+      "Paper.stationaryTree",
+      "Paper.mem_stationaryTree_iff",
+      "Paper.terminal_mem_stationaryTree",
+      "Paper.branch_mem_stationaryTree_iff"
+    ],
+    "statement": "noncomputable def Paper.stationaryTree (γ : (Cardinals.lam.{u}).ord.ToType) :\n    Tree (Set.Iio (Cardinals.lam.{u}).ord) where\n  carrier := supremumSelectedCarrier (Cardinals.lam.{u}).ord (stationarySuprema γ)\n  root_mem := trivial\n  restrict_mem := by\n    rcases supremumSelectedCarrier_isTree (Cardinals.lam.{u}).ord\n      (stationarySuprema γ) with ⟨J, hJ⟩\n    intro v hv i m\n    exact (hJ _).1 (J.restrict_mem ((hJ _).2 hv) i m)",
+    "supporting_statements": {
+      "Paper.stationaryFamily": "noncomputable def Paper.stationaryFamily :\n    (Cardinals.lam.{u}).ord.ToType → Set (Cardinals.lam.{u}).ord.ToType :=\n  Classical.choose exists_disjoint_stationary_family.{u}",
+      "Paper.stationaryFamily_spec": "theorem Paper.stationaryFamily_spec :\n    (∀ γ, IsStationary (stationaryFamily.{u} γ)) ∧\n    (∀ γ, ∀ δ ∈ stationaryFamily.{u} γ,\n      (Cardinals.theta.{u}).ord < (δ : Ordinal.{u}) ∧\n        (δ : Ordinal.{u}).cof = Cardinal.aleph0) ∧\n    Pairwise (fun γ γ' ↦ Disjoint (stationaryFamily.{u} γ) (stationaryFamily.{u} γ')) :=\n  Classical.choose_spec exists_disjoint_stationary_family.{u}",
+      "Paper.stationarySuprema": "noncomputable def Paper.stationarySuprema (γ : (Cardinals.lam.{u}).ord.ToType) :\n    Set (Ordinal.{u}) :=\n  (fun δ : (Cardinals.lam.{u}).ord.ToType ↦ (δ : Ordinal.{u})) '' stationaryFamily γ",
+      "Paper.mem_stationarySuprema_iff": "theorem Paper.mem_stationarySuprema_iff (γ : (Cardinals.lam.{u}).ord.ToType)\n    (α : Ordinal.{u}) :\n    α ∈ stationarySuprema γ ↔\n      ∃ δ ∈ stationaryFamily γ, (δ : Ordinal.{u}) = α :=\n  Iff.rfl",
+      "Paper.mem_stationaryTree_iff": "theorem Paper.mem_stationaryTree_iff (γ : (Cardinals.lam.{u}).ord.ToType)\n    (v : RawNode (Set.Iio (Cardinals.lam.{u}).ord)) :\n    v ∈ stationaryTree γ ↔\n      v ∈ supremumSelectedCarrier (Cardinals.lam.{u}).ord (stationarySuprema γ) :=\n  Iff.rfl",
+      "Paper.terminal_mem_stationaryTree": "theorem Paper.terminal_mem_stationaryTree (γ : (Cardinals.lam.{u}).ord.ToType)\n    (triples : List (Triple (Set.Iio (Cardinals.lam.{u}).ord)))\n    (scalar : Scalar (Set.Iio (Cardinals.lam.{u}).ord)) :\n    RawNode.terminal triples scalar ∈ stationaryTree γ :=\n  trivial",
+      "Paper.branch_mem_stationaryTree_iff": "theorem Paper.branch_mem_stationaryTree_iff (γ : (Cardinals.lam.{u}).ord.ToType)\n    (f : ℕ → Triple (Set.Iio (Cardinals.lam.{u}).ord)) :\n    RawNode.branch f ∈ stationaryTree γ ↔\n      (∀ n : ℕ, ((f n) 2).val < ((f (n + 1)) 0).val) ∧\n        branchSup f ∈ stationarySuprema γ :=\n  Iff.rfl"
+    }
+  },
+  "formalization_notes": [
+    "Definition 4.10 and its following restriction paragraph were checked directly against the obtained paper text, p. 26. Lemma 4.9 on p. 25 supplies the one fixed family; no additional stationary-family assumptions are imposed.",
+    "stationaryFamily is Classical.choose of the existing named theorem Paper.exists_disjoint_stationary_family. stationaryFamily_spec is its proved choose_spec, retaining stationarity, theta < delta, countable cofinality, and pairwise disjointness. Indices and set members are Cardinals.lam.ord.ToType, exactly as in Lemma 4.9; the upper bound by lambda is intrinsic to that type.",
+    "stationarySuprema takes the image of each selected stationary set under the canonical ordinal coercion. This matches the actual scalar supremum branchSup without changing which ordinal labels are admitted. mem_stationarySuprema_iff is the definitional image-membership equivalence.",
+    "stationaryTree has the explicit carrier supremumSelectedCarrier Cardinals.lam.ord (stationarySuprema gamma). Only the proof of restriction closure is transported from Paper.supremumSelectedCarrier_isTree. No tree carrier data is postulated or chosen from an unfinished proof.",
+    "Edge cases: root membership is the Tree.root_mem field; terminal_mem_stationaryTree covers every finite node, including the empty list of preceding triples and a last scalar below earlier entries; branch_mem_stationaryTree_iff requires only the cross-triple inequality in addition to the internal inequalities already enforced by Triple, and tests the ordinary scalar supremum itself, with no successor shift.",
+    "All five supporting theorem proofs are complete; this module introduces no sorry, axiom, or hollow data definition. Existing upstream sorries in Paper.exists_disjoint_stationary_family and Paper.supremumSelectedCarrier_isTree remain with their owning nodes.",
+    "Imports: Paper.Tree.SupremumSelected provides paper-4.10-tree-validity and transitively Paper.Tree.Basic (paper-3.3); Paper.SetTheory.DisjointStationary provides paper-4.9 and the fixed cardinal parameters. No previous imports or DAG nodes are removed, and no frozen library declaration is changed.",
+    "Validation blocker: tools/lean_file.sh stopped at the first import because local/build/w035/Paper/Tree/SupremumSelected.olean is missing. The accepted shared artifact lean/.lake/build/lib/lean/Paper/Tree/SupremumSelected.olean exists. The worker mirror stamp is newer than the shared build root, so its refresh does not pick up the new nested artifact (the same process defect is documented by paper-4.9). No tools, mirror links or shared build artifacts were modified to work around the script. Final elaboration must be performed by normal submit_frozen.py acceptance against its fresh mirror."
+  ]
+}

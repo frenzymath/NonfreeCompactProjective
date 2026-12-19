@@ -1,0 +1,42 @@
+{
+  "id": "mathlib-sheaf-epi-locally-surjective",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Categorical epimorphisms of concrete sheaves are locally surjective",
+  "statement": "Let A be a concrete category with functorial surjective/injective factorization, J a Grothendieck topology for which the sheafification weak equivalences are exactly locally bijective maps, and suppose A-valued sheafification exists, forgetting to types preserves sheaves, and Sheaf J A is balanced. A map of A-valued sheaves is locally surjective if and only if it is a categorical epimorphism. Local surjectivity says that the image sieve of every section is covering.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory/Sites/EpiMono.lean, Sheaf.isLocallySurjective_iff_epi'; CategoryTheory/Sites/LocallySurjective.lean, Presheaf.imageSieve_mem"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg, direct source inspection, and a gated sandbox Lean specialization",
+      "query": "Sheaf.isLocallySurjective_iff_epi'; HasFunctorialSurjectiveInjectiveFactorization AddCommGrpCat; sheafIsAbelian",
+      "scope": "Mathlib/CategoryTheory/Sites/{EpiMono,LocallySurjective,Abelian}.lean; Mathlib/Algebra/Category/Grp/{Abelian,EpiMono}.lean",
+      "results": "The exact generic characterization is Sheaf.isLocallySurjective_iff_epi'. With the listed imports all its hypotheses specialize by typeclass inference to the fixed bounded site and AddCommGrpCat.{u+1}. The Probe.lean specialization compiles. There was no existing matching DAG leaf.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Sheaf.isLocallySurjective_iff_epi'",
+      "CategoryTheory.Presheaf.imageSieve_mem",
+      "CategoryTheory.Presheaf.imageSieve",
+      "CategoryTheory.sheafIsAbelian"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.EpiMono",
+      "Mathlib.CategoryTheory.Sites.Abelian",
+      "Mathlib.Algebra.Category.Grp.Abelian",
+      "Mathlib.Algebra.Category.Grp.EpiMono"
+    ],
+    "specialization": "For q : M ⟶ N in Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}, apply (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat q).2 inferInstance, then Presheaf.imageSieve_mem _ q.hom n. The coefficient universe equals the maximum of the site object and morphism universes. No new typeclass hypotheses are added to the paper theorem."
+  },
+  "edge_cases": [
+    "Categorical epimorphy is assumed; objectwise surjectivity is not.",
+    "The covering image sieve may be empty where the topology permits an empty cover."
+  ]
+}

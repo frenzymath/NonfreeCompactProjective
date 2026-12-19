@@ -1,0 +1,117 @@
+{
+  "id": "paper-8.2-local-quotient-recursion",
+  "kind": "statement",
+  "target": false,
+  "status": "stated",
+  "label": "Simultaneous insertion recursion for any local killed-point rule",
+  "statement": "Given the initial stage and quotient, arbitrary factor maps into nontrivial complete Q, and any point-selection function on histories at gamma whose chosen point is killed by the current quotient, construct a compatible insertion chain with those quotients and factor lifts and with each insertion at the complement of the local chosen point.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Simultaneous insertion recursion for any local killed-point rule",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-8.2-local-quotient-history",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.2-full-quotient-prefix",
+    "paper-8.2-quotient-prefix"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Obtain the closed prefix through top following the prescribed seed, quotients, factor maps and arbitrary killed-point rule.",
+      "uses": [
+        "paper-8.2-full-quotient-prefix"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Convert that prefix to an insertion chain by removing redundant upper-bound proofs, use its recorded initial identification and quotients, and take its proper-stage bounds. Its extracted local histories are definitionally identical to the prefix histories, including dependent stage carriers and proof-irrelevant size witnesses, so its Follows local equation is exactly the required equation.",
+      "uses": [
+        "paper-8.2-quotient-prefix"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Simultaneous insertion recursion for any local killed-point rule",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "query": "coherent well-founded dependent choice; compatible families of prefixes; inverse-system recursion; exact history under restriction",
+      "results": "No duplicate project lemma found. Mathlib.Order.DirectedInverseSystem discusses the same coherence obstruction, but its PEquivOn/globalEquiv APIs specialize to bijections and do not apply to arbitrary dependent prefix types. Proved the generic extension-to-coherent-family lemma using WellFounded.fix with Option-valued recursive data. Used the newly available complete quotient limit stage, the quotient successor package, and the existing index facts."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.LocalQuotientRecursion",
+  "declaration": "Paper.exists_localQuotientRecursion",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.LocalQuotientRecursion",
+    "declaration": "Paper.exists_localQuotientRecursion",
+    "declarations": [
+      "Paper.exists_localQuotientRecursion"
+    ],
+    "statement": "theorem Paper.exists_localQuotientRecursion (F : TestFamily.{u}) {Q : Type v} [CompleteBooleanAlgebra Q] [Nontrivial Q] (S : InsertionStage.{u}) (hSdense : IsOrderDense (S.dense : Set S.Carrier)) (hSccc : BooleanAlgebra.IsCCC S.Carrier) (hsize0 : Cardinal.mk S.dense ≤ F.lam) (q0 : BoundedLatticeHom S.Carrier Q) (iota : ∀ γ : F.Index, BoundedLatticeHom (F.G γ) Q) (point : ∀ γ : F.Index, (H : QuotientInsertionHistory F Q γ) → (H.stage ⟨(γ : InsertionChainIndex F), le_refl (γ : InsertionChainIndex F)⟩).Carrier) (hpoint : ∀ (γ : F.Index) (H : QuotientInsertionHistory F Q γ), H.quotient (point γ H) = ⊥) : ∃ K : InsertionChain F, K.initial = S ∧ ∃ e0 : S.Carrier ≃o (K.stage (InsertionChainIndex.zero F)).Carrier, ∃ q : ∀ α : InsertionChainIndex F, BoundedLatticeHom (K.stage α).Carrier Q, (∀ x, q (InsertionChainIndex.zero F) (e0 x) = q0 x) ∧ (∀ {α β : InsertionChainIndex F} (h : α ≤ β), (q β).comp (K.embedding h) = q α) ∧ (∀ γ : F.Index, ∃ g : BoundedLatticeHom (F.G γ) (K.stage (InsertionChainIndex.succ F γ)).Carrier, (q (InsertionChainIndex.succ F γ)).comp g = iota γ) ∧ ∃ hsize : ∀ β : F.Index, Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam, ∀ γ : F.Index, (K.successor γ).parameters.element = (point γ (K.quotientHistory q hsize γ))ᶜ",
+    "imports": [
+      "Paper.BooleanAlgebra.QuotientInsertionHistory",
+      "Paper.BooleanAlgebra.QuotientPrefixRecursion",
+      "Paper.BooleanAlgebra.SmallModel"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "statement_unchanged": true,
+    "single_file_compile": "The root module and all six new modules compile in dependency order with sandbox artifacts and globally gated Lean compilers. The combined-import axiom audit confirms only allowed axioms for coherent choice, the restriction/history identities and the seed; the full-prefix assembly and root still use sorryAx through the two named extension lemmas."
+  },
+  "formalization_notes": "Partial stage-3 decomposition, not a complete proof: replaced the original root sorry by a compiled final extraction from the full closed prefix, with exactly unchanged target theorem signature and existing docstring. Fully proved the generic coherent well-founded choice theorem, the closed-prefix restriction and exact-history API, the seed prefix, and the recursion assembly. Two named sorry obligations remain in their own modules and DAG nodes: Paper.exists_successorQuotientInsertionPrefix and Paper.exists_limitQuotientInsertionPrefix. Each carries the complete source-based proof in its docstring and node. The remaining work is the dependent implementation of the explicit successor extension and the gluing plus limit-cone extension, using already proved successor/limit packages. No frozen statement or definition changed. Diagnosis repair: retain the legacy SmallModel direct import because it is not reachable through the new prefix import graph; removing it changes the frozen public import environment. The three other removed imports remain transitively reachable.",
+  "edge_cases": [
+    "The current point rule can depend on the whole past but has no future data.",
+    "Q may inhabit another universe; no ccc or size assumption on Q is imposed.",
+    "The initial map to nontrivial Q excludes a trivial initial stage without an extra hypothesis.",
+    "The final limit requires its own completion and compatible quotient extension."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "paper-7.14-tree-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Ordinariness for the literal tree-stage code interpretation",
+  "statement": "For the paper tree factors, literal tagged sums and source-compatible chain, every StageCodeAssignment on zeta <= delta with an initial ordinary finite-code representation over earlier tags is ordinary on the final dense stage. The markers and node maps are constructed from the source data, not assumed arbitrary.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.14, transfer induction",
+    "pages": [
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.11-tagged-sum-inclusion",
+    "paper-7.11",
+    "paper-3.22",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.11-literal-source-compatibility",
+    "paper-7.14-zero-tests",
+    "paper-7.14-base-tuple-comparison",
+    "paper-7.14-positive-source-comparison"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Construct StageCodeSourceCompatibility for the exact literal codeParameters and actual old-sum inclusion using the new explicit sourceCompatibility definition. No ordinariness is part of this witness.",
+      "uses": [
+        "paper-7.11-literal-source-compatibility"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Use isOrdinary_iff_zero_tests to reduce the unchanged ordinary-representation statement to finite Boolean zero tests on two similar final-stage tuples.",
+      "uses": [
+        "paper-7.14-zero-tests"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "If every first-side input has an initial dense preimage, use zero_iff_of_base_preimages, the given initial ordinary property, and the compatibility witness's root and tuple-type inclusion fields. Similarity supplies all second-side initial preimages.",
+      "uses": [
+        "paper-7.14-base-tuple-comparison"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Otherwise apply the now-proved-body zero_iff_of_nonbase_sourceCompatible with the constructed source witness. Its source-stage induction, maximal-origin selection and matched old/new partition are already formalized. This invocation inherits only the existing proper local paired-successor comparison obligation; it does not introduce a duplicate full transfer theorem or a new sorry.",
+      "uses": [
+        "paper-7.14-positive-source-comparison"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 7.14",
+    "pages": [
+      52
+    ]
+  },
+  "lean": {
+    "module": "Paper.Codes.TreeStageOrdinary",
+    "declaration": "Paper.tree_stage_codes_ordinary",
+    "declarations": [
+      "Paper.tree_stage_codes_ordinary"
+    ],
+    "statement": "theorem tree_stage_codes_ordinary {F : TestFamily.{u}} (D : InsertionTreeFamily F)\n    (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (ζ δ : InsertionChainIndex F) (hζδ : ζ ≤ δ)\n    (H₀ : Set (Ordinal.{u})) (hH₀ : H₀ ⊆ D.priorTags ζ)\n    (A : CodeAlphabet.{v})\n    (initialCode : (C.stage ζ).dense →\n      FiniteCode A (stationaryTaggedSum H₀ (hH₀.trans (D.priorTags_subset ζ))).Node)\n    (hinitial : CodeRepresentation.IsOrdinary\n      (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a)))\n    (assignment :\n      let H := D.codeTags C H₀ ζ δ\n      let hOld := hH₀.trans (D.priorTags_subset ζ)\n      let hH := D.codeTags_subset C H₀ hOld ζ δ\n      let includeNode := stationaryTaggedSumInclusion hOld hH\n        (show H₀ ⊆ H from fun _ h ↦ Or.inl h)\n      StageCodeAssignment C (D.codeParameters C hC H hH) A includeNode\n        ζ δ hζδ initialCode) :\n    CodeRepresentation.IsOrdinary\n      (fun a : (C.stage δ).dense ↦\n        Code.finite (assignment.code δ hζδ le_rfl a))",
+    "imports": [
+      "Paper.Codes.InitialOriginTransfer",
+      "Paper.Codes.SourceStageComparison",
+      "Paper.Codes.TreeStageSourceCompatibility",
+      "Paper.Tree.CellTypeTransfer"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct local source inspection",
+      "query": "StageCodeAssignment existence; literal stage markers and tagged generator maps; tree-algebra factor identification; stationary tagged-sum inclusion",
+      "results": "The existing Stage module provides the generic syntax and chosen-data record, and StageTreeParameters provides literal shifted nodes and markers. No canonical source-parameter package, nested-sum inclusion, or assignment-existence theorem exists. Reuse those definitions, Tree.Algebra/generator, stationaryTaggedSum, TaggedSum.shift, OrderIso, and the accepted CodeRepresentation.IsOrdinary.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg, source inspection, gated Lean compiler; Lean LSP local search attempted",
+      "query": "source-compatible literal parameters; source tree equality; tagged inclusion raw values; equality transport of tree nodes and algebras",
+      "results": "Reused SourceStage, SourceStageOrdinary, the newly complete SourceStageComparison, TaggedSumLabelInclusion, StationarySumInclusionTypes, and tag_lt_tag_iff. No existing bridge constructs source compatibility for InsertionTreeFamily.codeParameters. Equality recursion and OrderIso.apply_symm_apply provide transport without a new axiom. The LSP search service lacks rg on its PATH; shell rg works."
+    }
+  ],
+  "formalization_notes": "The unchanged frozen theorem now has a complete proof body. A fully proved literal-data compatibility bridge feeds the existing base-tuple and positive-source comparison results through the proved zero-test criterion. The source-compatible branch has advanced since the earlier notes: its well-founded stage induction and last-origin selection are now proved, leaving only the proper local zero_iff_at_paired_source_successors obligation. Neither stage_codes_ordinary nor stage_codes_ordinary_of_sourceCompatible is imported or invoked. No duplicate induction, duplicate local insertion theorem, or new sorry is delivered. This is local completion, not axiom-clean completion of Proposition 7.14. The target still inherits sorryAx from the existing paired-successor task. All existing target docstrings, statements and definitions are unchanged.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile_current.py Paper.Codes.TreeStageSourceCompatibility Paper.Codes.TreeStageOrdinary CurrentVerification",
+    "compiler_gate": "Every Lean CLI invocation acquires tools/compile_slot.py; timeout 60, LEAN_NUM_THREADS=2. Candidate artifacts are only in the assigned sandbox/current-artifacts.",
+    "local_sorry_count": 0,
+    "new_declaration_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "inherited_sorry": [
+      "Paper.StageCodeAssignment.zero_iff_at_paired_source_successors"
+    ]
+  },
+  "change_record": "coord/changes/s3-paper-7.14-tree-transfer.md"
+}

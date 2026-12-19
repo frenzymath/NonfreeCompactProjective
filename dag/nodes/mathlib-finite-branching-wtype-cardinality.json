@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-finite-branching-wtype-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinal bound for a W-type with finite arities",
+  "statement": "Let A : Type u and F : A -> Type v. If F a is finite for every a, then the cardinality of WType F is at most max (lift |A|) aleph_0, with the lift to the joint universe.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/W/Cardinal.lean",
+    "label": "WType.cardinalMk_le_max_aleph0_of_finite'",
+    "line": 56,
+    "paper_use": "Finite-expression count after Definition 7.5 and in Lemma 8.6, pp. 46 and 60"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and existing DAG",
+      "query": "cardinalMk_le_max_aleph0_of_finite in Mathlib/Data/W/Cardinal.lean; WType and finite branching in existing DAG",
+      "results": "Found and inspected the exact declaration at the recorded source location. No existing DAG node has this statement or Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.W.Cardinal",
+    "declaration": "WType.cardinalMk_le_max_aleph0_of_finite'",
+    "match": "exact",
+    "statement": "{A : Type u} {F : A → Type v} [∀ a, Finite (F a)] : Cardinal.mk (WType F) ≤ max (Cardinal.lift.{v} (Cardinal.mk A)) Cardinal.aleph0",
+    "specialization": "Use A = S ⊕ Option Bool, with arity Empty at generators and bottom, Bool at join, and Unit at complement. The arities lie in Type 0, so lift_uzero removes the displayed lift."
+  }
+}

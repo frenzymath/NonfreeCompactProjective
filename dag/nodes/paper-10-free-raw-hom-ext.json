@@ -1,0 +1,76 @@
+{
+  "id": "paper-10-free-raw-hom-ext",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Raw maps from a free object are determined by the identity bracket",
+  "statement": "Equality of raw maps from a free object can be tested on its identity\nbracket. Source: the universal property after Definition 10.4, p. 67.\nProof: transport each transformation through the inverse restriction\nidentification to a sheaf morphism. Injectivity of free evaluation makes\nthese morphisms equal, and the restriction isomorphism cancels.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-free-bounded-representative",
+    "paper-10-global-category-presentation"
+  ],
+  "proof_deps": [
+    "paper-10.9-free-evaluation"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-free-evaluation"
+      ],
+      "elementary": false,
+      "text": "transport each transformation through the inverse restriction\nidentification to a sheaf morphism. Injectivity of free evaluation makes\nthese morphisms equal, and the restriction isomorphism cancels."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67,
+      73
+    ],
+    "expansion": "Expands the generator-normalized comparison and its coherence in the assembly of Section 10.5."
+  },
+  "module": "Paper.CategoryTheory.GlobalFreeRawExt",
+  "declaration": "Paper.freeRawHom_ext",
+  "declarations": [
+    "Paper.freeRawHom_ext"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeRawExt",
+    "declaration": "Paper.freeRawHom_ext",
+    "statement": "theorem freeRawHom_ext {κ μ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (h : κ < μ) (X : TestSpaceCategory κ) (B : GlobalBoundedAbelianGroups μ hμ)\n    (f g : freeBoundedRepresentative hκ X ⟶ ⟨μ, hμ, B⟩)\n    (he : f.hom.app (op X) (freeCondensedBracket hκ X X (𝟙 X)) =\n      g.hom.app (op X) (freeCondensedBracket hκ X X (𝟙 X))) : f = g"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "freeRawEnlarge; globalFreeEnlargeIso; freeCondensedBracket_restrict; homEquiv_unit; Localization.Construction.wIso; freeCondensedHomEquiv",
+      "results": "No matching project coherence theorem exists. Mathlib provides adjunction unit formulas, naturality, isomorphism cancellation and localization functoriality; the bounded free objects and specified comparisons are project-specific."
+    }
+  ],
+  "edge_cases": [
+    "No nonemptiness, injectivity of the sheafification unit, regularity, or size restriction on coefficient groups is used.",
+    "All maps and brackets over the empty space are included.",
+    "Strictly increasing bounds occur only where enlargement is defined; comparison permits equal or incomparable input bounds."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w008/s3-paper-10-global-free-naturality/preflight.py Paper/CategoryTheory/GlobalFreeRawExt.lean",
+    "compiler_gate": "tools/compile_slot.py, timeout 60 seconds, two Lean threads",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

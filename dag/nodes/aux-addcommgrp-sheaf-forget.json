@@ -1,0 +1,86 @@
+{
+  "id": "aux-addcommgrp-sheaf-forget",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Abelian-group sheafhood is detected on underlying sets for arbitrary sites",
+  "statement": "For any category C, any Grothendieck topology J on C, and any AddCommGrpCat-valued presheaf M, the categorical hom-valued sheaf condition for M is equivalent to the type-valued sheaf condition for M followed by the underlying-set forgetful functor. The site and coefficient universes are independent.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Sheaf.lean",
+    "label": "Presheaf.IsSheaf definition; proof by pointwise unique gluing written by agent"
+  },
+  "proof_author": "agent",
+  "stmt_deps": [
+    "mathlib-coverage-sheaf-criterion",
+    "mathlib-addcommgrp-forget-corepresentable"
+  ],
+  "proof_deps": [
+    "mathlib-coverage-sheaf-criterion",
+    "mathlib-addcommgrp-forget-corepresentable"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-addcommgrp-forget-corepresentable",
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Apply the categorical sheaf condition to ULift ℤ. Whiskering coyonedaObjIsoForget by M identifies this hom-valued presheaf with the underlying-set presheaf; sheafhood transfers across the natural isomorphism."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Assume the underlying-set presheaf is a sheaf. Fix an abelian group E, a covering sieve S on X, and a compatible S-family m of homomorphisms from E. For e : E, evaluation gives a compatible family x(e) of underlying sections. Let s(e) be its unique amalgamation."
+    },
+    {
+      "step": 3,
+      "uses": [],
+      "text": "For each arrow in S, restriction of s(0) equals zero because the local homomorphism preserves zero, so separatedness gives s(0)=0. Similarly restriction of s(a+b) equals restriction of s(a)+s(b), using additivity of restriction and of the local homomorphism, so separatedness gives s(a+b)=s(a)+s(b). Thus s is a homomorphism E → M(X).",
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "uses": [],
+      "text": "The gluing equations for s(e), for every e, show by homomorphism extensionality that s amalgamates m. Any other homomorphism amalgamating m agrees at every e by separatedness of the underlying-set sheaf. Hence every hom-valued presheaf is a sheaf, exactly the categorical condition.",
+      "elementary": true
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "isSheaf_iff_isSheaf_forget; coyonedaObjIsoForget; IsSheafFor.amalgamate; valid_glue; isSeparatedFor.ext",
+      "scope": "Mathlib/CategoryTheory/Sites/{Sheaf,IsSheafFor,Whiskering}.lean; Algebra/Category/Grp/ForgetCorepresentable.lean",
+      "results": "The generic forgetful criterion requires a coefficient universe large enough for site-sized limits. No unrestricted-universe abelian-group criterion was found. Corepresentability gives the forward implication; pointwise gluing gives the reverse without those size hypotheses.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Works for the zero group and empty covering sieve.",
+    "No limits indexed by all arrows of a large site are constructed in the coefficient category.",
+    "All three category, hom, and coefficient universes are independent."
+  ],
+  "module": "Paper.CategoryTheory.AddCommGrpSheafForget",
+  "declaration": "Paper.addCommGrpSheaf_iff_forget",
+  "lean": {
+    "module": "Paper.CategoryTheory.AddCommGrpSheafForget",
+    "declaration": "Paper.addCommGrpSheaf_iff_forget",
+    "statement": "theorem addCommGrpSheaf_iff_forget {C : Type u} [Category.{v} C]\n    (J : GrothendieckTopology C) (M : Cᵒᵖ ⥤ AddCommGrpCat.{w}) :\n    Presheaf.IsSheaf J M ↔ Presieve.IsSheaf J (M ⋙ forget AddCommGrpCat)"
+  },
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/preflight.py",
+    "seconds": 1.41,
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile_result": "passed",
+    "module_compile_gate": "tools/compile_slot.py timeout 60",
+    "axiom_log": "lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/axioms.log",
+    "sorries": []
+  }
+}

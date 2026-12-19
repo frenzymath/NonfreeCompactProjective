@@ -1,0 +1,105 @@
+{
+  "id": "paper-10.15-small-range-factor",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A small compact-Hausdorff factor covers the range of a map",
+  "statement": "Let kappa be a strong-limit cardinal, let U and Y be compact Hausdorff spaces, assume |U| < kappa, and let f : Y -> U be continuous. There is a compact Hausdorff space V of cardinality < kappa and a continuous g : V -> Y such that range(f) is contained in range(f composed with g).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.15, the small-lift and double-power-set argument",
+    "location": "printed p.72"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-strong-limit-cardinal"
+  ],
+  "proof_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-strong-limit-cardinal",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-cardinal-powerset",
+    "mathlib-ultrafilter-sets-injective",
+    "mathlib-ultrafilter-compact-space",
+    "mathlib-ultrafilter-t2-space",
+    "mathlib-ultrafilter-continuous-extension",
+    "mathlib-ultrafilter-extension-pure"
+  ],
+  "proof_origin": {
+    "kind": "agent",
+    "description": "Alternative proof of the source small-lift construction: use the full ultrafilter space of the range and its extension property, rather than the closure of chosen lifts."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-cardinal-injection-bound"
+      ],
+      "text": "Put E = range(f), as a subtype of U. The inclusion E -> U is injective, so |E| <= |U| < kappa. Choose a lift s(e) in Y of every e in E, using its range membership; f(s(e)) = e."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-ultrafilter-sets-injective",
+        "mathlib-cardinal-injection-bound",
+        "mathlib-cardinal-powerset",
+        "mathlib-strong-limit-cardinal"
+      ],
+      "text": "The member-subset map injects Ultrafilter E into Set (Set E). Its cardinal is therefore at most 2^(2^|E|), which is strictly below kappa by applying the strong-limit power-set condition twice."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-ultrafilter-compact-space",
+        "mathlib-ultrafilter-t2-space",
+        "mathlib-ultrafilter-continuous-extension",
+        "paper-10.1-test-space-category"
+      ],
+      "text": "Package V = Ultrafilter E with its canonical compact Hausdorff topology and the strict bound as a TestSpaceCategory kappa object. The ultrafilter extension of the choice-of-lift function s defines a continuous g : V -> Y."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-ultrafilter-extension-pure"
+      ],
+      "text": "For x in range(f), consider the principal ultrafilter of e = (x, range membership). The extension sends it to s(e), and f(s(e)) = x. Thus every point of range(f) remains in range(g followed by f)."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "CompHaus small range factors; ultrafilter extension; powerset cardinality; existing DAG matches",
+      "results": "No bounded range factor theorem exists. Exact compactness, Hausdorffness, extension, principal-value, injection and powerset matches are recorded as leaves; the cardinal injection and strong-limit leaves already existed and are reused.",
+      "date": "2026-11-15",
+      "match": "No exact bounded range-factor statement"
+    }
+  ],
+  "module": "Paper.Topology.SmallRangeFactor",
+  "declaration": "Paper.exists_small_range_factor",
+  "declarations": [
+    "Paper.exists_small_range_factor"
+  ],
+  "lean": {
+    "module": "Paper.Topology.SmallRangeFactor",
+    "declaration": "Paper.exists_small_range_factor",
+    "statement": "theorem Paper.exists_small_range_factor\n    {κ : Cardinal.{u}} (hκ : Cardinal.IsStrongLimit κ)\n    {U Y : CompHaus.{u}} (hU : BoundedTestSpace κ U) (f : Y ⟶ U) :\n    ∃ (V : TestSpaceCategory κ) (g : V.obj ⟶ Y),\n      Set.range f ⊆ Set.range (g ≫ f)"
+  },
+  "edge_cases": [
+    "If range(f) is empty, E is empty and the ultrafilter extension is still available; the range inclusion is vacuous.",
+    "No surjectivity or nonemptiness hypothesis is imposed on f, U, Y, or V.",
+    "Only strong-limit closure is used. Regularity and uncountability are unnecessary for this auxiliary result."
+  ],
+  "formalization_notes": [
+    "The sole import is Paper.Topology.TestSpaceCategory. This module has no definitions, sorry, or custom axioms."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compiler": "tools/compile_slot.py timeout 60 env LEAN_NUM_THREADS=2 nice -n 19 lake env lean, with outputs confined to the assigned sandbox"
+  }
+}

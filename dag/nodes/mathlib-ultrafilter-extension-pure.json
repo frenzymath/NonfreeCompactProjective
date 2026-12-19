@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-ultrafilter-extension-pure",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Ultrafilter extension agrees on principal ultrafilters",
+  "statement": "For every type E, Hausdorff space Y, function s : E -> Y and e : E, Ultrafilter.extend s (pure e) = s e.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactification/StoneCech.lean",
+    "label": "ultrafilter_extend_pure"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "ultrafilter_extend_pure",
+      "results": "Apply ultrafilter_extend_pure s e, stated at StoneCech.lean line 185. This directly specializes the desired principal-ultrafilter identity.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactification.StoneCech",
+    "declarations": [
+      "ultrafilter_extend_pure"
+    ],
+    "specialization": "Apply ultrafilter_extend_pure s e, stated at StoneCech.lean line 185. This directly specializes the desired principal-ultrafilter identity."
+  }
+}

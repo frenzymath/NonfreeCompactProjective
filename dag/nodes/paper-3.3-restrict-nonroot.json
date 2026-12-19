@@ -1,0 +1,79 @@
+{
+  "id": "paper-3.3-restrict-nonroot",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction of a nonroot remains nonroot.",
+  "statement": "Restriction of a nonroot remains nonroot.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data"
+  ],
+  "proof_deps": [
+    "paper-3.3"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "a restriction of a terminal is terminal, and a restriction of a branch is terminal. The only other constructor is the excluded root.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictNonroot",
+  "declaration": "Paper.RawNode.restrict_ne_root",
+  "lean": {
+    "module": "Paper.Tree.RestrictNonroot",
+    "declaration": "Paper.RawNode.restrict_ne_root",
+    "declarations": [
+      "Paper.RawNode.restrict_ne_root"
+    ],
+    "statement": "namespace Paper\n\ntheorem {L : Set (Ordinal.{u})} {w : RawNode L} (hw : w ≠ .root) (i : ℕ) (m : Fin 3) : w.restrict i m ≠ .root\n\nend",
+    "imports": [
+      "Paper.Tree.Basic"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "dcfb0efaf05f4ffca2f5e5518a0fc4120ee8a08bd324542fe9a15c0a32bbb1c8"
+  }
+}

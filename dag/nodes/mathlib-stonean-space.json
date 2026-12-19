@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-stonean-space",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Extremally disconnected compact Hausdorff space",
+  "statement": "A Stonean space is a topological space that is compact and Hausdorff and in which the closure of every open subset is open. No nonemptiness or cardinality restriction is part of this notion.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Category/Stonean/Basic.lean",
+    "label": "Stonean, line 50; Stonean.of, lines 97–99; ExtremallyDisconnected in Topology/ExtremallyDisconnected.lean, lines 43–47"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "abbrev Stonean; Stonean.of; class ExtremallyDisconnected",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Stonean is exactly CompHausLike (fun X ↦ ExtremallyDisconnected X). Stonean.of bundles a compact Hausdorff extremally disconnected type, and ExtremallyDisconnected.open_closure is precisely openness of the closure of each open set. Also searched dag/nodes for Stonean and extremally disconnected spaces: existing nodes mention the notion but none defines it.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Category.Stonean.Basic",
+    "declaration": "Stonean",
+    "specialization": "Use Stonean as the bundled type of spaces, or Stonean.of S for a type S with TopologicalSpace, CompactSpace, T2Space and ExtremallyDisconnected instances. Add Nonempty S separately where the paper requires it."
+  },
+  "edge_cases": [
+    "The empty space is Stonean; Definition 10.13 separately excludes it.",
+    "Extremal disconnectedness is stronger than total disconnectedness; substituting Profinite would change the hypothesis."
+  ]
+}

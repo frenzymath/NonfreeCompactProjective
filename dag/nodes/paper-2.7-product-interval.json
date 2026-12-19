@@ -1,0 +1,69 @@
+{
+  "id": "paper-2.7-product-interval",
+  "kind": "definition",
+  "status": "proved",
+  "target": false,
+  "label": "Coordinates for a lower interval in a product",
+  "statement": "For Boolean algebras B and D and bounds b∈B, d∈D, the specified order isomorphism from (B×D) restricted to (b,d) to (B restricted to b)×(D restricted to d) sends a pair to its two bounded coordinates, and its inverse pairs them.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.7 and the product decomposition used in Lemma 7.19, pp. 5 and 55"
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.7 and the product decomposition used in Lemma 7.19, pp. 5 and 55",
+    "note": "Explicit elementary consequence of the cited definition or universal property."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The condition (x,y)≤(b,d) is exactly x≤b and y≤d. Thus an element of the product interval supplies the two coordinate-interval elements. Conversely two coordinate-interval elements supply a pair below (b,d).",
+      "uses": [
+        "paper-2.7"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Both composites preserve the pair and all subtype values, giving inverse maps by definitional equality. Product order is the conjunction of the coordinate orders, so order reflection is definitional as well.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg over pinned Mathlib v4.35.0 and the current project; direct source inspection",
+      "query": "Iic_prod_eq Iic_prod_Iic product lower interval OrderIso Set.Iic",
+      "results": "Mathlib Set.Iic_prod_eq and Set.Iic_prod_Iic express equality of the underlying sets, but no bundled coordinate order isomorphism was found. The explicit subtype maps provide the needed computational formula without casts.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Either or both bounds may be zero, giving trivial coordinate intervals.",
+    "The two ambient carrier universes may differ.",
+    "The formula does not require completeness, positivity or nontriviality."
+  ],
+  "module": "Paper.BooleanAlgebra.IntervalProduct",
+  "declaration": "Paper.booleanInterval_prod",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalProduct",
+    "declaration": "Paper.booleanInterval_prod",
+    "statement": "universe u v w x\n\nnamespace Paper\n\ndef booleanInterval_prod {B : Type u} {D : Type v} [BooleanAlgebra B] [BooleanAlgebra D]\n    (b : B) (d : D) :\n    BooleanInterval (b, d) ≃o BooleanInterval b × BooleanInterval d\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.Interval"
+    ]
+  },
+  "formalization_notes": "Mathlib Set.Iic_prod_eq and Set.Iic_prod_Iic express equality of the underlying sets, but no bundled coordinate order isomorphism was found. The explicit subtype maps provide the needed computational formula without casts. The declaration compiles without sorry. Its data and inverse maps are explicit."
+}

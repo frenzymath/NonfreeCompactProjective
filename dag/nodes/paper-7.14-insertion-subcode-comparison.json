@@ -1,0 +1,99 @@
+{
+  "id": "paper-7.14-insertion-subcode-comparison",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Syntax, old-piece similarity and generator types of insertion codes",
+  "statement": "Equal insertion-code shapes record the same full insertion symbol. For tuples with corresponding insertion syntax, matching selections of old-input or piece subcodes are similar, and matching selections of generator slots have equal joint node types.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.20-application-children",
+    "paper-7.14-marker-stage-pattern"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Project each finite shape to its outer symbol. Equality gives equality of the insertion constructor, including counts, the Boolean term and ordered pair list.",
+      "uses": [
+        "paper-3.20-application-children",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Locate old and piece children using the corresponding Fin.castAdd and Fin.natAdd positions in the displayed concatenation, then use application_children.",
+      "uses": [
+        "paper-3.20-application-children",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Locate the generator children in the final block, use application_children, then select their empty node paths using joint-type restriction.",
+      "uses": [
+        "paper-3.20-application-children",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Codes.InsertionSimilarity",
+  "declaration": "Paper.stageCodeInsertion_old_piece_similar",
+  "lean": {
+    "module": "Paper.Codes.InsertionSimilarity",
+    "declaration": "Paper.stageCodeInsertion_old_piece_similar",
+    "declarations": [
+      "Paper.FiniteCodeShape.outerSymbol",
+      "Paper.stageCodeInsertion_symbol_eq_of_shape_eq",
+      "Paper.stageCodeInsertion_old_piece_similar",
+      "Paper.stageCodeInsertion_nodes_qftp"
+    ],
+    "statement": "theorem stageCodeInsertion_old_piece_similar {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}} {n m : ℕ} (r s : Fin n → ℕ) (term : ∀ i, BooleanTerm (Fin (r i) ⊕ Fin (s i))) (pairs : ∀ i, Fin (s i) → ℕ × ℕ) (marker marker' : Fin n → I.Node) (old old' : ∀ i, Fin (r i) → FiniteCode (stageCodeAlphabet A) I.Node) (pieces pieces' : ∀ i, Fin (stageCodePieces (pairs i)).length → FiniteCode (stageCodeAlphabet A) I.Node) (nodes nodes' : ∀ i, Fin (s i) → I.Node) (h : CodeTupleSimilarFin (fun i ↦ Code.finite (stageCodeInsertion (term i) (pairs i) (marker i) (old i) (pieces i) (nodes i))) (fun i ↦ Code.finite (stageCodeInsertion (term i) (pairs i) (marker' i) (old' i) (pieces' i) (nodes' i)))) (parent : Fin m → Fin n) (child : ∀ i, Fin (r (parent i)) ⊕ Fin (stageCodePieces (pairs (parent i))).length) : CodeTupleSimilarFin (fun i ↦ Code.finite (Sum.elim (old (parent i)) (pieces (parent i)) (child i))) (fun i ↦ Code.finite (Sum.elim (old' (parent i)) (pieces' (parent i)) (child i)))",
+    "imports": [
+      "Paper.Codes.ApplicationSimilarity",
+      "Paper.Codes.StageMarkerOrder"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

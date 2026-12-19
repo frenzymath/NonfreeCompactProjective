@@ -1,0 +1,178 @@
+{
+  "id": "paper-7.17",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 7.17 (Finite codes on an interval)",
+  "statement": "If A is dense in C and has an ordinary finite-code representation over J, then every positive interval C restricted below c has a dense subalgebra with an ordinary finite-code representation over the same J.",
+  "precise_statement": "Let C be a Boolean algebra and A a Boolean subalgebra that is dense in C. Let I : Tree L be a parameter tree, X a countable finite-arity code alphabet, and ρ : A → Code X I.Node an ordinary assignment whose every code is finite. For every c with ⊥ < c, there are a Boolean subalgebra D of BooleanInterval c, a finite extension Y of X (the old symbols are injected with their arities preserved and exactly three fresh symbols of arities 1, 1 and 2 are adjoined), an assignment σ : D → Code Y I.Node, such that D is dense in BooleanInterval c, σ is ordinary, and every σ-code is finite. No completeness or ccc assumption is added.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.17",
+    "pages": [
+      54,
+      55
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "paper-3.22",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.7",
+    "paper-2.8",
+    "paper-2.15-term-hom-compatibility",
+    "paper-3.18",
+    "paper-3.20",
+    "paper-3.22",
+    "paper-3.28",
+    "interval-finite-coding",
+    "interval-code-term-normal-form"
+  ],
+  "proof_source": {
+    "kind": "agent_written_source_based",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 7.17, pp. 54–55. The same two-form construction and code wrappers are used; structural-induction normal forms transfer Boolean equations directly, in place of the final signed-cell expansion."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take the interval subalgebra D consisting of all old a<=c and all c\\a for old a<=c. IntervalCodeTerms proves closure under Boolean operations using explicit two-form operation tables. Its general density theorem applies because every old element below c has flag false in D.",
+      "uses": [
+        "interval-code-term-normal-form",
+        "paper-2.7",
+        "paper-3.28"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Use IntervalFiniteCoding.alphabet X: the old alphabet plus Fin 3, with fresh arities 1, 1 and 2. The two sum injections are injective and disjoint, preserve old arities, and cover the new alphabet. By hρfin, choose a finite old code r(a) whose inclusion Code.finite equals ρ(a). Thus hρ transfers equations whenever the r-code tuples are similar.",
+      "uses": [
+        "interval-finite-coding",
+        "paper-3.18",
+        "paper-3.20",
+        "paper-3.22"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "If c is old, every d in D is old by the exact membership equivalence. Set σ(d)=Int(r(c),r(d)), with Int the fresh binary symbol. For a nonempty similar pair of σ-tuples, choose child zero of the first wrapper for the leading c-code and child one of each wrapper for the input codes. similar_extract gives similarity of the resulting old tuples, including the repeated c occurrences. Translate the two interval terms to old terms with the extra leading variable, apply hρ, and use relative_eval and BooleanTerm.eval_hom for the two subalgebra inclusions to identify both equations. For n=0 the input tuples are equal by subsingleton elimination.",
+      "uses": [
+        "interval-finite-coding",
+        "interval-code-term-normal-form",
+        "paper-2.7",
+        "paper-2.8",
+        "paper-2.15-term-hom-compatibility",
+        "paper-3.22"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "If c is outside A, choose for each d in D a flag and an old coefficient a(d)<=c witnessing its form. Use fresh Old or Rel unary wrappers around r(a(d)) according to that flag. Similar σ-tuples have the same wrapper symbol at each position by wrap_symbol, hence the same flag. Replacing the right tags by the equal left tags and selecting child zero via similar_extract gives similar full old coefficient-code tuples.",
+      "uses": [
+        "interval-finite-coding",
+        "interval-code-term-normal-form",
+        "paper-3.18",
+        "paper-3.20"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Fix the common input flags. Normalize each interval term to a flag and an old Boolean term, using normal_eval. BooleanTerm.eval_hom identifies the old-subalgebra coefficient with its ambient value and keeps it below c. Since A is join-closed and omits c, form_eq_iff says the two interval term values agree exactly when their normalized flags agree and their old coefficient values agree. The normalized flags depend only on the common input flags and syntax, so they agree on the left exactly when on the right. The old coefficient equations transfer by hρ and the extracted similarity. Thus all interval equations transfer, including zero-variable equations.",
+      "uses": [
+        "interval-code-term-normal-form",
+        "paper-2.8",
+        "paper-2.15-term-hom-compatibility",
+        "paper-3.22"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "Every constructed output code is explicitly Code.finite, so finiteness is immediate. Combine either case with the alphabet properties and density to obtain the exact frozen conclusion. The positivity hypothesis is retained in the frozen signature; the construction itself also works at zero.",
+      "uses": [
+        "interval-finite-coding",
+        "interval-code-term-normal-form",
+        "paper-3.18"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "A dense subalgebra of a Boolean algebra that has an ordinary representation by finite codes gives a dense ordinarily represented subalgebra in each positive interval",
+      "results": "Returned BooleanSubalgebra structures, the induced BooleanAlgebra instance, and BooleanSubalgebra.closure. No ordinary-representation or interval-code theorem was found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the pinned Mathlib sources and the current Lean library",
+      "query": "ordinary.?representation|finite.?code|signed.?cell|disjunctive.?normal|boolean.?term; BooleanAlgebra.*Iic|Iic.*BooleanAlgebra",
+      "results": "No matching paper-specific codes or ordinary representations in Mathlib/Order, Mathlib/ModelTheory or Mathlib/Computability, and no existing Paper implementation. BooleanSubalgebra and the lattice operations on Iic are building blocks; they do not supply the two-case finite-code construction. Reuses the existing canonical DAG nodes for relative intervals, finite codes, shapes, similarity, ordinary representation and order density."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source reads in the current library, DAG and pinned Mathlib",
+      "query": "finite_interval_representation; IntervalFiniteCoding.similar_extract; LegacyIntervalTerms.normal_eval; BooleanTerm.eval_hom; form_eq_iff; relative_eval",
+      "results": "The retained finite_interval_representation and IntervalFiniteCoding helpers have since been proved. Reuse the compatible alphabet/wrapper extraction helpers. The retained theorem and LegacyIntervalTerms cannot be imported with CodeRepresentation because the old BooleanTerm n constructors collide with BooleanTerm (Fin n). Adapt the source-based normal-form proof to the shared syntax in a new support module and reuse BooleanTerm.eval_hom. No Mathlib ordinary-code representation theorem exists."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "c = 1 is always in A, so it uses the Int case. c = 0 is excluded by the statement; any trivial ambient algebra therefore has no c to consider.",
+    "When c is not in A it is neither zero nor one. The two-form disjointness is essential and is used only in this case.",
+    "The empty tuple has the unique empty comparison and its signed cell is c; in the c-not-in-A case the empty relative-only cell is positive, since otherwise c = 0 would lie in A.",
+    "No first-form factor, no second-form factor, zero underlying inputs, repeated inputs and repeated tree parameters are all covered by the cell formulas. The empty join of second-form inputs is zero.",
+    "For the finite/cofinite algebra A in P(N) and an infinite coinfinite c, U is the finite subsets of c and D is its finite/cofinite relative algebra. Relative-only cells stay positive, illustrating why no finite old code for c is needed.",
+    "The alphabet enlargement is finite and preserves countability. It does not enlarge J or require a bound on its size."
+  ],
+  "module": "Paper.BooleanAlgebra.FiniteIntervalCodeRepresentation",
+  "declaration": "Paper.finite_interval_code_representation",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteIntervalCodeRepresentation",
+    "declaration": "Paper.finite_interval_code_representation",
+    "declarations": [
+      "Paper.finite_interval_code_representation"
+    ],
+    "statement": "universe u v w\n\nnamespace Paper\n\ntheorem finite_interval_code_representation\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {X : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : IsDenseSubalgebra A)\n    (ρ : CodeRepresentation.Assignment I X A)\n    (hρ : CodeRepresentation.IsOrdinary ρ)\n    (hρfin : ∀ a : A, (ρ a).IsFinite)\n    (c : C) (hc : ⊥ < c) :\n    ∃ (D : BooleanSubalgebra (BooleanInterval c))\n      (Y : CodeAlphabet.{v})\n      (embed : X.Symbol → Y.Symbol) (fresh : Fin 3 → Y.Symbol)\n      (σ : CodeRepresentation.Assignment I Y D),\n      Function.Injective embed ∧\n        Function.Injective fresh ∧\n        (∀ x i, embed x ≠ fresh i) ∧\n        (∀ x, Y.arity (embed x) = X.arity x) ∧\n        Y.arity (fresh 0) = 1 ∧\n        Y.arity (fresh 1) = 1 ∧\n        Y.arity (fresh 2) = 2 ∧\n        (∀ y, (∃ x, embed x = y) ∨ ∃ i, fresh i = y) ∧\n        IsDenseSubalgebra D ∧\n        CodeRepresentation.IsOrdinary σ ∧\n        (∀ d : D, (σ d).IsFinite)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.DenseSubalgebra",
+      "Paper.BooleanAlgebra.FiniteExpansion",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.IntervalCodeTerms",
+      "Paper.Codes.IntervalFiniteCoding"
+    ]
+  },
+  "lean_statement": "universe u v w\n\nnamespace Paper\n\ntheorem finite_interval_code_representation\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {X : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : IsDenseSubalgebra A)\n    (ρ : CodeRepresentation.Assignment I X A)\n    (hρ : CodeRepresentation.IsOrdinary ρ)\n    (hρfin : ∀ a : A, (ρ a).IsFinite)\n    (c : C) (hc : ⊥ < c) :\n    ∃ (D : BooleanSubalgebra (BooleanInterval c))\n      (Y : CodeAlphabet.{v})\n      (embed : X.Symbol → Y.Symbol) (fresh : Fin 3 → Y.Symbol)\n      (σ : CodeRepresentation.Assignment I Y D),\n      Function.Injective embed ∧\n        Function.Injective fresh ∧\n        (∀ x i, embed x ≠ fresh i) ∧\n        (∀ x, Y.arity (embed x) = X.arity x) ∧\n        Y.arity (fresh 0) = 1 ∧\n        Y.arity (fresh 1) = 1 ∧\n        Y.arity (fresh 2) = 2 ∧\n        (∀ y, (∃ x, embed x = y) ∨ ∃ i, fresh i = y) ∧\n        IsDenseSubalgebra D ∧\n        CodeRepresentation.IsOrdinary σ ∧\n        (∀ d : D, (σ d).IsFinite)\n\nend Paper",
+  "statement_notes": [
+    "The input assignment is on the subtype A, so hρfin states finiteness on every old element directly; this is the specialization of Definition 3.22 to the dense subalgebra itself.",
+    "The output assignment is on the subtype D of the relative interval. The same tree I is used, while Y records the permitted finite alphabet enlargement. Three fresh symbols suffice uniformly: two unary wrappers for old/relative forms and one binary wrapper for the case c ∈ A; an unused fresh symbol is harmless.",
+    "The extension clauses are explicit: embed and fresh are injective, disjoint, arity preserving on old symbols, have arities 1, 1 and 2 respectively, and cover Y. This gives a finite extension without introducing a separate alphabet-extension definition.",
+    "The theorem quantifies c only under ⊥ < c, exactly excluding the trivial interval. Density is expressed by Paper.IsDenseSubalgebra and ordinariness by Paper.CodeRepresentation.IsOrdinary."
+  ],
+  "formalization_notes": "The frozen theorem signature, hypotheses and existing docstrings are unchanged. Its sole sorry is replaced by a complete two-case proof. Reuses the accepted IntervalFiniteCoding alphabet/wrapper/extraction API and the existing BooleanTerm.eval_hom theorem. Adds IntervalCodeTerms for the current FiniteBooleanTerm syntax, with explicit two-form normalization, old-bound translation, generalized form uniqueness and interval density. The direct equation normal form replaces the planned signed-cell expansion, so paper-2.10 is removed from proof_deps. Shape computations are encapsulated by interval-finite-coding, so paper-3.19 is no longer a direct proof dependency. All original imports remain: FiniteExpansion is unnecessary for the proof but is a frozen public export not reachable from the remaining imports, so removing it would violate the confirmed frozen-interface guard. No old declaration or definition is changed and no sorry remains, locally or transitively. The only compiler warning is that the frozen positivity parameter hc is unused because the construction works at c=0 as well.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.17/preflight.py",
+    "axiom_command": "python3 lean/.sandbox/w019/s3-paper-7.17/preflight.py Verify",
+    "scope": "Single-file compilation under the actual module names using private sandbox artifacts. Every Lean CLI subprocess is gated by tools/compile_slot.py and timeout 60. No shared sources or artifacts are installed, and no whole-library or Mathlib build is run.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "sha256": "a1b8c0e95f7f82cb2e27065bd9cf66fe66b7b1cabf2dc6bb7addc9e9cd44ecb5",
+    "import_duplicate_check": "Both import_prune_check.py invocations pass; no duplicate statements, name collisions or import cycles.",
+    "axiom_check": "The theorem and every new support declaration were audited with #print axioms against sandbox artifacts. All use at most propext, Classical.choice and Quot.sound; no sorryAx occurs."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "paper-7.22-small-boolean-model",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A small order-isomorphic model for a cardinal-bounded Boolean algebra",
+  "statement": "For a Boolean algebra B in universe v and κ : Cardinal.{u}, if lift.{u}|B| ≤ lift.{v}κ, then some Boolean algebra C : Type u has an order isomorphism B≃o C and satisfies |C|≤κ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinal and carrier arguments in Proposition 7.22",
+    "pages": [
+      57
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "mathlib-cardinal-smallness",
+    "mathlib-boolean-equivalence-transport"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply Mathlib small_of_lift_mk_le_lift to the cardinal inequality, obtaining Small.{u} B. Choose C=Shrink.{u} B with its equivalence e=equivShrink B.",
+      "uses": [
+        "mathlib-cardinal-smallness"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Pull back the Boolean algebra on B through e.symm. In the resulting order, e(a)≤e(b) iff e.symm(e(a))≤e.symm(e(b)), and this reduces to a≤b. Hence e is an order isomorphism.",
+      "uses": [
+        "mathlib-boolean-equivalence-transport"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Cardinal.lift_mk_shrink' identifies the lift of |C| with the lift of |B|. Substitute into the hypothesis and reflect the inequality with Cardinal.lift_le. This gives |C|≤κ.",
+      "uses": [
+        "mathlib-cardinal-smallness"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      57
+    ],
+    "note": "Extracted as a reusable helper for Proposition 7.22. The docstring supplies the complete argument, including edge cases and universe bookkeeping; the theorem is fully proved."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "Small; Shrink; small_of_lift_mk_le_lift; Equiv.booleanAlgebra; lift_mk_shrink; Boolean algebra order-isomorphic small carrier",
+      "results": "No existing project or Mathlib theorem combines cardinal-bounded universe resizing with Boolean structure and an order isomorphism. Reused the exact Mathlib smallness criterion, equivShrink, Equiv.booleanAlgebra, and the lifted cardinal equality. No new resizing definition or custom axiom was introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "κ may be finite; the proof needs neither κ≥aleph_0 nor regularity.",
+    "Singleton Boolean algebras are allowed. Check.lean successfully instantiates B=PUnit.{2}, κ=1 : Cardinal.{0}, producing a Type 0 model from a Type 1 source.",
+    "The source and target universes are arbitrary and may be equal."
+  ],
+  "module": "Paper.BooleanAlgebra.SmallModel",
+  "declaration": "Paper.exists_small_booleanAlgebra_orderIso",
+  "declarations": [
+    "Paper.exists_small_booleanAlgebra_orderIso"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.SmallModel",
+    "declaration": "Paper.exists_small_booleanAlgebra_orderIso",
+    "declarations": [
+      "Paper.exists_small_booleanAlgebra_orderIso"
+    ],
+    "statement": "theorem exists_small_booleanAlgebra_orderIso {B : Type v} [BooleanAlgebra B]\n    {κ : Cardinal.{u}} (hB : Cardinal.lift.{u} (Cardinal.mk B) ≤ Cardinal.lift.{v} κ) :\n    ∃ (C : Type u) (_ : BooleanAlgebra C), ∃ _e : B ≃o C, Cardinal.mk C ≤ κ",
+    "imports": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.SetTheory.Ordinal.Univ"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w019/s3-paper-7.22/lean/Paper/BooleanAlgebra/SmallModel.lean",
+    "note": "Standalone module compiled without warnings; exact-source combined Check.lean also compiled, and #print axioms returned exactly the three permitted axioms.",
+    "static_checks": "accept.check_nodes returned []; all four import_prune_check.py invocations exited 0; leanindex.interface_changes for the frozen main module returned []; all delivered Lean lines are at most 100 characters."
+  }
+}

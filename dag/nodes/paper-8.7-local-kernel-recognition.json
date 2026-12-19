@@ -1,0 +1,89 @@
+{
+  "id": "paper-8.7-local-kernel-recognition",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The selector recognizes a positive kernel candidate",
+  "statement": "If c is a candidate in H whose turn is gamma, whose current image is positive, and whose current quotient image is zero, then H.kernelPoint tau equals H.image c.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The selector recognizes a positive kernel candidate",
+    "pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-local-kernel-point"
+  ],
+  "proof_deps": [
+    "paper-8.7-local-turn-injective"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The supplied candidate witnesses the active branch of kernelPoint.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "The chosen active witness has the same turn as c. Turn injectivity identifies the witnesses, hence their current images.",
+      "uses": [
+        "paper-8.7-local-turn-injective"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The selector recognizes a positive kernel candidate",
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+  "declaration": "Paper.QuotientInsertionHistory.kernelPoint_eq",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+    "declaration": "Paper.QuotientInsertionHistory.kernelPoint_eq",
+    "declarations": [
+      "Paper.QuotientInsertionHistory.kernelPoint_eq"
+    ],
+    "statement": "theorem Paper.QuotientInsertionHistory.kernelPoint_eq (H : QuotientInsertionHistory F Q γ) (τ : (F.Index × F.Index) ↪ F.Index) (c : H.Candidate) (hturn : H.turn τ c = γ) (hpos : ⊥ < H.image c) (hkill : H.quotient (H.image c) = ⊥) : H.kernelPoint τ = H.image c",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "",
+  "edge_cases": [
+    "At zero the earlier-image union is empty, so all initial-stage elements are new.",
+    "Unused turns and an empty candidate type select bottom.",
+    "A reserved turn may equal the birth stage: only beta<=gamma is used.",
+    "No infinite-join preservation by any quotient is assumed."
+  ]
+}

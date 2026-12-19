@@ -1,0 +1,80 @@
+{
+  "id": "paper-2.7-term-restriction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "BooleanTerm.eval_inf_restrict",
+  "statement": "A Boolean term evaluated at b and then met with q has the same value as evaluation at all inputs b_s meet q followed by meeting with q.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.7-term-eval-coe"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use booleanInterval_term_eval_coe to identify both sides with the coerce of term evaluation in BooleanInterval q.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra",
+        "paper-2.7-term-eval-coe"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The two assignments to the interval agree: (b_s meet q) meet q = b_s meet q by idempotence, and the interval elements agree by subtype extensionality. Their evaluations, and hence their coercions, are equal.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra",
+        "paper-2.7-term-eval-coe"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.PresentationMeetRestriction",
+    "declaration": "Paper.BooleanTerm.eval_inf_restrict",
+    "statement": "theorem BooleanTerm.eval_inf_restrict {S : Type v} {B : Type u} [BooleanAlgebra B]\n    (t : BooleanTerm S) (b : S → B) (q : B) :\n    t.eval b ⊓ q = t.eval (fun s ↦ b s ⊓ q) ⊓ q",
+    "imports": [
+      "Paper.BooleanAlgebra.IntervalTermEval"
+    ]
+  },
+  "edge_cases": [
+    "The symbol type need not be finite.",
+    "q = bottom and q = top are included."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

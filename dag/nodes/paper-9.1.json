@@ -1,0 +1,56 @@
+{
+  "id": "paper-9.1",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 9.1 (Clopen algebra and Stone space)",
+  "statement": "A Stone space is a compact Hausdorff space with a basis of clopen subsets. For a Boolean algebra B, Stone(B) is the set of ultrafilters on B, with basic clopen [b] consisting of ultrafilters containing b; its clopen algebra is formed using intersection, union, and complement.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 9.1",
+    "pages": [
+      63
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.13",
+    "mathlib-boolean-order-filter",
+    "mathlib-clopen-algebra",
+    "mathlib-stone-space"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n -i \"Stone space|Stonean|clopen algebra|Clopens\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct source inspection (pinned Mathlib v4.35.0)",
+      "query": "Stone; Profinite; Clopens; generateFrom; PFilter; IsMaximal",
+      "results": "Profinite supplies the general Stone-space notion, and TopologicalSpace.Clopens supplies the exact clopen Boolean algebra. Added Mathlib leaves for these two matches, retaining the existing IsClopen leaf below them. The arbitrary-Boolean-algebra ultrafilter construction itself is not packaged in Mathlib, so Paper.Stone is the subtype of maximal proper order filters and its topology is generated from their membership sets.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.Stone",
+    "declaration": "Paper.Stone",
+    "declarations": [
+      "Paper.Stone",
+      "Paper.Stone.basic",
+      "Paper.Stone.instTopologicalSpace"
+    ],
+    "statement": "namespace Paper\n\n/-- The ultrafilter points of the Boolean algebra `B` (Definition 9.1, p. 63 of\n`literature/nonfree_tree_algebra_lecture.pdf`). The dual ideal has the same underlying\nsubset and inclusion order as its filter, so `IsMaximal` is maximal proper filterhood. -/\ndef Stone (B : Type*) [BooleanAlgebra B] :=\n  {U : Order.PFilter B // U.dual.IsMaximal}\n\nnamespace Stone\n\nvariable {B : Type*} [BooleanAlgebra B]\n\n/-- The set `[b]` of ultrafilters containing `b`, the basic open of Definition 9.1,\np. 63 of `literature/nonfree_tree_algebra_lecture.pdf`. -/\ndef basic (b : B) : Set (Stone B) :=\n  {U | b ∈ U.val}\n\n/-- The topology with basis `[b]`, as in Definition 9.1, p. 63 of\n`literature/nonfree_tree_algebra_lecture.pdf`. The generating sets cover the space\nand are closed under binary intersections, so the generated topology is their basis topology. -/\ninstance instTopologicalSpace : TopologicalSpace (Stone B) :=\n  TopologicalSpace.generateFrom (Set.range (basic (B := B)))\n\nend Stone\n\nend Paper\n"
+  },
+  "formalization_notes": "Use Mathlib Profinite for general Stone spaces and TopologicalSpace.Clopens X for their clopen algebras, directly, rather than defining either notion again. The latter has exactly the paper's intersection, union and complement operations. Profinite is compact Hausdorff totally disconnected; its condition is equivalent to a clopen basis through the standard ZeroDimensionalSpace instances, including the empty space. Paper.Stone B consists of actual Order.PFilter B ultrafilters using IsMaximal U.dual, the same encoding as Paper.twoValuedPoints. Stone.basic b is literally the subset of these ultrafilters containing b. Stone.instTopologicalSpace generates the topology from exactly Set.range Stone.basic. This is the requested basis topology: the unit set is the whole space and the infimum set is the intersection, using Order.PFilter.top_mem and Order.PFilter.inf_mem_iff. Complement decisions show these generating sets are clopen. The construction contains no unproved data, axioms, new sorry, chosen homomorphism or replacement point representation. Compactness and representation are properties established in Proposition 9.2, not assumptions built into this definition. In the trivial Boolean algebra there are no ultrafilters, so Stone is empty and its clopen algebra is trivial. The originally broad Mathlib search missed direct matches for the general Stone-space notion and the clopen algebra; the new leaves record them precisely.",
+  "edge_cases": [
+    "The basic unit set is the whole Stone space; intersections of two basic sets correspond to meets.",
+    "The basic zero set is empty, since every point is a proper filter.",
+    "The trivial Boolean algebra PUnit has no Stone points. No Nontrivial or Nonempty hypothesis is introduced.",
+    "For an empty space, empty and whole coincide; Clopens is therefore the trivial Boolean algebra.",
+    "The clopen Boolean algebra exists for every topological space; compactness and separation are only required for the general Stone-space notion."
+  ]
+}

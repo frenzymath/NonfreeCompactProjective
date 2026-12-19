@@ -1,0 +1,42 @@
+{
+  "id": "mathlib-ordinal-cardinality-below-successor",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinality of an ordinal below a successor cardinal",
+  "statement": "For any ordinal beta and cardinal kappa in the same universe, beta.card <= kappa if and only if beta < (Order.succ kappa).ord. In particular, every ordinal below the initial ordinal of kappa^+ has cardinality at most kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean",
+    "label": "Cardinal.card_le_iff",
+    "line": 1078,
+    "paper_use": "Cardinality calculation after Definition 4.11, p. 27"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "For an infinite cardinal kappa, an ordinal beta between kappa.ord and (Order.succ kappa).ord has cardinality kappa.",
+      "results": "Returned Cardinal.card_le_iff with the exact equivalence beta.card <= kappa iff beta < (Order.succ kappa).ord. No infinite-cardinal hypothesis is required."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "card_le_iff|lt_ord_succ_card in Mathlib/SetTheory/Ordinal/Basic.lean; Cardinal.card_le_iff in dag/nodes",
+      "results": "Verified the installed theorem and its statement at line 1078; no existing DAG node had this Mathlib match."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Cardinal.card_le_iff",
+    "match": "exact",
+    "statement": "{beta : Ordinal} {kappa : Cardinal} : beta.card <= kappa ↔ beta < (Order.succ kappa).ord",
+    "specialization": "Take kappa = theta and apply the reverse implication to beta < lambda = (Order.succ theta).ord. The reverse inequality theta <= beta.card follows from the initial-ordinal inclusion when theta.ord <= beta."
+  },
+  "edge_cases": [
+    "kappa and beta may be finite or zero.",
+    "The successor is cardinal successor, followed by Cardinal.ord; it is not ordinal successor of kappa.ord."
+  ]
+}

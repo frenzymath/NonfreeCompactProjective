@@ -1,0 +1,36 @@
+{
+  "id": "paper-6.4-annihilator",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 6.4 (Set-valued annihilator)",
+  "statement": "For a Boolean algebra A and any subset S of A, define its set-valued annihilator S-perp = {a in A : for every x in S, a meet x = 0}. Iterated perpendiculars mean repeated application of this same set operation. This definition specifies a subset only; the fact that it is an ideal is a separate construction obligation.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.4 (Ideals and annihilators)",
+    "pages": [
+      36
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilat|regular.?ideal|double.?orthogonal in Mathlib/Order; def upperPolar; mem_upperPolar_iff in Mathlib/Order/Concept.lean",
+      "results": "No Boolean-ideal annihilator declaration was found under those names. The general upperPolar definition is an exact one-line specialization for this set-valued operation; it does not package the resulting set as an ideal.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Concept",
+    "declaration": "upperPolar",
+    "supporting_declarations": [
+      "mem_upperPolar_iff"
+    ],
+    "adaptation": "For S : Set A use upperPolar (fun x a : A => a meet x = 0) S. In Lean notation the relation is fun x a : A => a ⊓ x = ⊥. This is definitionally the set in Definition 6.4, with the universal quantifier written implicitly in upperPolar."
+  }
+}

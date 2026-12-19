@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-cardinal-power-product",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinal exponentiation over a product of positions",
+  "statement": "For any cardinals a, b and d, a^(b*d) = (a^b)^d.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The family-of-subsets calculation in the proof of Lemma 4.5",
+    "pages": [
+      24
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-function-space"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "power_mul|curry in Mathlib/SetTheory/Cardinal/Order.lean; cardinal exponent identities in dag/nodes",
+      "results": "Cardinal.power_mul at Order.lean line 241 is the exact currying identity, valid for all three cardinals. No existing DAG node states it."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.power_mul",
+    "match": "exact",
+    "statement": "{a b d : Cardinal} : a ^ (b * d) = (a ^ b) ^ d",
+    "specialization": "Use a = 2 and b = d = c, then c*c = c, to obtain theta^c = theta."
+  },
+  "edge_cases": [
+    "Zero cardinals are allowed; the currying equivalence already handles empty function spaces."
+  ]
+}

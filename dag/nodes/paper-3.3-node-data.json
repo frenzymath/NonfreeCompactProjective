@@ -1,0 +1,105 @@
+{
+  "id": "paper-3.3-node-data",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Raw nodes, lengths, entries and finite raw prefixes",
+  "statement": "Fix a set L of ordinals, let A be its scalar subtype, and let T be its type of increasing triples. The raw node type has exactly three disjoint constructors: root; terminal(t,a), where t is a finite list of members of T and a belongs to A; and branch(f), where f maps Nat to T. A terminal node represents the sequence of triples t followed by the scalar a. Its length is the finite ordinal t.length + 1; root has length 0 and a branch has length omega. Entries are tagged as either triples or scalars, and a missing entry is distinct from both. For i in Nat the raw prefix of a node is the finite list of its first i tagged entries, or all its entries when the node is shorter. A raw prefix is a list of entries, not necessarily a raw node.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3, the three node forms and the length, position and raw-prefix conventions; the examples immediately before and after it",
+    "pages": [
+      11,
+      12
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-sets-and-functions",
+    "paper-3.3-triple"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "construction": [
+    {
+      "step": 1,
+      "text": "Use the scalar subtype A and increasing triple type T. Keep the two entry sorts disjoint in the sum T disjoint-union A. In particular a triple is not identified with any of its scalar components. These use the ordinal, subtype and finite-index primitives already available in Mathlib.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "paper-3.3-triple"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Form a disjoint sum of a singleton root, List(T) times A, and the function type Nat -> T, or equivalently an inductive type with the three constructors root, terminal and branch. This gives exactly the three sequence forms, with no extra pure finite list ending in a triple. Equality of branch data is equality of functions, so two branches with the same triples at every position are equal.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "paper-3.3-triple"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Define the length by the three cases: 0 for root, the natural number t.length + 1 cast to Ordinal for terminal(t,a), and Ordinal.omega0 for branch(f). The final scalar occupies one position, just as each triple does. Use ordinal lengths for comparison with omega, rather than an unbounded arbitrary height parameter.",
+      "uses": [
+        "mathlib-sets-and-functions"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Define entry at i with values in Option(T disjoint-union A). The root has no entry. For terminal(t,a), write n = t.length: if i < n return the tagged triple t[i]; if i = n return the tagged scalar a; if n < i return missing. A branch has the tagged triple f(i) at every natural position. The bounded list lookup in the first case uses the same inequality i < n, so no default label or triple is chosen.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "paper-3.3-triple"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Define the raw prefix at i to be the empty list on root. On terminal(t,a), tag each entry of t as a triple, append the one tagged scalar a, and take the first i entries of that finite list. On branch(f), use the list of length i whose entry at j < i is the tagged triple f(j); List.ofFn on Fin i supplies it. Both the empty prefix and truncation beyond a finite length follow from these formulas. This list is never coerced to a node merely because it is a prefix.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "paper-3.3-triple"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Nodes consisting of a root, a finite list of increasing triples followed by a final scalar, or an infinite sequence of triples, with restrictions choosing a triple component",
+      "results": "Returned Ordnode, Tree.node.inj, RootedTree and unrelated ordered-map balancing facts. None has these three node forms or the scalar/triple distinction."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "tree|branch|node|prefix in Mathlib/SetTheory/Descriptive/Tree.lean, Mathlib/Data/Tree/Basic.lean and Mathlib/Order/SuccPred/Tree.lean; triple.*scalar|scalar.*triple in Mathlib",
+      "results": "Descriptive.tree at line 29 is a prefix-closed collection of finite lists, BinaryTree is a binary recursive storage type, and RootedTree is an ordered predecessor structure. None is this carrier. The whole-Mathlib scalar/triple search only found unrelated scalar triple products. The current project library and DAG have no separate definition of this carrier."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "List.ofFn|length_ofFn|take_eq_self_iff|take_of_length_le in Mathlib/Data/List/OfFn.lean and TakeDrop.lean",
+      "results": "List.ofFn gives a finite list from a Fin-indexed function; Mathlib/Data/List/OfFn.lean documents and extends the core operation. List.take_eq_self_iff at TakeDrop.lean:42 verifies the whole-list convention after the end of a finite node. These are implementation primitives for the explicit constructor formulas, not a matching node definition."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If L is empty, only root can be constructed; no scalar or triple is selected by default.",
+    "terminal([],a) is a scalar-only node of length 1, distinct from root.",
+    "The raw prefix of root is empty for every i; every node has empty raw prefix at i = 0.",
+    "The raw prefix of terminal(t,a) contains a exactly when i >= t.length + 1; for larger i it remains the whole finite sequence.",
+    "The raw prefix at i of a branch has exactly i triple entries. For i > 0 it ends in a triple, so it is not a node of the terminal form.",
+    "No inequality between labels at different positions is imposed."
+  ],
+  "scope_note": "This is the sequence representation used by Definition 3.3, with its canonical observations. It does not include a chosen subset of nodes or any closure condition. All constructor data and observations have explicit formulas from Mathlib and Lean primitives; no hollow data definition or deferred existence theorem is needed.",
+  "module": "Paper.Tree.NodeData",
+  "declaration": "Paper.Scalar, Paper.Triple, Paper.RawEntry, Paper.RawNode, Paper.RawNode.length, Paper.RawNode.entry, Paper.RawNode.rawPrefix",
+  "lean": {
+    "module": "Paper.Tree.NodeData",
+    "declaration": "Paper.RawNode",
+    "statement": "abbrev Paper.Scalar (L : Set (Ordinal.{u})) : Type (u + 1) := {a : Ordinal.{u} // a ∈ L}\n\nabbrev Paper.Triple (L : Set (Ordinal.{u})) : Type (u + 1) := OrderEmbedding (Fin 3) (Paper.Scalar L)\n\nabbrev Paper.RawEntry (L : Set (Ordinal.{u})) : Type (u + 1) := Option (Paper.Triple L ⊕ Paper.Scalar L)\n\ninductive Paper.RawNode (L : Set (Ordinal.{u})) : Type (u + 1) where\n  | root\n  | terminal (triples : List (Paper.Triple L)) (scalar : Paper.Scalar L)\n  | branch (triples : ℕ → Paper.Triple L)\n\ndef Paper.RawNode.length : Paper.RawNode L → Ordinal.{u}\n  | .root => 0\n  | .terminal triples _ => ↑(triples.length + 1)\n  | .branch _ => Ordinal.omega0\n\ndef Paper.RawNode.entry (v : Paper.RawNode L) (i : ℕ) : Paper.RawEntry L := ...\n\ndef Paper.RawNode.rawPrefix (v : Paper.RawNode L) (i : ℕ) : List (Paper.RawEntry L) := ..."
+  },
+  "statement_notes": [
+    "The carrier is universe-polymorphic in the ordinal universe u. Since Ordinal.{u} : Type (u+1), the scalar, triple, entry and raw-node types live in Type (u+1).",
+    "Scalar and triple alternatives are tagged by Sum, while Option.none is the distinct missing-entry marker. The terminal constructor always includes one final scalar, including the empty-triple case.",
+    "The branch prefix is List.ofFn over Fin i, so it has exactly i tagged triple entries; raw prefixes remain lists and are not coerced to RawNode."
+  ]
+}

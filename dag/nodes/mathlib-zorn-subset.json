@@ -1,0 +1,13 @@
+{
+  "id": "mathlib-zorn-subset",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Zorn's lemma for families of subsets",
+  "statement": "Let P be a collection of subsets of a type X. If every inclusion-chain c contained in P has an upper bound U in P containing every member of c, including when c is empty, then P has a member maximal under inclusion.",
+  "source": {"document": "lean/.lake/packages/mathlib/Mathlib/Order/Zorn.lean", "label": "zorn_subset", "line": 148, "paper_use": "Maximal family in the proof of Lemma 8.6, p. 60"},
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [{"tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)", "query": "zorn_subset|exists_maximal_of_chains_bounded in Mathlib/Order/Zorn.lean; zorn in dag/nodes", "results": "Verified exact zorn_subset at line 148. No existing DAG node records this theorem; mathlib-choice records only the foundational choice axiom.", "date": "2026-11-15"}],
+  "mathlib_match": {"module": "Mathlib.Order.Zorn", "declaration": "zorn_subset", "match": "exact", "statement": "(P : Set (Set X)) (h : forall c, c subset P -> IsChain (subset) c -> exists U, U in P and forall s in c, s subset U) : exists m, Maximal (fun t => t in P) m", "specialization": "Take P to be the sets of pairwise disjoint positive elements of A below x. The union of a chain is again in P and is the required upper bound."}
+}

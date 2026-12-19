@@ -1,0 +1,75 @@
+{
+  "id": "paper-4.14-record-list-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Absorbing countable metadata into finite lists",
+  "statement": "For any encodable type A, alphabet K, and embedding e:Nat->K, there is an embedding (A*List K)->List K.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-encodable-injection"
+  ],
+  "proof_deps": [
+    "mathlib-encodable-injection"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Send (a,xs) to e(encode(a))::xs. Equality of cons lists gives equal tails and equal embedded metadata. Injectivity of e and Encodable.encode recovers a, so the map is injective.",
+      "uses": [
+        "mathlib-encodable-injection"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The complete source argument is stated in the declaration docstring. Lean checks the complete proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.FiniteRecordEncoding",
+  "declaration": "Paper.finiteRecord_list_embedding",
+  "lean": {
+    "module": "Paper.FiniteRecordEncoding",
+    "declaration": "Paper.finiteRecord_list_embedding",
+    "declarations": [
+      "Paper.finiteRecord_list_embedding"
+    ],
+    "statement": "theorem Paper.finiteRecord_list_embedding (A : Type u) [Encodable A] {K : Type v} (e : ℕ ↪ K) : Nonempty ((A × List K) ↪ List K)",
+    "imports": [
+      "Mathlib.Logic.Encodable.Basic"
+    ]
+  },
+  "edge_cases": [
+    "Metadata and alphabet may live in different universes.",
+    "The tail may be empty or have repeated entries.",
+    "No classical choice or nonemptiness assumption on A is needed."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on exact-source concatenation, with intra-delivery imports removed; #print axioms",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [],
+    "sha256": "c280da1864d24995229e2ae9a3e4f41cbde8951577d21970dc8fed478e543b54",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  }
+}

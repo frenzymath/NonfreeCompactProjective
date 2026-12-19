@@ -1,0 +1,75 @@
+{
+  "id": "paper-7.13-meet-congruence",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "inf_finset_inf_congr",
+  "statement": "For a finite family in a semilattice with top, q meet inf(f) equals q meet inf(g) whenever q meet f(a) equals q meet g(a) for every supported a.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-finset-inf-fold"
+  ],
+  "proof_deps": [
+    "mathlib-finset-inf-fold"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The left-hand restricted infimum is below q. For a supported a it is below q meet f(a), which equals q meet g(a), hence is below g(a). The finite-infimum universal property gives the inequality to the right side.",
+      "uses": [
+        "mathlib-finset-inf-fold"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Interchange f and g and use the same pointwise equality in reverse to obtain the opposite inequality. Antisymmetry proves equality.",
+      "uses": [
+        "mathlib-finset-inf-fold"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteMeetCongruence",
+    "declaration": "Paper.inf_finset_inf_congr",
+    "statement": "lemma inf_finset_inf_congr {α : Type u} {B : Type v}\n    [SemilatticeInf B] [OrderTop B] (q : B) (F : Finset α) (f g : α → B)\n    (h : ∀ a ∈ F, q ⊓ f a = q ⊓ g a) :\n    q ⊓ F.inf f = q ⊓ F.inf g",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold"
+    ]
+  },
+  "edge_cases": [
+    "Empty support gives q on both sides.",
+    "No distributivity, Boolean structure or nontriviality is assumed."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

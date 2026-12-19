@@ -1,0 +1,84 @@
+{
+  "id": "paper-2.7-cell-coe",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "booleanInterval_signedCell_coe",
+  "statement": "For a finite signed list of inputs restricted to BooleanInterval q, the coercion of their signed cell equals q meet the ambient signed cell.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "mathlib-finset-inf-fold"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "mathlib-finset-inf-fold",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a positive sign, the restricted input coerces to q meet the ambient input. For a negative sign, relative complementation gives q meet complement(b meet q) = q meet complement(b), by De Morgan and q meet complement(q) = bottom.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-finset-inf-fold",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Induct on the finite symbol set. On empty support the interval meet is its top and coerces to q, which equals q meet ambient top. On insertion, coerce the interval meet, apply the one-entry sign identity and the induction hypothesis, and remove the repeated factor q by associativity and idempotence.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-finset-inf-fold",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalCellCoe",
+    "declaration": "Paper.booleanInterval_signedCell_coe",
+    "statement": "lemma booleanInterval_signedCell_coe {S : Type v} {B : Type u} [BooleanAlgebra B]\n    [Fintype S] (q : B) (b : S → B) (ε : S → Bool) :\n    ((Finset.univ.inf (fun s ↦\n      if ε s then (⟨b s ⊓ q, inf_le_right⟩ : BooleanInterval q)\n      else (⟨b s ⊓ q, inf_le_right⟩ : BooleanInterval q)ᶜ) : BooleanInterval q) : B) =\n      q ⊓ Finset.univ.inf (fun s ↦ if ε s then b s else (b s)ᶜ)",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Paper.BooleanAlgebra.Interval"
+    ]
+  },
+  "edge_cases": [
+    "Empty symbol types yield q.",
+    "Contradictory repeated values are allowed.",
+    "q = bottom gives zero cells for every assignment."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

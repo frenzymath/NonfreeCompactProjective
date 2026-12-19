@@ -1,0 +1,86 @@
+{
+  "id": "paper-3.7-restriction-value-finite",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A normalized value of finite positive length n+1 equals the restriction of its starting node at n, with the same choice as its normalization index (or choice zero for an unchanged value).",
+  "statement": "A normalized value of finite positive length n+1 equals the restriction of its starting node at n, with the same choice as its normalization index (or choice zero for an unchanged value).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-3.3-triple-length",
+    "paper-3.7-restriction-test-data",
+    "paper-3.3-restriction-shape"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "an unchanged value of that length is terminal with its final scalar at n, so all restrictions there fix it. For an index (j,m), the length formula gives n≤j. If n=j the claim is immediate. Otherwise the minimum length formula forces the starting node to have length n+1. Both j and n are then scalar or missing positions, so both restrictions fix the starting node.",
+      "uses": [
+        "paper-3.3-triple-length",
+        "paper-3.7-restriction-test-data",
+        "paper-3.3-restriction-shape"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictionValueFinite",
+  "declaration": "Paper.Tree.Node.restrictionValue_of_finite_length",
+  "lean": {
+    "module": "Paper.Tree.RestrictionValueFinite",
+    "declaration": "Paper.Tree.Node.restrictionValue_of_finite_length",
+    "declarations": [
+      "Paper.Tree.Node.restrictionValue_of_finite_length"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} (w : I.Node) (s : RestrictionIndex) (n : ℕ) (hn : (w.restrictionValue s).length = (n + 1 : ℕ)) : w.restrictionValue s = w.restrict n ((s.map (fun p ↦ p.2)).getD 0)\n\nend",
+    "imports": [
+      "Paper.Tree.TripleLength",
+      "Paper.Tree.RestrictionTestData",
+      "Paper.Tree.RestrictionShape"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "dc1cf61412f98f9e70f413b475080d41692c01473a690b6d0b473c4145b2be89"
+  }
+}

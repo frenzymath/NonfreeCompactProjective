@@ -1,0 +1,22 @@
+{
+  "id": "mathlib-choice",
+  "kind": "statement",
+  "status": "mathlib",
+  "statement": "Classical choice, used to choose one dense-subalgebra approximation for each branch simultaneously.",
+  "source": {
+    "document": "Lean foundational axiom",
+    "label": "Classical.choice"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "Classical.choice in lean/.lake/packages/mathlib/Mathlib",
+      "results": "Classical.choice is a permitted Lean foundational axiom; no paper-specific theorem is needed.",
+      "date": "2026-11-15",
+      "mathlib_match": "Classical.choice"
+    }
+  ]
+}

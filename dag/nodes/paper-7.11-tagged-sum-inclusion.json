@@ -1,0 +1,48 @@
+{
+  "id": "paper-7.11-tagged-sum-inclusion",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Literal inclusion when enlarging the stage-code tagged sum",
+  "statement": "For nested sets of stationary-tree tags, include the corresponding tagged sums by fixing the common root and retaining the ordinal tag and unshifted summand node of each nonroot node. The two ambient scalar subtypes may differ, but the ordinal coordinates do not.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 and the paragraph after Definition 7.11",
+    "pages": [
+      27,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "At the root return the larger sum root. Otherwise the explicit source membership predicate supplies a tag and an unshifted source node; choose that existing representation and shift the same node at the same tag into the larger sum. The larger tag membership follows from subset inclusion. The same summand tree is selected because the ordinal tag is unchanged; proof irrelevance handles the membership witnesses. Definition 4.11 gives uniqueness of nonroot representation, so the chosen value is independent of the witness.",
+      "uses": [
+        "paper-4.11"
+      ]
+    }
+  ],
+  "lean": {
+    "module": "Paper.Tree.StationarySumInclusion",
+    "declaration": "Paper.stationaryTaggedSumInclusion",
+    "declarations": [
+      "Paper.stationaryTaggedSumInclusion"
+    ],
+    "statement": "def stationaryTaggedSumInclusion {H K : Set (Ordinal.{u})} (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) (hK : K ⊆ Set.Iio (Cardinals.lam.{u}).ord) (hHK : H ⊆ K) (v : (stationaryTaggedSum H hH).Node) : (stationaryTaggedSum K hK).Node",
+    "imports": [
+      "Paper.Tree.StationarySum"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct local source inspection",
+      "query": "StageCodeAssignment existence; literal stage markers and tagged generator maps; tree-algebra factor identification; stationary tagged-sum inclusion",
+      "results": "The existing Stage module provides the generic syntax and chosen-data record, and StageTreeParameters provides literal shifted nodes and markers. No canonical source-parameter package, nested-sum inclusion, or assignment-existence theorem exists. Reuse those definitions, Tree.Algebra/generator, stationaryTaggedSum, TaggedSum.shift, OrderIso, and the accepted CodeRepresentation.IsOrdinary.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_notes": "The data are reconstructed from the literal representation already present in membership. Every proof is complete; there is no new sorry, axiom, arbitrary interpretation map, or separate tagged-sum construction."
+}

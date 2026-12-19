@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-boolean-ring-correspondence",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Boolean algebras as Boolean rings and back",
+  "statement": "Boolean algebras correspond to Boolean rings via the AsBoolRing and AsBoolAlg type synonyms. Bounded lattice homomorphisms become ring homomorphisms and ring homomorphisms become bounded lattice homomorphisms; the double correspondence is canonically an order isomorphism.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Algebra/Ring/BooleanRing.lean",
+    "label": "BoundedLatticeHom.asBoolRing"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Boolean algebras as Boolean rings and back; existing DAG duplicates",
+      "results": "Found and inspected these exact Mathlib declarations; no matching DAG node exists.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Algebra.Ring.BooleanRing",
+    "declaration": "BoundedLatticeHom.asBoolRing",
+    "match": "exact",
+    "supporting_declarations": [
+      "BooleanRing",
+      "AsBoolRing",
+      "AsBoolAlg",
+      "RingHom.asBoolAlg",
+      "OrderIso.asBoolAlgAsBoolRing"
+    ],
+    "supporting_modules": []
+  }
+}

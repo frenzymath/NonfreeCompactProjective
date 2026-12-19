@@ -1,0 +1,171 @@
+{
+  "id": "paper-10.14-free-factorization",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A free split kernel gives a finite split factorization",
+  "statement": "Fix an uncountable strong-limit cardinal κ and work in the category of Definition 10.4 at κ. Let S and T be nonempty extremally disconnected compact Hausdorff test spaces, with continuous maps i : T → S and r : S → T satisfying r ∘ i = id_T and Dense(S \\ i(T)). Set P = ker(Z[r] : Z[S] → Z[T]). If X is an extremally disconnected compact Hausdorff test space at this same bound and φ : Z[X] ≅ P, there exist a natural number m and morphisms a : Z[T] → P^⊕m and b : P^⊕m → Z[T] such that b ∘ a = id_Z[T]. Only condition (i) of Definition 10.13 is assumed, not its clopen obstruction condition (ii). The notation P^⊕m means a finite biproduct.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, Step 1"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.13",
+    "mathlib-categorical-kernel",
+    "mathlib-finite-biproducts"
+  ],
+  "proof_deps": [
+    "paper-10.11",
+    "paper-10.8",
+    "paper-10.4-finite-coproducts",
+    "paper-10.4",
+    "paper-10.14-free-kernel-branch-cover",
+    "paper-10.14-clopen-map-extension",
+    "mathlib-compact-image-closed",
+    "mathlib-finite-biproducts"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.11",
+        "paper-10.14-free-kernel-branch-cover"
+      ],
+      "text": "Apply finiteBranchRepresentations to g = φ followed by the kernel inclusion. Let J be the finite sigma type of branch occurrences. The branch-cover lemma proves that their images contain the complement of range(i)."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.14-clopen-map-extension"
+      ],
+      "text": "Extend each branch continuously from its clopen domain to all of X, using the nonempty target S. Keep one extension for every branch occurrence, including repeated branches and empty domains."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-compact-image-closed"
+      ],
+      "text": "Each extended branch has closed image, because X is compact and S Hausdorff. Their finite union is closed and contains the dense complement of range(i), hence is all of S."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.4-finite-coproducts",
+        "paper-10.8"
+      ],
+      "text": "Set m = card J and choose Fin m ≃ J. Use the existing bounded finite coproduct Y of m copies of X, and define q : Y → S from the extended branches. The preceding coverage proves q surjective. Extremal disconnectedness of S supplies a continuous section σ, still inside the same bounded test-site category."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "paper-10.4-finite-coproducts",
+        "mathlib-finite-biproducts"
+      ],
+      "text": "The canonical finite coproduct isomorphism θ identifies the free object on Y with the finite biproduct of copies of Z[X]. Apply biproduct.mapIso to φ to get Φ from that biproduct to the corresponding finite power of P."
+    },
+    {
+      "step": 6,
+      "uses": [
+        "paper-10.4"
+      ],
+      "text": "Define a = Z[i] followed by Z[σ], θ inverse, and Φ; define b = Φ inverse followed by θ, Z[q], and Z[r]. Cancel the adjacent inverse isomorphisms and use functoriality, σ followed by q = id, and i followed by r = id, obtaining a followed by b = id."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "finite branch; branch representation; clopen; kernel; projective in Mathlib/Condensed, plus categorical biproduct APIs",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No finite-branch/freeness-to-finite-factorization result found. The paper’s argument uses paper-10.11, closedness of finitely many compact branch images, the splitting of a continuous surjection onto S (Lemma 10.8), and the finite disjoint-union formula from Definition 10.4. General biproduct and retract infrastructure is present in CategoryTheory/Preadditive/Biproducts.lean but does not give this coefficient argument.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "branch representation; free kernel factorization; freeAb in Mathlib/Condensed; FreeAbelianGroup.coeff; FreeAbelianGroup.equivFinsupp",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No result for this bounded-site finite factorization was found. Condensed/Module.lean supplies free objects for Mathlib’s universe-based category, so it is not an exact match for arbitrary fixed κ. GroupTheory/FreeAbelianGroup.lean supplies induction on ordinary free abelian groups, and Algebra/FreeAbelianGroup/Finsupp.lean supplies equivFinsupp and coeff for the elementary coefficient computation. Reuse the existing target paper-10.11 for the bounded-site branch theorem.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompactT2.ExtremallyDisconnected.projective; Continuous.isClosedMap; HasFiniteBiproducts.of_hasFiniteProducts; biproduct.map; Cardinal.mul_lt_of_lt; finite disjoint union formula",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Exact generic ingredients are recorded in paper-10.8, mathlib-compact-image-closed, mathlib-finite-biproducts, and mathlib-cardinal-product-lt. The bounded free-object disjoint-union formula is recorded separately as paper-10.4-finite-coproducts. No other existing DAG node states any of these five ingredients.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "HasKernel; HasFiniteBiproducts.of_hasFiniteProducts; freeCondensedAbelian; kernel freeCondensedMap; finite split factorization; RetractClopenObstruction; splitKernelProjection",
+      "scope": "lean/Paper; dag/nodes; lean/.lake/packages/mathlib/Mathlib/CategoryTheory and Mathlib/Topology",
+      "results": "No existing library declaration states this finite factorization. Reused the existing bounded free-object functor, Mathlib kernel and biproduct, and Mathlib sheaf limits. The existing generic SplitKernel module already constructs the complementary projection and its identities. The topological predicate is not used as a stronger premise; sandbox checks verify its retraction and density fields imply exactly the two corresponding hypotheses of this statement.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Zero coefficients and repeated branch values cannot create a missing point with coefficient 1; some branch must actually hit that point.",
+    "If the finite family of branches is empty, density would force the nonempty S to be empty, a contradiction.",
+    "A clopen branch domain U ⊆ X is a κ-small compact Hausdorff test space. Each branch counts separately in the disjoint union, even when several branches have the same domain.",
+    "A clopen summand is a retract of Z[X] through the biproduct decomposition Z[X] ≅ Z[U] ⊕ Z[X \\ U]; a continuous retraction X → U is not needed when U is empty.",
+    "A finite disjoint union of κ-small spaces is κ-small, including when κ is singular.",
+    "If X is empty, every branch image is empty. Step 4 would force S empty, contradicting the stated hypothesis, so no freeness isomorphism exists in that case; no nonemptiness assumption on X is added.",
+    "The proof uses only the retraction identity and density, and never invokes the clopen obstruction from Definition 10.13(ii).",
+    "Evaluation is used only to prove coverage of S by branch images. The final identity b ∘ a = id is computed as an identity of sheaf morphisms, without assuming evaluation at points is faithful."
+  ],
+  "proof_origin": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "location": "Proof of Theorem 10.14, Step 1",
+    "note": "The coefficient and closed-image reduction follow the source. A short formalization variant extends each clopen branch to X (possible because S is nonempty), so the finite covering space is a union of copies of X and its free object is already the desired finite power. This avoids a separate clopen-summand retraction construction."
+  },
+  "module": "Paper.CategoryTheory.FreeKernelFactorization",
+  "declaration": "Paper.free_kernel_finite_split_factorization",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeKernelFactorization",
+    "declaration": "Paper.free_kernel_finite_split_factorization",
+    "statement": "universe u\n\nopen CategoryTheory CategoryTheory.Limits\n\nnamespace Paper\n\nattribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts\n\nvariable {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n\ntheorem free_kernel_finite_split_factorization\n    (S T X : TestSpaceCategory κ)\n    [Nonempty S.obj] [Nonempty T.obj]\n    [ExtremallyDisconnected S.obj] [ExtremallyDisconnected T.obj]\n    [ExtremallyDisconnected X.obj]\n    (i : T ⟶ S) (r : S ⟶ T) (hri : i ≫ r = 𝟙 T)\n    (hdense : Dense (Set.range (ConcreteCategory.hom (C := CompHaus) i.hom))ᶜ)\n    (φ : freeCondensedAbelian hκ X ≅ kernel (freeCondensedMap hκ r)) :\n    let P := kernel (freeCondensedMap hκ r)\n    ∃ m : ℕ,\n      ∃ a : freeCondensedAbelian hκ T ⟶ biproduct (fun _ : Fin m ↦ P),\n        ∃ b : biproduct (fun _ : Fin m ↦ P) ⟶ freeCondensedAbelian hκ T,\n          a ≫ b = 𝟙 (freeCondensedAbelian hκ T)\n\nend Paper"
+  },
+  "formalization_notes": [
+    "The spaces S, T and X are objects of TestSpaceCategory κ, so compactness, Hausdorffness and the strict cardinal bound all come from the existing site definition. Nonempty S.obj and Nonempty T.obj and the three extremal-disconnectedness instances explicitly encode the remaining source hypotheses. No nonemptiness hypothesis is imposed on X.",
+    "The supplied maps are morphisms of the full bounded test-space category, hence exactly continuous maps. The diagrammatic equality i ≫ r = 𝟙 T is precisely the pointwise identity r(i(t)) = t. The density hypothesis is the complement of the range of the underlying continuous map i, using ConcreteCategory.hom on its CompHaus morphism.",
+    "The statement imports Definition 10.13 but does not assume RetractClopenObstruction: its no_clopen_surjection field is not needed. The retraction identity and density are separate hypotheses, so only condition (i) of that definition is assumed.",
+    "The kernel is exactly Mathlib Limits.kernel (freeCondensedMap hκ r). The isomorphism φ has orientation Z[X] ≅ P. In the conclusion a let binding gives P this same kernel, with no unspecified object or kernel data supplied as extra hypotheses.",
+    "The finite power is Mathlib biproduct of the constant family indexed by Fin m. The conclusion is an existential natural number m and two sheaf morphisms a and b with a ≫ b = 𝟙 Z[T], which is the paper’s b ∘ a = id. The sheaf category uses coefficient universe u+1, exactly as freeCondensedAbelian; κ remains fixed throughout.",
+    "Mathlib Sites.Limits supplies sheaf kernels and finite products. The proved Mathlib theorem HasFiniteBiproducts.of_hasFiniteProducts is installed only as a local instance to derive biproducts from preadditivity. No kernel-existence, biproduct-existence or abelian-category hypothesis is added to the theorem.",
+    "The original theorem statement, docstring, imports and top-level commands are preserved. The frozen-interface checker reports no differences. Existing unused imports are retained because removing the clopen-obstruction import would change the frozen module interface.",
+    "The proof reuses accepted FreeMapBracket and ClopenMapExtension results instead of the previous attempt’s private duplicate lemmas. The coefficient argument is a public theorem in its own new module and DAG node.",
+    "Both delivered declarations are proved without sorry. Their printed axiom sets are exactly propext, Classical.choice, and Quot.sound.",
+    "The direct cardinal-product proof dependency is pruned: boundedness of the finite union is supplied by the existing testSpaceFiniteCoproduct construction. The old import of Cardinal.Arithmetic is retained to preserve the frozen interface."
+  ],
+  "edge_cases_checked": [
+    "Before drafting, checked that the identity section on nonempty S is excluded because its range is all of S and the empty complement is not dense. The corresponding rejection is also compiled in Checks.lean.",
+    "Empty X is allowed in the formal statement. Under the freeness premise it would make all branch images empty, contradicting density and nonemptiness of S; no extra Nonempty X assumption is needed.",
+    "An empty branch list cannot cover nonempty S, but the existential conclusion allows m = 0 as in the source. HasBiproduct for the constant Fin 0 family in the actual coefficient universe is checked by Lean.",
+    "Empty clopen domains are handled by the finite disjoint-union biproduct decomposition rather than by choosing a point or a topological retraction X → U.",
+    "Repeated branch domains and repeated branch values are retained and counted per occurrence. The coefficient-1 argument allows cancellation and does not require an individual coefficient to survive.",
+    "No regularity of κ is used: a finite tagged union injects into a finite product with X, to which Cardinal.mul_lt_of_lt applies.",
+    "A compiled check turns the categorical section identity into Function.LeftInverse on the underlying maps. A further compiled check derives the exact categorical section and density hypotheses from the existing RetractClopenObstruction predicate.",
+    "In the delivered variant, an empty clopen branch domain extends by a constant map into nonempty S. No point of X or the domain is chosen.",
+    "If the branch index J is empty or X is empty, the finite union of extended images is empty. The closed dense-union argument forces S to be empty, contradicting Nonempty S; the formal proof handles this without an additional hypothesis.",
+    "The new branch-cover helper compiles with no nonemptiness or extremal disconnectedness assumptions on S or T; only X is required extremally disconnected."
+  ],
+  "verification": {
+    "command": "bash lean/.sandbox/w004/s3-paper-10.14-free-factorization/compile.sh Paper/CategoryTheory/FreeKernelFactorization",
+    "result": "Passed with zero errors and warnings.",
+    "compiler_gate": "tools/compile_slot.py; timeout 60; two Lean threads",
+    "axiom_command": "bash lean/.sandbox/w004/s3-paper-10.14-free-factorization/compile.sh Checks",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "sorry_declarations": []
+  },
+  "sorry": 0
+}

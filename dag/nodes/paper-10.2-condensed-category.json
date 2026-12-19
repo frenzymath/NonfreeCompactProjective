@@ -1,0 +1,91 @@
+{
+  "id": "paper-10.2-condensed-category",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Category of κ-condensed abelian groups",
+  "statement": "The category of κ-condensed abelian groups is the full subcategory Sheaf(Jκ,AddCommGrpCat) of abelian-group presheaves satisfying the finite-cover equalizer condition. Its morphisms are exactly natural transformations of the underlying presheaves. The fixed cardinal κ controls only the test site; no bound <κ is imposed on the cardinalities of the groups M(U).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, final paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.1-generated-topology",
+    "paper-10.2-presheaf",
+    "paper-10.2-presheaf-morphism",
+    "paper-10.2-sheaf-equalizer",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Sheaf J A; ObjectProperty.FullSubcategory; Presheaf.IsSheaf",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Sheaf.lean",
+      "results": "Sheaf J A is Mathlib's full subcategory ObjectProperty.FullSubcategory (Presheaf.IsSheaf J) of presheaves. The paper-specific specialization is A=AddCommGrpCat and J=generatedTopology κ hκ; Mathlib's universe-indexed CondensedAb is not used because it has a different site-size convention.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Sheaf",
+      "CategoryTheory.Presheaf.IsSheaf"
+    ],
+    "module": "Mathlib.CategoryTheory.Sites.Sheaf",
+    "specialization": "Set Paper.CondensedAbelianCategory κ hκ := CategoryTheory.Sheaf (Paper.generatedTopology κ hκ) AddCommGrpCat.{u}."
+  },
+  "definition_components": [
+    {
+      "name": "bounded site",
+      "uses": [
+        "paper-10.1-generated-topology"
+      ],
+      "text": "Use the fixed TestSpaceCategory κ and its generated topology generatedTopology κ hκ."
+    },
+    {
+      "name": "abelian presheaves",
+      "uses": [
+        "paper-10.2-presheaf",
+        "paper-10.2-presheaf-morphism"
+      ],
+      "text": "Use functors (TestSpaceCategory κ)ᵒᵖ⥤AddCommGrpCat and natural transformations as the ambient presheaf category and its morphisms."
+    },
+    {
+      "name": "sheaf object property",
+      "uses": [
+        "paper-10.2-sheaf-equalizer",
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Select exactly the objects satisfying Presheaf.IsSheaf for generatedTopology κ hκ; the preceding equalizer criterion identifies this with finite-cover gluing. Take the corresponding full subcategory."
+    }
+  ],
+  "edge_cases": [
+    "The empty covering family of the empty test space forces M(∅) to be the zero abelian group through the sheaf property; it is not an extra field in the category definition.",
+    "The value groups may have cardinality at least κ, because the strict cardinal predicate applies only to test-space objects.",
+    "All objects, covers, and morphisms use the same fixed κ and its topology; replacing the construction by Mathlib's universe-indexed CondensedAb would define a different category.",
+    "A full subcategory retains exactly natural transformations between underlying presheaves, including identities and composition."
+  ],
+  "module": "Paper.CategoryTheory.CondensedAbelian",
+  "declaration": "Paper.CondensedAbelianCategory",
+  "lean": {
+    "module": "Paper.CategoryTheory.CondensedAbelian",
+    "declaration": "Paper.CondensedAbelianCategory",
+    "statement": "abbrev Paper.CondensedAbelianCategory (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ) :=\n  CategoryTheory.Sheaf (Paper.generatedTopology κ hκ) AddCommGrpCat.{u}"
+  },
+  "formalization_notes": [
+    "The definition is a transparent abbreviation of Mathlib's CategoryTheory.Sheaf, so it introduces no second sheaf predicate or custom morphism structure. Its objects are precisely AbelianPresheaf κ values equipped with the Presheaf.IsSheaf proof, and its morphisms are the full-subcategory natural transformations.",
+    "The lower-bound proof hκ is passed to generatedTopology because bounded overlaps and the finite-cover coverage use it. The paper's stronger uncountable strong-limit hypothesis supplies such a proof, but no regularity or strong-limit property is needed by this category alias itself.",
+    "The module imports every stated dependency listed by the node, including the equalizer criterion and the natural-transformation abbreviation, and imports Mathlib.CategoryTheory.Sites.Sheaf for the full-subcategory construction."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w010 tools/lean_file.sh lean/.sandbox/w010/s2-paper-10.2-condensed-category/lean/Paper/CategoryTheory/CondensedAbelian.lean",
+    "result": "passed",
+    "seconds": 1.7,
+    "sorry_count": 0,
+    "axioms": "The transparent abbreviation adds no proof or axiom; its eventual uses inherit Mathlib's standard axioms only.",
+    "edge_checks": "A sandbox-only file typechecked the sheaf-property projection from an arbitrary category object, full-subcategory hom extensionality, and the definitional equality of AbelianPresheafMorphism with NatTrans."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "paper-10.4",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Free condensed abelian group on a bounded test space",
+  "statement": "Fix an uncountable strong-limit cardinal κ. Test spaces are compact Hausdorff spaces of cardinality strictly below κ, with continuous maps and finite jointly surjective covering families (Definition 10.1). The ambient category is abelian-group-valued sheaves on this site (Definition 10.2). For a test space Y, let F_Y(U) be the ordinary free abelian group on the set of continuous maps U → Y, with restriction by precomposition. Define Z[Y] to be its sheafification. For h : Y → Y′, Z[h] is induced by [f] ↦ [h ∘ f]. This defines a functor, in particular Z[id] = id and Z[h ∘ g] = Z[h] ∘ Z[g]. Brackets [y] at a point denote the image of the generator for the constant point map. All these definitions are at the same fixed κ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65,
+      66,
+      67
+    ],
+    "label": "Definitions 10.1–10.4, especially Definition 10.4"
+  },
+  "stmt_deps": [
+    "paper-10.2",
+    "mathlib-free-abelian-group",
+    "mathlib-yoneda-presheaf",
+    "mathlib-abelian-sheafification"
+  ],
+  "proof_deps": [
+    "paper-10.4-abelian-sheafification"
+  ],
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "label": "Construction of F_Y before Definition 10.3 and functoriality paragraph of Definition 10.4; the generator calculations below spell out its identity and composition checks"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "claim": "Construct the free abelian presheaf F_Y on the fixed κ site.",
+      "uses": [
+        "paper-10.2",
+        "mathlib-yoneda-presheaf",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "On the test-space category Cκ, take the representable presheaf h_Y(U) = Cont(U,Y) and postcompose it with the ordinary free-abelian-group functor. Thus F_Y(U) is the free abelian group on Cont(U,Y). For a : V → U its restriction sends a generator [f] to [f ∘ a]. Restriction along the identity fixes every generator. For b : W → V, successive restrictions send [f] to [(f ∘ a) ∘ b] = [f ∘ (a ∘ b)], so they equal restriction along a ∘ b. The maps are homomorphisms and are determined by their values on generators, hence these are the presheaf identities. If the chosen sheafification coefficient universe is larger, use the lifted representable presheaf, with its canonical bijection of generators with Cont(U,Y)."
+    },
+    {
+      "step": 2,
+      "claim": "Continuous maps of target spaces induce natural presheaf maps, compatibly with identities and composition.",
+      "uses": [
+        "paper-10.2",
+        "mathlib-yoneda-presheaf",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "For h : Y → Y′ define F_h(U) by the homomorphism sending [f] to [h ∘ f]. For a : V → U the two ways around the naturality square send [f] to [(h ∘ f) ∘ a] and [h ∘ (f ∘ a)], respectively, and these agree by associativity of composition. Equality on generators gives equality of homomorphisms. The same generator argument shows F_id = id and F_(h ∘ g) = F_h ∘ F_g for g : Y₀ → Y and h : Y → Y′. Equivalently these facts are supplied by Yoneda, postcomposition with the free functor, and their functor laws."
+    },
+    {
+      "step": 3,
+      "claim": "Sheafify this functor to obtain Z[Y] and Z[h], and verify the formula on images of generators.",
+      "uses": [
+        "paper-10.2",
+        "mathlib-abelian-sheafification",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "Let aκ be abelian sheafification on this same site and set Z[Y] = aκ(F_Y) and Z[h] = aκ(F_h). Sheafification is a functor, so the identity and composition equalities of step 2 remain identities after applying aκ. For a continuous f : U → Y define [f] in Z[Y](U) to be η_(F_Y),U applied to the ordinary free generator f. Naturality of the sheafification unit with respect to F_h gives Z[h]_U([f]) = η_(F_Y′),U([h ∘ f]), which is precisely the bracket notation [h ∘ f]."
+    },
+    {
+      "step": 4,
+      "claim": "The pointwise bracket convention agrees with the space-map convention.",
+      "uses": [
+        "paper-10.2",
+        "mathlib-free-abelian-group",
+        "mathlib-abelian-sheafification"
+      ],
+      "text": "The singleton compact Hausdorff space is a test space since 1 < κ. A point y of Y is the continuous map from this singleton with value y. Apply the bracket convention of step 3 to that map to define [y] in Z[Y] evaluated at the singleton. In particular Z[h] sends this bracket to [h(y)]. This convention alone asserts no injectivity of the sheafification unit; the identification of point evaluation with the ordinary free abelian group is the separate Lemma 10.11."
+    }
+  ],
+  "construction": "Let freePreκ be Yoneda on Cκ followed by postcomposition with AddCommGrpCat.free (with the canonical universe lift if needed). The required functor is freePreκ followed by presheafToSheaf Jκ AddCommGrpCat. This directly constructs the data and the maps from existing functors; no inverse or placeholder data is required.",
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Condensed.free; Condensed.freeAb; Condensed.freeForgetAdjunction; Condensed.setAbAdjunction; CompHaus.toCondensed; Condensed",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Condensed/Module.lean defines Condensed.free, Condensed.freeAb and the free-forgetful adjunctions; Condensed/Functors.lean defines CompHaus.toCondensed. Condensed/Basic.lean explicitly says its category uses universe levels instead of cardinality bounds and resembles pyknotic objects. Therefore these are construction ingredients, not an exact Mathlib leaf for the paper’s category at arbitrary fixed κ.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "AddCommGrpCat.free; FreeAbelianGroup.map_of_apply; CategoryTheory.yoneda; uliftYoneda; whiskeringRight; presheafToSheaf; sheafificationAdjunction; toSheafify_naturality; HasSheafify",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Algebra/Category/Grp/Adjunctions.lean, GroupTheory/FreeAbelianGroup.lean, CategoryTheory/Yoneda.lean, CategoryTheory/Whiskering.lean, CategoryTheory/Sites/{Sheafification,LeftExact}.lean; all existing dag/nodes",
+      "results": "The generic Yoneda, ordinary free abelian group, and abelian sheafification constructions give exactly the three functor factors needed, once the bounded test site is constructed. New leaf nodes record those matches. No existing node separately defined the bounded category, these generic functors, or the same free-object construction; the existing paper-10.4 node is retained as the unique node for the latter.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_constraint": "Do not replace the paper’s site at an arbitrary uncountable strong-limit cardinal by Mathlib Condensed at a universe without a proved comparison preserving the statements, including the quantifier over κ-small X. A strong limit need not be regular or inaccessible.",
+  "edge_cases": [
+    "The empty space is an allowed test space, and Z[∅] is zero. At every nonempty U its raw free presheaf is zero because there are no maps U → ∅; at U = ∅ the empty cover kills the raw infinite-cyclic value on sheafification.",
+    "For every Y, even Y = ∅, Cont(∅,Y) has one element. Thus F_Y(∅) is infinite cyclic whereas Z[Y](∅) is zero; the unsheafified presheaf cannot replace the definition.",
+    "The cardinal bound is strict (< κ), not ≤ κ. Only an auxiliary Lean universe may be enlarged; all spaces and free objects remain at the original fixed κ.",
+    "General compact Hausdorff spaces, not just extremally disconnected spaces, are objects of the site.",
+    "Neither the bracket convention nor the formula for Z[h] assumes that the unit is injective on arbitrary sections."
+  ],
+  "module": "Paper.CategoryTheory.FreeCondensed",
+  "declaration": "Paper.freeCondensedAbelian",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCondensed",
+    "declaration": "Paper.freeCondensedAbelian",
+    "declarations": [
+      "Paper.freePresheafFunctor",
+      "Paper.freePresheaf",
+      "Paper.freeCondensedFunctor",
+      "Paper.freeCondensedAbelian",
+      "Paper.freeCondensedMap",
+      "Paper.freeCondensedMap_id",
+      "Paper.freeCondensedMap_comp",
+      "Paper.freeCondensedBracket"
+    ],
+    "statement": "noncomputable def Paper.freePresheafFunctor {κ : Cardinal.{u}} :\n    Paper.TestSpaceCategory κ ⥤\n      ((Paper.TestSpaceCategory κ)ᵒᵖ ⥤ AddCommGrpCat.{u+1}) :=\n  CategoryTheory.uliftYoneda.{u+1} ⋙\n    (CategoryTheory.Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free\n\nnoncomputable def Paper.freeCondensedFunctor {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) :\n    Paper.TestSpaceCategory κ ⥤\n      CategoryTheory.Sheaf\n        (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} :=\n  Paper.freePresheafFunctor (κ := κ) ⋙\n    CategoryTheory.presheafToSheaf\n      (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat\n\nnoncomputable abbrev Paper.freeCondensedAbelian {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (Y : Paper.TestSpaceCategory κ) :\n    CategoryTheory.Sheaf\n      (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} :=\n  (Paper.freeCondensedFunctor hκ).obj Y\n\nnoncomputable abbrev Paper.freeCondensedMap {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    {Y Y' : Paper.TestSpaceCategory κ} (h : Y ⟶ Y') :\n    Paper.freeCondensedAbelian hκ Y ⟶ Paper.freeCondensedAbelian hκ Y' :=\n  (Paper.freeCondensedFunctor hκ).map h"
+  },
+  "formalization_notes": [
+    "The raw presheaf is the representable `uliftYoneda` followed by `AddCommGrpCat.free`; the ULift is the canonical universe lift of the continuous-map Hom type and does not change its generators.",
+    "The same fixed κ and `TestSpaceCategory κ` are used throughout. Because the cover-index category has the next universe, the coefficient category is taken at the permitted auxiliary level `AddCommGrpCat.{u+1}`; no cardinality bound is imposed on value groups.",
+    "The auxiliary `hasSheafifyAddCommGrp` theorem is proved by Mathlib typeclass inference after importing additive-group colimits, using filtered opposite cover posets and the generic left-exact sheafification construction.",
+    "The object map of `freeCondensedFunctor` is Z[Y], its morphism map is Z[h], and `freeCondensedMap_id`/`freeCondensedMap_comp` are exactly the functor laws. `freeCondensedBracket` applies the sheafification unit to `FreeAbelianGroup.of (ULift.up f)`.",
+    "The singleton point convention is documented by the bracket declaration; it asserts no injectivity of the unit."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w010 tools/lean_file.sh lean/.sandbox/w010/s2-paper-10.4/lean/Paper/CategoryTheory/AbelianSheafification.lean && SHEAF_GROUP=w010 tools/lean_file.sh lean/.sandbox/w010/s2-paper-10.4/lean/Paper/CategoryTheory/FreeCondensed.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "edge_checks": "The ULift generator has type FreeAbelianGroup (ULift (U ⟶ Y)); the sheafified functor, map identities/composition, and bracket all typecheck at the fixed κ. Empty objects and covers remain those of the imported bounded site."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "mathlib-initial-cardinal-segment-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Proper initial segments of a cardinal initial well-order are smaller",
+  "statement": "Let A be a linearly ordered type with well-founded strict order. Suppose its order type equals the initial ordinal of its cardinality: (Cardinal.mk A).ord = Ordinal.typeLT A. Then for every a in A, the cardinality of Set.Iio a is strictly less than Cardinal.mk A.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean",
+    "label": "Cardinal.mk_Iio_lt",
+    "line": 1161,
+    "paper_use": "Proof of Lemma 4.5, p. 24: an initial segment below lambda has cardinality at most theta."
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "The cardinality of the initial segment below an element of a well ordered type is less than the cardinality of that type if the order type is an initial ordinal",
+      "results": "Returned the related Cardinal.card_typein_lt and specialized results under old names. Direct inspection of the pinned sources is needed for the current declaration name."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and the DAG",
+      "query": "mk_Iio_lt|card_typein_lt|mk_Iio_toType_ord_lt in SetTheory/Ordinal/Basic.lean; Cardinal.mk_Iio_lt and initial-segment cardinal bounds in dag/nodes",
+      "results": "Verified the exact current theorem Cardinal.mk_Iio_lt at line 1161. Cardinal.mk_Iio_toType_ord_lt is deprecated. No existing DAG node has this match. The existing mathlib-ordinal-cardinality-below-successor concerns Ordinal.card and Cardinal.card_le_iff, while the compiled proof uses this type-level initial-segment result."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Cardinal.mk_Iio_lt",
+    "match": "exact",
+    "statement": "{A : Type u} [LinearOrder A] [WellFoundedLT A] (a : A) (h : (Cardinal.mk A).ord = Ordinal.typeLT A) : Cardinal.mk (Set.Iio a) < Cardinal.mk A",
+    "specialization": "Take A = lambda.ord.ToType. Cardinal.mk_ord_toType and Ordinal.type_toType prove h. Since lambda = Order.succ theta, Order.le_of_lt_succ turns the resulting strict bound into Cardinal.mk (Set.Iio a) <= theta."
+  },
+  "edge_cases": [
+    "No infinitude hypothesis is needed: finite initial well-orders satisfy the theorem too.",
+    "For an empty type there is no a, so the assertion is vacuous; the least element has an empty initial segment.",
+    "The initial-order-type hypothesis is essential: appending a maximum to an infinite initial well-order makes its final proper initial segment have the cardinality of the entire type."
+  ]
+}

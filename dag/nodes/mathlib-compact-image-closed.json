@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-compact-image-closed",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "The image of a compact space in a Hausdorff space is closed",
+  "statement": "If U is a compact topological space, S is Hausdorff, and f : U → S is continuous, then range(f) is closed in S.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, Step 1: each branch image is compact and hence closed"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Continuous.isClosedMap; isCompact_range; IsCompact.isClosed",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Topology/Separation/Hausdorff.lean, lines 681–682, proves Continuous.isClosedMap for compact source and Hausdorff target. Its specialization to the closed set univ states that range(f) is closed. The alternative ingredients isCompact_range and IsCompact.isClosed are also present.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Separation.Hausdorff",
+    "declaration": "Continuous.isClosedMap",
+    "specialization": "Specialize hf.isClosedMap to the closed set univ and simplify f image univ to range(f)."
+  },
+  "edge_cases": [
+    "The empty domain has empty, hence closed, image. Injectivity or surjectivity of f is not assumed."
+  ]
+}

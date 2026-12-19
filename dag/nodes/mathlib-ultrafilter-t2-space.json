@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-ultrafilter-t2-space",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "The space of ultrafilters is Hausdorff",
+  "statement": "For every type E, the canonical topology on Ultrafilter E is Hausdorff.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactification/StoneCech.lean",
+    "label": "Ultrafilter.t2Space"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Ultrafilter.t2Space",
+      "results": "Use the instance Ultrafilter.t2Space with alpha := E. The instance is stated at StoneCech.lean line 98 and includes empty E.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactification.StoneCech",
+    "declarations": [
+      "Ultrafilter.t2Space"
+    ],
+    "specialization": "Use the instance Ultrafilter.t2Space with alpha := E. The instance is stated at StoneCech.lean line 98 and includes empty E."
+  }
+}

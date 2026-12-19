@@ -1,0 +1,79 @@
+{
+  "id": "paper-6.5-congr",
+  "kind": "statement",
+  "status": "proved",
+  "target": false,
+  "label": "Completion comparison over an old-algebra isomorphism",
+  "statement": "Given an order isomorphism e:A≃oB of Boolean algebras and any chosen completions C of A and D of B, there exists an order isomorphism f:C.Carrier≃oD.Carrier with f(C.embedding(a))=D.embedding(e(a)) for every a. All four carrier universes are independent.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, completion uniqueness, pp. 36–37"
+  },
+  "stmt_deps": [
+    "paper-6.5",
+    "paper-6.1-completion",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-6.5",
+    "paper-6.1-completion",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 6.5, completion uniqueness, pp. 36–37",
+    "note": "Explicit elementary consequence of the cited definition or universal property."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use D.Carrier with its given complete Boolean structure, and give it the old embedding D.embedding∘e from A. This map preserves bounded lattice operations and is injective, by injectivity of both factors.",
+      "uses": [
+        "paper-6.1-completion",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "This new embedding has the same range as D.embedding. Explicitly D.embedding(b) is the image of e⁻¹(b). Every positive element of D therefore bounds a positive element in the new embedding range, by density for D. This makes a completion D′ of A.",
+      "uses": [
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply completion uniqueness for A to C and D′. The resulting order isomorphism satisfies f(C.embedding(a))=D′.embedding(a)=D.embedding(e(a)), the required equation.",
+      "uses": [
+        "paper-6.5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg over pinned Mathlib v4.35.0 and the current project; direct source inspection",
+      "query": "BooleanCompletionData completion uniqueness transport old algebra OrderIso range precomposition",
+      "results": "No existing theorem transports the project completion data across an old-algebra isomorphism. Use booleanCompletion_exists_unique after precomposing the second embedding; its density follows by the explicit inverse of e.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "No nontriviality assumption is needed; the statement also holds for trivial algebras.",
+    "Taking e to be the identity specializes to comparison over the same old algebra.",
+    "The proof preserves independent universes of A, B, C.Carrier and D.Carrier."
+  ],
+  "module": "Paper.BooleanAlgebra.CompletionCongr",
+  "declaration": "Paper.booleanCompletion_congr",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionCongr",
+    "declaration": "Paper.booleanCompletion_congr",
+    "statement": "universe u v w x\n\nnamespace Paper\n\ntheorem booleanCompletion_congr {A : Type u} {B : Type v}\n    [BooleanAlgebra A] [BooleanAlgebra B]\n    (C : BooleanCompletionData.{u, w} A) (D : BooleanCompletionData.{v, x} B)\n    (e : A ≃o B) :\n    ∃ f : C.Carrier ≃o D.Carrier,\n      ∀ a : A, f (C.embedding a) = D.embedding (e a)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionTheorem"
+    ]
+  },
+  "formalization_notes": "No existing theorem transports the project completion data across an old-algebra isomorphism. Use booleanCompletion_exists_unique after precomposing the second embedding; its density follows by the explicit inverse of e. The declaration compiles without sorry. Its data and inverse maps are explicit."
+}

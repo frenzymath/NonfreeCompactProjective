@@ -1,0 +1,112 @@
+{
+  "id": "paper-9.2-recovery",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Recovering a Stone space from its clopen algebra",
+  "statement": "For every Stone space X, evaluation x ↦ {c clopen | x belongs to c} is a homeomorphism X → Stone(Clopens X).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.2 and its proof",
+    "pages": [
+      63,
+      64
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "mathlib-stone-space",
+    "mathlib-clopen-algebra"
+  ],
+  "proof_deps": [
+    "paper-9.2-representation",
+    "mathlib-stone-space",
+    "mathlib-compact-hausdorff-closed-map"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 9.2, pp. 63–64",
+    "note": "A Lean proof of the paper statement. Auxiliary routes are spelled out below; no assertion is postponed."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "At a point x, deciding membership of clopens is a Boolean homomorphism to Bool because clopen Boolean operations are set operations. The representation module turns it into an ultrafilter; the membership formula is exactly x ∈ c. Its inverse image of the basic clopen [c] is c, so evaluation is continuous.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-stone-space",
+        "mathlib-compact-hausdorff-closed-map"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "Distinct points of a Stone space are separated by a clopen; the evaluation ultrafilters consequently differ. Evaluation is injective. Compactness of X makes its image compact, hence closed in the Hausdorff Stone space of Clopens X.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-stone-space",
+        "mathlib-compact-hausdorff-closed-map"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "If an ultrafilter lay outside this closed image, the basic-clopen basis would give a basic neighborhood [c] contained in the image complement. Since that ultrafilter belongs to [c], c is not the empty clopen, so choose x ∈ c. The evaluation of x belongs to [c], contradicting disjointness. Evaluation is surjective. A continuous injection from compact to Hausdorff is a closed embedding, and surjectivity turns it into the asserted homeomorphism.",
+      "uses": [
+        "paper-9.2-representation",
+        "mathlib-stone-space",
+        "mathlib-compact-hausdorff-closed-map"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Recovering a Stone space from its clopen algebra; paper-9.2-representation mathlib-stone-space mathlib-compact-hausdorff-closed-map",
+      "results": "No existing arbitrary-Boolean-ultrafilter declaration matches this component. Existing objects and all exact Mathlib matches are reused through the recorded dependencies.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneRecovery",
+    "declaration": "Paper.Stone.recovery",
+    "declarations": [
+      "Paper.Stone.evaluationHom",
+      "Paper.Stone.evaluation",
+      "Paper.Stone.mem_evaluation",
+      "Paper.Stone.continuous_evaluation",
+      "Paper.Stone.evaluation_injective",
+      "Paper.Stone.evaluation_surjective",
+      "Paper.Stone.evaluationHomeomorph",
+      "Paper.Stone.recovery"
+    ],
+    "statement": "theorem recovery (X : Profinite) :\n    ∃ e : X ≃ₜ Stone (Clopens X), ∀ (x : X) (c : Clopens X), c ∈ (e x).val ↔ x ∈ c",
+    "imports": [
+      "Paper.Topology.StoneRepresentation"
+    ]
+  },
+  "formalization_notes": "The intermediate evaluation_surjective lemma works for every compact X; injectivity uses total separation. The final statement quantifies Profinite and has exactly the displayed canonical membership formula, including empty X. All supporting declarations are in this component module. There are no sorries, axioms or unproved data in it."
+}

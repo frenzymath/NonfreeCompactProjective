@@ -1,0 +1,107 @@
+{
+  "id": "paper-10.9",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Compactness and projectivity of free objects",
+  "statement": "Fix an uncountable strong-limit cardinal κ and the test site and free objects of Definition 10.4 at κ. For every extremally disconnected compact Hausdorff test space X (so |X| < κ), the free condensed abelian group Z[X] is compact and projective in that bounded abelian sheaf category, in the sense of Definition 10.5.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proposition 10.9"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.5"
+  ],
+  "proof_deps": [
+    "paper-10.9-evaluation-surjective",
+    "paper-10.9-free-evaluation",
+    "paper-10.9-filtered-evaluation",
+    "paper-10.8",
+    "paper-10.5"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-evaluation-surjective",
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "Use the proved evaluation-surjectivity lemma: every epimorphism of bounded abelian sheaves evaluates to a surjection on an extremally disconnected test space. The free-evaluation equivalence transfers a lift of the evaluated section to a categorical lift from the free object."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.9-evaluation-surjective",
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "The evaluation-surjectivity lemma supplies the required lift for every categorical epimorphism, and the natural free-evaluation equivalence identifies it with a morphism lift. Hence the free object is projective."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.9-filtered-evaluation",
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "For a small filtered diagram (M_j) with colimit M, the filtered-evaluation node identifies M(X) with colim_j M_j(X). Apply the natural free-evaluation bijection to M and every M_j. Under these identifications, the canonical comparison colim_j Hom(Z[X], M_j) → Hom(Z[X], M) is exactly the bijection colim_j M_j(X) → M(X)."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.5"
+      ],
+      "text": "The comparison in Step 3 is bijective for every small filtered diagram, which is compactness in the sense of Definition 10.5. Together with Step 2, Z[X] is compact and projective."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "projective|compact|finitelyPresentable in Condensed; CompactT2.ExtremallyDisconnected.projective",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No compact-projectivity theorem for the paper’s bounded free abelian sheaves was found in Mathlib/Condensed. CompactT2.ExtremallyDisconnected.projective in Topology/ExtremallyDisconnected.lean concerns topological projectivity, which is an ingredient but not this sheaf theorem. The paper gives a proof using split finite covers and objectwise filtered colimits.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Projective; IsFinitelyPresentable; isFinitelyPresentable_iff_preservesFilteredColimitsOfSize; compact/projective in Mathlib/Condensed and Mathlib/CategoryTheory/Sites",
+      "scope": "lean/.lake/packages/mathlib/Mathlib and lean/Paper",
+      "results": "The exact lifting predicate is Projective. IsFinitelyPresentable.{u+1} has exactly the desired filtered-colimit interpretation. No existing theorem for these κ-bounded free sheaves was found; Mathlib universe-indexed Condensed statements are not substituted.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "X may be empty; the resulting zero object still has both properties.",
+    "Projectivity concerns all categorical epimorphisms, not just objectwise surjective maps of sheaves."
+  ],
+  "module": "Paper.CategoryTheory.FreeCompactProjective",
+  "declaration": "Paper.freeCondensedAbelian_compact_projective",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCompactProjective",
+    "declaration": "Paper.freeCondensedAbelian_compact_projective",
+    "statement": "theorem Paper.freeCondensedAbelian_compact_projective {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (X : Paper.TestSpaceCategory κ)\n    [ExtremallyDisconnected X.obj] :\n    CategoryTheory.IsFinitelyPresentable.{u+1} (Paper.freeCondensedAbelian hκ X) ∧\n      CategoryTheory.Projective (Paper.freeCondensedAbelian hκ X)"
+  },
+  "formalization_notes": [
+    "The target theorem is proved with its frozen statement and docstring unchanged.",
+    "Projectivity factors an arbitrary categorical epimorphism through evaluation_surjective_of_extremallyDisconnected and the natural freeCondensedHomEquiv; compactness uses the existing sheafEvaluation_preservesFilteredColimits theorem and a natural isomorphism.",
+    "The reusable finite-cover evaluation argument is delivered as paper-10.9-evaluation-surjective in Paper.CategoryTheory.ExtremallyDisconnectedEvaluation.",
+    "No sorry remains in either delivered module. Existing proof dependencies may themselves carry inherited sorryAx from stage-2 statements, but this module introduces none."
+  ],
+  "verification": {
+    "result": "passed",
+    "commands": [
+      "SHEAF_GROUP=w005 tools/lean_file.sh lean/.sandbox/w005/s3-paper-10.9/lean/Paper/CategoryTheory/ExtremallyDisconnectedEvaluation.lean",
+      "SHEAF_GROUP=w005 tools/lean_file.sh lean/.sandbox/w005/s3-paper-10.9/lean/Combined.lean"
+    ],
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_unchanged": true,
+    "combined_check": "The helper and target module, with dependency imports and one shared universe declaration, compiled successfully through the gated Lean wrapper."
+  }
+}

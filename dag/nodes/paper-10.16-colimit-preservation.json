@@ -1,0 +1,61 @@
+{
+  "id": "paper-10.16-colimit-preservation",
+  "kind": "statement",
+  "status": "stated",
+  "label": "Colimit preservation",
+  "statement": "The functor L preserves all colimits that exist in the bounded sheaf categories.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16, sentence “The left adjoint preserves colimits”",
+    "location": "p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-adjunction",
+    "mathlib-left-adjoint-colimits"
+  ],
+  "proof": [
+    {
+      "step": "By the adjunction lemma, L is a left adjoint.",
+      "uses": [
+        "paper-10.16-adjunction"
+      ]
+    },
+    {
+      "step": "Apply Mathlib’s theorem that every left adjoint preserves colimits.",
+      "uses": [
+        "mathlib-left-adjoint-colimits"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"leftAdjoint_preservesColimits\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Adjunction/Limits.lean",
+      "results": "Found the exact generic theorem Adjunction.leftAdjoint_preservesColimits.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Adjunction.leftAdjoint_preservesColimits"
+    }
+  ],
+  "module": "Paper.CategoryTheory.ColimitPreservation",
+  "declaration": "Paper.extension_preserves_colimits",
+  "lean": {
+    "module": "Paper.CategoryTheory.ColimitPreservation",
+    "declaration": "Paper.extension_preserves_colimits",
+    "statement": "theorem Paper.extension_preserves_colimits\n    {κ κ′ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ′ : Paper.IsUncountableStrongLimit κ′)\n    (hκκ′ : κ < κ′)\n    (L : Paper.CondensedAbelianGroups κ hκ ⥤\n      Paper.CondensedAbelianGroups κ′ hκ′)\n    (adj : L ⊣ Paper.boundedSiteRestriction hκ hκ′ hκκ′) :\n    CategoryTheory.Limits.PreservesColimits L"
+  },
+  "formalization_notes": [
+    "The module imports Paper.CategoryTheory.SitePair for the two fixed-bound condensed abelian categories and the restriction functor. It does not redefine the extension functor or the adjunction; those are supplied by paper-10.16-adjunction.",
+    "The theorem is universally quantified over an extension functor L and an adjunction L ⊣ boundedSiteRestriction, which exactly captures the paper proof step before the concrete adjunction node is proved. Its conclusion is Mathlib.Limits.PreservesColimits, i.e. preservation of every colimit of the source/target category size.",
+    "The proof is the one-line application of CategoryTheory.Adjunction.leftAdjoint_preservesColimits. No sorry, custom axiom, or additional hypothesis is introduced."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w011 tools/lean_file.sh lean/.sandbox/w011/s2-paper-10.16-colimit-preservation/lean/Paper/CategoryTheory/ColimitPreservation.lean",
+    "result": "passed",
+    "seconds": 1.7,
+    "sorry_count": 0,
+    "axioms": "The theorem uses only the standard Mathlib axioms (propext, Classical.choice, Quot.sound) through the imported category structures."
+  }
+}

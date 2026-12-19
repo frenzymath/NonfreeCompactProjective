@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-addcommgrp-forget-corepresentable",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "The underlying-set functor of abelian groups is corepresented by lifted integers",
+  "statement": "The coyoneda functor represented by the abelian group ULift ℤ is naturally isomorphic to the forgetful functor AddCommGrpCat → Type. This statement holds at every coefficient universe.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Algebra/Category/Grp/ForgetCorepresentable.lean",
+    "label": "AddCommGrpCat.coyonedaObjIsoForget and AddCommGrpCat.forget_isCorepresentable"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "AddCommGrpCat.coyonedaObjIsoForget; forget_isCorepresentable; sheaf forget",
+      "scope": "Mathlib/Algebra/Category/Grp/ForgetCorepresentable.lean; CategoryTheory/Sites/{Sheaf,Whiskering}.lean; dag/nodes",
+      "results": "Found the exact natural isomorphism, with no site-size assumption. The generic isSheaf_iff_isSheaf_forget theorem has a universe-size restriction and cannot directly specialize to this large site with small coefficient groups.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "AddCommGrpCat.coyonedaObjIsoForget",
+      "AddCommGrpCat.forget_isCorepresentable"
+    ],
+    "modules": [
+      "Mathlib.Algebra.Category.Grp.ForgetCorepresentable"
+    ],
+    "specialization": "Whisker this isomorphism with any AddCommGrpCat-valued presheaf."
+  },
+  "edge_cases": [
+    "The coefficient group may be zero.",
+    "The site can have larger object universe than the coefficient groups."
+  ]
+}

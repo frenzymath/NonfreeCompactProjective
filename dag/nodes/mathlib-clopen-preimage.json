@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-clopen-preimage",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Continuous preimage of a clopen subset",
+  "statement": "For topological spaces X and Y, a continuous map f : X → Y, and a clopen V ⊆ Y, the preimage f⁻¹(V) is clopen in X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [71],
+    "label": "Proof of Theorem 10.14, Step 2, composition domain and final preimage"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [{
+    "tool": "rg and direct source inspection",
+    "query": "IsClopen.preimage; ContinuousOn.preimage_isClopen_of_isClopen; IsOpen.isOpenMap_subtype_val; IsClosed.isClosedMap_subtype_val",
+    "scope": "lean/.lake/packages/mathlib/Mathlib/Topology",
+    "results": "IsClopen.preimage in Topology/Clopen.lean is exact. The same file has ContinuousOn.preimage_isClopen_of_isClopen for total maps continuous on clopen subsets. Topology/Constructions.lean provides the open/closed subtype-inclusion maps for transferring relative clopens to a clopen ambient subset.",
+    "date": "2026-11-15"
+  }],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Clopen",
+    "declarations": ["IsClopen.preimage"],
+    "specialization": "Apply hV.preimage hf. If X is itself a clopen subspace, the conclusion is relative to X; its image in the ambient space is then clopen by the subspace definition and clopenness of X."
+  },
+  "edge_cases": ["No separation axiom or compactness is needed. A branch with domain W gives a preimage in W, never an undefined preimage under a map on all of S."]
+}

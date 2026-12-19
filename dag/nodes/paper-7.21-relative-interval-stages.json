@@ -1,0 +1,133 @@
+{
+  "id": "paper-7.21-relative-interval-stages",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Concrete comparison states for relative interval reconstruction",
+  "statement": "A comparison state at alpha consists of a complete stage with a dense designated algebra and an isomorphism to the clipped original relative interval. Maps obtained by conjugation are coherent and injective and each state is ccc. After the seed every state has a literal source-compatible insertion successor. At a later limit, the actual relative carrier with the closure of earlier dense images is a dense comparison state; if earlier maps preserve dense membership, every limit dense element comes from a proper earlier dense stage.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.21-relative-interval-diagram",
+    "paper-7.11-source-tree-parameters",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.21-relative-interval-diagram",
+    "paper-7.21-rebased-chain-step",
+    "paper-7.3",
+    "paper-7.3-ccc-pullback",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define the state as a stage, a comparison isomorphism, and density. Define direct maps by conjugating the clipped interval maps. Cancellation proves injectivity, identity and composition. Pull ccc back along the comparison isomorphism. Before the seed, use the fixed seed and canonical equal-index interval comparisons; all these maps are identity.",
+      "uses": [
+        "paper-7.21-relative-interval-diagram",
+        "paper-7.3-ccc-pullback"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a successor at or after the seed, both clipped indices equal the actual successor indices. Apply the rebased recorded-step theorem, using original composition to identify the next interval bound. Take the next stage literally to be the chosen insertion output. The commuting square gives old_eq for the conjugated map; Proposition 7.3 gives density. Original source compatibility rewrites its generators to F.GGenerators.",
+      "uses": [
+        "paper-7.21-rebased-chain-step",
+        "paper-7.3"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "At a limit use the actual clipped interval carrier and Boolean closure of the images of earlier designated algebras. Their transported algebras are dense; the clipped dense-union theorem gives density of the closure. The identity is the comparison isomorphism. Each earlier dense image is a closure generator.",
+      "uses": [
+        "paper-7.21-relative-interval-diagram",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "If earlier maps preserve dense membership, the union of their images is itself a Boolean subalgebra: use any predecessor for bottom, the same predecessor for complement, and the maximum of two proper indices for meet and join. Dense preservation moves both inputs to that index and composition proves the representative equation. Closure_le then shows the designated closure is this union.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The seed carrier is only isomorphic to the actual interval; no carrier equality is assumed.",
+    "Successor carriers are literal insertion outputs.",
+    "Limit density is proved before dense monotonicity."
+  ],
+  "module": "Paper.BooleanAlgebra.RelativeIntervalStages",
+  "declaration": "Paper.RelativeStageData.exists_successor",
+  "lean_statement": "theorem exists_successor (hC : C.IsSourceCompatible) (γ : F.Index)\n    (hζγ : ζ ≤ (γ : InsertionChainIndex F))\n    (A : RelativeStageData C hηζ c γ) :\n    ∃ B : RelativeStageData C hηζ c (Order.succ (γ : InsertionChainIndex F)),\n      ∃ step : InsertionChainStep A.stage B.stage γ\n        (A.map B (show (γ : InsertionChainIndex F) ≤ Order.succ (γ : InsertionChainIndex F)\n          from Order.le_succ (γ : InsertionChainIndex F))),\n        step.parameters.oldDense = A.stage.dense ∧\n          step.parameters.generators = F.GGenerators γ",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelativeIntervalStages",
+    "declaration": "Paper.RelativeStageData.exists_successor",
+    "declarations": [
+      "Paper.RelativeStageData",
+      "Paper.RelativeStageData.map",
+      "Paper.RelativeStageData.iso_map",
+      "Paper.RelativeStageData.map_injective",
+      "Paper.RelativeStageData.map_id",
+      "Paper.RelativeStageData.map_comp",
+      "Paper.RelativeStageData.ccc",
+      "Paper.RelativeStageData.seed",
+      "Paper.RelativeStageData.seed_map",
+      "Paper.RelativeStageData.image",
+      "Paper.RelativeStageData.image_dense",
+      "Paper.RelativeStageData.limit",
+      "Paper.RelativeStageData.limit_map_mem",
+      "Paper.RelativeStageData.limit_union",
+      "Paper.RelativeStageData.exists_original_successor",
+      "Paper.RelativeStageData.exists_successor"
+    ],
+    "statement": "theorem exists_successor (hC : C.IsSourceCompatible) (γ : F.Index)\n    (hζγ : ζ ≤ (γ : InsertionChainIndex F))\n    (A : RelativeStageData C hηζ c γ) :\n    ∃ B : RelativeStageData C hηζ c (Order.succ (γ : InsertionChainIndex F)),\n      ∃ step : InsertionChainStep A.stage B.stage γ\n        (A.map B (show (γ : InsertionChainIndex F) ≤ Order.succ (γ : InsertionChainIndex F)\n          from Order.le_succ (γ : InsertionChainIndex F))),\n        step.parameters.oldDense = A.stage.dense ∧\n          step.parameters.generators = F.GGenerators γ",
+    "imports": [
+      "Paper.BooleanAlgebra.RelativeIntervalDiagram",
+      "Paper.BooleanAlgebra.RebasedChainStep",
+      "Paper.Codes.TreeStageParameters",
+      "Paper.BooleanAlgebra.InsertionProperties"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "f3dc5b284dec774aef0f3fdcee51dcc5fac6ab76c3c75b440a22af3005d3d6ab"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

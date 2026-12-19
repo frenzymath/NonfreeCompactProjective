@@ -1,0 +1,105 @@
+{
+  "id": "paper-10-global-category-fractions",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Localization preserves every hom-set at a fixed bound",
+  "statement": "The global raw localization functor Q is faithful on all bounded representatives, and its map on Hom(A,B) is bijective whenever A.bound = B.bound. Composites of the specified transition units provide a left calculus of fractions for this same localization.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 and Section 10.5 assembly paragraph",
+    "pages": [
+      72,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category-presentation",
+    "mathlib-category-localization-construction",
+    "mathlib-morphism-property-multiplicative-closure"
+  ],
+  "proof_deps": [
+    "paper-10-global-category-transition-universal",
+    "paper-10-global-category-larger-bound",
+    "category-localization-multiplicative-closure",
+    "mathlib-category-localization-left-fractions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-category-transition-universal",
+        "mathlib-morphism-property-multiplicative-closure"
+      ],
+      "text": "Let W be the multiplicative closure of the specified units. Induction on its generators, identities and composites proves that its denominators retain both unit universal properties. For a composite use composition of the two bijections, with the intermediate inequality supplied by the raw arrow."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-category-larger-bound",
+        "paper-10-global-category-transition-universal",
+        "mathlib-category-localization-left-fractions"
+      ],
+      "text": "For a right fraction with s:X′→X and f:X′→Y, choose a strong-limit κ above max(X.bound,Y.bound). Extend Y to κ. The forward universal property of s factors f followed by the extension unit through s, producing the left Ore square with that unit as its new denominator. If s≫f=s≫g, the same property is injective since the outgoing arrow supplies the necessary target inequality, so f=g and the identity denominator verifies the cancellation condition."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "category-localization-multiplicative-closure",
+        "mathlib-category-localization-left-fractions"
+      ],
+      "text": "The original Q is a localization for W. If Q.map f=Q.map g, the fraction equality theorem supplies w with f≫w=g≫w. The backward universal property of w is injective for the common source of f and g, so f=g. Thus Q is faithful."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-category-localization-left-fractions",
+        "paper-10-global-category-transition-universal"
+      ],
+      "text": "For A.bound=B.bound, express any localized A→B arrow as a left fraction with numerator n:A→Z and denominator s:B→Z in W. The backward universal property of s applies because A.bound≤B.bound, giving a unique g:A→B with g≫s=n. The fraction equals Q.map g by functoriality and inverse cancellation. This is surjectivity, and Step 3 gives injectivity."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5 assembly paragraph, p. 73",
+    "expansion": "Uses Mathlib left fractions after adjoining identities and composites to the original units; no separate finite-path coherence or quotient-equality induction is required."
+  },
+  "module": "Paper.CategoryTheory.GlobalCondensedFractions",
+  "declaration": "Paper.globalCondensedLocalization_map_bijective_sameBound",
+  "declarations": [
+    "Paper.globalCondensedTransitionComposites",
+    "Paper.composites_precomp_bijective",
+    "Paper.composites_postcomp_bijective",
+    "Paper.globalCondensedLocalization_faithful",
+    "Paper.globalCondensedLocalization_map_bijective_sameBound"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedFractions",
+    "declaration": "Paper.globalCondensedLocalization_map_bijective_sameBound",
+    "statement": "lemma globalCondensedLocalization_map_bijective_sameBound (A B : BoundedCondensedRepresentative.{u}) (h : A.bound = B.bound) : Function.Bijective ((MorphismProperty.Q globalCondensedTransitions).map : (A ⟶ B) → _)"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "edge_cases": [
+    "Identity denominators, empty composites, equal endpoint bounds and zero objects are included.",
+    "The auxiliary larger bound is chosen for just two objects, not a universe-sized family."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10-global-category-homs/preflight.py",
+    "compiler_gate": "Every Lean invocation uses tools/compile_slot.py, timeout 60 seconds and two Lean threads.",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

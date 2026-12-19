@@ -1,0 +1,13 @@
+{
+  "id": "mathlib-cardinal-function-space",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Cardinality of a function space",
+  "statement": "For types I and X in the same universe, the cardinality of I -> X is |X| raised to |I|. In particular the set of sequences omega -> X has cardinality |X|^aleph_0.",
+  "source": {"document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Defs.lean", "label": "Cardinal.mk_arrow", "line": 289, "paper_use": "Finite-list padding after Definition 7.5 and countable-join count in Lemma 8.6, pp. 46 and 60"},
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [{"tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)", "query": "mk_arrow|power_def|mk_nat in Mathlib/SetTheory/Cardinal/Defs.lean", "results": "Verified Cardinal.mk_arrow at line 289, power_def at line 286, and mk_nat at line 489. mk_arrow includes universe lifts, which simplify to identity in the same-universe statement. No existing DAG node states this function-space formula.", "date": "2026-11-15"}],
+  "mathlib_match": {"module": "Mathlib.SetTheory.Cardinal.Defs", "declaration": "Cardinal.mk_arrow", "match": "one-line specialization", "statement": "(I : Type u) (X : Type v) : Cardinal.mk (I -> X) = Cardinal.lift.{u} (Cardinal.mk X) ^ Cardinal.lift.{v} (Cardinal.mk I)", "specialization": "Put both types in the same universe and simplify lifts. Put I = Nat and use Cardinal.mk_nat for the sequence case."}
+}

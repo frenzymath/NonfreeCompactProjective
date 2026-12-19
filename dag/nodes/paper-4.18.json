@@ -1,0 +1,120 @@
+{
+  "id": "paper-4.18",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.18 (Exhausting the cut at the endpoint)",
+  "statement": "Fix gamma, the pairwise disjoint stationary family S_xi and the trees and tagged sum from Definition 4.11. If delta belongs to S_gamma and beta:omega->delta is strictly increasing with supremum delta, then J_gamma[delta] equals the union over n<omega of J_gamma[beta_n].",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.18 (Exhausting the cut at the endpoint)",
+    "pages": [
+      32
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.2"
+  ],
+  "proof_deps": [
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.2",
+    "paper-4.18-terminal-support-finite"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let w belong to J_gamma[delta]. If w is finite, its support is finite, so cofinality of the increasing beta_n gives n containing every support entry below beta_n. The root has empty support and is included as well.",
+      "uses": [
+        "paper-4.10",
+        "paper-4.11",
+        "paper-4.2",
+        "paper-4.18-terminal-support-finite"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If w is infinite, its tag xi is different from gamma. Let delta_w be the supremum of the scalars in its unshifted form. Cut membership gives xi<delta and delta_w<=delta. Since the unshifted branch lies in I_xi, delta_w belongs to S_xi. Disjointness of S_xi and S_gamma, with delta in S_gamma, forces delta_w<delta. Choose n with beta_n>max(xi,delta_w); then every support entry of w is below beta_n, so w belongs to J_gamma[beta_n].",
+      "uses": [
+        "paper-4.10",
+        "paper-4.11"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely, beta_n<delta and cuts are monotone in their ordinal bound, so every J_gamma[beta_n] is contained in J_gamma[delta]. The two inclusions prove the equality.",
+      "uses": [
+        "paper-4.11"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.18, p. 32"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "tagged sum support cut exhaustion",
+      "scope": [
+        "Mathlib/SetTheory",
+        "Mathlib/ModelTheory"
+      ],
+      "results": "No Mathlib construction gives the tagged tree sum, its support cuts, or endpoint exhaustion; generic ordinal and set operations are only building blocks."
+    }
+  ],
+  "module": "Paper.Tree.CutExhaustion",
+  "declaration": "Paper.omittedTreeCut_eq_iUnion",
+  "lean": {
+    "module": "Paper.Tree.CutExhaustion",
+    "declaration": "Paper.omittedTreeCut_eq_iUnion",
+    "statement": "theorem Paper.omittedTreeCut_eq_iUnion\n    (γ : (Cardinals.lam.{u}).ord.ToType)\n    {δ : Ordinal.{u}} (hδ : δ ∈ stationarySuprema γ)\n    (β : ℕ → δ.ToType) (hβ : StrictMono β)\n    (hβsup : (⨆ n : ℕ, (β n : Ordinal.{u})) = δ) :\n    omittedTreeCut γ δ =\n      ⋃ n : ℕ, omittedTreeCut γ (β n : Ordinal.{u}) := by\n  sorry"
+  },
+  "formalization_notes": "The theorem is proved directly from the literal omitted stationary tagged sum. Finite terminal supports are shown finite by induction over the list of triples; a finite-support cofinality helper chooses one beta index above all support entries. For a branch, cut membership bounds the branch supremum by delta, while stationary-family disjointness and the omitted tag force that supremum to be strictly below delta. The supremum hypothesis then supplies one beta index above both the tag and the branch supremum. The reverse inclusion follows from each beta term being below delta. No definitions or frozen statements were changed.",
+  "edge_cases": [
+    "The root has empty support and belongs to every cut, including each cut in the union.",
+    "Finite terminal nodes have finite support, so the cofinal sequence captures all their support entries.",
+    "An infinite node in the omitted sum has a tag xi different from gamma; disjointness of the stationary sets rules out its unshifted supremum being the endpoint delta.",
+    "The support bound is strict: an entry equal to beta_n excludes a node from the n-th cut.",
+    "The sequence terms are below delta by their subtype codomain, and strict increase rules out a last term; the iSup equality supplies the required exhaustion at the endpoint.",
+    "The reverse inclusion uses monotonicity of cuts because every beta_n is below delta."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w006 tools/lean_file.sh lean/.sandbox/w006/s3-paper-4.18/lean/Paper/Tree/CutExhaustion.lean",
+    "result": "Passed in 1.8 seconds.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx (inherited from stated upstream construction/stationary-family proofs)",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_scan": "No sorry, admit, axiom or unsafe declaration remains in the delivered module."
+  },
+  "lean_proof_uses": [
+    "Paper.mem_omittedTreeCut_iff",
+    "Paper.omittedTreeSupport",
+    "Paper.stationarySummands",
+    "Paper.omittedTags_subset",
+    "Paper.stationaryFamily_spec",
+    "Paper.mem_stationarySuprema_iff",
+    "Paper.TaggedSum.carrier",
+    "Paper.TaggedSum.support_shift",
+    "Paper.branch_mem_stationaryTree_iff",
+    "Paper.branchSup",
+    "Ordinal.lt_iSup_iff",
+    "Ordinal.ToType.mk.symm.injective",
+    "csSup_le",
+    "le_csSup",
+    "Set.Finite.insert",
+    "Set.finite_range",
+    "Finite.exists_le",
+    "StrictMono.monotone"
+  ]
+}

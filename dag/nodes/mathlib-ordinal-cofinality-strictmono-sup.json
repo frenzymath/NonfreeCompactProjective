@@ -1,0 +1,39 @@
+{
+  "id": "mathlib-ordinal-cofinality-strictmono-sup",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cofinality of the supremum of a strictly increasing ordinal family",
+  "statement": "Let I be a linearly ordered type with no maximum, small in the universe of an ordinal-valued family f. If f is strictly increasing, the cofinality of its supremum equals the order cofinality of I, after lifting both cardinals to a common universe. In particular a strictly increasing Nat-indexed ordinal sequence has supremum of cofinality aleph_0.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+    "label": "Ordinal.lift_cof_iSup",
+    "line": 197,
+    "paper_use": "Example 4.7, final paragraph, p. 24: the supremum of the strictly increasing countable club sequence has countable cofinality."
+  },
+  "stmt_deps": [
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "cof_iSup|lift_cof_iSup in Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean and dag/nodes; Order.cof_nat",
+      "results": "Ordinal.lift_cof_iSup at lines 197-199 is the exact universe-polymorphic result; cof_iSup at lines 201-203 is its same-universe version. Order.cof_nat computes the index cofinality. No existing DAG node states this supremum-cofinality equality."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal",
+    "declaration": "Ordinal.lift_cof_iSup",
+    "match": "exact",
+    "statement": "{I : Type v} [Small.{u} I] [LinearOrder I] [NoMaxOrder I] {f : I → Ordinal.{u}} (hf : StrictMono f) : Cardinal.lift.{v} (Ordinal.cof (iSup f)) = Cardinal.lift.{u} (Order.cof I)",
+    "specialization": "Take I = Nat. The required Small instance is automatic, and simp with Order.cof_nat and cardinal lift simplifications yields (iSup f).cof = aleph_0. This works also for Ordinal.{u} at an arbitrary universe u."
+  },
+  "edge_cases": [
+    "Strict increase is necessary; a constant sequence can have a successor supremum and cofinality one.",
+    "The no-maximum hypothesis excludes a nonempty finite index order and ensures no final sequence value is its supremum.",
+    "Smallness ensures the ordinal family is bounded in its output universe."
+  ]
+}

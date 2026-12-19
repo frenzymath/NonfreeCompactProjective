@@ -1,0 +1,75 @@
+{
+  "id": "paper-10-global-free-bound-comparison-common",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Bound comparison agrees with direct enlargement at larger bounds",
+  "statement": "The two-bound comparison agrees with direct enlargement after passing\nbeyond its chosen common bound. Source: §10.5, p. 73. Proof: express both\ndirect enlargements as composites through the chosen common bound, then\ncancel the inverse pair at the second representative.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-free-data"
+  ],
+  "proof_deps": [
+    "paper-10-global-free-enlargement-trans"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-free-enlargement-trans"
+      ],
+      "elementary": false,
+      "text": "express both\ndirect enlargements as composites through the chosen common bound, then\ncancel the inverse pair at the second representative."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67,
+      73
+    ],
+    "expansion": "Expands the generator-normalized comparison and its coherence in the assembly of Section 10.5."
+  },
+  "module": "Paper.CategoryTheory.GlobalFreeBoundComparison",
+  "declaration": "Paper.globalFreeBoundComparison_to_common",
+  "declarations": [
+    "Paper.globalFreeBoundComparison_to_common"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeBoundComparison",
+    "declaration": "Paper.globalFreeBoundComparison_to_common",
+    "statement": "theorem globalFreeBoundComparison_to_common {κ μ ν : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (hν : IsUncountableStrongLimit ν) (h : globalFreeCommonBound κ μ < ν)\n    (X : CompHaus.{u}) (hXκ : Cardinal.mk X < κ) (hXμ : Cardinal.mk X < μ) :\n    (globalFreeBoundComparison hκ hμ X hXκ hXμ).hom ≫\n      (globalFreeEnlargeIso hμ hν ((globalFreeCommonBound_right κ μ).trans h)\n        ⟨X, hXμ⟩).hom =\n      (globalFreeEnlargeIso hκ hν ((globalFreeCommonBound_left κ μ).trans h)\n        ⟨X, hXκ⟩).hom"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "freeRawEnlarge; globalFreeEnlargeIso; freeCondensedBracket_restrict; homEquiv_unit; Localization.Construction.wIso; freeCondensedHomEquiv",
+      "results": "No matching project coherence theorem exists. Mathlib provides adjunction unit formulas, naturality, isomorphism cancellation and localization functoriality; the bounded free objects and specified comparisons are project-specific."
+    }
+  ],
+  "edge_cases": [
+    "No nonemptiness, injectivity of the sheafification unit, regularity, or size restriction on coefficient groups is used.",
+    "All maps and brackets over the empty space are included.",
+    "Strictly increasing bounds occur only where enlargement is defined; comparison permits equal or incomparable input bounds."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w008/s3-paper-10-global-free-naturality/preflight.py Paper/CategoryTheory/GlobalFreeBoundComparison.lean",
+    "compiler_gate": "tools/compile_slot.py, timeout 60 seconds, two Lean threads",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

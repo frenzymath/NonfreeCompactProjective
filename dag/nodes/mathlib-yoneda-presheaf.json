@@ -1,0 +1,40 @@
+{
+  "id": "mathlib-yoneda-presheaf",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Representable presheaf with precomposition and postcomposition",
+  "statement": "For a locally small category C and an object Y, the representable presheaf h_Y assigns Hom_C(U,Y) to U and sends an arrow a : V → U to the function f ↦ f ∘ a. An arrow h : Y → Y′ induces the natural transformation h_Y → h_Y′ given by f ↦ h ∘ f. These assignments form the Yoneda functor C → (C^op → Set). If a larger value universe is needed, the same construction can be followed by the canonical lift of sets to that universe.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [66, 67],
+    "label": "The sets Cont(U,Y) and their precomposition and postcomposition maps in the construction preceding and in Definition 10.4"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "def yoneda; def uliftYoneda; yoneda.obj; yoneda.map; def whiskeringRight",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Yoneda.lean and CategoryTheory/Whiskering.lean; existing dag/nodes",
+      "results": "CategoryTheory.yoneda is defined with value (unop U ⟶ Y), restriction by precomposition, and action on Y by postcomposition. uliftYoneda gives its universe-lifted variant. whiskeringRight permits postcomposition of all these presheaves with the ordinary free abelian group functor. No existing DAG node states this construction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.yoneda",
+      "CategoryTheory.uliftYoneda",
+      "CategoryTheory.whiskeringRight"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Yoneda",
+      "Mathlib.CategoryTheory.Whiskering"
+    ],
+    "specialization": "Take C to be the fixed κ test-space category. Its Hom_C(U,Y) is exactly the set of continuous maps U → Y. This construction uses representable presheaves and does not require a proof of subcanonicity."
+  },
+  "edge_cases": [
+    "The empty test space is an initial object and h_Y(∅) has one element for every Y.",
+    "The value h_∅(U) is empty when U is nonempty."
+  ]
+}

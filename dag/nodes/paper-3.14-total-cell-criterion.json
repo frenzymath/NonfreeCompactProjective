@@ -1,0 +1,96 @@
+{
+  "id": "paper-3.14-total-cell-criterion",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Total signed-cell criterion, including overlapping signs",
+  "statement": "For any finite node sets P,N, the total formula c(P,N) is nonzero exactly when N avoids T(P) and each positive branch has, at every level, at least one of its first and second restrictions outside T(P). Disjointness is already forced by the first condition.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.10 and 3.13; proof of Lemma 3.14, pp. 16–17"
+  },
+  "stmt_deps": [
+    "paper-3.10",
+    "paper-3.13"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The cell lies below every positive generator. The first defining relation implies it lies below each zeroth restriction of a positive branch, hence below every forced generator. A forced negative node puts it below a generator and its complement. Both other restrictions being forced puts it below the meet that the second relation makes zero. Thus either obstruction makes the cell zero.",
+      "uses": [
+        "paper-3.10",
+        "paper-3.13"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "A restriction of a branch at natural level i has finite length i+1, strictly below omega. Thus a branch in T(P) is itself in P. Assign top exactly to nodes in T(P), using Set Ordinal in the presentation carrier universe as a nontrivial Boolean algebra. Every positive branch has its zeroth restriction positive, and the assumed second condition makes one of its two other restrictions negative. All relations on negative branches hold automatically.",
+      "uses": [
+        "paper-3.10",
+        "paper-3.13"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The presentation extends the assignment to a Boolean homomorphism. The hypotheses make each positive generator and complemented negative generator map to top, so the cell maps to top. Bottom maps to bottom, and bottom differs from top in this powerset algebra, proving nonzeroness.",
+      "uses": [
+        "paper-3.10",
+        "paper-3.13"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definitions 3.10 and 3.13; proof of Lemma 3.14, pp. 16–17",
+    "written_by": "agent",
+    "note": "Detailed formal elaboration of the cited finite syntax or cell-test proof, using the existing definitions."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "target": false,
+  "module": "Paper.Tree.CellCriterion",
+  "declaration": "Paper.Tree.cell_nonzero_iff_total",
+  "declarations": [
+    "Paper.Tree.cell_nonzero_iff_total"
+  ],
+  "lean_statement": "theorem Tree.cell_nonzero_iff_total {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) :\n    I.signedCell P N ≠ ⊥ ↔\n      (∀ z ∈ N, z ∉ I.forcedSet P) ∧\n      ∀ η ∈ P, η.length = Ordinal.omega0 → ∀ i : ℕ,\n        η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P",
+  "lean": {
+    "module": "Paper.Tree.CellCriterion",
+    "declaration": "Paper.Tree.cell_nonzero_iff_total",
+    "declarations": [
+      "Paper.Tree.cell_nonzero_iff_total"
+    ],
+    "statement": "theorem Tree.cell_nonzero_iff_total {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) :\n    I.signedCell P N ≠ ⊥ ↔\n      (∀ z ∈ N, z ∉ I.forcedSet P) ∧\n      ∀ η ∈ P, η.length = Ordinal.omega0 → ∀ i : ℕ,\n        η.restrict i 1 ∉ I.forcedSet P ∨ η.restrict i 2 ∉ I.forcedSet P",
+    "imports": [
+      "Paper.Tree.Cells",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "edge_cases": [
+    "Empty P,N yield the nonzero unit with no added Nontrivial assumption.",
+    "Overlap P∩N makes the first condition fail and the cell zero.",
+    "Only genuine omega-length nodes produce added forced restrictions.",
+    "The construction works in every tree universe and with trees having no branches."
+  ],
+  "formalization_notes": "No existing declaration is redefined or changed. This helper is separately named, sourced and represented by its own node and module.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed exact delivered source concatenation in dependency order; all new external imports are retained, internal imports are replaced by their exact delivered source. Also verified each module with only its transitive delivery dependencies.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

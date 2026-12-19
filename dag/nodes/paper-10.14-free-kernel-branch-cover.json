@@ -1,0 +1,95 @@
+{
+  "id": "paper-10.14-free-kernel-branch-cover",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Branches of a free split kernel cover the complement of the section",
+  "statement": "At a fixed uncountable strong-limit bound κ, let i : T → S and r : S → T be test-space maps with r ∘ i = id. If X is extremally disconnected and φ : Z[X] ≅ ker Z[r], then every point outside range(i) is hit by a branch of every finite branch representation of the composite of φ with the kernel inclusion. No nonemptiness, density, or extremal disconnectedness of S or T is needed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, Step 1, coefficient argument"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-finite-branch",
+    "mathlib-categorical-kernel"
+  ],
+  "proof_deps": [
+    "paper-10.11",
+    "paper-10.16-split-kernel",
+    "paper-10.4-free-map-bracket",
+    "mathlib-free-abelian-group"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.4",
+        "paper-10.16-split-kernel"
+      ],
+      "text": "Functoriality makes Z[i] a section of Z[r]. Use the existing splitKernelProjection π with π followed by the kernel inclusion j equal to id − Z[r] followed by Z[i]."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "Suppose no branch hits z. For every x in X choose its clopen partition piece. The pointwise branch formula and the vanishing coefficient of each branch value imply that the coefficient at z of (jφ)[x] is zero. Ordinary free-abelian-group induction then proves the same for every point-evaluated source element."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.11",
+        "paper-10.4-free-map-bracket",
+        "paper-10.16-split-kernel"
+      ],
+      "text": "Take the source element obtained by applying φ inverse to π[z], then the inverse canonical free point equivalence. Its image is [z] − [i(r(z))], by the projection identity and bracket functoriality. Since z is outside range(i), its coefficient is one, contradicting step 2."
+    }
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "location": "Theorem 10.14, Step 1, first paragraph"
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "freeCondensedMap_bracket; branch_image_cover; FreeAbelianGroup.coeff; FreeAbelianGroup.induction_on; splitKernelProjection_ι",
+      "scope": "lean/Paper; dag/nodes; lean/.lake/packages/mathlib/Mathlib",
+      "results": "The paper-specific branch coverage theorem does not already occur in the library or Mathlib. Reuse the accepted bracket-functoriality and split-kernel lemmas, Lemma 10.11, and ordinary free-group coefficients and induction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Empty X, empty branch lists, and empty pieces are allowed: the induction and sums retain their usual zero cases.",
+    "Repeated branch values, zero coefficients and cancellation all give coefficient zero when no branch hits z.",
+    "No Nonempty S or T, density hypothesis, or extremal disconnectedness of S or T is required."
+  ],
+  "module": "Paper.CategoryTheory.FreeKernelBranchCover",
+  "declaration": "Paper.free_kernel_branch_image_cover",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeKernelBranchCover",
+    "declaration": "Paper.free_kernel_branch_image_cover",
+    "statement": "universe u\nopen CategoryTheory CategoryTheory.Limits\nnamespace Paper\ntheorem free_kernel_branch_image_cover {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ)\n    (S T X : TestSpaceCategory κ)\n    [ExtremallyDisconnected X.obj]\n    (i : T ⟶ S) (r : S ⟶ T) (hri : i ≫ r = 𝟙 T)\n    (φ : freeCondensedAbelian hκ X ≅ kernel (freeCondensedMap hκ r))\n    (R : FiniteBranchRepresentation hκ\n      (φ.hom ≫ kernel.ι (freeCondensedMap hκ r))) :\n    ∀ (z : S.obj), z ∉ Set.range (ConcreteCategory.hom (C := CompHaus) i.hom) →\n      ∃ p a x, (R.branch p a).hom x = z\nend Paper"
+  },
+  "sorry": 0,
+  "verification": {
+    "command": "bash lean/.sandbox/w004/s3-paper-10.14-free-factorization/compile.sh Paper/CategoryTheory/FreeKernelBranchCover",
+    "result": "Passed with zero errors and warnings.",
+    "compiler_gate": "tools/compile_slot.py; timeout 60; two Lean threads",
+    "axiom_command": "bash lean/.sandbox/w004/s3-paper-10.14-free-factorization/compile.sh Checks",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "sorry_declarations": []
+  }
+}

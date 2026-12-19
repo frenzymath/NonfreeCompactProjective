@@ -1,0 +1,99 @@
+{
+  "id": "paper-8.2-dense-lift-section",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A lift of the original dense algebra through a Boolean homomorphism from a complete Boolean algebra to its completion yields a section of that homomorphism",
+  "statement": "A lift of the original dense algebra through a Boolean homomorphism from a complete Boolean algebra to its completion yields a section of that homomorphism. Explicitly, if C completes A, B is complete, q : B -> C and j : A -> B satisfy qj = C.embedding, there exists s : C -> B with qs = id.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.1-completion",
+    "mathlib-boolean-hom",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-6.11",
+    "paper-6.13",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take D to be the image of the completion embedding, as BooleanSubalgebra.map of top. Its injectivity and surjectivity onto D give an equivalence A -> D. It is an order isomorphism: reflect order by applying injectivity to the equation i(a meet b) = i(a), and preserve order by monotonicity.",
+      "uses": [
+        "mathlib-boolean-subalgebra",
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Transport j along the inverse isomorphism D -> A and extend this homomorphism to s on the completion by Sikorski, using completeness of B.",
+      "uses": [
+        "paper-6.11"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The range D is dense by the completion data. For every a, s(i(a))=j(a), so qs fixes i(a) by qj=i. The dense-fixing lemma gives qs=id.",
+      "uses": [
+        "paper-6.13"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ],
+    "note": "The corresponding paragraph of the supplied source proof is expanded with explicit range, compatibility and order arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and shared library",
+      "query": "Boolean completion dense lifting section; split Boolean quotient image retraction; order dense kernel containing a family of supremum one; scheduled insertion quotient",
+      "results": "LeanSearch found BooleanSubalgebra.subtype, comap and generic lattice kernels, not any of these packaged theorems. Local searches found no duplicate construction or generic statement. Reused the existing proved ccc pullback theorem, Sikorski extension, dense-fixing lemma, BooleanSubalgebra.map, Equiv.ofBijective, inf_iSup_eq, and OrderIso.Iic with Set.orderIsoOfEq. The transfinite construction is specific to the paper and has no Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No nontriviality, ccc, or infinite-join preservation is assumed.",
+    "The carriers of A, B, and its chosen completion may have independent universes.",
+    "Trivial algebras are permitted and the same proof applies."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionSection",
+    "declaration": "Paper.exists_section_of_dense_lift",
+    "declarations": [
+      "Paper.exists_section_of_dense_lift"
+    ],
+    "statement": "theorem exists_section_of_dense_lift {A B : Type*} [BooleanAlgebra A] [CompleteBooleanAlgebra B] (C : BooleanCompletionData A) (q : BoundedLatticeHom B C.Carrier) (j : BoundedLatticeHom A B) (hcomm : q.comp j = C.embedding) : ∃ s : BoundedLatticeHom C.Carrier B, q.comp s = BoundedLatticeHom.id C.Carrier",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.FixingDenseSubalgebra",
+      "Paper.BooleanAlgebra.Sikorski"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using SHEAF_GROUP=w022 tools/lean_file.sh.",
+    "combined_compile": "Passed together with the exact target proof in 2.1 s."
+  },
+  "formalization_notes": "Fully proved; no new axioms or sorry. Source and a complete natural-language proof are in the docstring. Existing declarations are unchanged."
+}

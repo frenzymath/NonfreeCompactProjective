@@ -1,0 +1,92 @@
+{
+  "id": "paper-7.15-finite-join-distribution",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite meets of countable joins",
+  "statement": "In a complete Boolean algebra, for a finite set s and f : alpha -> Nat -> C, the meet over a in s of the joins of f(a,k) equals the join, over choices g assigning a natural number to every member of s, of the corresponding finite meets.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite distributivity step in the proof of Lemma 7.15, p. 53, using Lemma 6.2, p. 36",
+    "pages": [
+      36,
+      53
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-6.2"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the finite set. For the empty set the meet is top and there is an empty index choice, so the join of constant top values is top.",
+      "uses": [
+        "paper-6.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For insertion of a fresh member a, write the meet as the join for a met with the old finite meet. Apply the induction hypothesis and iSup_inf_iSup to obtain a join over pairs consisting of an index for a and a choice on the old set.",
+      "uses": [
+        "paper-6.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Use Finset.insertPiProdEquiv to identify those pairs with choices on the enlarged set. Expanding the attached finite meet at a gives precisely the same summands. Reindex along the equivalence. This uses only finite distributivity, not complete distributivity.",
+      "uses": [
+        "paper-6.2"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Finite distributivity step in the proof of Lemma 7.15, p. 53, using Lemma 6.2, p. 36",
+    "note": "The omitted elementary address, finite-fold, or reindexing calculation is written out in the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the pinned Mathlib v4.35.0 and shared project sources, followed by single-file Lean checks",
+      "query": "finite code component similarity; Boolean equation cell zero test; finite infimum of indexed suprema",
+      "results": "No exact code-component similarity or finite Boolean equation zero-test helper exists. Mathlib provides iSup_inf_iSup and Finset.insertPiProdEquiv, but not this finite dependent-choice formula in CompleteBooleanAlgebra. iInf_iSup_eq needs the stronger CompletelyDistribLattice assumption and cannot be used here."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteJoinDistribution",
+    "declaration": "Paper.finset_inf_iSup_nat",
+    "declarations": [
+      "Paper.finset_inf_iSup_nat"
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Insert",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Order.CompleteBooleanAlgebra"
+    ],
+    "statement": "theorem finset_inf_iSup_nat {C : Type*} [CompleteBooleanAlgebra C] {α : Type*}\n    [DecidableEq α] (s : Finset α) (f : α → ℕ → C) :\n    s.inf (fun a ↦ ⨆ k, f a k) =\n      ⨆ g : ∀ i, i ∈ s → ℕ,\n        s.attach.inf (fun a ↦ f a.1 (g a.1 a.2))",
+    "statements": {
+      "Paper.finset_inf_iSup_nat": "theorem finset_inf_iSup_nat {C : Type*} [CompleteBooleanAlgebra C] {α : Type*}\n    [DecidableEq α] (s : Finset α) (f : α → ℕ → C) :\n    s.inf (fun a ↦ ⨆ k, f a k) =\n      ⨆ g : ∀ i, i ∈ s → ℕ,\n        s.attach.inf (fun a ↦ f a.1 (g a.1 a.2))"
+    }
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w012/s3-paper-7.15/preflight.py",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "The empty finite set has one empty choice and both sides are top.",
+    "No complete distributivity, finiteness of the joins or nontriviality assumption is used."
+  ]
+}

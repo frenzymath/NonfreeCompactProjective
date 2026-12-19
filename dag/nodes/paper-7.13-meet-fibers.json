@@ -1,0 +1,76 @@
+{
+  "id": "paper-7.13-meet-fibers",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "finset_inf_fibers",
+  "statement": "For a finite set F and label map f, the finite meet of g over F equals the meet over f(F) of the meet of g over the fiber in F at each label.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-finset-inf-fold"
+  ],
+  "proof_deps": [
+    "mathlib-finset-inf-fold"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The original meet is below every entry of every fiber, hence below each fiber meet and their outer meet.",
+      "uses": [
+        "mathlib-finset-inf-fold"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For an original a, the label f(a) occurs in the image. The grouped meet lies below the meet on that fiber, which in turn is below g(a). The universal bound over all a proves the reverse inequality.",
+      "uses": [
+        "mathlib-finset-inf-fold"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteMeetFibers",
+    "declaration": "Paper.finset_inf_fibers",
+    "statement": "lemma finset_inf_fibers {α : Type u} {β : Type v} {γ : Type w} [DecidableEq β]\n    [SemilatticeInf γ] [OrderTop γ]\n    (F : Finset α) (f : α → β) (g : α → γ) :\n    F.inf g = (F.image f).inf (fun m : β ↦ (F.filter (fun a ↦ f a = m)).inf g)",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold"
+    ]
+  },
+  "edge_cases": [
+    "Repeated labels are collected into one fiber.",
+    "Empty support yields top on both sides.",
+    "The label and value types may have independent universes."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

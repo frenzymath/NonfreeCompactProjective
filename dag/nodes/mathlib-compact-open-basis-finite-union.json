@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-compact-open-basis-finite-union",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A compact open is a finite union of basis opens",
+  "statement": "For a topological basis indexed by b : I → Set X, every compact open U is the union of b i over some finite subset of I.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactness/Bases.lean",
+    "label": "eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open",
+      "results": "Apply with b = Stone.basic and U the carrier of a clopen. Its closedness in the compact Stone space supplies compactness, and its open proof supplies openness.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactness.Bases",
+    "declaration": "eq_finite_iUnion_of_isTopologicalBasis_of_isCompact_open",
+    "adaptation": "Apply with b = Stone.basic and U the carrier of a clopen. Its closedness in the compact Stone space supplies compactness, and its open proof supplies openness."
+  }
+}

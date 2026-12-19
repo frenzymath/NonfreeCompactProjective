@@ -1,0 +1,97 @@
+{
+  "id": "paper-7.13-rectangle",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "positiveInsertion_rectangle_zero_iff",
+  "statement": "For a positive insertion unit u and an old element a <= u, the meet of the old image of a with the inserted image of g is bottom iff a is bottom or g is bottom.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.17-binary",
+    "paper-6.1-completion",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Positivity of u gives distinct bottom and top in BooleanInterval u, so the old factor is nontrivial. The inserted factor is nontrivial by hypothesis.",
+      "uses": [
+        "paper-7.1",
+        "mathlib-boolean-algebra",
+        "paper-2.17-binary",
+        "paper-6.1-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "In the product defining the positive insertion, the meet has first coordinate bottom, since the inserted factor has first coordinate bottom. Its second coordinate is the completion image of inclusion_false(a) meet inclusion_true(g): preservation of meet and a meet u = a identify the old entry.",
+      "uses": [
+        "paper-7.1",
+        "mathlib-boolean-algebra",
+        "paper-2.17-binary",
+        "paper-6.1-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The completion embedding preserves and reflects bottom. The binary rectangle test says that this coproduct meet is nonzero exactly when its two entries are nonzero. Negate this equivalence; bottom in the old interval is ambient bottom, giving a = bottom or g = bottom. Conversely either zero entry directly gives the zero meet.",
+      "uses": [
+        "paper-7.1",
+        "mathlib-boolean-algebra",
+        "paper-2.17-binary",
+        "paper-6.1-completion"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionRectangle",
+    "declaration": "Paper.positiveInsertion_rectangle_zero_iff",
+    "statement": "lemma positiveInsertion_rectangle_zero_iff {C G : Type u} [CompleteBooleanAlgebra C]\n    [BooleanAlgebra G] [Nontrivial G] (u : C) (hu : ⊥ < u)\n    (a : C) (ha : a ≤ u) (g : G) :\n    positiveInsertionOldHom C G u a ⊓ positiveInsertionInserted C G u g = ⊥ ↔\n      a = ⊥ ∨ g = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.BinaryRectangle"
+    ]
+  },
+  "edge_cases": [
+    "a is allowed to be bottom.",
+    "g is allowed to be bottom or top.",
+    "u = top is allowed, with a trivial complementary interval."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

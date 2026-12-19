@@ -1,0 +1,83 @@
+{
+  "id": "paper-2.6-interval-split",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Interval decomposition over disjoint pieces",
+  "statement": "If b and d are disjoint elements of a Boolean algebra B, then restriction to the two pieces gives a Boolean isomorphism B restricted to (b \u2228 d) -> (B restricted to b) \u00d7 (B restricted to d), x |-> (x \u2227 b, x \u2227 d), with inverse (y,z) |-> y \u2228 z. The isomorphism uses the relative units b, d, and b \u2228 d.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Coordinate decomposition following Definition 2.7, \u00a72.2, p. 5"
+  },
+  "stmt_deps": [
+    "paper-2.6",
+    "paper-2.7",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "paragraph after Definition 2.7, \u00a72.2, p. 5",
+    "note": "The inverse and both projection identities are written out from distributivity and b \u2227 d = 0."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For x \u2264 b \u2228 d, the pair (x \u2227 b, x \u2227 d) lies in the two relative intervals. The map preserves 0, the relative top, meets, joins, and relative complements because all operations are computed in B and the interval complement is the ambient complement met with the interval unit.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-algebra"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For y \u2264 b and z \u2264 d, y \u2228 z \u2264 b \u2228 d, and its projections are (y \u2228 z) \u2227 b = y and (y \u2228 z) \u2227 d = z: distribute and use y \u2227 d = 0 and z \u2227 b = 0, which follow from b \u2227 d = 0.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For x \u2264 b \u2228 d, the inverse applied to its projections is (x \u2227 b) \u2228 (x \u2227 d) = x \u2227 (b \u2228 d) = x. Thus the two maps are inverse Boolean isomorphisms.",
+      "uses": [
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean algebra interval product decomposition disjoint elements",
+      "results": "No exact named theorem found; the coordinate map and inverse follow directly from the Boolean-algebra laws and the relative-interval definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalSplit",
+    "declaration": "Paper.BooleanAlgebra.interval_split",
+    "statement": "theorem Paper.BooleanAlgebra.interval_split {B : Type*} [BooleanAlgebra B] (b d : B) (hbd : b \u2293 d = (\u22a5 : B)) : \u2203 e : Paper.BooleanInterval (b \u2294 d) \u2243o Paper.BooleanInterval b \u00d7 Paper.BooleanInterval d, (\u2200 x : Paper.BooleanInterval (b \u2294 d), e x = (\u27e8(x : B) \u2293 b, inf_le_right\u27e9, \u27e8(x : B) \u2293 d, inf_le_right\u27e9)) \u2227 (\u2200 y : Paper.BooleanInterval b, \u2200 z : Paper.BooleanInterval d, e.symm (y, z) = \u27e8(y : B) \u2294 (z : B), sup_le_sup y.property z.property\u27e9)"
+  },
+  "formalization_notes": "The paper's Boolean isomorphism is represented by Mathlib's OrderIso, as established for Boolean homomorphisms in Paper.BooleanAlgebra.Hom. The interval carrier is Paper.BooleanInterval, whose explicit BooleanAlgebra instance has relative units 0 and the interval bound. The theorem exposes both restriction coordinates and the joining inverse using coercion equalities, so the subtype witnesses are explicit and the downstream insertion argument can use the formulas directly. The hypothesis b \u2293 d = 0 is the Boolean-algebra expression of disjointness. No Nontrivial assumption is added; the statement includes zero pieces and the trivial algebra. The completed Lean proof constructs the forward restriction map and joining inverse as explicit subtype maps, proves their left and right inverse identities using distributivity and hbd, proves monotonicity of both maps, and upgrades the resulting equivalence with Equiv.toOrderIso. The DirectProduct documentation module is not imported because the product BooleanAlgebra instance is provided by Mathlib.Order.BooleanAlgebra.Basic through the interval module; no proof declaration from paper-2.6 is used.",
+  "edge_cases": [
+    "If b = 0 or d = 0, the corresponding relative interval is subsingleton and the same coordinate formulas remain valid.",
+    "If b \u2294 d = 0, all three intervals and their product are trivial; no nontriviality assumption is required.",
+    "Taking d = b\u1d9c gives the familiar decomposition of the whole algebra into complementary intervals.",
+    "The theorem uses only finite Boolean operations and does not assert preservation of arbitrary joins."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w010/s3-paper-2.6-interval-split/lean/Paper/BooleanAlgebra/IntervalSplit.lean",
+    "note": "The completed module compiled successfully; an independent #print axioms check reports only the permitted axioms."
+  }
+}

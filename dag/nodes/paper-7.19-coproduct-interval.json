@@ -1,0 +1,130 @@
+{
+  "id": "paper-7.19-coproduct-interval",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Restriction of the inserted coproduct to a positive old interval",
+  "statement": "Let K be the Boolean coproduct (C restricted to u) * G, where G is nontrivial, and let 0 < v ≤ u. The interval K restricted to v is canonically isomorphic to (C restricted to v) * G. The canonical map is induced by the old-factor inclusion of C restricted to v and by sending g in G to v ∧ g in K restricted to v.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Auxiliary isomorphism in the proof of Lemma 7.19, §7.6, pp. 55–56"
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "paper-2.16",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "paper-2.16",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Alternative universal-property proof of the auxiliary isomorphism in Lemma 7.19, pp. 55–56",
+    "note": "The Lean proof uses explicit inverse maps and uniqueness in the coproduct universal properties. It avoids the positive-rectangle argument and does not depend on Lemma 2.17."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let kV be the image of v in K. The map a from C restricted to v into K restricted to kV sends x to its old-factor image. The projection p from K to K restricted to kV sends y to kV meet y. Both preserve finite meets, finite joins, bottom, and their relative tops; the join equations are distributivity. Using a for the old factor and p composed with the G inclusion for the new factor, the universal property of L gives a bounded lattice homomorphism phi from L into K restricted to kV with the claimed factor formulas.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.16",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Project C restricted to u to C restricted to v by q(x)=x meet v. This is a bounded lattice homomorphism because v is at most u. The old-factor inclusion of L composed with q, together with the G inclusion of L, extends by the universal property of K to psi from K to L. Then psi(kV)=the old-factor image of q(v)=the old-factor image of the relative top=top. Consequently restricting psi to elements below kV defines a bounded lattice homomorphism r from K restricted to kV to L.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.16",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The composite r after phi fixes both factor inclusions of L. For an old element x at most v, q applied to its inclusion into C restricted to u is x meet v=x. For a new element g, psi(kV meet newMap(g))=psi(kV) meet psi(newMap(g))=top meet L.inclusion(true)(g). Uniqueness in the universal property of L therefore identifies r composed with phi with the identity.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.16",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The homomorphisms phi composed with psi and p from K to K restricted to kV agree on both factors of K. On an old element x, the first sends x to oldMap(x meet v), equal to oldMap(v) meet oldMap(x)=p(oldMap(x)); on a new element their equality is the defining formula for phi. Uniqueness in the universal property of K gives phi composed with psi=p. For x in K restricted to kV this says phi(r(x))=p(x)=x, because x is at most kV.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.16",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "The maps phi and r are mutual inverses and are monotone bounded lattice homomorphisms. They give an order isomorphism e with forward map phi; its values on both factor inclusions are exactly the formulas of step 1.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean coproduct interval below v isomorphic to restricted old factor coproduct",
+      "results": "No exact Mathlib declaration; the isomorphism is specific to the paper's coproduct and follows from its universal property and rectangle test.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch and rg/direct inspection of pinned Mathlib and the project library",
+      "query": "Boolean coproduct restricted to a positive element in one factor; BooleanInterval and IsBooleanCoproduct; bounded-lattice homomorphism order preservation",
+      "results": "No matching interval-of-coproduct theorem was found. LeanSearch returned AsBoolAlg, BooleanSubalgebra instances, and unrelated coproduct results. Reused BooleanInterval from paper-2.7, BooleanCoproductData and its canonical inclusion maps from paper-2.16, and BoundedLatticeHom/OrderHomClass.monotone/OrderIso from Mathlib. No duplicate notion or new auxiliary node is needed.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg over the pinned Mathlib/project sources; Lean LSP goal inspection and tactic attempts",
+      "query": "Iic bounded lattice homomorphisms, interval projection, coproduct universal uniqueness, and OrderIso.ofHomInv",
+      "results": "No existing coproduct-interval theorem or packaged bounded interval projection was found. Constructed only the task-specific maps locally, using BoundedLatticeHom.comp/ext/id, map_sup/map_inf/map_top/map_bot, subtype lattice operations, and distributive lattice identities. No reusable auxiliary theorem or new declaration was needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.CoproductInterval",
+  "declaration": "Paper.booleanCoproduct_interval_iso",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CoproductInterval",
+    "declaration": "Paper.booleanCoproduct_interval_iso",
+    "statement": "theorem Paper.booleanCoproduct_interval_iso {C G : Type u}\n    [BooleanAlgebra C] [BooleanAlgebra G] [Nontrivial G]\n    (u₀ v₀ : C) (hv : (⊥ : C) < v₀) (hvu : v₀ ≤ u₀) :\n    let B : Bool → Type u := fun i ↦ match i with\n      | false => Paper.BooleanInterval u₀\n      | true => G\n    letI : ∀ i, BooleanAlgebra (B i) := by\n      intro i\n      cases i <;> infer_instance\n    ∀ K : Paper.BooleanCoproductData.{0, u, w} B,\n    let oldV : Paper.BooleanInterval u₀ := ⟨v₀, hvu⟩\n    let oldMap : BoundedLatticeHom (Paper.BooleanInterval u₀) K.Carrier := K.inclusion false\n    let newMap : BoundedLatticeHom G K.Carrier := K.inclusion true\n    let kV : K.Carrier := oldMap oldV\n    let B' : Bool → Type u := fun i ↦ match i with\n      | false => Paper.BooleanInterval v₀\n      | true => G\n    letI : ∀ i, BooleanAlgebra (B' i) := by\n      intro i\n      cases i <;> infer_instance\n    ∀ L : Paper.BooleanCoproductData.{0, u, w} B',\n    ∃ e : L.Carrier ≃o Paper.BooleanInterval kV,\n      (∀ x : Paper.BooleanInterval v₀,\n        e (L.inclusion false x) =\n          ⟨oldMap ⟨(x : C), le_trans x.property hvu⟩,\n            by\n              change oldMap ⟨(x : C), le_trans x.property hvu⟩ ≤ oldMap oldV\n              exact OrderHomClass.monotone oldMap (show\n                (⟨(x : C), le_trans x.property hvu⟩ : Paper.BooleanInterval u₀) ≤ oldV by\n                  exact x.property)⟩) ∧\n      (∀ g : G,\n        e (L.inclusion true g) =\n          ⟨kV ⊓ newMap g, inf_le_left⟩)",
+    "imports": [
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Paper.BooleanAlgebra.Coproduct",
+      "Paper.BooleanAlgebra.Interval"
+    ],
+    "notion_map": {
+      "old coproduct K": "arbitrary BooleanCoproductData B, where B false = BooleanInterval u₀ and B true = G",
+      "old element v inside K": "kV := K.inclusion false ⟨v₀, hvu⟩",
+      "restricted coproduct L": "arbitrary BooleanCoproductData B', where B' false = BooleanInterval v₀ and B' true = G",
+      "canonical Boolean isomorphism": "e : L.Carrier ≃o BooleanInterval kV",
+      "old-factor formula": "e (L.inclusion false x) has ambient value oldMap ⟨x, x ≤ v₀ ≤ u₀⟩",
+      "new-factor formula": "e (L.inclusion true g) has ambient value kV ⊓ newMap g",
+      "positive relative bound": "hv : (⊥ : C) < v₀ and hvu : v₀ ≤ u₀"
+    }
+  },
+  "edge_cases": [
+    "When v = u, the old factor map sends v to its unit and hence to top in K. The conclusion is K isomorphic to its interval below top, and the G-factor formula becomes top meet g = g. An independent sandbox proof verifies both displayed factor formulas in this case.",
+    "The hypothesis bottom < v excludes v = bottom, u = bottom and trivial C; the implication bottom < v ≤ u gives bottom < u. Both relative old factors are therefore nontrivial, as required by the rectangle argument.",
+    "No Nontrivial instance for C or its intervals is an extra hypothesis: their nontriviality follows from the positive bound. G alone has the explicit Nontrivial assumption from the node statement.",
+    "At the old relative unit, the first formula sends top of C restricted to v to the image of v in K. The new-factor map sends top of G to kV and uses relative complement kV meet complement, not ambient complement in K.",
+    "G may be the two-element Boolean algebra; then the coproduct adds no generators beyond constants and the theorem reduces to restriction of the old factor. No cardinality, completeness, ccc, Knaster or disjointness hypothesis is imposed.",
+    "K and L are arbitrary coproduct data for the displayed two-factor families, not only the objects picked by booleanCoproduct. Both factor algebras are in Type u; the two coproduct carriers share an independent universe Type w, matching the current same-carrier-universe universal property."
+  ],
+  "formalization_notes": "The frozen theorem statement, definitions, imports, and existing docstring are unchanged. Paper.booleanCoproduct_interval_iso is proved with no sorry. The proof uses the two coproduct universal properties to construct explicit mutually inverse bounded lattice homomorphisms and bundles them into the required order isomorphism. Both displayed canonical-factor formulas are proved. The concrete local data a, p, q, r and the factor families are explicit; there are no new declarations or auxiliary nodes. The proof does not use rectangleTest, so paper-2.17 is removed from proof_deps. The original positivity and nontriviality hypotheses are retained in the frozen signature, although the universal-property argument also handles degenerate intervals and requires no rectangle positivity. tools/lean_file.sh compiled the assigned sandbox module in 3.2 seconds. Lean LSP diagnostics report no errors and only the expected unused-variable warning for the retained hv hypothesis. Lean LSP lean_verify reports exactly propext, Classical.choice, and Quot.sound. All three original imports are used by the statement or proof and are retained."
+}

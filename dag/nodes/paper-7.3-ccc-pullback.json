@@ -1,0 +1,95 @@
+{
+  "id": "paper-7.3-ccc-pullback",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The ccc pulls back along an injective bottom- and meet-preserving map",
+  "statement": "Let A and B be Boolean algebras, and let f : A -> B be injective with f(0)=0 and f(a meet b)=f(a) meet f(b). If B is ccc, then A is ccc. No preservation of the unit or complements is assumed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, ccc paragraph: the old relative intervals inherit ccc",
+    "pages": [
+      45
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.18-ccc"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.18-ccc"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a positive pairwise disjoint set s in A, injectivity and f(0)=0 imply f(a) is positive for every a in s.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For distinct image values f(a) and f(b), a and b are distinct. Disjointness in s gives a meet b=0, hence f(a) meet f(b)=f(0)=0. Thus f(s) is a positive antichain in B.",
+      "uses": [
+        "paper-2.18-ccc",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply ccc of B to f(s). Its countability and injectivity of f restricted to s imply s is countable.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, ccc paragraph",
+    "pages": [
+      45
+    ],
+    "note": "Expands the source assertion that relative intervals inherit ccc, retaining exactly the map properties used in its elementary antichain-image argument."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg in the pinned Mathlib and shared project library; attempted lean_local_search",
+      "query": "IsCCC embeddings; inf/bottom homomorphisms; orderIsoRange; dense Boolean embedding ccc; Set.countable_of_injective_of_countable_image",
+      "results": "No existing theorem accepts a bottom/meet-preserving injective map or a dense injective Boolean homomorphism for the project IsCCC predicate. Existing CCCTransfer is a dense-subalgebra formulation; it does not accept an external algebra and its embedding. Reused Mathlib disjoint_iff, Set.countable_of_injective_of_countable_image, Function.Injective.countable and subtype countability. The LSP local-search server could not find rg on its PATH, so searches used the working shell rg and direct source inspection.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No Nontrivial assumptions are imposed.",
+    "The domain and codomain may lie in independent universes.",
+    "The interval below bottom is allowed, although its inclusion into a nontrivial ambient algebra does not preserve top.",
+    "Empty antichains map to empty antichains."
+  ],
+  "module": "Paper.BooleanAlgebra.CCCEmbedding",
+  "declaration": "Paper.BooleanAlgebra.isCCC_of_injective_inf_bot",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "passed in 1.2 s through SHEAF_GROUP=w018 tools/lean_file.sh"
+  },
+  "lean_statement": "theorem Paper.BooleanAlgebra.isCCC_of_injective_inf_bot {A : Type u} {B : Type v}\n    [BooleanAlgebra A] [BooleanAlgebra B] (f : A → B) (hf : Function.Injective f)\n    (hbot : f ⊥ = ⊥) (hinf : ∀ a b, f (a ⊓ b) = f a ⊓ f b)\n    (hB : IsCCC B) : IsCCC A",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CCCEmbedding",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_injective_inf_bot",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_of_injective_inf_bot {A : Type u} {B : Type v}\n    [BooleanAlgebra A] [BooleanAlgebra B] (f : A → B) (hf : Function.Injective f)\n    (hbot : f ⊥ = ⊥) (hinf : ∀ a b, f (a ⊓ b) = f a ⊓ f b)\n    (hB : IsCCC B) : IsCCC A",
+    "imports": [
+      "Paper.BooleanAlgebra.CCC"
+    ]
+  },
+  "formalization_notes": "Fully proved without sorry in its own module; source and complete natural-language proof are in the theorem docstring. Imported types and predicates are unchanged. Independent single-file and combined proof verification use the prescribed compile-slot wrapper in the assigned sandbox."
+}

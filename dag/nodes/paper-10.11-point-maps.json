@@ -1,0 +1,107 @@
+{
+  "id": "paper-10.11-point-maps",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Maps from the one-point space",
+  "statement": "For every test space Y, continuous maps from the one-point space ∗ to Y are in bijection with points y ∈ Y by evaluation at the unique point of ∗.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 10.11(i)",
+    "place": "Lemma 10.11(i), pp. 69–70; point-map identification in the proof on p. 70"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "mathlib-continuous-map"
+  ],
+  "proof_deps": [
+    "mathlib-continuous-map"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-continuous-map"
+      ],
+      "text": "A map from ∗ is determined by the image of its unique point, and every choice of y ∈ Y defines a continuous constant map ∗ → Y."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proof of Lemma 10.11(i), p. 70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "continuous map from PUnit evaluation point",
+      "path": "lean/.lake/packages/mathlib/Mathlib/Topology",
+      "result": "the general Continuous primitives are present; the point-space bijection is elementary",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "PUnit; Unique; evaluation equivalence; ContinuousMap.const; CompHausLike.const; ObjectProperty.homMk; Cardinal.mk_punit",
+      "path": "lean/.lake/packages/mathlib/Mathlib/Topology/{ContinuousMap,Category/CompHaus,Category/CompHausLike}; CategoryTheory/ObjectProperty/FullSubcategory.lean; SetTheory/Cardinal",
+      "result": "Found constant continuous maps, full-subcategory hom constructors/extensionality, and the singleton cardinality theorem. ContinuousMap.equivFnOfDiscrete identifies maps with all functions but does not directly supply this bounded-site point equivalence. No existing project declaration defines the singleton test object or this evaluation bijection.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.Topology.PointMaps",
+  "declaration": "Paper.pointMap_bijective",
+  "lean": {
+    "module": "Paper.Topology.PointMaps",
+    "declaration": "Paper.pointMap_bijective",
+    "declarations": [
+      "Paper.pointTestSpace",
+      "Paper.testSpacePointMap",
+      "Paper.pointMap_bijective",
+      "Paper.pointMapEquiv"
+    ],
+    "statement": "theorem Paper.pointMap_bijective {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (Y : Paper.TestSpaceCategory κ) :\n    Function.Bijective\n      (fun f : Paper.pointTestSpace hκ ⟶ Y ↦ f.hom PUnit.unit)"
+  },
+  "formalization_notes": [
+    "The singleton test object pointTestSpace hκ is CompHaus.of PUnit.{u+1}, with its cardinal bound proved from Cardinal.mk_punit and 1 < aleph0 < κ. The same fixed κ is retained.",
+    "testSpacePointMap hκ Y y is the actual continuous constant map, viewed as a morphism in the full bounded subcategory.",
+    "pointMap_bijective is proved by full-subcategory morphism extensionality, concrete morphism extensionality, and PUnit.ext for injectivity; surjectivity uses testSpacePointMap.",
+    "pointMapEquiv exposes the evaluation equivalence with testSpacePointMap as explicit inverse data; its left-inverse proof now uses the completed bijectivity theorem.",
+    "The module imports the two stated dependencies, Mathlib.Topology.ContinuousMap.Defs and Paper.CategoryTheory.FreeCondensed. No shared library module or frozen declaration is changed.",
+    "The original node cited the point-map identification on p. 69; the extracted source places its proof on p. 70, and the source metadata is corrected accordingly."
+  ],
+  "edge_cases": [
+    "If Y is empty, the nonempty singleton has no maps to it. The type of maps and the type of points are both empty; no Nonempty Y assumption is added.",
+    "For Y equal to the singleton, its identity evaluates to PUnit.unit, and the constant point map is its own expected inverse.",
+    "The inverse sends every y to the constant map with value y, at every point of the singleton; both formulas are definitionally equalities.",
+    "No regularity or inaccessibility of κ, no change of its strict cardinal bound, and no bound on later coefficient-group values is imposed."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": {
+      "Paper.pointTestSpace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.testSpacePointMap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.pointMap_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.pointMapEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "command": "SHEAF_GROUP=w027 tools/lean_file.sh lean/.sandbox/w027/s3-paper-10.11-point-maps/lean/Paper/Topology/PointMaps.lean",
+    "result": "passed",
+    "seconds": 1.7,
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "edge_checks": "The exact delivered module compiles with no warnings or sorry. Injectivity checks equality at the unique PUnit point, and surjectivity reduces by rfl to evaluation of the constant map."
+  }
+}

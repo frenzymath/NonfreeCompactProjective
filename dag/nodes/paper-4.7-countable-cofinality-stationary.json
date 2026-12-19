@@ -1,0 +1,137 @@
+{
+  "id": "paper-4.7-countable-cofinality-stationary",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Example 4.7: ordinals of countable cofinality form a stationary set",
+  "statement": "For every uncountable regular cardinal kappa, the set {delta < kappa.ord : cf(delta) = aleph_0} is stationary in kappa.ord.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 4.7, final paragraph",
+    "pages": [
+      24
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-ordinal-cofinality",
+    "mathlib-stationary",
+    "mathlib-cardinal-regular"
+  ],
+  "proof_deps": [
+    "mathlib-infinite-cardinal-ordinal-limit",
+    "mathlib-ordinal-small-family-bound",
+    "mathlib-club",
+    "mathlib-ordinal-cofinality-strictmono-sup"
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Example 4.7, p. 24",
+    "note": "The source proves the assertion for lambda; the identical written argument uses only uncountable regularity and gives the displayed generality."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The infinite initial ordinal kappa.ord has no greatest element, implemented by Cardinal.noMaxOrder. A club C is nonempty and cofinal, so C itself has no greatest element: given x in C, first choose y>x in the ambient order, and then z in C with y<=z. Nat.exists_strictMono C supplies the required strictly increasing sequence g : Nat -> C. Coercion through Ordinal.ToType.mk.symm gives a strictly increasing ordinal sequence d_n below kappa.ord.",
+      "uses": [
+        "mathlib-infinite-cardinal-ordinal-limit",
+        "mathlib-club"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Set delta = sup_n d_n. Cardinal.IsRegular.cof_ord gives cof(kappa.ord)=kappa. Ordinal.lift_iSup_lt_of_lt_cof, the universe-polymorphic small-family bound, uses |Nat|=aleph_0<kappa and d_n<kappa.ord to show delta<kappa.ord. Ordinal.ToType.mk then represents delta in the ambient order.",
+      "uses": [
+        "mathlib-cardinal-regular",
+        "mathlib-ordinal-small-family-bound"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The coercion of the constructed ambient element is exactly delta by the inverse identities of Ordinal.ToType.mk. The coercion reflects order. The inequalities d_n<=delta and the universal least-upper-bound property of the ordinal supremum therefore show that this ambient element is a least upper bound of the nonempty range of the sequence g in C. IsClub.isLUB_mem places it in C.",
+      "uses": [
+        "mathlib-club"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply Ordinal.lift_cof_iSup to the strictly increasing sequence d. Its supremum has the order cofinality of Nat. Order.cof_nat identifies this with aleph_0, and cardinal lift simplifications give delta.cof=aleph_0 in the original universe. This implements the countable-cofinal-set calculation in the source.",
+      "uses": [
+        "mathlib-ordinal-cofinality-strictmono-sup",
+        "mathlib-ordinal-cofinality"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "The ordinal delta belongs to C and to the displayed countable-cofinality set. Since C was an arbitrary club, this set is stationary.",
+      "uses": [
+        "mathlib-stationary"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "stationary cof aleph0; cofinality omega stationary; stationary cofinality; cof_iSup; iSup_lt_of_lt_cof in Mathlib/SetTheory",
+      "results": "No theorem asserting stationarity of a cofinality stratum was found. Club.lean contains general stationary unions and Fodor only. Existing mathlib-ordinal-small-family-bound exactly supplies the countable supremum bound. Ordinal.cof_iSup and Order.cof_nat could alternatively certify the cofinality calculation; the source argument above spells out both inequalities directly."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_local_search attempted; shell rg and direct inspection of pinned Mathlib sources",
+      "query": "IsRegular; stationary/cof/omega/countable combinations in Mathlib/SetTheory and the existing DAG; Ordinal.ToType and its ordinal coercion",
+      "results": "The LSP local search could not find rg on its own PATH, so shell rg was used. No theorem stating stationarity of the countable-cofinality stratum exists in pinned Mathlib. Reused existing mathlib-cardinal-regular (Cardinal.IsRegular, Regular.lean 40), which was missing from this node statement dependencies. Ordinal.ToType and its canonical coercion (Ordinal/Basic.lean 651-670) represent exactly the ordinals below kappa.ord without increasing the ambient type universe. IsStationary uses every IsClub set in precisely this ambient order."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib sources",
+      "query": "lift_cof_iSup; lift_iSup_lt_of_lt_cof; Cardinal.noMaxOrder; Nat.exists_strictMono; IsClub.isLUB_mem; Ordinal.ToType.mk",
+      "results": "The proof uses the lifted variants of the small-family bound and the cofinality-of-supremum theorem so the Nat index can remain in universe zero while kappa has arbitrary universe. Cardinal.noMaxOrder is the immediate ToType consequence of the existing infinite-initial-ordinal-limit node. Nat.exists_strictMono implements the elementary recursive sequence choice. The two existing imports already provide every declaration used."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Uncountability is essential: below omega there is no ordinal of cofinality aleph_0.",
+    "Regularity is used to keep the supremum below kappa.",
+    "Strict increase is needed: a constant sequence can have a successor supremum and cofinality one."
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.CountableCofinalityStationary",
+    "declaration": "Paper.countable_cofinality_stationary",
+    "statement": "theorem Paper.countable_cofinality_stationary {kappa : Cardinal.{u}}\n    (hregular : kappa.IsRegular) (huncountable : Cardinal.aleph0 < kappa) :\n    IsStationary {delta : kappa.ord.ToType | (delta : Ordinal.{u}).cof = Cardinal.aleph0}"
+  },
+  "formalization_notes": "Paper.countable_cofinality_stationary is fully proved with the frozen declaration and original source/proof docstring unchanged. The proof follows Example 4.7: a strictly increasing Nat sequence in an arbitrary club, a supremum below kappa by regularity, its membership in the club by IsClub.isLUB_mem, and its cofinality aleph_0 by Ordinal.lift_cof_iSup. Universe-polymorphic lifted lemmas handle the Nat index in universe zero without changing the ambient kappa.ord.ToType representation. The new Mathlib leaf records the cofinality calculation; the existing infinite-cardinal-ordinal-limit leaf records the no-maximum property. No auxiliary project declaration or definition is introduced, and no sorry remains. Both imports are needed and retained: Club supplies IsStationary/IsClub, Regular supplies Cardinal.IsRegular. No existing statement, other module, or other existing node is modified.",
+  "lean_proof_uses": [
+    "Cardinal.nonempty_ord_toType",
+    "Cardinal.IsRegular.ne_zero",
+    "Cardinal.noMaxOrder",
+    "Cardinal.IsRegular.aleph0_le",
+    "IsClub.nonempty",
+    "IsClub.isCofinal",
+    "Nat.exists_strictMono",
+    "Ordinal.ToType.mk",
+    "Ordinal.ToType.toOrd",
+    "Ordinal.lift_iSup_lt_of_lt_cof",
+    "Cardinal.IsRegular.cof_ord",
+    "Ordinal.lift_cof_iSup",
+    "Order.cof_nat",
+    "IsClub.isLUB_mem",
+    "Ordinal.le_iSup",
+    "Ordinal.iSup_le"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w031/s3-paper-4.7-countable-cofinality-stationary/Axioms.lean",
+    "compile_seconds": 1.4,
+    "note": "The delivered module compiled without warnings in 1.4 seconds. Axioms.lean is an exact copy followed only by #print axioms Paper.countable_cofinality_stationary; it compiled in 1.4 seconds and reports exactly the permitted axioms."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "paper-3.28",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 3.28 (Dense subalgebra)",
+  "statement": "A subalgebra A⊆C is dense when every positive c>0 in C has some a∈A with 0<a≤c.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.28",
+    "place": "p. 21"
+  },
+  "stmt_deps": [
+    "paper-2.5",
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "BooleanAlgebra, BoundedLatticeHom, Boolean subalgebra in lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra and Mathlib/Order/BooleanSubalgebra",
+      "results": "Mathlib provides BooleanAlgebra and BoundedLatticeHom structures, but no exact paper-specific tree-algebra/ordinary-representation notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Category.BoolAlg; Mathlib.Order.BooleanSubalgebra"
+    },
+    {
+      "tool": "rg and source inspection of the shared library and pinned Mathlib v4.35.0",
+      "query": "IsDenseSubalgebra; IsOrderDense; order.?dense; BooleanSubalgebra",
+      "results": "Mathlib supplies BooleanSubalgebra, but no matching positive-element order-density predicate was found. The already-stated project node paper-8.1-order-density supplies Paper.IsOrderDense in Paper.BooleanAlgebra.OrderDensity with exactly the required formula. Reuse it on the carrier of a BooleanSubalgebra through a transparent abbreviation, rather than defining positive-element density again.",
+      "date": "2026-11-15",
+      "mathlib_match": "BooleanSubalgebra"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseSubalgebra",
+    "declaration": "Paper.IsDenseSubalgebra",
+    "statement": "abbrev Paper.IsDenseSubalgebra {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) : Prop :=\n  Paper.IsOrderDense (A : Set C)",
+    "expanded_statement": "∀ c : C, ⊥ < c → ∃ a ∈ A, ⊥ < a ∧ a ≤ c"
+  },
+  "formalization_notes": "The paper zero is Mathlib bottom. BooleanSubalgebra supplies precisely the inherited Boolean operations and closure conditions from Definition 2.5. IsDenseSubalgebra is only a transparent specialization of the existing Paper.IsOrderDense predicate, with ambient type C and subalgebra carrier A. The quantified formula is definitionally exactly Definition 3.28: c and the witness are strictly positive, and the witness bound a <= c is nonstrict. No nontriviality, completeness, countability, topology, representation, or code-finiteness assumption is added. Added the already-stated paper-8.1-order-density as a statement dependency; its dependency is only the Mathlib BooleanAlgebra leaf, so no cycle is introduced. Both project dependency modules are imported. No new lemma, axiom, hollow definition, or sorry is introduced.",
+  "edge_cases": [
+    "A compiled Iff.rfl check identifies the abbreviation with the exact quantified formula in the paper, and a compiled application extracts its witness in the form needed by Proposition 3.29.",
+    "The full subalgebra is dense by taking a = c, so equality in the upper bound is permitted.",
+    "Every subalgebra of a subsingleton Boolean algebra is dense vacuously; the concrete trivial algebra Set Empty also compiles.",
+    "If there is c with bottom < c and c != top, the subalgebra containing only bottom and top is not dense: bottom is not positive and top does not lie below c.",
+    "tools/lean_file.sh compiled the module in 1.1 s and the sandbox-only edge-case file in 1.2 s. The axiom check of Paper.IsDenseSubalgebra reports only propext, Classical.choice, and Quot.sound."
+  ]
+}

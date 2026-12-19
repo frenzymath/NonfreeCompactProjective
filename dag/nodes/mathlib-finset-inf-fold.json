@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-finset-inf-fold",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Finite infimum in a semilattice with top",
+  "statement": "In a semilattice with top, Finset.inf is the finite meet of the supplied entries, with top for empty support. Its universal lower-bound property, membership bounds, congruence, union/disjoint-sum and attachment formulas, and preservation by top/meet homomorphisms are available in Mathlib.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Lattice/Fold.lean",
+    "label": "Finset.inf, the dual of Finset.sup, pinned Mathlib v4.35.0"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Finset.Lattice.Fold",
+    "declaration": "Finset.inf",
+    "supporting_declarations": [
+      "Finset.inf_le",
+      "Finset.le_inf",
+      "Finset.inf_congr",
+      "Finset.inf_disjSum",
+      "Finset.inf_attach",
+      "map_finset_inf"
+    ],
+    "adaptation": "Use the generic finite-infimum API; the new paper-7.13 elementary identities require no Boolean structure."
+  }
+}

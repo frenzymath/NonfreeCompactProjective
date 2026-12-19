@@ -1,0 +1,123 @@
+{
+  "id": "paper-10.16-site-pair",
+  "kind": "definition",
+  "status": "proved",
+  "label": "The two bounded test sites and their inclusion",
+  "statement": "Fix uncountable strong limit cardinals κ < κ′. For each bound λ, use the bounded compact Hausdorff test site Cλ and the abelian sheaf category of Definitions 10.1–10.2 (paper-10.2): its objects are all compact Hausdorff spaces U with |U| < λ, its morphisms are continuous maps, and its covering families are finite jointly surjective families, including the empty cover of the empty space. Let j : Cκ → Cκ′ send a space and a continuous map to themselves. This inclusion is full and faithful. Finite disjoint unions and finite fiber products of Cκ objects, computed as compact Hausdorff spaces, have cardinality < κ and are the same constructions at the larger bound. Every smaller covering family is a larger covering family. Consequently precomposition with jᵒᵖ restricts an abelian sheaf on Cκ′ to an abelian sheaf on Cκ, and restricts its morphisms by their components. No extremal disconnectedness condition is imposed on the objects of either site.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 10.1–10.2 and §10.5, paragraph before Lemma 10.15",
+    "location": "printed pp.65–66 and p.72"
+  },
+  "stmt_deps": [
+    "paper-10.2"
+  ],
+  "proof_deps": [
+    "paper-10.2",
+    "paper-10.2-sheaf-equalizer",
+    "mathlib-cardinal-sum-bound",
+    "mathlib-cardinal-product-lt"
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompHaus; Cardinal.IsStrongLimit; ObjectProperty.FullSubcategory; fullyFaithfulιOfLE; CompHaus.effectiveEpiFamily_tfae; GrothendieckTopology; bounded compact Hausdorff sites in dag/nodes",
+      "results": "CompHaus in Topology/Category/CompHaus/Basic.lean is the category of all compact Hausdorff spaces. Cardinal.IsStrongLimit in SetTheory/Cardinal/Order.lean does not itself assert uncountability. ObjectProperty/FullSubcategory.lean supplies fully faithful inclusions for an implication of object predicates. CompHaus/EffectiveEpi.lean identifies finite jointly surjective families with finite effective epimorphic families in unbounded CompHaus. These are generic ingredients, not an arbitrary fixed-cardinal bounded site pair. The existing paper-10.2 node already owns the bounded site and abelian-sheaf construction and is therefore the prerequisite reused here. Stonean/Limits.lean only gives the relevant pullbacks for open inclusions; it does not supply arbitrary topological fiber products of Stonean spaces.",
+      "date": "2026-11-15",
+      "match": "No exact Mathlib bounded-site-pair definition; reuse paper-10.2 for the common bounded construction"
+    }
+  ],
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 10.1 and overlap paragraph on pp.65–66; §10.5 opening paragraph on p.72"
+  },
+  "proof": [
+    {
+      "step": "The smaller-cover predicate is definitionally unchanged under the identity-on-underlying-space full-subcategory inclusion, so the original pointwise jointly-surjective witness `hq` has exactly the required larger-site type.",
+      "uses": [
+        "paper-10.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Unfold the finite coproduct as the sigma type. `Cardinal.mk_sigma` and `Cardinal.sum_le_mk_mul_iSup` bound its cardinal by the finite index cardinal times the supremum of the summand cardinalities. The finite index cardinal is below aleph-zero and hence below the uncountable bound; if the index is nonempty, `Finite.ciSup_mem` identifies the supremum with one summand, whose strict bound is its object property. The empty-index case reduces to `0 < κ` from uncountability. `Cardinal.mul_lt_of_lt` gives the strict result without regularity.",
+      "uses": [
+        "mathlib-cardinal-sum-bound",
+        "mathlib-cardinal-product-lt",
+        "paper-10.2"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Apply the finite-cover sheaf equalizer criterion at the smaller bound. For a smaller covering family and compatible sections, transfer the family to the larger site using the identity inclusion and apply the original sheaf criterion for `F`; all objects, maps, section values, and overlap compatibility equations are definitionally the same under precomposition. This yields the unique glued section for the restricted presheaf.",
+      "uses": [
+        "paper-10.2-sheaf-equalizer",
+        "paper-10.2"
+      ],
+      "elementary": true
+    }
+  ],
+  "formalization_requirements": [
+    "Reuse the fixed-bound test-site and abelian-sheaf construction of paper-10.2 at κ and κ′; do not define a parallel site or bounded sheaf notion here. Its stage-1 decomposition must not depend on this comparison node, since that would reverse the dependency order.",
+    "Use strict cardinal bounds and finite jointly surjective covers on all compact Hausdorff spaces. Include the empty test space, its empty cover, and the singleton test space.",
+    "Uncountability must be explicit: Cardinal.IsStrongLimit alone permits aleph_0. No regularity or inaccessibility hypothesis may be added. The finite closure argument does not require regularity.",
+    "State any closure or sheaf-restriction proof needed for a definition as a named theorem with its own DAG node, rather than placing sorry data or anonymous sorry fields in definitions."
+  ],
+  "module": "Paper.CategoryTheory.SitePair",
+  "declaration": "Paper.boundedSiteInclusion, Paper.boundedSiteInclusionFullyFaithful, Paper.boundedPresheafRestriction, Paper.isCoveringFamily_of_boundedSiteInclusion, Paper.boundedOverlap_obj_eq_after_inclusion, Paper.boundedFiniteDisjointUnion, Paper.bounded_finite_disjoint_union_bounded, Paper.boundedPresheafRestriction_isSheaf, Paper.boundedSiteRestriction, Paper.boundedSiteRestriction_obj_underlying",
+  "declarations": [
+    "Paper.boundedSiteInclusion",
+    "Paper.boundedSiteInclusionFullyFaithful",
+    "Paper.boundedPresheafRestriction",
+    "Paper.isCoveringFamily_of_boundedSiteInclusion",
+    "Paper.boundedOverlap_obj_eq_after_inclusion",
+    "Paper.boundedFiniteDisjointUnion",
+    "Paper.bounded_finite_disjoint_union_bounded",
+    "Paper.boundedPresheafRestriction_isSheaf",
+    "Paper.boundedSiteRestriction",
+    "Paper.boundedSiteRestriction_obj_underlying"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.SitePair",
+    "declaration": "Paper.boundedSiteInclusion, Paper.boundedSiteInclusionFullyFaithful, Paper.boundedPresheafRestriction, Paper.isCoveringFamily_of_boundedSiteInclusion, Paper.boundedOverlap_obj_eq_after_inclusion, Paper.boundedFiniteDisjointUnion, Paper.bounded_finite_disjoint_union_bounded, Paper.boundedPresheafRestriction_isSheaf, Paper.boundedSiteRestriction, Paper.boundedSiteRestriction_obj_underlying",
+    "statement": "def Paper.boundedSiteInclusion (hκκ′ : κ ≤ κ′) :\n    Paper.TestSpaceCategory κ ⥤ Paper.TestSpaceCategory κ′\n\ndef Paper.boundedPresheafRestriction (hκκ′ : κ ≤ κ′) :\n    ((Paper.TestSpaceCategory κ′)ᵒᵖ ⥤ AddCommGrpCat) ⥤\n      ((Paper.TestSpaceCategory κ)ᵒᵖ ⥤ AddCommGrpCat)\n\ndef Paper.boundedSiteRestriction (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ′ : Paper.IsUncountableStrongLimit κ′) (hκκ′ : κ < κ′) :\n    Paper.CondensedAbelianGroups κ′ hκ′ ⥤\n      Paper.CondensedAbelianGroups κ hκ\n\ntheorem Paper.boundedSiteInclusionFullyFaithful\n    (hκκ′ : κ ≤ κ′) :\n    (Paper.boundedSiteInclusion hκκ′).FullyFaithful\n\ntheorem Paper.isCoveringFamily_of_boundedSiteInclusion ...\ntheorem Paper.boundedOverlap_obj_eq_after_inclusion ...\ntheorem Paper.bounded_finite_disjoint_union_bounded ...\ntheorem Paper.boundedPresheafRestriction_isSheaf ...\ntheorem Paper.boundedSiteRestriction_obj_underlying ..."
+  },
+  "formalization_notes": [
+    "All three stage-2 proof placeholders in the frozen module are now filled; no new declarations or statement changes were introduced.",
+    "The cover-transfer proof is exact because IsCoveringFamily is a pointwise existential predicate and ObjectProperty.ιOfLE is identity on the underlying compact-Hausdorff objects and morphisms.",
+    "The finite coproduct bound uses only uncountability and finite cardinal arithmetic; the strong-limit conjunct is not unfolded and no regularity or inaccessible assumption is added.",
+    "The restriction sheaf proof reuses the existing proved paper-10.2-sheaf-equalizer criterion. Empty covers and empty overlaps remain covered by that criterion."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w023 tools/lean_file.sh lean/.sandbox/w023/s3-paper-10.16-site-pair/lean/Paper/CategoryTheory/SitePair.lean",
+    "result": "passed",
+    "seconds": 1.9,
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_note": "Axioms.lean compiled from the exact delivered source and printed only propext, Classical.choice, and Quot.sound for all declarations.",
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "frozen_interface_changes": [],
+    "removed_imports_publicly_reachable": false,
+    "edge_checks": "The empty-family branch of the finite coproduct bound and the ordinary nonempty finite-family branch both compile. Restriction uses arbitrary finite index types, including empty covers.",
+    "module_compile_result": "passed",
+    "module_compile_gate": "tools/lean_file.sh via tools/compile_slot.py",
+    "source_sorry_count": 0
+  },
+  "lean_proof_uses": [
+    "Paper.sheafEqualizerCriterion",
+    "Paper.isCoveringFamily_of_boundedSiteInclusion",
+    "Cardinal.mk_sigma",
+    "Cardinal.sum_le_mk_mul_iSup",
+    "Finite.ciSup_mem",
+    "Cardinal.mul_lt_of_lt",
+    "Cardinal.mk_fintype",
+    "Cardinal.natCast_lt_aleph0"
+  ]
+}

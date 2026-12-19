@@ -1,0 +1,165 @@
+{
+  "id": "paper-4.14",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 4.14 (Finite control of comparisons)",
+  "statement": "Fix gamma < lambda, let J = J_gamma be the tagged sum omitting I_gamma, and let theta <= beta <= lambda. For every w in J there is a finite list P_w of nodes in J[beta] such that, for every ordinal rho and all u,u' in J[beta]^rho, qftp(u/P_w) = qftp(u'/P_w) implies qftp(w,u) = qftp(w,u'). If beta < lambda, the single-node types qftp(w/J[beta]), as w ranges over J, take at most theta distinct values.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-inside-control",
+    "paper-4.14-outside-control",
+    "paper-4.14-singleton-finite-code",
+    "paper-4.11-cut-cardinality",
+    "mathlib-infinite-list-cardinality",
+    "mathlib-cardinal-range-le",
+    "mathlib-cantor-cardinal"
+  ],
+  "proof": [
+    {
+      "text": "For w in K choose the singleton list containing its cut subtype. Its value list is [w], so apply qftpOverList_singleton_controls to the two ambient tuples. If w is outside K, apply omittedTree_outside_finite_control. These alternatives prove the uniform finite-control assertion for every ordinal rho.",
+      "uses": [
+        "paper-4.14-inside-control",
+        "paper-4.14-outside-control"
+      ],
+      "step": 1
+    },
+    {
+      "text": "For the counting assertion assume beta<lambda. omittedTreeCut_cardinal identifies |K| with the lift of theta. Since aleph0<=continuum and Cantor implies continuum<=theta, the lifted cut cardinal is infinite. Equip K with its resulting Infinite instance.",
+      "uses": [
+        "paper-4.11-cut-cardinality",
+        "mathlib-cantor-cardinal"
+      ],
+      "elementary": true,
+      "step": 2
+    },
+    {
+      "text": "Take the code function from omittedTree_singleton_type_finite_code. For each list realized as a code, choose a node with that code; for any unused list choose the root. Equal codes give equal types, so the chosen node for code(w) has the type of w. The range of the type map on all nodes therefore equals the range of the composition of this chosen-node function with the type map.",
+      "uses": [
+        "paper-4.14-singleton-finite-code"
+      ],
+      "elementary": true,
+      "step": 3
+    },
+    {
+      "text": "Cardinal.mk_range_le bounds the latter range by |List K|. Cardinal.mk_list_eq_mk identifies that cardinal with |K|, and omittedTreeCut_cardinal identifies |K| with the lifted theta. This gives exactly the frozen second conclusion.",
+      "uses": [
+        "mathlib-cardinal-range-le",
+        "mathlib-infinite-list-cardinality",
+        "paper-4.11-cut-cardinality"
+      ],
+      "step": 4
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in Mathlib/ModelTheory and the installed Mathlib source",
+      "query": "qftp|quantifier.?free.?type|finite.?control|Shelah|tagged sum",
+      "results": "No finite-control statement for these trees. Mathlib's generic first-order syntax and complete-type API do not supply this assertion."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Finite control of quantifier free types over an ordinal support cut of a tree of increasing triples",
+      "results": "Only generic IsQF recursors, ordinal induction, and Fin.orderIsoTriple; none states finite control or the type-counting conclusion."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and workspace rg",
+      "query": "A tree with unary restriction functions has finitely many parameters controlling the quantifier free type of an external node over a support cut",
+      "results": "lean_leansearch returned Finsupp.restrictSupportEquiv, Finset.restrict₂ and generic RootedTree constructions; none is a finite-control theorem for these triple/scalar trees. Workspace rg found no qftp, quantifier-free-type, finite-control or tagged-sum declaration in Mathlib/ModelTheory or Mathlib/SetTheory."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch; shell rg and direct inspection of accepted modules and pinned Mathlib",
+      "query": "Finite parameters in an ordinal-support cut controlling quantifier-free comparisons; qftp, finite control, mk_list_eq_mk and mk_range_le",
+      "results": "No exact finite-control theorem: semantic search returned unrelated ordinal-induction and Ordnode declarations. Reused Paper.omittedStationaryTree, Paper.omittedTreeCut, Tree.qftpOverList, Tree.qftp and Tree.qftpOver. Cardinal.mk_list_eq_mk and Cardinal.mk_range_le are already represented by the existing Mathlib leaves. The local-search MCP failed because rg was missing from its server PATH; shell rg supplied the local search."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "The frozen theorem and full source docstring are unchanged. Its proof body now assembles a proved inside-node relabeling lemma, a named pending outside-node control lemma, a named pending finite-list coding lemma, and the cut-cardinality result. Three reusable auxiliary lemmas are fully proved. The parent has no local sorry, but its transitive proof still contains sorryAx, so this delivery does not claim the mathematical completion of Lemma 4.14.",
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.14, pp. 29-30; cut cardinality calculation after Definition 4.11, p. 27",
+    "note": "Follows the first-exit construction, the predicate-by-predicate verification, and the counting of records in the source. The final encoding makes explicit how the countable metadata can be incorporated into finite lists, rather than leaving the cardinal multiplication implicit."
+  },
+  "edge_cases": [
+    "beta = lambda: every node belongs to the cut, so P_w = (w) proves the first assertion; no type-counting conclusion is claimed.",
+    "w = root or any w in K: use the one-entry control list, without a first-exit construction.",
+    "rho = 0 and arbitrarily large infinite rho: atomic formulas remain finite and use at most two names, so the argument has no tuple-length bound.",
+    "k = 0: the sibling fibre is global across tags, q may be chosen in another summand, and the least larger cut sibling can lie in another block.",
+    "k > 0: earlier restrictions supply every entry of the raw prefix and the tag, even though the raw prefix itself is not a node.",
+    "A scalar at the first-exit level: all r_m equal w, later restrictions fix w, and repeated slots cause no problem.",
+    "An infinite outside branch: every support label is visible in some finite restriction, so the first exit is still a finite natural level.",
+    "Eq_0 always holds, including with the root; a missing later position fixes a finite node rather than producing the root.",
+    "At a genuine restriction the successor test is strict shortening, not merely equality with a restriction value.",
+    "The cut need not have a successor tag or a least node above the outside node; case (c) handles the absence of any larger cut sibling.",
+    "The theorem uses no assumption gamma < beta: the omitted tag is any gamma < lambda, as enforced by its ToType index.",
+    "The quantifiers place one finite control list before all ordinal lengths and tuples. Empty and repeated tuple slots and repeated list entries are allowed.",
+    "The theta <= beta <= lambda hypotheses govern both components; only the counting component additionally assumes beta < lambda. The root and beta = lambda use the one-entry control list.",
+    "The full ambient tree, rather than merely the cut, is the domain of the singleton-type map. Its type space includes all fixed cut parameter names."
+  ],
+  "module": "Paper.Tree.FiniteControl",
+  "declaration": "Paper.omittedTree_finite_control",
+  "lean": {
+    "module": "Paper.Tree.FiniteControl",
+    "declaration": "Paper.omittedTree_finite_control",
+    "declarations": [
+      "Paper.omittedTree_finite_control"
+    ],
+    "statement": "theorem omittedTree_finite_control (γ : (Cardinals.lam.{u}).ord.ToType)\n    (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β)\n    (hβ : β ≤ (Cardinals.lam.{u}).ord) :\n    let J := omittedStationaryTree γ\n    let K : Set J.Node := omittedTreeCut γ β\n    (∀ w : J.Node, ∃ P : List K,\n      ∀ (ρ : Ordinal.{v}) (a a' : ρ.ToType → K),\n        Tree.qftpOverList (fun i ↦ (a i).val) (P.map (fun p ↦ p.val)) =\n          Tree.qftpOverList (fun i ↦ (a' i).val) (P.map (fun p ↦ p.val)) →\n        Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a i).val)) =\n          Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a' i).val))) ∧\n    (β < (Cardinals.lam.{u}).ord →\n      Cardinal.mk (Set.range (fun w : J.Node ↦ Tree.qftpOver (fun _ : Unit ↦ w) K)) ≤\n        Cardinal.lift.{u + 1} (Cardinals.theta.{u}))",
+    "imports": [
+      "Mathlib.SetTheory.Cardinal.Arithmetic",
+      "Paper.Tree.FiniteControlInside",
+      "Paper.Tree.FiniteControlOutside",
+      "Paper.Tree.FiniteTypeCoding",
+      "Paper.Tree.SupportCutCardinality"
+    ]
+  },
+  "formalization_notes": [
+    "Preserved the exact theorem statement, quantifier order, independent tuple-index universe, two conclusions and all original docstrings. No existing definition or downstream declaration was modified.",
+    "New complete proofs are RawNode.scalarSupport_restrict_subset, TaggedSum.support_restrict_subset and Tree.qftpOverList_singleton_controls; #print axioms reports only propext, Classical.choice and Quot.sound for all three.",
+    "The two new pending theorems are omittedTree_outside_finite_control and omittedTree_singleton_type_finite_code. Each is its own module and DAG node, with source and complete natural-language proof. Their statements retain the original ordinal bounds. The coding theorem retains the metadata rather than making the false inference that an unlabelled control list determines a singleton type.",
+    "The parent proof uses a classical representative for each realized code and root for unused lists. Range equality, mk_range_le, mk_list_eq_mk and the lifted exact cut cardinality prove the counting conclusion. The two pending geometry theorems and the existing cut-cardinality theorem remain in its dependency graph.",
+    "The direct imports of StationarySum, QuantifierFreeType, AtomicType and RestrictionComposition have been replaced by the new helper imports; all four remain transitively reachable. The cardinal arithmetic import is retained because the actual proof uses the list-cardinality theorem. Original direct proof dependencies on the raw language and geometry are now reached through the two new geometry nodes.",
+    "An exact-source combined single-file check in the assigned sandbox passed in 1.9 seconds. It reports exactly two intended sorry warnings. The parent #print axioms still includes sorryAx; this is explicitly partial transitive progress, not an axiom-closed proof."
+  ],
+  "verification": {
+    "sha256": "a35c6fa4ec26c3f0e25dbb322512b141b3a43346699e1fabbe698b9728e5a98c",
+    "method": "Exact-body combined single-file compilation with tools/lean_file.sh and #print axioms",
+    "compile": "Passed in 1.9 seconds, SHEAF_GROUP=w010",
+    "local_sorry_count": 0,
+    "remaining_new_sorry_declarations": [
+      "Paper.omittedTree_outside_finite_control",
+      "Paper.omittedTree_singleton_type_finite_code"
+    ],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_statement": "Unchanged",
+    "original_docstrings": "Unchanged",
+    "preflight": "accept.check_nodes passed; candidate import graph is acyclic; no duplicate declarations; old imports remain transitively reachable; theorem header and both original docstrings are literally unchanged"
+  }
+}

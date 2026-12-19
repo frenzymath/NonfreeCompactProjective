@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-compact-hausdorff-closed-map",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Continuous maps from compact spaces to Hausdorff spaces are closed",
+  "statement": "If X is a compact topological space, Y is Hausdorff, f : X → Y is continuous, and A is closed in X, then f(A) is closed in Y.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [70, 71],
+    "label": "Definition 10.13 and proof of Theorem 10.14, compact-image closedness"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [{
+    "tool": "rg and direct source inspection",
+    "query": "Continuous.isClosedMap; IsCompact.isClosed; IsClosed.isCompact; IsCompact.image",
+    "scope": "lean/.lake/packages/mathlib/Mathlib/Topology",
+    "results": "Continuous.isClosedMap in Topology/Separation/Hausdorff.lean has exactly these hypotheses and conclusion. Its proof is (hs.isCompact.image h).isClosed.",
+    "date": "2026-11-15"
+  }],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Separation.Hausdorff",
+    "declarations": ["Continuous.isClosedMap"],
+    "specialization": "Apply hf.isClosedMap A hA. Taking A = univ gives closedness of the range."
+  },
+  "edge_cases": ["The domain need not be Hausdorff; the codomain need not be compact. The empty closed subset has empty, hence closed, image."]
+}

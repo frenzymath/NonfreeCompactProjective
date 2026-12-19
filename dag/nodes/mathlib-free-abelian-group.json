@@ -1,0 +1,48 @@
+{
+  "id": "mathlib-free-abelian-group",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Ordinary free abelian group functor and its generators",
+  "statement": "For a set A, the ordinary free abelian group Z^(A) has a distinguished generator [a] for each a in A and is characterized by the fact that every function A → G to an abelian group extends uniquely to a group homomorphism Z^(A) → G. For a function f : A → B, the induced homomorphism sends [a] to [f(a)]. These maps preserve identities and composition and define the free-abelian-group functor from sets to abelian groups.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [66, 67],
+    "label": "The definition of F_Y immediately before Definition 10.3 and its use in Definition 10.4"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "FreeAbelianGroup; FreeAbelianGroup.of; lift; lift_apply_of; lift_ext; map; map_of_apply; map_id; map_comp; AddCommGrpCat.free; AddCommGrpCat.adj",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/GroupTheory/FreeAbelianGroup.lean and Algebra/Category/Grp/Adjunctions.lean; existing dag/nodes",
+      "results": "FreeAbelianGroup, of, lift and lift_ext give the group, generators, and unique extension. map_of_apply gives the generator formula, and map_id and map_comp give functoriality. Algebra/Category/Grp/Adjunctions.lean bundles precisely this construction as AddCommGrpCat.free and its adjunction AddCommGrpCat.adj. No existing DAG node states this construction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "FreeAbelianGroup",
+      "FreeAbelianGroup.of",
+      "FreeAbelianGroup.lift",
+      "FreeAbelianGroup.lift_apply_of",
+      "FreeAbelianGroup.lift_ext",
+      "FreeAbelianGroup.map",
+      "FreeAbelianGroup.map_of_apply",
+      "FreeAbelianGroup.map_id",
+      "FreeAbelianGroup.map_comp",
+      "AddCommGrpCat.free",
+      "AddCommGrpCat.adj"
+    ],
+    "modules": [
+      "Mathlib.GroupTheory.FreeAbelianGroup",
+      "Mathlib.Algebra.Category.Grp.Adjunctions"
+    ],
+    "specialization": "Apply AddCommGrpCat.free to the set Cont(U,Y), and apply its map operation to precomposition or postcomposition of continuous maps."
+  },
+  "edge_cases": [
+    "The free group on an empty set is zero; the free group on a singleton is infinite cyclic.",
+    "Cont(∅,Y) is a singleton even when Y is empty, so the raw presheaf F_Y(∅) is infinite cyclic, not zero."
+  ]
+}

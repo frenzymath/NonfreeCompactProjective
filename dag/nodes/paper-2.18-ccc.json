@@ -1,0 +1,52 @@
+{
+  "id": "paper-2.18-ccc",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.18 (Countable chain condition)",
+  "statement": "A Boolean algebra B is ccc if every set M of nonzero elements whose distinct members have meet 0 is countable. Such a set is called an antichain. Countable includes finite. This is disjointness of positive elements, not incomparability in the lattice order.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.18 (Countable chain condition)",
+    "pages": [
+      9
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "ccc|countablechaincondition|countable_chain_condition in Mathlib",
+      "results": "No Boolean-algebra ccc definition found; occurrences of CCC in category theory mean cartesian closed category.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "countable chain condition Boolean algebra pairwise disjoint positive elements",
+      "results": "LeanSearch returned generic pairwise-disjoint and measure-countability results, not the required predicate.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (all pinned local Mathlib sources)",
+      "query": "word ccc; countable chain condition; CountableAntichains; countable_antichain; countable/antichain combinations; Set.Countable; Set.PairwiseDisjoint; disjoint_iff",
+      "results": "No Boolean-algebra ccc predicate exists in the pinned library. Use Set.Countable from Mathlib.Data.Set.Countable and Set.PairwiseDisjoint id from Mathlib.Data.Set.Pairwise.Basic; disjoint_iff equates Disjoint with meet equal to bottom. Set.countable_ofPred_nonempty_of_disjoint supplies a sandbox check for P(N).",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CCC",
+    "declaration": "Paper.BooleanAlgebra.IsCCC",
+    "statement": "def Paper.BooleanAlgebra.IsCCC (B : Type*) [BooleanAlgebra B] : Prop :=\n  ∀ s : Set B, (∀ a ∈ s, a ≠ ⊥) → s.PairwiseDisjoint id → s.Countable"
+  },
+  "formalization_notes": [
+    "Definition 2.18 is on printed page 9. Only its ccc notion is assigned to this node; maximal antichains and regular embeddings are not part of this declaration.",
+    "The paper uses 0 and positivity; Mathlib uses bottom for the Boolean zero, and bot_lt_iff_ne_bot identifies positivity with a ≠ ⊥. No Nontrivial instance is required for the predicate itself.",
+    "Set.PairwiseDisjoint id applies Disjoint to distinct members of the set. By disjoint_iff, this means their meet is bottom. It does not mean order incomparability.",
+    "Set.Countable means the subtype admits an injection into the naturals, so finite sets, including the empty set, are countable. The predicate quantifies over sets of Boolean elements, not over indices of possibly repeated families.",
+    "Single-file compilation passed for Paper/BooleanAlgebra/CCC.lean in 1.1 seconds. Sandbox-only EdgeCases.lean verifies equivalence with the literal strict-positive/meet-zero formulation, all countable algebras (hence finite algebras), subsingleton algebras, the empty antichain, and ccc of the powerset algebra of the naturals using the existing Mathlib countability theorem for disjoint nonempty subsets. No scratch examples are delivered as library declarations.",
+    "No sorry, postponed proof, hollow definition, or new axiom. #print axioms Paper.BooleanAlgebra.IsCCC lists only propext, Classical.choice, and Quot.sound."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "paper-8.2-split-retraction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "For q : B -> Q and s : Q -> B with qs=id, with B ccc and Q a nontrivial complete Boolean algebra, the literal image D=s(Q) is nontrivial, internally complete and ccc",
+  "statement": "For q : B -> Q and s : Q -> B with qs=id, with B ccc and Q a nontrivial complete Boolean algebra, the literal image D=s(Q) is nontrivial, internally complete and ccc. There are an order isomorphism e : Q -> D and a retraction p : B -> D with ker p = ker q and with e equal to s after inclusion into B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra",
+    "mathlib-complete-boolean-algebra",
+    "paper-2.18-ccc",
+    "paper-8.1-retraction",
+    "paper-8.1-kernel"
+  ],
+  "proof_deps": [
+    "paper-7.3-ccc-pullback"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let D be the image BooleanSubalgebra.map s top. Define e(x)=s(x) as an element of D and its inverse by d -> q(d). The identity qs=id gives both inverse identities. Monotonicity of q reflects order and monotonicity of s preserves it.",
+      "uses": [
+        "mathlib-boolean-subalgebra",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Nontriviality transfers along the injective e. For S contained in D, take e(sSup(e inverse-image S)). Monotonicity proves it bounds every d in S; reflect any proposed bound through e and use the least-upper-bound property in Q to prove minimality.",
+      "uses": [
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The inclusion D -> B preserves bottom and binary meet and is injective, so ccc of B pulls back to D.",
+      "uses": [
+        "paper-7.3-ccc-pullback"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Set p=e q. Since e inverse is q on D, p fixes D. Equality p(b)=0 is equivalent to e(q(b))=e(0), hence to q(b)=0 by injectivity. This proves equality of kernels.",
+      "uses": [
+        "paper-8.1-retraction",
+        "paper-8.1-kernel"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      62
+    ],
+    "note": "The corresponding paragraph of the supplied source proof is expanded with explicit range, compatibility and order arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and shared library",
+      "query": "Boolean completion dense lifting section; split Boolean quotient image retraction; order dense kernel containing a family of supremum one; scheduled insertion quotient",
+      "results": "LeanSearch found BooleanSubalgebra.subtype, comap and generic lattice kernels, not any of these packaged theorems. Local searches found no duplicate construction or generic statement. Reused the existing proved ccc pullback theorem, Sikorski extension, dense-fixing lemma, BooleanSubalgebra.map, Equiv.ofBijective, inf_iSup_eq, and OrderIso.Iic with Set.orderIsoOfEq. The transfinite construction is specific to the paper and has no Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "B need only be a Boolean algebra; completeness is used only for Q.",
+    "Completeness of D is internal; its subtype inclusion need not preserve arbitrary joins.",
+    "Nontrivial Q is necessary for the stated Nontrivial D conclusion.",
+    "No surjectivity hypothesis on q is needed: qs=id implies it."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.SplitQuotientRetraction",
+    "declaration": "Paper.exists_retraction_of_section",
+    "declarations": [
+      "Paper.exists_retraction_of_section"
+    ],
+    "statement": "theorem exists_retraction_of_section {B Q : Type*} [BooleanAlgebra B] [CompleteBooleanAlgebra Q] [Nontrivial Q] (hB : BooleanAlgebra.IsCCC B) (q : BoundedLatticeHom B Q) (s : BoundedLatticeHom Q B) (hs : q.comp s = BoundedLatticeHom.id Q) : ∃ D : BooleanSubalgebra B, Nontrivial D ∧ (∀ S : Set D, ∃ d : D, IsLUB S d) ∧ BooleanAlgebra.IsCCC D ∧ ∃ (p : BoundedLatticeHom B D) (e : Q ≃o D), IsBooleanRetraction D p ∧ booleanKernel p = booleanKernel q ∧ ∀ x : Q, (e x : B) = s x",
+    "imports": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Paper.BooleanAlgebra.Kernel",
+      "Paper.BooleanRetraction"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using SHEAF_GROUP=w022 tools/lean_file.sh.",
+    "combined_compile": "Passed together with the exact target proof in 2.1 s."
+  },
+  "formalization_notes": "Fully proved; no new axioms or sorry. Source and a complete natural-language proof are in the docstring. Existing declarations are unchanged."
+}

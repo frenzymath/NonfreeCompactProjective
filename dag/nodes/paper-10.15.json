@@ -1,0 +1,108 @@
+{
+  "id": "paper-10.15",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 10.15 (refining a cover by small test spaces)",
+  "statement": "If U is a Cκ test space and (Yi → U)i is a finite cover in Cκ′, then it has a finite refinement by Cκ test spaces: every refining arrow factors through one of the Yi → U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.15",
+    "location": "printed p.72"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.15-small-range-factor"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.15-small-range-factor"
+      ],
+      "text": "For each original arrow q_i : Y_i -> U, apply exists_small_range_factor to its underlying CompHaus map, using the smaller target cardinal bound U.property and h_kappa.2. Choose a bounded compact Hausdorff V_i and continuous g_i : V_i -> Y_i whose composite with q_i hits every point of range(q_i)."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.16-site-pair"
+      ],
+      "text": "Regard p_i = g_i followed by q_i as a smaller-site arrow V_i -> U. The larger-site inclusion is identity on the underlying CompHaus maps, so g_i, regarded as an arrow in the larger site, gives the required factorization with equality by reflexivity."
+    },
+    {
+      "step": 3,
+      "uses": [],
+      "elementary": true,
+      "text": "Choose the equivalence Fin (Fintype.card I) -> I and reindex the V_i, p_i and factorizations. For any x in U, the original covering condition supplies i and y with q_i(y)=x. The range property of g_i supplies a point of V_i mapping to x, so the new family covers U. This handles an empty index type automatically and involves no universe lifts."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"ultrafilter|closure.*compact|strong limit|finite.*refinement\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib has separate compactness, ultrafilter, and cardinal lemmas, but no theorem combining them into this bounded-site cover-refinement statement.",
+      "date": "2026-11-15",
+      "match": "No exact match"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompHaus finite-cover refinements; compact Hausdorff closure cardinal bounds; Ultrafilter extension and cardinality; existing bounded-site declarations",
+      "results": "CompHaus/Projective.lean supplies projective ultrafilter presentations; Compactification/StoneCech.lean supplies ultrafilter topology and extensions; Order/Filter/Ultrafilter/Cardinality.lean supplies ultrafilter cardinality results. None states finite small-cover refinement for two arbitrary cardinal-bounded sites. Reuse Paper.CategoryTheory.SitePair and its existing TestSpaceCategory and IsCoveringFamily definitions.",
+      "date": "2026-11-15",
+      "match": "No exact Mathlib statement; existing bounded-site definitions reused"
+    }
+  ],
+  "module": "Paper.Topology.SmallCoverRefinement",
+  "declaration": "Paper.exists_small_cover_refinement",
+  "declarations": [
+    "Paper.exists_small_cover_refinement"
+  ],
+  "lean": {
+    "module": "Paper.Topology.SmallCoverRefinement",
+    "declaration": "Paper.exists_small_cover_refinement",
+    "statement": "theorem Paper.exists_small_cover_refinement\n    {κ κ' : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    {U : TestSpaceCategory κ} {I : Type v} [Fintype I]\n    (Y : I → TestSpaceCategory κ')\n    (q : ∀ i, Y i ⟶ (boundedSiteInclusion hκκ'.le).obj U)\n    (hq : IsCoveringFamily ((boundedSiteInclusion hκκ'.le).obj U) Y q) :\n    ∃ (n : ℕ) (V : Fin n → TestSpaceCategory κ) (p : ∀ a, V a ⟶ U),\n      IsCoveringFamily U V p ∧\n        ∀ a, ∃ (i : I)\n          (f : (boundedSiteInclusion hκκ'.le).obj (V a) ⟶ Y i),\n          f ≫ q i = (boundedSiteInclusion hκκ'.le).map (p a)"
+  },
+  "formalization_notes": [
+    "Paper.exists_small_cover_refinement is fully proved without changing its frozen theorem statement or existing docstring.",
+    "The new reusable theorem Paper.exists_small_range_factor has its own node and module, Paper.Topology.SmallRangeFactor. Its construction uses Ultrafilter (Set.range f), avoiding a separate closure-cardinality theorem and topological disjoint-union construction.",
+    "The main module retains Paper.CategoryTheory.SitePair and adds only Paper.Topology.SmallRangeFactor. The helper imports only Paper.Topology.TestSpaceCategory. No prior imports or DAG dependencies can be pruned because the original statement uses the site inclusion.",
+    "Both declarations have no sorry and depend only on propext, Classical.choice and Quot.sound, even though other unused results in the imported SitePair module still have postponed proofs.",
+    "The frozen larger-cardinal strong-limit argument h_kappa_prime is not needed by the construction and produces one harmless unused-variable warning; its binder is preserved."
+  ],
+  "edge_cases": [
+    "Empty target: the exact conclusion has a direct witness n = 0 for any original family, with all factorization obligations vacuous.",
+    "Empty original covering family: joint surjectivity forces the target to be empty, so the preceding zero-member refinement applies.",
+    "Singleton identity cover: choose n = 1, the original smaller target as the sole refining space, and identity maps; the conclusion holds even if the target is empty.",
+    "Finite nonempty targets and singular strong-limit bounds: the source proof only uses the strict size bound and two applications of the strong-limit condition, never regularity."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "sorries": [],
+    "compiler": "Every compiler invocation used tools/compile_slot.py or tools/lean_file.sh, with the 60-second limit and two Lean threads. New modules and artifact overlay remained inside lean/.sandbox/w007/s3-paper-10.15/.",
+    "modules": [
+      "Paper.Topology.SmallRangeFactor",
+      "Paper.Topology.SmallCoverRefinement"
+    ],
+    "axiom_check": "Sandbox Verify.lean imported the compiled candidate SmallCoverRefinement and ran #print axioms on both declarations.",
+    "axioms_by_declaration": {
+      "Paper.exists_small_range_factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.exists_small_cover_refinement": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "frozen_statement_check": "The original module and theorem docstrings and entire theorem signature are unchanged; only one direct import was added and the sorry proof was replaced."
+  },
+  "proof_origin": {
+    "kind": "agent",
+    "description": "Apply the source ultrafilter idea independently to each cover member, using the proved small range factor; finite reindexing gives the fixed refinement conclusion."
+  }
+}

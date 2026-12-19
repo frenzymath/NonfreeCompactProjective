@@ -1,0 +1,99 @@
+{
+  "id": "paper-7-chain-source-normalization",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Source-compatible dense normalization of a recorded insertion chain",
+  "statement": "Every recorded InsertionChain admits a chain K with the same initial pair and source-compatible successor parameters, together with order isomorphisms from the complete stages of K to the original stages that commute with every stage map and carry each insertion point to the original point. Source compatibility means parameters.oldDense equals the preceding designated dense algebra and parameters.generators equals F.GGenerators at every successor.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.6; reconstruction of the dense recursion",
+    "pages": [
+      43,
+      46,
+      47,
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.5"
+  ],
+  "proof_deps": [
+    "paper-7-chain-dense-normalization",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply exists_sourceDense_algebras to reconstruct source-compatible dense subalgebras and steps on the original complete-stage diagram.",
+      "uses": [
+        "paper-7-chain-dense-normalization"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Assemble K with C.initial, the original complete carriers and complete Boolean structures, the new designated dense algebras, and exactly C.embedding. The dense-data theorem supplies the zero, density, dense-embedding, successor and limit-union fields; all other fields are inherited from C.",
+      "uses": [
+        "paper-7-chain-dense-normalization",
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Take each comparison order isomorphism to be the identity on the original complete carrier. Initial equality and map commutation are reflexive; the chosen successor-step properties give the oldDense, generators and insertion-point equalities.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "query": "InsertionChain normalization; source-compatible dense chain; changes of oldDense and generators; complete-stage diagram isomorphism",
+      "results": "No insertion-specific comparison or normalization theorem exists. Reused the existing insertion definition, chain API, and Mathlib order isomorphisms.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No countability or nontriviality assumption is required on the initial pair.",
+    "A zero insertion preserves the new designated dense algebra even if the original dense algebra changed.",
+    "The normalized union is dense at each nonzero limit by original limit_union and earlier new density, including the final stage.",
+    "The original and normalized designated dense algebras need not agree after zero."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChainNormalization",
+  "declaration": "Paper.InsertionChain.exists_sourceCompatible_normalization",
+  "lean_statement": "universe u\n\nnamespace Paper\n\ntheorem InsertionChain.exists_sourceCompatible_normalization\n    {F : TestFamily.{u}} (C : InsertionChain F) : \u2203 (K : InsertionChain F) (e : \u2200 \u03b1, (K.stage \u03b1).Carrier \u2243o (C.stage \u03b1).Carrier), K.initial = C.initial \u2227 (\u2200 \u03b1 : F.Index, (K.successor \u03b1).parameters.oldDense = (K.stage (\u03b1 : InsertionChainIndex F)).dense) \u2227 (\u2200 \u03b1 : F.Index, (K.successor \u03b1).parameters.generators = F.GGenerators \u03b1) \u2227 (\u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2) (x : (K.stage \u03b1).Carrier), e \u03b2 (K.embedding h x) = C.embedding h (e \u03b1 x)) \u2227 \u2200 \u03b3 : F.Index, e (\u03b3 : InsertionChainIndex F) (K.successor \u03b3).parameters.element = (C.successor \u03b3).parameters.element\n\nend Paper",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainNormalization",
+    "declaration": "Paper.InsertionChain.exists_sourceCompatible_normalization",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem InsertionChain.exists_sourceCompatible_normalization\n    {F : TestFamily.{u}} (C : InsertionChain F) : \u2203 (K : InsertionChain F) (e : \u2200 \u03b1, (K.stage \u03b1).Carrier \u2243o (C.stage \u03b1).Carrier), K.initial = C.initial \u2227 (\u2200 \u03b1 : F.Index, (K.successor \u03b1).parameters.oldDense = (K.stage (\u03b1 : InsertionChainIndex F)).dense) \u2227 (\u2200 \u03b1 : F.Index, (K.successor \u03b1).parameters.generators = F.GGenerators \u03b1) \u2227 (\u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2) (x : (K.stage \u03b1).Carrier), e \u03b2 (K.embedding h x) = C.embedding h (e \u03b1 x)) \u2227 \u2200 \u03b3 : F.Index, e (\u03b3 : InsertionChainIndex F) (K.successor \u03b3).parameters.element = (C.successor \u03b3).parameters.element\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionParameterIso",
+      "Paper.BooleanAlgebra.InsertionChainDenseNormalization"
+    ]
+  },
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.6; reconstruction of the dense recursion",
+    "pages": [
+      43,
+      46,
+      47,
+      48,
+      49
+    ],
+    "kind": "written_by_agent",
+    "note": "A derived reconstruction from the source definitions, not a separately numbered assertion in the paper."
+  },
+  "remaining_sorries": [],
+  "formalization_notes": [
+    "The original theorem statement and all existing definitions remain frozen and unchanged.",
+    "The core construction is proved in InsertionChainDenseNormalization using literal original complete carriers; no carrier transport is needed in the assembled chain or comparison isomorphisms.",
+    "The recursive limit is initially defined as a Boolean closure. Dense embedding compatibility is proved afterward, then closure induction recovers the exact earlier-image union.",
+    "Four redundant direct imports are removed because they remain publicly reachable through the new helper module. InsertionParameterIso remains imported to preserve the frozen module public export contract; its theorem is not a proof dependency."
+  ]
+}

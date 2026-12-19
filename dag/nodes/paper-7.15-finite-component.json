@@ -1,0 +1,106 @@
+{
+  "id": "paper-7.15-finite-component",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Similarity of corresponding finite components",
+  "statement": "For similar finite tuples of codes, retain a finite entry or select the same side and natural-number index of each countable entry. The resulting finite code tuples are similar, including their entire joint parameter type.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Corresponding-subcode step in the proof of Lemma 7.15, p. 53",
+    "pages": [
+      53
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.8"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define finiteComponent by retaining a finite code or choosing the indicated finite member of a countable code pair. Equality of original shapes gives equality of the selected shapes.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19",
+        "paper-3.20",
+        "paper-3.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "A valid address of a selected countable component maps to the same path, index and side of its original code. A selected finite code uses its original finite addresses. Invalid selected addresses must denote the root: select a shape-dependent invalid original address. For a finite shape take a nonzero index; for a countable shape take the first pair side with a path [0] at a slot or [arity] at an application. Both evaluate to none and hence the root.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19",
+        "paper-3.20",
+        "paper-3.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The address map depends only on shapes, so both original tuples use one common selector. The joint parameter values of selected tuples are the original joint parameter values composed with that selector. Lemma 3.8 transfers equality of their quantifier-free types. Combine with selected-shape equality.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19",
+        "paper-3.20",
+        "paper-3.8"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Corresponding-subcode step in the proof of Lemma 7.15, p. 53",
+    "note": "The omitted elementary address, finite-fold, or reindexing calculation is written out in the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the pinned Mathlib v4.35.0 and shared project sources, followed by single-file Lean checks",
+      "query": "finite code component similarity; Boolean equation cell zero test; finite infimum of indexed suprema",
+      "results": "No exact code-component similarity or finite Boolean equation zero-test helper exists. Mathlib provides iSup_inf_iSup and Finset.insertPiProdEquiv, but not this finite dependent-choice formula in CompleteBooleanAlgebra. iInf_iSup_eq needs the stronger CompletelyDistribLattice assumption and cannot be used here."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.Codes.FiniteComponent",
+    "declaration": "Paper.Code.finiteComponent_similar",
+    "declarations": [
+      "Paper.Code.finiteComponent",
+      "Paper.Code.finiteComponent_similar"
+    ],
+    "imports": [
+      "Paper.Codes.Similarity",
+      "Paper.Tree.TypeRestriction"
+    ],
+    "statement": "theorem Code.finiteComponent_similar {A : CodeAlphabet.{u}} {L : Set (Ordinal.{v})} {I : Tree L}\n    {n : Nat} (codes codes' : Fin n → Code A I.Node)\n    (h : CodeTupleSimilarFin codes codes')\n    (side : Fin n → Bool) (k : Fin n → Nat) :\n    CodeTupleSimilarFin\n      (fun i => Code.finiteComponent (codes i) (side i) (k i))\n      (fun i => Code.finiteComponent (codes' i) (side i) (k i))",
+    "statements": {
+      "Paper.Code.finiteComponent": "def Code.finiteComponent {A : CodeAlphabet.{u}} {L : Set (Ordinal.{v})} {I : Tree L}\n    (code : Code A I.Node) (side : Bool) (k : Nat) : Code A I.Node",
+      "Paper.Code.finiteComponent_similar": "theorem Code.finiteComponent_similar {A : CodeAlphabet.{u}} {L : Set (Ordinal.{v})} {I : Tree L}\n    {n : Nat} (codes codes' : Fin n → Code A I.Node)\n    (h : CodeTupleSimilarFin codes codes')\n    (side : Fin n → Bool) (k : Fin n → Nat) :\n    CodeTupleSimilarFin\n      (fun i => Code.finiteComponent (codes i) (side i) (k i))\n      (fun i => Code.finiteComponent (codes' i) (side i) (k i))"
+    }
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w012/s3-paper-7.15/preflight.py",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "Empty tuples, repeated parameter slots, nullary applications and invalid padding addresses are covered.",
+    "Finite codes are retained regardless of the chosen side or index; countable codes have an ordered pair at every natural-number index."
+  ]
+}

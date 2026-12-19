@@ -1,0 +1,119 @@
+{
+  "id": "paper-7.14-source-compatible-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Superseded conditional source-compatible stage-code transfer",
+  "statement": "A StageCodeAssignment satisfying StageCodeSourceCompatibility, with the paper stationary tree factors, literal marker and tagged-node maps, and an initial ordinary finite-code assignment over earlier tags, is ordinary on the final dense stage for every interval zeta <= delta. This is a conditional transfer assertion; assignment existence is not asserted.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.14, conditional transfer part",
+    "place": "printed pp.49-52, with Definition 7.11"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-7.11",
+    "paper-3.22",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.14-zero-insertion-ordinary",
+    "paper-7.14-zero-tests",
+    "paper-7.14-base-tuple-comparison",
+    "paper-7.14-positive-source-comparison"
+  ],
+  "proof": [
+    {
+      "step": "Zero-insertion interval",
+      "text": "If every interval insertion has element bottom, apply isOrdinary_of_zero_insertions with source.include_root and reflection from source.include_types.",
+      "uses": [
+        "paper-7.14-zero-insertion-ordinary",
+        "paper-7.11-source-compatibility"
+      ]
+    },
+    {
+      "step": "Zero-test reduction",
+      "text": "For the other intervals reduce ordinary equation transfer to finite Boolean zero tests on similar final-stage tuples.",
+      "uses": [
+        "paper-7.14-zero-tests"
+      ]
+    },
+    {
+      "step": "Tuple-local Base case",
+      "text": "If every entry of the first tuple has a dense preimage at the restart, the proved zero_iff_of_base_preimages applies. Equal shapes supply base origins for the other tuple. This branch allows positive insertions elsewhere in the interval.",
+      "uses": [
+        "paper-7.14-base-tuple-comparison"
+      ]
+    },
+    {
+      "step": "Remaining named induction",
+      "text": "Otherwise apply zero_iff_of_nonbase_sourceCompatible at beta=gamma=delta. This separately named source obligation still contains the single remaining sorry; the parent proof body is complete, but not axiom-clean.",
+      "uses": [
+        "paper-7.14-positive-source-comparison"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 7.14",
+    "pages": [
+      52
+    ]
+  },
+  "lean": {
+    "module": "Paper.Codes.SourceStageOrdinary",
+    "declaration": "Paper.stage_codes_ordinary_of_sourceCompatible",
+    "declarations": [
+      "Paper.stage_codes_ordinary_of_sourceCompatible"
+    ],
+    "statement": "theorem stage_codes_ordinary_of_sourceCompatible\n    {F : TestFamily.{u}} (C : InsertionChain F)\n    (hlam : F.lam = Cardinals.lam.{u})\n    (H₀ H : Set (Ordinal.{u}))\n    (hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (A : CodeAlphabet.{x})\n    (ζ δ : InsertionChainIndex F) (hζδ : ζ ≤ δ)\n    (initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node)\n    (includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node)\n    (P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node)\n    (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P)\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (hinitial : CodeRepresentation.IsOrdinary\n      (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a))) :\n    CodeRepresentation.IsOrdinary\n      (fun a : (C.stage δ).dense ↦\n        Code.finite (assignment.code δ hζδ le_rfl a))",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.InsertionZeroTest",
+      "Paper.Codes.SourceStage",
+      "Paper.Codes.SourceStageComparison",
+      "Paper.Codes.StageBaseOrdinary",
+      "Paper.Tree.CellTest",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "formalization_notes": "Checked source decomposition. The frozen theorem statement, definitions and docstrings are unchanged. SourceStageOrdinary now has no local sorry: it uses the proved zero-insertion and tuple-local Base cases, then the separately named simultaneous positive comparison. Exactly one proof hole remains in the delivered dependency SourceStageComparison: Paper.StageCodeAssignment.zero_iff_of_nonbase_sourceCompatible. Thirteen new Base-tuple and marker lemmas are fully proved with only standard axioms. The parent still inherits sorryAx and is not claimed axiom-clean. The disputed unrestricted stage_codes_ordinary is never imported or invoked; no declaration or target binding is retired.",
+  "pruning": {
+    "reason": "The active paper-7.14 target uses the separate tree-stage transfer. ComplementaryIntervalFiniteCodes retains SourceStageOrdinary only for the frozen public import closure; no declaration there uses this conditional theorem. The retained import keeps the unfinished source obligation visible to stage 3 even though it is not a current target proof dependency.",
+    "active_target_node": "paper-7.14",
+    "proof_claimed": false
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and local source inspection",
+      "query": "stage_codes_ordinary_of_sourceCompatible; stage_codes_ordinary; IsOrdinary injectivity; literal marker root exclusion",
+      "results": "The conditional source theorem already exists in Paper.Codes.SourceStageOrdinary. The existing StageOrdinary theorem is the separate unrestricted declaration. Reuse the exact declarations; no new Lean theorem or definition is introduced. Mathlib has no statement about these project-specific stage-code records.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned local source inspection",
+      "query": "source stage Base tuple transfer; literal marker pattern and maximum; positive zero-test induction",
+      "results": "The old all-zero interval branch is already proved. This delivery adds the tuple-local Base comparison and literal marker infrastructure, and isolates the remaining simultaneous positive comparison in its own sourced node. No general theorem with a sound completed positive proof was found."
+    }
+  ],
+  "change_record": "coord/changes/s3-paper-7.14-legacy-disputed.md",
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py Paper/Codes/StageBaseTuples.lean Paper/Codes/StageMarkerOrder.lean Paper/Codes/SourceStageComparison.lean Paper/Codes/SourceStageOrdinary.lean Verification.lean",
+    "scope": "Exact sandbox source set, fresh private mirror of the current compiled library, then an importing edge-case and axiom check. Every Lean invocation is gated by tools/compile_slot.py, with two threads and a 60-second timeout. No full-library build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "sorry": [],
+    "inherited_sorry": [
+      "Paper.StageCodeAssignment.zero_iff_of_nonbase_sourceCompatible"
+    ],
+    "source_sha256": "9c1e4b90166c37b9e2c4e52b7dc5d75b0f8e6bc6a267853c9c4e1f87fa98c1a3",
+    "log_sha256": "76665c0651c2894d094bd9fc1a15da8f3bc2cadb0954393a0a91d1801f5bf9dd"
+  },
+  "proof_change_record": "coord/changes/s3-paper-7.14-source-compatible-transfer.md",
+  "available_marker_helpers": "paper-7.14-marker-stage-pattern"
+}

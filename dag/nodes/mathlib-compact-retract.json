@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-compact-retract",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A retract of a compact object is compact",
+  "statement": "For objects P and M in a category, if j : P → M and π : M → P satisfy π ∘ j = id_P and Hom(M, −) preserves small filtered colimits, then Hom(P, −) also preserves small filtered colimits (using the same universe of indexing categories). Thus a retract of a compact object in the sense of Definition 10.5 is compact.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, first paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.5"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Retract.isCardinalPresentable; IsFinitelyPresentable; isFinitelyPresentable_iff_preservesFilteredColimitsOfSize",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "CategoryTheory.Retract.isCardinalPresentable in CategoryTheory/Presentable/Retracts.lean gives stability under retracts for every regular cardinal. CategoryTheory.IsFinitelyPresentable is definitionally IsCardinalPresentable at ℵ₀, by Presentable/Finite.lean, and the latter file identifies it with filtered-colimit preservation.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Presentable.Retracts",
+      "Mathlib.CategoryTheory.Presentable.Finite"
+    ],
+    "declaration": "CategoryTheory.Retract.isCardinalPresentable",
+    "specialization": "Specialize the regular cardinal parameter to Cardinal.aleph0; IsFinitelyPresentable is an abbreviation for that specialization."
+  }
+}

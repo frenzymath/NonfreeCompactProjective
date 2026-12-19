@@ -1,0 +1,125 @@
+{
+  "id": "paper-10.13",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Retract and clopen obstruction",
+  "statement": "For nonempty extremally disconnected compact Hausdorff spaces S and T, continuous maps i : T → S and r : S → T satisfy Definition 10.13 when r ∘ i = id_T, the complement S \\ i(T) is dense in S, and, for every nonempty clopen subset C of S disjoint from i(T) and every nonempty clopen subset V of T, there exists no continuous surjection C → V. The section i is injective and a homeomorphism onto its closed image; the notation T ⊆ S in the paper always means that image, while clopens V ⊆ T are clopens of the original space T.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      70
+    ],
+    "label": "Definition 10.13"
+  },
+  "stmt_deps": [
+    "mathlib-stonean-space",
+    "mathlib-continuous-map",
+    "mathlib-clopen-subset",
+    "mathlib-dense-subset"
+  ],
+  "proof_deps": [
+    "mathlib-compact-injection-closed-embedding"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [],
+      "elementary": true,
+      "text": "For the explanatory assertions accompanying the definition, suppose r ∘ i = id_T. If i(t₁) = i(t₂), apply r and substitute the section identity to obtain t₁ = t₂. Thus i is injective. Also every t is r(i(t)), so r is surjective."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-compact-injection-closed-embedding"
+      ],
+      "text": "The source T of i is compact and its target S is Hausdorff. Apply the compact injection theorem to i and its injectivity from Step 1. It follows that i is an embedding and K = range(i) is closed in S."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-continuous-map"
+      ],
+      "elementary": true,
+      "text": "The map T → K sends t to i(t), with its range-membership witness. Its inverse is r restricted to K: for x = i(t) in K, i(r(x)) = i(r(i(t))) = i(t) = x, while r(i(t)) = t. The forward map is continuous for the subspace topology by continuity of i; the inverse is continuous as the restriction of r. Thus this is a homeomorphism, justifying the paper’s identification of T with K. In particular the clopens V quantified in condition (ii) are clopens of the original T, transported along this homeomorphism if using the image notation."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-dense-subset"
+      ],
+      "elementary": true,
+      "text": "For any subset K of S, its complement is dense exactly when the interior of K is empty. If the complement is dense, a nonempty open set inside K would have to meet the complement, a contradiction. Conversely, if the complement were not dense, some point outside its closure would have an open neighborhood disjoint from it, giving a nonempty open subset of K. Since Step 2 gives closure(K) = K, emptiness of interior(K) is exactly emptiness of interior(closure(K)), that is, nowhere density of K. This proves the equivalence in condition (i)."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "ExtremallyDisconnected; Continuous.isClosedEmbedding; IsClopen; Dense",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Primitive notions are present: ExtremallyDisconnected in Topology/ExtremallyDisconnected.lean, Continuous.isClosedEmbedding in Topology/Separation/Hausdorff.lean, and IsClopen and Dense in Topology/Defs/Basic.lean. No existing combined density-and-clopen-obstruction predicate was found; this definition must be split into those notions.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "clopen.{0,50}obstruction|obstruction.{0,50}clopen|retract.{0,50}dense; Stonean; ContinuousMap; IsClopen; Dense; Continuous.isClosedEmbedding",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "No combined obstruction predicate was found in Mathlib/Topology or Mathlib/Condensed. The component definitions and compact injection theorem have exact Mathlib matches, recorded as the five new leaves. A concept/declaration search of all current DAG nodes found no existing node for those leaves.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The empty source or target is excluded in the definition.",
+    "If i(T) = S and S is nonempty then the density condition fails.",
+    "Disjointness concerns range(i), not a literal equality of the types S and T.",
+    "The condition prohibits arbitrary continuous surjections C → V; it is not restricted to maps induced by r.",
+    "The identity retraction on a nonempty space fails condition (i): its section image is all of S and the complement is empty.",
+    "A retraction from a finite nonempty discrete S has nonempty clopen section image; its complement is closed and proper and cannot be dense. Thus finite discrete examples fail (i).",
+    "Neither C nor V may be empty in (ii). In particular allowing an empty V would introduce the empty-to-empty surjection when C is also empty and would change the definition.",
+    "No smallness hypothesis belongs to Definition 10.13 itself. When a later theorem uses bounded test spaces, their cardinality assumptions are supplied there."
+  ],
+  "definition_components": [
+    {
+      "uses": [
+        "mathlib-stonean-space"
+      ],
+      "text": "Start with spaces S and T having the Stonean structure and require both underlying types to be nonempty. These are purely topological data; this definition imposes no site, cardinal bound, or sheaf-category structure."
+    },
+    {
+      "uses": [
+        "mathlib-continuous-map"
+      ],
+      "elementary": true,
+      "text": "Specify continuous maps i : T → S and r : S → T. The retraction requirement is the pointwise identity r(i(t)) = t for every t in T. The section is part of the specified data, rather than an unspecified existential choice when stating conditions (i) and (ii)."
+    },
+    {
+      "uses": [
+        "mathlib-dense-subset"
+      ],
+      "elementary": true,
+      "text": "Write K for the set-theoretic range of i, a subset of S. Condition (i) is that its complement Kᶜ is dense in S."
+    },
+    {
+      "uses": [
+        "mathlib-clopen-subset",
+        "mathlib-continuous-map"
+      ],
+      "elementary": true,
+      "text": "Condition (ii) is: for every C ⊆ S and V ⊆ T, if C and V are clopen in their respective ambient spaces, both sets are nonempty, and C ∩ K = ∅, then every continuous function from the subtype C to the subtype V fails to be surjective. This quantifies over all such functions, without requiring a relation to r."
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      70
+    ],
+    "label": "Definition 10.13, including its explanatory sentences",
+    "expansion": "The paper proves injectivity by the section identity and invokes the compact-to-Hausdorff injection theorem. The steps below spell out the inverse on the image and the elementary dense-complement/nowhere-dense equivalence."
+  },
+  "lean": {
+    "module": "Paper.Topology.RetractClopenObstruction",
+    "declaration": "Paper.RetractClopenObstruction",
+    "statement": "structure RetractClopenObstruction {S : Stonean.{u}} {T : Stonean.{v}}\n    (i : C(T, S)) (r : C(S, T)) : Prop where\n  /-- The source of the retraction is nonempty, as required in Definition 10.13. -/\n  source_nonempty : Nonempty S\n  /-- The target of the retraction is nonempty, as required in Definition 10.13. -/\n  target_nonempty : Nonempty T\n  /-- The specified map `i` is a section of `r` (Definition 10.13). -/\n  retract : Function.LeftInverse r i\n  /-- The complement of the section image is dense (Definition 10.13(i)). -/\n  dense_compl : Dense (Set.range i)ᶜ\n  /-- No nonempty clopen off the section image surjects continuously onto a nonempty\n  clopen of `T` (Definition 10.13(ii)). -/\n  no_clopen_surjection :\n    ∀ (C : Set S) (V : Set T), IsClopen C → C.Nonempty →\n      IsClopen V → V.Nonempty → Disjoint C (Set.range i) →\n      ∀ f : C(C, V), ¬ Function.Surjective f"
+  },
+  "formalization_notes": "The proposition structure Paper.RetractClopenObstruction takes continuous maps i : C(T, S) and r : C(S, T), for independently universe-polymorphic Stonean spaces S and T. Its fields source_nonempty and target_nonempty explicitly encode both nonemptiness requirements; retract is Function.LeftInverse r i, exactly the pointwise section identity. dense_compl is Dense (Set.range i)ᶜ. The no_clopen_surjection field quantifies over subsets C of S and V of the original T, with IsClopen and Set.Nonempty hypotheses for each, Disjoint C (Set.range i), and every continuous map between the subtype spaces C and V. It negates Function.Surjective for each map, without imposing any relation to r. No site, cardinality bound, or ambient-open condition on V is introduced. The explanatory injectivity, closed-image, homeomorphism and nowhere-density deductions are documented from the stage-1 proof and are not added as extra hypotheses. This is a genuine Prop-valued structure with no axiom, sorry, or postponed data definition."
+}

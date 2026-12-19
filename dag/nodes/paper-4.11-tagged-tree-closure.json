@@ -1,0 +1,95 @@
+{
+  "id": "paper-4.11-tagged-tree-closure",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Closure of the tagged union under restrictions",
+  "statement": "Let T={o} union {s_xi(v) : xi in H, v in K_xi, v nonroot} in the ambient label set L_H. If every K_xi is a tree in the sense of Definition 3.3, then T contains the root and is closed under every total restriction Res_i^m; hence T is a tree.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 verification, final sentence of restriction paragraph",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_deps": [
+    "paper-4.11-restriction-commutation"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "The first verification paragraph after Definition 4.11, p. 27"
+  },
+  "proof": [
+    {
+      "step": "The root o is included explicitly in T.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For the root, every Res_i^m(o)=o by the total restriction convention, so its restrictions remain in T.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a nonroot t=s_xi(v) in T, closure of K_xi gives Res_i^m(v) in K_xi. Restriction commutation gives Res_i^m(t)=s_xi(Res_i^m(v)). If the restricted source is the root, this is o; otherwise it is one of the displayed nonroot generators of T. Thus every restriction of t lies in T.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-restriction-commutation"
+      ]
+    },
+    {
+      "step": "Therefore T contains the root and is closed under all total restrictions, exactly the tree condition of Definition 3.3.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "tree closure of a common-root union of tagged summands under restrictions",
+      "results": "No exact Mathlib theorem matches this node/restriction construction. Generic rooted-tree union APIs use different node and restriction structures."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "RootedTree.subtrees_disjoint restriction closure",
+      "results": "Generic RootedTree.subtrees_disjoint and related declarations were inspected; they do not state this tagged union result."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "H empty leaves T={o}, which is a tree.",
+    "A restriction may return the root only in the root case or via a convention that fixes root; either way root is included.",
+    "Finite nodes, branches, and restrictions beyond a finite node’s length are covered by the total restriction convention."
+  ],
+  "scope_note": "The closure argument uses no stationarity or branch-specific property of I_xi; it applies to any family of Definition 3.3 trees. The explicit shift and carrier are supplied by paper-4.11-tagged-sum-data; no closure is bundled into that data. The theorem is stated for the exact carrier and shift, with the source setup H ⊆ Iio lambda retained. Lambda positivity is unnecessary for this closure-only statement, so the theorem also covers the root-only lambda-zero edge case.",
+  "module": "Paper.Tree.TaggedTreeClosure",
+  "declaration": "Paper.TaggedSum.tagged_tree_closure",
+  "lean": {
+    "module": "Paper.Tree.TaggedTreeClosure",
+    "declaration": "Paper.TaggedSum.tagged_tree_closure",
+    "declarations": [
+      "Paper.TaggedSum.tagged_tree_closure"
+    ],
+    "statement": "theorem Paper.TaggedSum.tagged_tree_closure (lam : Ordinal.{u}) (H : Set (Ordinal.{u}))\n    (hH : H ⊆ Set.Iio lam) (K : H → Tree (Set.Iio lam)) :\n    (RawNode.root : RawNode (labels lam H)) ∈ carrier lam H K ∧\n      ∀ ⦃w : RawNode (labels lam H)⦄, w ∈ carrier lam H K →\n        ∀ (i : ℕ) (m : Fin 3), w.restrict i m ∈ carrier lam H K",
+    "supporting_statements": {},
+    "imports": [
+      "Paper.Tree.TaggedSumData",
+      "Paper.Tree.ShiftRestriction"
+    ]
+  },
+  "formalization_notes": "Stage 3 replaces the sole theorem sorry by a direct carrier-witness proof. The root alternative restricts definitionally to root. For a shifted witness, restrict_shift moves the restriction to the source, and (K xi).restrict_mem gives source membership; a case split on whether that restriction is root supplies either carrier alternative. The only additional proof dependency remains paper-4.11-restriction-commutation. The theorem statement, universe parameters, source and complete proof docstring are unchanged, including the unused source hypothesis hH. There are no new declarations or nodes and no local sorry remains. Paper.Tree.TaggedSumData is retained as the direct statement/data import; Paper.Tree.ShiftRestriction is added for restrict_shift. Lean LSP diagnostics accepted the exact delivered source with only the unused-hH warning. The axiom check reports propext, Classical.choice, Quot.sound and sorryAx: the latter is inherited from the still-stated restrict_shift theorem, which remains a separate DAG proof task. This is completion of the local proof, not an assertion that its transitive proof dependencies are already sorry-free. tools/lean_file.sh was attempted but fails before elaboration because local/build/w019/Paper/Tree/TaggedSumData.olean is absent although the shared accepted artifact exists. The stale group-mirror refresh issue is reported; no tools or cache artifacts were modified or bypassed. Normal acceptance submission must perform the shell compile."
+}

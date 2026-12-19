@@ -1,0 +1,103 @@
+{
+  "id": "paper-4.11-support-restriction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction does not enlarge tagged support",
+  "statement": "For a tagged sum with positive upper ordinal lam and tags H below lam, any carrier member w satisfies support(Res_i^m(w)) subset support(w), for every i and m < 3.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 support-cut closure, p. 27; Lemma 4.14 first paragraph, p. 29",
+    "pages": [
+      27,
+      29
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11-support-data",
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-4.11-construction-validity",
+    "paper-4.11-support-shift",
+    "paper-4.11-scalar-support-restriction",
+    "paper-4.11-support-data",
+    "paper-4.11-tagged-sum-data",
+    "paper-3.3"
+  ],
+  "proof": [
+    {
+      "text": "The root is fixed, and the defining nonroot condition makes its tagged support empty.",
+      "uses": [
+        "paper-4.11-support-data"
+      ],
+      "elementary": true,
+      "step": 1
+    },
+    {
+      "text": "For a nonroot member use its carrier representation shift(xi,v), with v a nonroot source member. Construction validity identifies restriction of the shifted node with shift(xi,Res_i^m(v)); source tree closure makes this restricted source a source member.",
+      "uses": [
+        "paper-4.11-tagged-sum-data",
+        "paper-4.11-construction-validity",
+        "paper-3.3"
+      ],
+      "step": 2
+    },
+    {
+      "text": "If the restricted source is root, its shifted support is empty. Otherwise support_shift expresses the two supports as the same tag inserted into the respective source scalar supports. Apply scalarSupport_restrict_subset and monotonicity of insertion.",
+      "uses": [
+        "paper-4.11-support-data",
+        "paper-4.11-support-shift",
+        "paper-4.11-scalar-support-restriction"
+      ],
+      "step": 3
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11 support-cut closure, p. 27; Lemma 4.14 first paragraph, p. 29",
+    "note": "The source argument is expanded explicitly in the declaration docstring and the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SupportRestriction",
+  "declaration": "Paper.TaggedSum.support_restrict_subset",
+  "lean": {
+    "module": "Paper.Tree.SupportRestriction",
+    "declaration": "Paper.TaggedSum.support_restrict_subset",
+    "declarations": [
+      "Paper.TaggedSum.support_restrict_subset"
+    ],
+    "statement": "theorem Paper.TaggedSum.support_restrict_subset (lam : Ordinal.{u}) (hlam : 0 < lam)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : H → Tree (Set.Iio lam)) (w : RawNode (labels lam H))\n    (hw : w ∈ carrier lam H K) (i : ℕ) (m : Fin 3) :\n    support lam H K (w.restrict i m) ⊆ support lam H K w",
+    "imports": [
+      "Paper.Tree.ScalarSupportRestriction",
+      "Paper.Tree.TaggedSumSupportShift"
+    ]
+  },
+  "edge_cases": [
+    "An empty tag set leaves only the root carrier case.",
+    "A restriction that fixes a terminal gives an equality, hence the claimed inclusion.",
+    "Both scalar-only shifts and restrictions of shifted first triples keep the same tag.",
+    "The statement concerns any family of source trees and does not need stationarity or a support bound."
+  ],
+  "verification": {
+    "sha256": "bdf3c93fe87744bd5d702ae291ff003f2e52f200b0a7d5a76f5fffc1c5f4afcb",
+    "method": "Exact source bodies concatenated in import order in sandbox CheckAxioms.lean, with only intra-delivery imports removed; tools/lean_file.sh and #print axioms",
+    "compile": "Passed in 1.9 seconds with SHEAF_GROUP=w010; only the two declared pending-theorem sorry warnings",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

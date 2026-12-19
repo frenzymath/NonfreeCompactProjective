@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-relation-embedding-collapse",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Collapse an embedding into a well-order to an initial segment",
+  "statement": "If a relation r embeds into a well-ordered relation s, there is an initial-segment embedding of r into s, obtained by filling gaps in the range.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/InitialSeg.lean",
+    "label": "RelEmbedding.collapse"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "RelEmbedding.collapse|InitialSeg.collapse; initial-segment embeddings in DAG nodes",
+      "results": "RelEmbedding.collapse, line 533, has precisely the needed type r ↪r s -> r ≼i s under IsWellOrder on the codomain. No existing DAG node records this result.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.InitialSeg",
+    "declaration": "RelEmbedding.collapse",
+    "match": "exact"
+  }
+}

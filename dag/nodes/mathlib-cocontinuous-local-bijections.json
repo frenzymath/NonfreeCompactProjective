@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-cocontinuous-local-bijections",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Cocontinuous precomposition preserves local injectivity and surjectivity",
+  "statement": "For a cocontinuous functor H : (C,J) → (D,K), precomposition by H.op sends a K-locally injective morphism of presheaves to a J-locally injective one, and sends a K-locally surjective morphism to a J-locally surjective one. No cover-density or full-faithfulness assumption is needed in this direction.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.Sites.PreservesLocallyBijective; Mathlib.CategoryTheory.Sites.CoverLifting"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.PreservesLocallyBijective",
+      "Mathlib.CategoryTheory.Sites.CoverLifting"
+    ],
+    "declarations": [
+      "CategoryTheory.Functor.IsCocontinuous",
+      "CategoryTheory.Presheaf.isLocallyInjective_whisker",
+      "CategoryTheory.Presheaf.isLocallySurjective_whisker"
+    ]
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CategoryTheory.Functor.IsCocontinuous; CategoryTheory.Presheaf.isLocallyInjective_whisker; CategoryTheory.Presheaf.isLocallySurjective_whisker",
+      "scope": "Current DAG and Mathlib/CategoryTheory",
+      "results": "The two preservation lemmas apply directly from H.IsCocontinuous. They lift the equalizer and image covering sieves via H.cover_lift; the extra cover-density assumptions in adjacent converse lemmas are not used.",
+      "date": "2026-11-15"
+    }
+  ]
+}

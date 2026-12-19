@@ -1,0 +1,125 @@
+{
+  "id": "paper-3.6-mixed-primitive-definitions",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Assemble all mixed binary definitions from three primitive comparisons",
+  "statement": "For a restriction-closed varying domain K and restriction-closed family S of nonroot fixed nodes, QF definitions over one list for equality, prefix equality and both sibling comparisons give QF definitions of equality and both orientations of every binary relation.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, mixed atomic checks; Definitions 3.3 and 3.6",
+    "pages": [
+      11,
+      13,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.5",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.5-initial-segment-shape",
+    "paper-3.3-restriction-shape",
+    "aux-first-order-qf-substitution"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the supplied equality formula E_s. The initial-segment characterization makes the forward test E_s and the reverse test root equality or E_s. These formulas are quantifier-free.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.5-initial-segment-shape",
+        "paper-3.3-restriction-shape",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Use the supplied prefix formula in both orientations, by symmetry. Use the two supplied sibling formulas directly.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.5-initial-segment-shape",
+        "paper-3.3-restriction-shape",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For successor(s,y), substitute Res_i^m(y) for the singleton variable of E_s and conjoin not E_s(y). Closure of K ensures that the substituted value is in its domain. Parameters remain unchanged.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.5-initial-segment-shape",
+        "paper-3.3-restriction-shape",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For successor(y,s), use E_(Res_i^m(s))(y) and not E_s(y). Closure of S makes this equality formula available. The successor-restriction equivalence and quantifier-freeness under substitution and Boolean operations prove correctness.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.5-initial-segment-shape",
+        "paper-3.3-restriction-shape",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29\u201330; Definitions 3.3 and 3.6, pp. 11, 13",
+    "note": "The complete natural-language proof is in the declaration docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the project, DAG and pinned Mathlib; direct source inspection; Lean LSP local search",
+      "query": "IsInitialSegment; first-exit cut values; mixed definitions; IsQF substitution and Boolean closure; realize_subst; list named equality",
+      "results": "No duplicate project statement found. Reused restriction_composition, isSuccessor_iff, omittedTreeCut_root_mem, omittedTreeCut_restrict_mem and IsQF.subst. Mathlib supplies IsQF.inf/sup/not, realize_subst, and List.mem_iff_get. Lean LSP local search failed because its server PATH lacks rg; shell rg and direct source reads were used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.MixedRelationDefinitions",
+  "declaration": "Paper.Tree.mixed_definitions_of_primitive_definitions",
+  "lean": {
+    "module": "Paper.Tree.MixedRelationDefinitions",
+    "declaration": "Paper.Tree.mixed_definitions_of_primitive_definitions",
+    "declarations": [
+      "Paper.Tree.mixed_definitions_of_primitive_definitions"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem mixed_definitions_of_primitive_definitions\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L} (K S : Set I.Node)\n    (hK : \u2200 y \u2208 K, \u2200 (i : \u2115) (m : Fin 3), y.restrict i m \u2208 K)\n    (hS : \u2200 s \u2208 S, \u2200 (i : \u2115) (m : Fin 3), s.restrict i m \u2208 S)\n    (hnonroot : \u2200 s \u2208 S, s \u2260 I.root) (P : List I.Node)\n    (hEq : \u2200 s \u2208 S, \u2203 E : QFFormula Unit (Fin P.length),\n      \u2200 y : K, s = y.val \u2194 E.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get))\n    (hPrefix : \u2200 s \u2208 S, \u2200 i, \u2203 F : QFFormula Unit (Fin P.length),\n      \u2200 y : K, s.EqualPrefix i y.val \u2194\n        F.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get))\n    (hSibling : \u2200 s \u2208 S, \u2203 F G : QFFormula Unit (Fin P.length),\n      \u2200 y : K,\n        (s.SiblingLess y.val \u2194 F.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get)) \u2227\n        (y.val.SiblingLess s \u2194 G.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get))) :\n    \u2200 s \u2208 S, \u2203 E : QFFormula Unit (Fin P.length),\n      (\u2200 y : K, s = y.val \u2194 E.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get)) \u2227\n      \u2200 r : RelationSymbol 2, \u2203 F G : QFFormula Unit (Fin P.length), \u2200 y : K,\n        (RelMap (L := language) r ![s, y.val] \u2194\n          F.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get)) \u2227\n        (RelMap (L := language) r ![y.val, s] \u2194\n          G.val.Realize (Sum.elim (fun _ : Unit \u21a6 y.val) P.get))\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType",
+      "Paper.Tree.InitialSegmentShape",
+      "Paper.Tree.RestrictionShape",
+      "Paper.ModelTheory.QuantifierFreeSubstitution"
+    ]
+  },
+  "edge_cases": [
+    "The parameter list may be empty or have repeated entries.",
+    "Neither label inhabitation nor domain nonemptiness is assumed.",
+    "Restrictions that fix a node are excluded from successor by the inequality conjunct."
+  ],
+  "verification": {
+    "method": "Dependency-ordered sandbox compilation through tools/compile_slot.py; 60-second limit, 2 threads; separate CheckAxioms.lean",
+    "source_sha256": "75152c25f870347046c68c51e8c3d81a7b108947853dbae29fec579626d3948d",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed. The only sorry warning is in FirstExitPrimitiveDefinability.lean.",
+    "boundary_checks": "CheckAxioms.lean passed: root-only/empty-label initial segments, initial segments of the root, empty parameter-list assembly, and a first exit at k=0.",
+    "static_checks": "Read-only accept.check_nodes returned no errors. No duplicate local declaration was found. Source lines are at most 100 characters."
+  }
+}

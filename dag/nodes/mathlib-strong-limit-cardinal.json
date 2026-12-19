@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-strong-limit-cardinal",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Mathlib strong-limit cardinal predicate",
+  "statement": "For a cardinal c, Mathlib’s Cardinal.IsStrongLimit c is the proposition that c is nonzero and every cardinal x<c has 2^x<c. The definition does not assert uncountability: aleph_0 is itself a strong limit in this sense.",
+  "source": {
+    "document": "Mathlib",
+    "label": "SetTheory/Cardinal/Order.lean, IsStrongLimit"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "IsStrongLimit; IsStrongPrelimit; isStrongLimit_iff",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+      "results": "The structure Cardinal.IsStrongLimit has fields ne_zero and isStrongPrelimit, with IsStrongPrelimit c defined by forall x<c, 2^x<c. Cardinal.isStrongLimit_aleph0 and IsStrongLimit.aleph0_le are also available.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declarations": [
+      "Cardinal.IsStrongLimit",
+      "Cardinal.IsStrongPrelimit",
+      "Cardinal.isStrongLimit_aleph0"
+    ],
+    "specialization": "Use Cardinal.IsStrongLimit κ together with the separate strict inequality ℵ₀<κ to formalize the paper’s “uncountable strong-limit” condition."
+  },
+  "edge_cases": [
+    "Mathlib allows ℵ₀ as a strong limit, so uncountability must remain an explicit additional hypothesis.",
+    "The definition excludes zero through the ne_zero field."
+  ]
+}

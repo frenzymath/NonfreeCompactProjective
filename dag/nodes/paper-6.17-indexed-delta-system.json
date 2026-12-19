@@ -1,0 +1,156 @@
+{
+  "id": "paper-6.17-indexed-delta-system",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Indexed uncountable delta-system lemma used in Lemma 6.17",
+  "statement": "Let X and iota be types, let A be an uncountable set of indices in iota, and let S assign to each index a finite subset of X. There exist an uncountable A' subset of A and a finite subset R of X such that S(a) intersect S(b)=R for every two distinct a,b in A'. Neither the map S nor its restriction to A' is required to be injective: repeated finite supports are allowed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 6.17, paragraph beginning 'We want the pairwise intersections of the finite supports to be the same finite set R'",
+    "pages": [
+      42
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [
+    "mathlib-sets-and-functions",
+    "mathlib-countable-set-unions",
+    "mathlib-zorn-subset",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For any finite-support family on an uncountable index set B, partition B by the natural cardinality ncard of the supports. If every fiber were countable, Set.countable_iUnion would make B countable. Hence one n gives an uncountable constant-cardinality subfamily. This thinning is on indices and preserves repeated supports.",
+      "uses": [
+        "mathlib-sets-and-functions",
+        "mathlib-countable-set-unions"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Prove by strong induction on n that an uncountable indexed family of n-element finite supports has an uncountable delta-system subfamily. For n=0 every support is empty, so the whole index set works with root empty. For n+1, split according to whether some point x occurs in uncountably many supports.",
+      "uses": [
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "If x occurs on the uncountable index set Bx, apply the induction hypothesis to the finite supports S(i)\\{x}, whose cardinality is n because x belongs to each support. Restore x to the common root: for selected distinct indices, the original intersection is R union {x}.",
+      "uses": [
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "If every point occurs in only countably many supports, let P be the collection of subsets M of B whose supports are pairwise disjoint. The empty set is in P. For an inclusion chain c in P, its union is still in P: every two members occur together in one chain element, and each member remains in B. The Mathlib subset form of Zorn therefore gives an inclusion-maximal M in P.",
+      "uses": [
+        "mathlib-zorn-subset",
+        "mathlib-sets-and-functions"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Assume this maximal M is countable. The union U of the finite supports indexed by M is countable by Set.Countable.biUnion. The set of indices in B whose supports meet U is a countable biunion of the countable occurrence fibers, hence countable; adjoining M remains countable. Since B is uncountable, choose b outside this forbidden set. Its support is disjoint from every support in M and b is not in M, so inserting b into M preserves P, contradicting maximality. Thus M is uncountable.",
+      "uses": [
+        "mathlib-countable-set-unions",
+        "mathlib-zorn-subset",
+        "mathlib-choice"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "The maximal disjoint family M from the rare-point case is the required delta-system with root empty. Combining it with the frequent-point induction branch proves the constant-size assertion, and applying that assertion to the uncountable fiber from Step 1 yields an uncountable A' and finite root R for the original family.",
+      "uses": [
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection in local pinned Mathlib v4.35.0",
+      "query": "deltaSystem|DeltaSystem|delta.system|delta_system|sunflower|finite support indexed uncountable family",
+      "results": "No exact delta-system or sunflower theorem was found. The proof is split into the countable-codomain fiber theorem, countable-union/biunion facts, omega-one initial-segment facts and ordinal recursion; these exact Mathlib declarations are recorded as separate leaves.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "Cardinal.exists_uncountable_fiber in Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+      "results": "Existing DAG leaf mathlib-uncountable-fiber-countable-codomain records the exact uncountable-fiber declaration used for the constant support-size thinning.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "Set.countable_iUnion; Set.Countable.biUnion in Mathlib/Data/Set/Countable.lean",
+      "results": "Exact declarations preserve countability of countable indexed unions and countable biunions, including the finite-support union and the forbidden-index union.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "Ordinal.countable_Iio_of_lt_omega_one; Cardinal.aleph0_lt_aleph_one in Mathlib/SetTheory/Cardinal/Aleph.lean; Ordinal.iSup_lt_omega_one in Cardinal/Regular.lean",
+      "results": "Exact declarations state that every proper initial segment of omega-one is countable and that omega-one itself is uncountable; the regularity theorem also bounds countable suprema below omega-one.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "Ordinal.limitRecOn in Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+      "results": "Exact transfinite recursion/induction declaration with zero, successor and limit clauses; it supplies the omega-one selection recursion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If uncountably many indices carry the same support S, retain them and take R=S; an injectivity assumption would incorrectly discard this case.",
+    "For empty supports take the whole index set and R=empty.",
+    "An uncountable disjoint family has root R=empty. Distinct indices still must be selected when some supports are empty.",
+    "The conclusion needs an uncountable index set, not merely an infinite family and not necessarily a subfamily of the original cardinality.",
+    "No order, topology or tree structure is assumed on X."
+  ],
+  "scope_note": "The indexed delta-system lemma is proved in the delivered module. Its rare-point branch uses a Zorn-maximal pairwise-disjoint family instead of the source omega-one recursion; this is equivalent because a countable maximal family has a countable support union and a countable forbidden-index set.",
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 6.17, paragraph beginning 'We want the pairwise intersections of the finite supports to be the same finite set R'",
+    "pages": [
+      42
+    ],
+    "note": "The source uses an omega-one recursion in the rare-point case. The formal proof uses the equivalent Zorn-maximal pairwise-disjoint-family argument; countability of the forbidden indices is exactly the source countability argument."
+  },
+  "lean": {
+    "module": "Paper.SetTheory.DeltaSystem",
+    "declaration": "Paper.exists_uncountable_delta_system",
+    "declarations": [
+      "Paper.exists_uncountable_delta_system"
+    ],
+    "statement": "namespace Paper\n\ntheorem exists_uncountable_delta_system\n    {X : Type u} {ι : Type v}\n    (A : Set ι) (hA : ¬ A.Countable)\n    (S : ι → Set X) (hS : ∀ i, (S i).Finite) :\n    ∃ A' : Set ι, ∃ R : Set X,\n      A' ⊆ A ∧ ¬ A'.Countable ∧ R.Finite ∧\n        ∀ ⦃a b : ι⦄, a ∈ A' → b ∈ A' → a ≠ b → S a ∩ S b = R\n\nend Paper"
+  },
+  "formalization_notes": "The theorem is fully proved in `Paper.SetTheory.DeltaSystem`. The proof partitions by `Set.ncard`, uses strong induction on the common finite size, removes and restores a frequent point, and handles the rare-point case with `zorn_subset`. A countable maximal disjoint family would have a countable support union and a countable forbidden-index set, so it can be enlarged; hence the maximal family is uncountable. The actual proof uses `Set.countable_iUnion`, `Set.Countable.biUnion`, `zorn_subset`, finite-set cardinality lemmas, and classical choice. The former omega-one recursion leaves are no longer proof dependencies.",
+  "lean_proof_uses": [
+    "Set.ncard",
+    "Set.ncard_eq_zero",
+    "Set.ncard_sdiff_singleton_add_one",
+    "Set.countable_iUnion",
+    "Set.Countable.biUnion",
+    "zorn_subset",
+    "Set.Pairwise.insert",
+    "Set.disjoint_iff_inter_eq_empty"
+  ],
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w017/s3-paper-6.17-indexed-delta-system/lean/Paper/SetTheory/DeltaSystem.lean",
+    "checked_source": "Delivered module followed by #print axioms Paper.exists_uncountable_delta_system",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "warning": "none"
+  }
+}

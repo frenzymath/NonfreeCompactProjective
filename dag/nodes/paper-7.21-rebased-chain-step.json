@@ -1,0 +1,90 @@
+{
+  "id": "paper-7.21-rebased-chain-step",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Relative rebasing of a recorded chain step",
+  "statement": "For a recorded insertion step A to B with old map f, an element c of A, and a complete dense seed S isomorphic to the actual interval below c, there are insertion parameters on S with its own dense algebra and the recorded generators, and an output isomorphism to the interval below f(c) commuting with f and the old-stage comparison.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.21-rebased-interval-insertion-step"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Unpack the recorded chain step. Substitute stage_eq to make its target literally the insertion output, then substitute old_eq to identify its old map.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply exists_rebased_interval_insertion_step and retain its old dense algebra, generator equality and commuting square.",
+      "uses": [
+        "paper-7.21-rebased-interval-insertion-step"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The interval bound and the restricted insertion point may be zero."
+  ],
+  "module": "Paper.BooleanAlgebra.RebasedChainStep",
+  "declaration": "Paper.InsertionChainStep.exists_rebased",
+  "lean_statement": "theorem InsertionChainStep.exists_rebased {F : TestFamily.{u}}\n    {A B : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom A.Carrier B.Carrier} (step : InsertionChainStep A B γ f)\n    (c : A.Carrier) (S : InsertionStage.{u}) (E : S.Carrier ≃o BooleanInterval c)\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (q : BooleanInsertionParameters S.Carrier (F.G γ))\n      (e : (booleanInsertion q).Carrier ≃o BooleanInterval (f c)),\n      q.oldDense = S.dense ∧ q.generators = step.parameters.generators ∧\n        ∀ a : S.Carrier, (e ((booleanInsertion q).old a) : B.Carrier) = f (E a : A.Carrier)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RebasedChainStep",
+    "declaration": "Paper.InsertionChainStep.exists_rebased",
+    "declarations": [
+      "Paper.InsertionChainStep.exists_rebased"
+    ],
+    "statement": "theorem InsertionChainStep.exists_rebased {F : TestFamily.{u}}\n    {A B : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom A.Carrier B.Carrier} (step : InsertionChainStep A B γ f)\n    (c : A.Carrier) (S : InsertionStage.{u}) (E : S.Carrier ≃o BooleanInterval c)\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (q : BooleanInsertionParameters S.Carrier (F.G γ))\n      (e : (booleanInsertion q).Carrier ≃o BooleanInterval (f c)),\n      q.oldDense = S.dense ∧ q.generators = step.parameters.generators ∧\n        ∀ a : S.Carrier, (e ((booleanInsertion q).old a) : B.Carrier) = f (E a : A.Carrier)",
+    "imports": [
+      "Paper.BooleanAlgebra.RebasedIntervalInsertionStep"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "ec90d70b4d794b01ab0181466692c113bd8e3e9309a6cb3c7df116f6348f821d"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

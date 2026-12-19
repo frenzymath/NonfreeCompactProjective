@@ -1,0 +1,287 @@
+{
+  "id": "paper-4.12",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Theorem 4.12",
+  "statement": "The constructed tree family supplies a branch and increasing ordinal bounds whose three restriction tuples have matching lengths and types over exhausting cuts.",
+  "precise_statement": "Fix c=2^aleph0, theta=2^c, lambda=theta^+, and the constructed family I_gamma from a fixed pairwise disjoint stationary family (S_xi)_(xi<lambda) contained in {delta:theta<delta<lambda and cf(delta)=aleph0}; let J_gamma be the tagged sum of all trees except I_gamma, with support cuts as in Definition 4.11. Given gamma<lambda, b<lambda and any f:I_gamma -> <c J_gamma, there exist an infinite node eta in I_gamma and ordinal sequences (beta_n),(nu_n) such that max{b,theta}<beta_0<nu_0<beta_1<nu_1<... and delta=sup_n beta_n lies in S_gamma. (i) For every n all scalars in eta|n are below beta_n and its n-th triple has beta_n<a_n,0<a_n,1<a_n,2<nu_n. (ii) For every n the three tuples f(Res_n^m(eta)), m<3, have the same length and the same quantifier-free type over J_gamma[beta_n], and all their entries belong to J_gamma[nu_n]. (iii) J_gamma[delta]=the union over n<omega of J_gamma[beta_n].",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Theorem 4.12",
+    "pages": [
+      28,
+      33
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.6",
+    "paper-4.4",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.9"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.6",
+    "paper-4.5",
+    "paper-4.6-club-mathlib",
+    "paper-4.7-tail-club",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.16",
+    "paper-4.17",
+    "paper-4.18",
+    "paper-4.3-countable-cofinal-sequence",
+    "mathlib-club",
+    "mathlib-cardinal-cantor"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      33
+    ],
+    "location": "Proof of Theorem 4.12, with the cofinal sequence from Example 4.3 and the one-step/club/exhaustion lemmas from §§4.3-4.5."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix gamma, b and f. Lemma 4.16 supplies simultaneous scalar-triple and bound selectors a and R on every admissible finite-prefix input. Lemma 4.5 makes lambda regular. Cantor and cardinal successor give aleph0 <= theta < lambda, so lambda is uncountable.",
+      "uses": [
+        "paper-4.16",
+        "paper-4.5",
+        "mathlib-cardinal-cantor"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply Lemma 4.17 to R, obtaining a club C of limit ordinals above theta bounding all outputs whose inputs start below an endpoint. Convert C and the strict tail above b to Mathlib clubs by isClubIn_iff_isClub; regularity identifies the ambient order cofinality with uncountable lambda, so Mathlib IsClub.inter makes their intersection club. Apply stationaryFamily_spec directly to this intersection to choose delta in S_gamma with b < delta. Membership in C gives theta < delta, limitness, and closure under R; membership in S_gamma gives countable cofinality. No stationary-tail deletion theorem is needed.",
+      "uses": [
+        "paper-4.17",
+        "paper-4.7-tail-club",
+        "paper-4.6-club-mathlib",
+        "mathlib-club",
+        "paper-4.10"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Choose a strictly increasing cofinal sequence (c_n) below delta by Example 4.3. Start with the empty prefix sigma_0 and set beta_0=max{b,theta,c_0}+1. Limitness of delta puts beta_0 below delta, and the empty prefix satisfies the scalar-bound invariant.",
+      "uses": [
+        "paper-4.3-countable-cofinal-sequence"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Inductively suppose sigma_n is a list of n successive increasing triples, all scalars below beta_n, with theta,c_n<beta_n<delta. Apply Lemma 4.16 to (beta_n,sigma_n), call its chosen scalars a_n,m and bound R_n, and define sigma_(n+1)=sigma_n concatenated with their triple, nu_n=R_n+1, and beta_(n+1)=max{nu_n,c_(n+1)}+1. Lemma 4.17 gives R_n<delta, and limitness gives nu_n,beta_(n+1)<delta. The inequalities beta_n<a_n,0<a_n,1<a_n,2<R_n<nu_n<beta_(n+1) preserve all invariants.",
+      "uses": [
+        "paper-4.16",
+        "paper-4.17",
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "The compatible prefixes define an infinite eta with eta|n=sigma_n. All entries lie below delta, and c_n<beta_n with c_n cofinal, so sup_n beta_n=delta. The n-th triple begins above beta_n, hence its scalar supremum is also delta. Since delta lies in S_gamma, Definition 4.10 puts eta in I_gamma. The induction inequalities give property (i).",
+      "uses": [
+        "paper-3.3",
+        "paper-4.10"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "For each n and m, Res_n^m(eta) is exactly sigma_n followed by a_n,m. Lemma 4.16 gives equal lengths and equal types over J_gamma[beta_n], and puts every f-entry in J_gamma[R_n]. Since R_n<nu_n and cuts are monotone, those entries lie in J_gamma[nu_n]. This proves (ii).",
+      "uses": [
+        "paper-3.3",
+        "paper-3.6",
+        "paper-4.16",
+        "paper-4.11"
+      ]
+    },
+    {
+      "step": 7,
+      "text": "The beta_n are strictly increasing, lie below delta and have supremum delta in S_gamma. Lemma 4.18 therefore gives J_gamma[delta]=union_n J_gamma[beta_n], which is (iii).",
+      "uses": [
+        "paper-4.18"
+      ]
+    }
+  ],
+  "statement_summary": "The constructed tree family supplies a branch and increasing ordinal bounds whose three restriction tuples have matching lengths and types over exhausting cuts.",
+  "edge_cases_checked": [
+    "At n=0 the prefix is empty and a level-zero restriction is a length-one scalar node.",
+    "The tuple length rho may be zero; the color and support arguments then have vacuous tuple-entry parts.",
+    "Exhaustion is asserted only at delta in S_gamma; disjointness excludes an infinite node from another summand whose branch supremum equals delta.",
+    "The bounds R_n+1 and max{nu_n,c_(n+1)}+1 remain below delta because delta is a limit ordinal.",
+    "Finite nodes permit arbitrary successive triples; the recursive construction itself ensures the stronger cross-level increase needed for eta.",
+    "b is arbitrary below lambda, including b>theta; the strict tail above b handles this case.",
+    "Lean sandbox checks prove that the branch representation has length omega0 and its level-zero restriction is exactly the empty prefix followed by the chosen scalar.",
+    "Lean sandbox checks prove that the n=0 prefix condition is vacuous and max(b,theta)<beta_0 yields both required strict lower bounds without an assumption comparing b to theta.",
+    "Lean sandbox checks prove that the displayed beta/nu chain puts every beta_n and nu_n strictly below sSup(range beta); there is no missing explicit bound below the endpoint or lambda.",
+    "Lean sandbox checks construct common-length-zero reconstruction, identical QF records and vacuous entry-cut membership for all three tuples.",
+    "The existing cardinal parameter spellings agree by rfl, so the short tuple length and tree label universes use the same fixed c, theta and lambda."
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "triple scalar tree branch restriction",
+      "scope": [
+        "Mathlib/SetTheory/Descriptive/Tree.lean",
+        "Mathlib/Data/Tree/Basic.lean"
+      ],
+      "results": "Mathlib tree APIs describe binary or prefix trees and do not provide the paper's scalar/triple nodes with three total restrictions."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "qftp quantifier-free type IsQF CompleteType",
+      "scope": [
+        "Mathlib/ModelTheory/Complexity.lean",
+        "Mathlib/ModelTheory/Types.lean",
+        "Mathlib/ModelTheory/Syntax.lean"
+      ],
+      "results": "Generic FirstOrder syntax and IsQF/CompleteType APIs exist, but no interpreted quantifier-free type for this tree language."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "IsClub IsStationary club intersection stationary deletion bounded",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean"
+      ],
+      "results": "Mathlib supplies generic club and stationary predicates and cofinality infrastructure, but not the paper-specific branch construction or disjoint stationary family."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "matching three tuple types pigeonhole finite cut",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+        "Mathlib/ModelTheory"
+      ],
+      "results": "No paper-specific one-step construction was found. Generic cardinal pigeonhole and arithmetic are only ingredients; the stated rule is paper-specific."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "tagged sum support cut exhaustion",
+      "scope": [
+        "Mathlib/SetTheory",
+        "Mathlib/ModelTheory"
+      ],
+      "results": "No Mathlib construction gives the tagged tree sum, its support cuts, or endpoint exhaustion; generic ordinal and set operations are only building blocks."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, shell rg and direct source inspection",
+      "query": "qftp, ShortTuple, matching branch restrictions, ordinal countable range supremum, empty ordinal ToType",
+      "scope": [
+        "lean/Paper",
+        "lean/Targets",
+        "dag/nodes",
+        "Mathlib/ModelTheory",
+        "Mathlib/SetTheory/Descriptive/Tree.lean",
+        "Mathlib/SetTheory/Ordinal/Family.lean",
+        "Mathlib/SetTheory/Ordinal/Basic.lean"
+      ],
+      "results": "No existing declaration states the tree-family target or a matching-ShortTuple branch theorem. Reused the existing tree, restriction, short tuple, stationary family, omitted sum, cut and QF type declarations. Mathlib supplies Ordinal.bddAbove_of_small and the IsEmpty instance for zero.ToType used in sandbox checks. LSP local search failed because its backend lacks rg; shell rg and LSP diagnostics work."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg, direct source inspection, and gated Lean compilation",
+      "query": "existing tree_family proof, IsClub.inter, countable_cofinal_sequence, omittedTreeCut monotonicity, branch restriction and List.ofFn APIs",
+      "scope": [
+        "lean/Paper",
+        "lean/Targets",
+        "lean/.sandbox/w016/s3-paper-4.12",
+        "dag/nodes",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean"
+      ],
+      "results": "Reused the complete sandbox proof from the earlier attempt, adapting its endpoint selection to use stationaryFamily_spec directly. Existing project lemmas cover the one-step selectors, club recursion closure, countable cofinal sequence, branch membership and cut exhaustion. Mathlib IsClub.inter supplies club intersection. Cut inclusion is proved directly from mem_omittedTreeCut_iff within the entry-membership proof; no reusable auxiliary declaration is introduced. The target proof compiles with zero local sorry; the one-step imported theorem is the remaining sorryAx source."
+    }
+  ],
+  "lean": {
+    "module": "Targets.TreeFamily",
+    "declaration": "Paper.tree_family",
+    "declarations": [
+      "Paper.tree_family"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem tree_family (γ b : (Cardinals.lam.{u}).ord.ToType)\n    (f : (stationaryTree γ).Node → ShortTuple.{u, u + 1} (omittedStationaryTree γ).Node) :\n    ∃ (η : ℕ → Triple (Set.Iio (Cardinals.lam.{u}).ord))\n      (hη : RawNode.branch η ∈ stationaryTree γ)\n      (β ν : ℕ → Ordinal.{u}) (δ : (Cardinals.lam.{u}).ord.ToType),\n      max (b : Ordinal.{u}) (Cardinals.theta.{u}).ord < β 0 ∧\n      (∀ n : ℕ, β n < ν n ∧ ν n < β (n + 1)) ∧\n      (δ : Ordinal.{u}) = sSup (Set.range β) ∧\n      δ ∈ stationaryFamily γ ∧\n      (∀ n : ℕ,\n        (∀ j : ℕ, j < n → ∀ m : Fin 3, ((η j) m).val < β n) ∧\n        (∀ m : Fin 3, β n < ((η n) m).val ∧ ((η n) m).val < ν n)) ∧\n      (∀ n : ℕ,\n        ∃ (ρ : Ordinal.{u}) (hρ : ρ < Cardinal.continuum.{u}.ord)\n          (v : Fin 3 → ρ.ToType → (omittedStationaryTree γ).Node),\n          (∀ m : Fin 3,\n            f (Tree.Node.restrict (I := stationaryTree γ) ⟨RawNode.branch η, hη⟩ n m) =\n              ⟨ρ, hρ, v m⟩) ∧\n          (∀ m : Fin 3,\n            Tree.qftpOver (v m) (omittedTreeCut γ (β n)) =\n              Tree.qftpOver (v 0) (omittedTreeCut γ (β n))) ∧\n          (∀ (m : Fin 3) (i : ρ.ToType), v m i ∈ omittedTreeCut γ (ν n))) ∧\n      omittedTreeCut γ (δ : Ordinal.{u}) = ⋃ n : ℕ, omittedTreeCut γ (β n)\n\nend Paper",
+    "imports": [
+      "Paper.Tree.OneStep",
+      "Paper.Tree.CutExhaustion",
+      "Paper.Ordinal.ClubIntersections",
+      "Paper.Ordinal.RecursionBounds",
+      "Paper.Ordinal.CountableCofinalSequence"
+    ]
+  },
+  "formalization_notes": "The exact frozen target statement and its original docstring are retained. Its proof follows the source recursion below a stationary endpoint, constructs finite-prefix states and the infinite branch, proves the ordinal bounds and both supremum identities, identifies the branch restrictions with the chosen terminal nodes, transfers the one-step tuple witnesses to the successor cuts, and applies omittedTreeCut_eq_iUnion. All auxiliary constructions and invariant proofs are local to tree_family; no declaration or definition is added. There is no local sorry. Status proved records completion of this module proof, not the project acceptance criterion: the imported Paper.exists_stationary_one_step still contains sorry and propagates sorryAx. The other checked direct project proof prerequisites use only propext, Classical.choice and Quot.sound. Direct imports were reduced to five, with all original import visibility preserved transitively. Paper.Ordinal.ClubIntersections is retained solely to preserve the frozen public environment; the proof uses Mathlib IsClub.inter instead of Paper.club_intersections. The proof also avoids the redundant stationary_tail application and records the corresponding actual proof dependencies.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w007/s3-paper-4.12/CheckAxioms.lean",
+    "checked_source": "Exact final delivered source followed only by #print axioms for tree_family and all direct project proof prerequisites.",
+    "result": "Passed in 2.9 seconds, no errors or warnings.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remaining_dependency_sorry": [
+      "Paper.exists_stationary_one_step"
+    ],
+    "standard_axioms_only_prerequisites": [
+      "Paper.club_recursion_bounds",
+      "Paper.omittedTreeCut_eq_iUnion",
+      "Paper.cardinal_bounds",
+      "Paper.isClubIn_iff_isClub",
+      "Paper.strict_tail_is_club",
+      "Paper.stationaryFamily_spec",
+      "Paper.countable_cofinal_sequence",
+      "Paper.branch_mem_stationaryTree_iff",
+      "Paper.terminal_mem_stationaryTree",
+      "Paper.mem_stationarySuprema_iff",
+      "Paper.mem_omittedTreeCut_iff"
+    ],
+    "frozen_interface": "submit_frozen.frozen_changes returns []; redundant_imports returns True.",
+    "import_check": "tools/import_prune_check.py Targets.TreeFamily lean/Targets/TreeFamily.lean lean/.sandbox/w007/s3-paper-4.12/lean/Targets/TreeFamily.lean: exit 0."
+  },
+  "lean_proof_uses": [
+    "Paper.exists_stationary_one_step",
+    "Paper.club_recursion_bounds",
+    "Paper.cardinal_bounds",
+    "Cardinal.aleph0_le_continuum",
+    "Cardinal.cantor",
+    "Paper.isClubIn_iff_isClub",
+    "Paper.strict_tail_is_club",
+    "Ordinal.cof_toType",
+    "Cardinal.IsRegular.cof_ord",
+    "IsClub.inter",
+    "Paper.stationaryFamily_spec",
+    "Paper.countable_cofinal_sequence",
+    "Ordinal.ToType.mk",
+    "Ordinal.ToType.toOrd",
+    "Order.IsSuccLimit.succ_lt",
+    "Nat.rec",
+    "Order.lt_succ",
+    "List.ofFn_succ_last",
+    "List.mem_ofFn",
+    "List.concat_eq_append",
+    "Ordinal.iSup_le",
+    "Ordinal.le_iSup",
+    "csSup_le",
+    "Paper.branch_mem_stationaryTree_iff",
+    "Paper.mem_stationarySuprema_iff",
+    "Paper.terminal_mem_stationaryTree",
+    "Paper.mem_omittedTreeCut_iff",
+    "Paper.omittedTreeCut_eq_iUnion"
+  ]
+}

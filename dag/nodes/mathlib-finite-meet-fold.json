@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-finite-meet-fold",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Finite meets commute with bounded lattice homomorphisms",
+  "statement": "For a finite set F, a family a of elements of a semilattice with top, and an infimum-and-top-preserving homomorphism f, f(inf_{i in F} a_i) = inf_{i in F} f(a_i). Finite infima have their usual order bounds, and replacing F by its attached membership subtype does not change the infimum.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Finset/Lattice/Fold.lean",
+    "label": "map_finset_inf, Finset.inf_attach, Finset.inf_le, Finset.le_inf (order duals of the displayed sup lemmas)"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "map_finset_sup, sup_attach, sup_le_iff, le_sup and their to_dual declarations in Data/Finset/Lattice/Fold.lean",
+      "results": "The order-dual declarations provide the exact finite-meet mapping, attachment and bounds used here. No existing DAG leaf records these elementary fold results; mathlib-finset-inf-sup instead records distributive expansion over all choices.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Finset.Lattice.Fold",
+    "declaration": "map_finset_inf",
+    "supporting_declarations": [
+      "Finset.inf_attach",
+      "Finset.inf_le",
+      "Finset.le_inf",
+      "Finset.inf_singleton",
+      "Finset.inf_empty"
+    ],
+    "adaptation": "Instantiate the homomorphism class by BoundedLatticeHom and the carrier by the relevant Boolean algebra; use inf_attach for total dependent factor assignments after their canonical images are taken."
+  }
+}

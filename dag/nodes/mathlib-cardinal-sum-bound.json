@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-cardinal-sum-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinal sum bounded by index cardinal times supremum",
+  "statement": "For a cardinal family f indexed by a type I in the same universe, Cardinal.sum f <= Cardinal.mk I * iSup f.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean",
+    "label": "Cardinal.sum_le_mk_mul_iSup",
+    "line": 208
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "Cardinal.sum_le_mk_mul_iSup and corresponding concept across Mathlib and dag/nodes",
+      "results": "Exact declaration found in pinned Mathlib; no existing DAG node matches this general statement."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Basic",
+    "declaration": "Cardinal.sum_le_mk_mul_iSup",
+    "match": "exact",
+    "statement": "{I : Type u} (f : I -> Cardinal.{u}) : Cardinal.sum f <= Cardinal.mk I * iSup f",
+    "specialization": "Use the insertion-chain index for induction; for the cardinal sum use the family of cardinalities of earlier dense-stage subtypes."
+  }
+}

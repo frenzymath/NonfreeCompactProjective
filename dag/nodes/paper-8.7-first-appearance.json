@@ -1,0 +1,102 @@
+{
+  "id": "paper-8.7-first-appearance",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Unique first appearances of final insertion-chain elements",
+  "statement": "Let K be an insertion chain such that every element of the final carrier is the image of an element of some proper stage. The map from the disjoint union over proper stages beta of K.newElements beta to the final carrier, sending a new element to its final image, is bijective.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Scheduling paragraph and Definition 8.7",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-8.7-stage-indexing"
+  ],
+  "proof_deps": [
+    "paper-7.6",
+    "paper-8.7-stage-indexing"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Suppose new elements b at beta and c at gamma have the same final image and beta<gamma. Composition identifies the final image of the intermediate image of b with that of c. Injectivity of the final embedding makes that intermediate image equal c, contradicting that c is new. The symmetric argument rules out gamma<beta. Equal stages and injectivity identify b and c, proving injectivity on the disjoint union.",
+      "uses": [
+        "paper-7.6",
+        "paper-8.7-stage-indexing"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For a final x let S be the nonempty set of proper stages whose final embedding represents x; nonemptiness is the supplied appearance hypothesis. Choose its least element beta by well-foundedness of the ordinal index type. Choose a preimage y at beta. If y lay in any earlier-stage image, its source index is proper because it is strictly below beta. Composition would represent x at that earlier proper stage, contradicting minimality. Thus y is new, and (beta,y) maps to x.",
+      "uses": [
+        "paper-7.6",
+        "paper-8.7-stage-indexing"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Expansion of the first-appearance identification in Definition 8.7",
+    "pages": [
+      60
+    ],
+    "note": "The source indexes exactly the new elements. Minimal-stage existence and uniqueness are expanded using the recorded chain embeddings."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP lean_local_search; shell rg and direct inspection",
+      "query": "First appearances and newElements for insertion chains; WellFounded.min, min_mem and not_lt_min; ordinal well-foundedness",
+      "results": "No existing project or Mathlib theorem states this paper-specific bijection. Used wellFounded_lt.min, WellFounded.min_mem and WellFounded.not_lt_min from Mathlib/Order/WellFounded.lean. LSP local search reported rg unavailable on its backend PATH; shell rg was used.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The first proper stage may contain all final elements; no strict-positive-stage assumption is imposed.",
+    "Empty first-appearance subsets simply contribute no elements to the disjoint union.",
+    "The appearance hypothesis excludes an element first appearing only at the final top stage.",
+    "Different carriers are compared only using compatible injective stage embeddings. No literal identification of carriers or nontriviality is assumed."
+  ],
+  "module": "Paper.BooleanAlgebra.FirstAppearance",
+  "declaration": "Paper.InsertionChain.newElements_final_bijective",
+  "declarations": [
+    "Paper.InsertionChain.newElements_final_bijective"
+  ],
+  "lean_statement": "universe u\n\nnamespace Paper.InsertionChain\n\ntheorem newElements_final_bijective {F : TestFamily.{u}} (K : InsertionChain F)\n    (happears : ∀ x : (K.stage ⊤).Carrier, ∃ β : F.Index,\n      ∃ y : (K.stage (β : InsertionChainIndex F)).Carrier, K.embedding le_top y = x) :\n    Function.Bijective (fun p : (β : F.Index) × K.newElements β ↦\n      K.embedding le_top p.2.val)\n\nend Paper.InsertionChain",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FirstAppearance",
+    "declaration": "Paper.InsertionChain.newElements_final_bijective",
+    "declarations": [
+      "Paper.InsertionChain.newElements_final_bijective"
+    ],
+    "statement": "universe u\n\nnamespace Paper.InsertionChain\n\ntheorem newElements_final_bijective {F : TestFamily.{u}} (K : InsertionChain F)\n    (happears : ∀ x : (K.stage ⊤).Carrier, ∃ β : F.Index,\n      ∃ y : (K.stage (β : InsertionChainIndex F)).Carrier, K.embedding le_top y = x) :\n    Function.Bijective (fun p : (β : F.Index) × K.newElements β ↦\n      K.embedding le_top p.2.val)\n\nend Paper.InsertionChain",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "formalization_notes": [
+    "The supplied appearance hypothesis is sufficient: the proof does not invoke the size-and-appearance theorem and does not inherit its sorryAx.",
+    "One theorem and no data definitions are added. Its proof uses only well-founded minimality, newElements, chain embedding injectivity and composition."
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w027/s3-paper-8.7/lean/Paper/BooleanAlgebra/FirstAppearance.lean",
+    "exit_code": 0,
+    "compile_seconds": 1.4,
+    "sorry_count": 0,
+    "warnings": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_check_command": "tools/lean_file.sh lean/.sandbox/w027/s3-paper-8.7/ProofCheck.lean",
+    "lean_lsp": "No errors, warnings or failed dependencies; only the requested axiom-print informational messages in the combined proof check.",
+    "node_validation_errors": []
+  }
+}

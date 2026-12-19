@@ -1,0 +1,215 @@
+{
+  "id": "paper-8.8",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 8.8 (Extending the map at one insertion)",
+  "statement": "Let C be a complete ccc Boolean algebra, A a dense Boolean subalgebra, G a nontrivial Knaster Boolean algebra with specified generators, and Q a nontrivial complete Boolean algebra. Let q : C -> Q and iota : G -> Q be Boolean homomorphisms. For any b in C with q(b) = 0, insert G below u = complement(b) by Definition 7.1, obtaining Cplus with old-stage embedding i : C -> Cplus. There exist Boolean homomorphisms qplus : Cplus -> Q and g : G -> Cplus such that qplus composed with i = q and qplus composed with g = iota. The lift g is unital in the whole algebra Cplus, including when b = 0; it is not merely a map into the relative interval below u.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 8.8 (Extending the map at one insertion)",
+    "pages": [
+      61
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-hom",
+    "paper-8.1-kernel",
+    "paper-6.14",
+    "paper-2.18-ccc",
+    "paper-8.1-order-density",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra",
+    "paper-7.1",
+    "paper-2.7",
+    "paper-2.16",
+    "paper-6.1-completion",
+    "paper-6.11",
+    "paper-2.13",
+    "paper-2.15-term-syntax",
+    "paper-2.15-term-hom-compatibility",
+    "paper-2.15-generated-term-representation",
+    "paper-2.15-two-valued-separation"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Set u = complement(b). Complement preservation and q(b) = 0 give q(u) = complement(0) = 1. Since Q is nontrivial and q(0) = 0, u cannot be 0, so 0 < u. In particular b = 1 is excluded by the hypotheses; b = 0 remains allowed. Thus the positive-u branch of Definition 7.1 applies.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-7.1"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Write L = C restricted to u, R = C restricted to b, K = L * G, and let kL : L -> K and kG : G -> K be the factor homomorphisms. Write j : K -> Khat for the injective Boolean embedding supplied by the chosen completion. Since complement(u) = b, Definition 7.1 identifies Cplus with R times Khat and gives i(c) = (c meet b, j(kL(c meet u))). Here entries of R and L carry their indicated upper-bound proofs, and the tops of R and L are b and u respectively.",
+      "uses": [
+        "paper-7.1",
+        "paper-2.7",
+        "paper-2.16",
+        "paper-6.1-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The function qU : L -> Q defined by qU(c) = q(c) is a unital Boolean homomorphism. Bottom, finite meets and finite joins are preserved because they are inherited from C. Its top is sent to q(u) = 1, and for c <= u its relative complement is u meet complement(c), whose image is q(u) meet complement(q(c)) = complement(qU(c)). The universal property of K now gives F : K -> Q with F composed with kL = qU and F composed with kG = iota.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-hom",
+        "paper-2.16"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Consider P = R times K and E : P -> Cplus given by E(v,z) = (v,j(z)). Both factors preserve all Boolean operations with their respective units, so E is a unital Boolean homomorphism, and injectivity of j makes E injective. Its image S is a Boolean subalgebra: it contains E(0) = 0 and E(1) = 1 and is closed under meets, joins and complements by preservation of those operations. Define h : S -> Q by h(E(v,z)) = F(z). This is well defined because E is injective, and it is a Boolean homomorphism because it is the second-coordinate projection followed by F, transported along the bijection E : P -> S. In particular, the first coordinate contributes zero without using a constant-zero map R -> Q as a unital homomorphism.",
+      "uses": [
+        "paper-2.7",
+        "paper-6.1-completion",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Every old element i(c) lies in S, with preimage (c meet b, kL(c meet u)). Therefore h(i(c)) = F(kL(c meet u)) = q(c meet u) = q(c) meet q(u) = q(c). Apply Theorem 6.11 to the Boolean subalgebra S of Cplus and the complete codomain Q to extend h to a Boolean homomorphism qplus : Cplus -> Q. It follows that qplus composed with i = q. Only preservation of finite Boolean operations is asserted for qplus.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-6.11"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "As G is nontrivial, its unit is positive. Apply Lemma 2.13 to that positive element to choose a Boolean homomorphism epsilon : G -> 2. Define t : G -> R by t(e) = b when epsilon(e) = 1 and t(e) = 0 when epsilon(e) = 0. The map 2 -> R sending 0 to 0 and 1 to b preserves bottom, top, meets and joins by the two-element truth tables, and it preserves complement because relative complement in R interchanges 0 and b. Consequently t is a Boolean homomorphism with top b. This remains valid if b = 0, when R is the one-element algebra and t is its unique map.",
+      "uses": [
+        "paper-2.13",
+        "paper-2.7",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 7,
+      "text": "Define g(e) = (t(e), j(kG(e))) in R times Khat = Cplus. Each coordinate is a Boolean homomorphism to its own factor, so g preserves bottom, finite meets, finite joins and complement coordinatewise. Its unit is (b,1_Khat), the unit of Cplus. In the paper's ambient notation, the inserted image ebar is (0,j(kG(e))), i(b) = (b,0), and this formula is g(e) = ebar join epsilon(e)b. The extra coordinate is exactly what makes g unital in the whole algebra.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-2.7",
+        "paper-7.1",
+        "paper-2.16",
+        "paper-6.1-completion"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 8,
+      "text": "The inserted image ebar belongs to S and qplus(ebar) = F(kG(e)) = iota(e). Every element of the first-coordinate interval is below i(b), and qplus(i(b)) = q(b) = 0, so monotonicity kills that entire coordinate, including (t(e),0). Thus qplus(g(e)) = iota(e) join 0 = iota(e). Equivalently g(e) = E(t(e),kG(e)) lies in S, and the defining formula for h gives the same equality directly. Together with step 5 this proves both required equations. When b = 0, u = 1 and the first factor is trivial; the same formulas give g(1) = (0,1) = 1_Cplus, so no positivity assumption on b was used.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-2.7",
+        "paper-2.16"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "Extend a Boolean algebra homomorphism to the completion of a free product inserted below the complement of an element of its kernel",
+      "results": "LeanSearch returned additive and uniform completion extensions; no Boolean insertion lifting lemma.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "rg -n -i 'sikorski|boolean.{0,70}(coproduct|extension)|coproduct.{0,70}boolean|ultrafilter.{0,70}(homomorphism|boundedlatticehom)' lean/.lake/packages/mathlib/Mathlib; rg -n 'map_compl|def map|def subtype' Mathlib/Order/Hom/BoundedLattice.lean Mathlib/Order/BooleanSubalgebra.lean",
+      "results": "No Boolean insertion-extension theorem was found. The Sikorski occurrences concern the different Rasiowa-Sikorski theorem. BoundedLatticeHom composition and map_compl', BooleanSubalgebra.subtype and BooleanSubalgebra.map provide the elementary homomorphism and image-subalgebra APIs. The paper-specific ingredients already have nodes paper-2.16, paper-6.11 and paper-2.13, so no duplicate node is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.8",
+    "pages": [
+      61
+    ],
+    "note": "Follows the supplied proof in order: restrict q to the u-interval, use the coproduct map, extend from the product subalgebra by Theorem 6.11, and supply the missing b-coordinate of the lift using a two-valued point from Lemma 2.13 (page 7). The image-subalgebra transport, coordinatewise operation checks and b = 0 edge case are written out. No additional literature is required beyond the existing nodes."
+  },
+  "module": "Paper.BooleanAlgebra.InsertionExtension",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionExtension",
+    "declaration": "Paper.BooleanAlgebra.insertionExtension",
+    "statement": "universe u v\n\nnamespace Paper.BooleanAlgebra\n\ntheorem insertionExtension {C G : Type u} {Q : Type v}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G] [CompleteBooleanAlgebra Q]\n    [Nontrivial Q]\n    (p : BooleanInsertionParameters C G)\n    (b : C) (hbe : p.element = bᶜ)\n    (q : BoundedLatticeHom C Q) (iota : BoundedLatticeHom G Q)\n    (hqb : q b = ⊥) :\n    ∃ (qplus : BoundedLatticeHom (booleanInsertion p).Carrier Q)\n      (g : BoundedLatticeHom G (booleanInsertion p).Carrier),\n      qplus.comp (booleanInsertion p).old = q ∧ qplus.comp g = iota\n\nend Paper.BooleanAlgebra",
+    "imports": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Mathlib.Order.BooleanSubalgebra",
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Paper.BooleanAlgebra.CCC",
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.Coproduct",
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.Kernel",
+      "Paper.BooleanAlgebra.Knaster",
+      "Paper.BooleanAlgebra.OrderDensity",
+      "Paper.BooleanAlgebra.Sikorski",
+      "Paper.BooleanAlgebra.TwoValuedPoints"
+    ],
+    "declarations": [
+      "Paper.BooleanAlgebra.insertionExtension"
+    ]
+  },
+  "edge_cases": [
+    "b = 0 is allowed: the hypothesis only says q b = 0, and the lift is still a whole-algebra bounded lattice homomorphism with g(1) = 1.",
+    "If b = 1, then q b = 0 contradicts nontriviality of Q because q preserves top; the statement does not need a separate positivity hypothesis.",
+    "The insertion element is exactly complement(b) via hbe, so the theorem applies to any b for which the chosen Definition 7.1 parameters insert below complement(b).",
+    "No nontriviality assumption on C is imposed; trivial old algebras are covered whenever the insertion parameters exist.",
+    "The output qplus and lift g preserve only finite Boolean operations, as expressed by BoundedLatticeHom; g is unital in the ambient insertion algebra."
+  ],
+  "statement_notes": [
+    "BooleanInsertionParameters packages the complete ccc old algebra, dense subalgebra, nontrivial Knaster inserted algebra, generators, and the maximal family required by Definition 7.1.",
+    "The codomain Q is allowed in an independent universe v; C and G share the universe required by the existing insertion datum.",
+    "The equality qplus.comp (booleanInsertion p).old = q is the old-stage extension equation, and qplus.comp g = iota is the inserted-factor equation."
+  ],
+  "formalization_notes": "The stage-2 statement uses the existing BooleanInsertionParameters and booleanInsertion declarations from Definition 7.1. The explicit b and equality hbe identify the insertion element with complement(b), while hqb is the zero-fiber hypothesis. Both requested maps are BoundedLatticeHom, so the lift is unital in the whole carrier, including b = 0. The theorem has one postponed proof, Paper.BooleanAlgebra.insertionExtension; its docstring expands the paper proof through the relative interval, coproduct, Sikorski extension, and two-valued point. No existing definition or statement is changed.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "SHEAF_GROUP=w002 tools/lean_file.sh lean/.sandbox/w002/s3-paper-8.8/lean/Paper/BooleanAlgebra/InsertionExtension.lean",
+    "compile_seconds": 3.4,
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "imports_unchanged": true,
+    "note": "The delivered source compiles with only style warnings. The proof constructs a universe-polymorphic coproduct extension from the presentation, transports it to the product image subalgebra, applies Sikorski extension, and supplies the whole-algebra lift coordinate via a two-valued point."
+  },
+  "proof_implementation": {
+    "coproduct_extension": [
+      "Paper.mem_closure_range_iff_exists_booleanTerm",
+      "Paper.BooleanTerm.eval_hom",
+      "BooleanPresentation.extend",
+      "Paper.existsTwoValuedHomSeparating"
+    ],
+    "image_transport": [
+      "BooleanSubalgebra.map",
+      "Paper.BooleanAlgebra.sikorskiExtension"
+    ],
+    "lift": [
+      "Paper.twoValuedPoints",
+      "Paper.BooleanAlgebra.insertionCompletion",
+      "Paper.BooleanAlgebra.positiveInsertionCarrier"
+    ],
+    "new_auxiliary_lemmas": []
+  }
+}

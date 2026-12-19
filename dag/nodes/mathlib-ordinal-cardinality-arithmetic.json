@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-ordinal-cardinality-arithmetic",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinality of ordinal addition and multiplication",
+  "statement": "For ordinals a and b, (a + b).card = a.card + b.card and (a * b).card = a.card * b.card. In particular (a + 1).card = a.card + 1.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+    "label": "Ordinal.card_add; Ordinal.card_add_one; Ordinal.card_mul"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "card_add|card_add_one|card_mul in SetTheory/Ordinal and DAG nodes",
+      "results": "Ordinal.card_add and card_add_one occur in Ordinal/Basic.lean, lines 830 and 833; card_mul is in Arithmetic.lean, line 431. No existing DAG node records these arithmetic comparison formulas.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "declaration": "Ordinal.card_add; Ordinal.card_add_one; Ordinal.card_mul",
+    "match": "exact"
+  }
+}

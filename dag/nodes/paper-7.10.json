@@ -1,0 +1,122 @@
+{
+  "id": "paper-7.10",
+  "kind": "statement",
+  "status": "stated",
+  "label": "Lemma 7.10 (Continuous regular unions)",
+  "statement": "Let delta > 0 and let (A_alpha)_{alpha < delta} be an increasing chain of ccc Boolean algebras such that every inclusion A_alpha -> A_beta is regular and the chain is continuous at every nonzero limit below delta. Then the union A = union_{alpha < delta} A_alpha is ccc, and every A_alpha is regular in A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.10 (Continuous regular unions)",
+    "pages": [
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "mathlib-sets-and-functions",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [
+    "paper-7.10-countable-cofinal",
+    "paper-7.10-continuous-cofinal",
+    "paper-7.10-regular-cardinal",
+    "paper-2.18-regular",
+    "mathlib-cardinal-regular",
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a maximal antichain M in A_alpha and positive b of B, choose a stage beta containing b and move to max(alpha,beta). The regular inclusion from A_alpha into that stage gives a compatible member of M. The subtype inclusion preserves positivity and disjointness and is injective, so A_alpha is regular in B. This is a complete Lean proof in the theorem body.",
+      "uses": [
+        "paper-2.18-regular"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "If delta.cof <= aleph_0, transport the cofinality bound to Set.Iio delta and apply isCCC_of_countable_cofinal_chain. This includes successor lengths without a separate last-stage proof.",
+      "uses": [
+        "paper-7.10-countable-cofinal",
+        "mathlib-ordinal-cofinality"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Otherwise delta is a nonzero limit and its cofinality is an uncountable regular cardinal. Use exists_normal_cofinal_map to reindex the chain by Set.Iio delta.cof.ord. Mathlib cofinality/lift identities establish that this index type has regular cardinal order and uncountable cofinality.",
+      "uses": [
+        "paper-7.10-continuous-cofinal",
+        "mathlib-cardinal-regular",
+        "mathlib-ordinal-cofinality"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "The composed chain is monotone, ccc at each stage, and regular in B by step 1. Normality maps limit indices to limit indices and makes the earlier reindexed stages cofinal below such a stage, so original continuity transfers. Cofinality of the reindexing and original coverage give coverage of B.",
+      "uses": [
+        "paper-7.10-continuous-cofinal",
+        "paper-2.18-regular"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Apply isCCC_of_regular_cardinal_chain to the reindexed chain and combine its ccc conclusion with the stage regularity from step 1. The only remaining postponed proof is the separately named stationary reduction core; the original theorem now has no direct sorry.",
+      "uses": [
+        "paper-7.10-regular-cardinal"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48,
+      49
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)",
+      "query": "continuous regular union of ccc Boolean algebras remains ccc; regular inclusion into union",
+      "results": "No exact Boolean-algebra theorem was found. Mathlib provides generic ordinal/cofinality, set, and antichain primitives; the reduction and pressing-down argument is specific to the paper.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch, rg, and pinned Mathlib source inspection",
+      "query": "A continuous increasing chain of ccc Boolean algebras with regular inclusions has ccc union; BooleanSubalgebra.inclusion; Order.IsSuccLimit",
+      "results": "No matching union theorem exists. LeanSearch returned BooleanSubalgebra.instCompleteLattice and generic Boolean subalgebra facts. The existing BooleanSubalgebra.inclusion and BooleanSubalgebra.subtype give the stage and union inclusions. Order.IsSuccLimit on the underlying ordinal expresses a nonzero limit index. The stated proof dependency paper-7.9 is supplied by Mathlib.SetTheory.Cardinal.Cofinality.Club.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "A successor delta is handled by the last stage; the substantive argument is for limit delta.",
+    "The only delicate cofinality is omega_1; countable cofinality and cofinality greater than omega_1 use direct counting and regularity arguments.",
+    "Continuity is required at nonzero limits below delta so each reduction appears in an earlier L_f(xi)."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ContinuousRegularUnion",
+    "declaration": "Paper.BooleanAlgebra.isCCC_and_regular_of_continuous_chain",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_and_regular_of_continuous_chain {B : Type u} [BooleanAlgebra B]\n    {δ : Ordinal.{v}} (hδ : 0 < δ) (A : Set.Iio δ → BooleanSubalgebra B)\n    (hmono : Monotone A) (hccc : ∀ α, Paper.BooleanAlgebra.IsCCC (A α))\n    (hregular : ∀ (α β : Set.Iio δ) (h : α ≤ β),\n      Paper.BooleanAlgebra.IsRegularEmbedding (BooleanSubalgebra.inclusion (hmono h)))\n    (hcontinuous : ∀ ξ : Set.Iio δ, Order.IsSuccLimit ξ.1 →\n      ∀ b ∈ A ξ, ∃ η : Set.Iio δ, η < ξ ∧ b ∈ A η)\n    (hcover : ∀ b : B, ∃ α : Set.Iio δ, b ∈ A α) :\n    Paper.BooleanAlgebra.IsCCC B ∧ ∀ α : Set.Iio δ, Paper.BooleanAlgebra.IsRegularEmbedding (A α).subtype"
+  },
+  "formalization_notes": [
+    "The exact lemma and proof are on printed page 48 of the supplied PDF. The statement uses no completion, cardinal restriction on the ordinal length, nontriviality assumption, or closure under infinite joins.",
+    "The ambient Boolean algebra B is the union itself. The hypothesis hcover says every b : B belongs to a stage A alpha. Since each stage is a BooleanSubalgebra B, this is exactly equality of the set union of their carriers with Set.univ. It is a representation of the union in the paper, not an extra density or generation hypothesis.",
+    "Stages are indexed by Set.Iio delta, with hdelta : 0 < delta. Monotone A expresses all subalgebra inclusions. The regularity hypothesis applies to the actual BooleanSubalgebra.inclusion along hmono h. The conclusion uses each actual inclusion (A alpha).subtype into B.",
+    "Order.IsSuccLimit xi.val means a nonzero limit ordinal. The continuity condition says each element of A xi occurs at a strictly earlier index. Monotonicity supplies the reverse containment, so this is exactly the paper's union equality at nonzero limits below delta. No condition is imposed at index zero or at successor indices.",
+    "The theorem is polymorphic in the universe of B and the universe of delta. Both arbitrary successor lengths, including delta = 1, and limit lengths are included. Finite antichains and trivial Boolean algebras remain allowed by the existing IsCCC and IsRegularEmbedding definitions.",
+    "The one named postponed proof is Paper.BooleanAlgebra.isCCC_and_regular_of_continuous_chain, matching this DAG node. Its docstring gives the complete regularity proof, all cofinality cases, the continuous omega_1 reindexing, the reductions and pressing-down step, and the two successive positive-meet contradiction. No definition or auxiliary axiom is introduced.",
+    "Added the existing mathlib-boolean-subalgebra leaf to the statement dependencies because the formal statement uses BooleanSubalgebra and its inclusion maps. All earlier dependencies are retained. The module imports CCC and Regular, the BooleanSubalgebra API, and the already-stated pressing-down dependency in Mathlib.SetTheory.Cardinal.Cofinality.Club. Lemma 7.8 is not yet stated and is therefore not imported.",
+    "Sandbox-only EdgeChecks.lean compiled successfully with tools/lean_file.sh in 1.9 seconds and contains no sorry. It verifies hcover as equality with the set union, equivalence of the one-sided continuity condition with the full union equality under monotonicity, absence of nonzero limit indices below 1, availability of an earlier index at every nonzero limit, continuity of constant chains, and ccc of finite and subsingleton algebras. Scratch checks are not delivered as library declarations.",
+    "The production-module single-file compile stopped before elaboration because the w038 mirror lacks Paper/BooleanAlgebra/Regular.olean although that file exists in the shared submitted library. The mirror stamp is 2026-11-15 19:48:15 +0800; the shared build-root directory mtime is 19:40:07, while Regular.olean is 19:51:11. tools/lean_file.sh refresh_mirror checks only the build-root directory mtime, so it skips this newer nested dependency. No tool, cache, environment, or shared-library workaround was made. Acceptance must compile the production module against the submitted library.",
+    "Stage-3 delivery: the original frozen signature, both existing docstrings, and all existing imports are preserved exactly. No target statement or existing declaration is changed.",
+    "The original theorem now derives its conclusion without a direct sorry, by a complete regularity argument, the proved countable-cofinal helper, continuous cofinal reindexing and one separately stated stationary-reduction core. This is a dependency decomposition, not a claim that the theorem currently has only the permitted axioms: the core is still admitted.",
+    "Four new helper declarations are completely proved: Paper.BooleanAlgebra.isCCC_of_countable_cofinal_chain, Paper.exists_normal_cofinal_map, Paper.isClub_isSuccLimit, and Paper.BooleanAlgebra.exists_countable_disjoint_compatible_cover. Each has its own DAG node and module. Their combined axiom check compiled in 1.8 s and listed only propext, Classical.choice and Quot.sound for all four.",
+    "Sandbox ReindexChecks.lean compiled in 1.3 s. It independently checks the cardinal-universe lift conversion, regular-cardinal-order instance for Set.Iio delta.cof.ord, and transfer of continuity and coverage along the normal cofinal map.",
+    "The sole newly remaining sorry is Paper.BooleanAlgebra.isCCC_of_regular_cardinal_chain, node paper-7.10-regular-cardinal. Its module/docstring records a complete sourced proof using reductions, pressing down, a countable maximal disjoint cover, stationary countable unions, and the two-meet contradiction.",
+    "Direct proof dependencies paper-7.8 and paper-7.9 move from this wrapper to the new stationary-core node and remain transitively reached. No old imports were removed, because the frozen checker treats import removal as an interface change. The import-prune check passed.",
+    "The production-module local compile is still blocked before elaboration by w015 missing Regular.olean. Shared Regular.olean exists, but the group mirror stamp is newer than the unchanged top-level shared build directory mtime, so lean_file.sh skips refreshing nested new files. No tool, cache or environment workaround was made. This limitation applies to verification of the wrapper and the new core; the four proved helpers and the reindexing checks were compiled normally."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "paper-10-free-raw-enlarge-naturality",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Raw free enlargements commute with bounded free maps",
+  "statement": "Raw enlargement commutes with bounded free maps. Source: Definition 10.4\nand Proposition 10.16, pp. 67 and 73. Proof: evaluate on the identity\nbracket; both sides give the larger bracket of the given continuous map.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-free-raw-enlarge"
+  ],
+  "proof_deps": [
+    "paper-10-free-raw-hom-ext",
+    "paper-10-free-raw-enlarge-bracket",
+    "paper-10.4-free-map-bracket"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-free-raw-hom-ext",
+        "paper-10-free-raw-enlarge-bracket",
+        "paper-10.4-free-map-bracket"
+      ],
+      "elementary": false,
+      "text": "evaluate on the identity\nbracket; both sides give the larger bracket of the given continuous map."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67,
+      73
+    ],
+    "expansion": "Expands the generator-normalized comparison and its coherence in the assembly of Section 10.5."
+  },
+  "module": "Paper.CategoryTheory.GlobalFreeRawNaturality",
+  "declaration": "Paper.freeRawEnlarge_naturality",
+  "declarations": [
+    "Paper.freeRawEnlarge_naturality"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeRawNaturality",
+    "declaration": "Paper.freeRawEnlarge_naturality",
+    "statement": "theorem freeRawEnlarge_naturality {κ μ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (h : κ < μ) {X Y : TestSpaceCategory κ} (f : X ⟶ Y) :\n    (BoundedCondensedRepresentative.inclusion κ hκ).map (freeCondensedMap hκ f) ≫\n      freeRawEnlarge hκ hμ h Y =\n        freeRawEnlarge hκ hμ h X ≫\n          (BoundedCondensedRepresentative.inclusion μ hμ).map\n            (freeCondensedMap hμ ((boundedSiteInclusion h.le).map f))"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "freeRawEnlarge; globalFreeEnlargeIso; freeCondensedBracket_restrict; homEquiv_unit; Localization.Construction.wIso; freeCondensedHomEquiv",
+      "results": "No matching project coherence theorem exists. Mathlib provides adjunction unit formulas, naturality, isomorphism cancellation and localization functoriality; the bounded free objects and specified comparisons are project-specific."
+    }
+  ],
+  "edge_cases": [
+    "No nonemptiness, injectivity of the sheafification unit, regularity, or size restriction on coefficient groups is used.",
+    "All maps and brackets over the empty space are included.",
+    "Strictly increasing bounds occur only where enlargement is defined; comparison permits equal or incomparable input bounds."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w008/s3-paper-10-global-free-naturality/preflight.py Paper/CategoryTheory/GlobalFreeRawNaturality.lean",
+    "compiler_gate": "tools/compile_slot.py, timeout 60 seconds, two Lean threads",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

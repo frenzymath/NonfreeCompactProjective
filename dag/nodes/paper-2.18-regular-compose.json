@@ -1,0 +1,79 @@
+{
+  "id": "paper-2.18-regular-compose",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Composition of regular Boolean embeddings",
+  "statement": "The composite of two regular Boolean embeddings is a regular Boolean embedding.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Composition of regular Boolean embeddings",
+    "pages": [
+      9,
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The two injections compose. Given a maximal antichain, apply regularity of the first map and then regularity of the second map. The image-of-image identity identifies the result with the composite image.",
+      "uses": [
+        "paper-2.18-regular",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Composition of regular Boolean embeddings",
+    "pages": [
+      9,
+      48
+    ],
+    "note": "Expands the source identification of stages with their images and the limit-stage construction, retaining all dependent carriers and commuting maps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.RegularEmbeddingTransport",
+  "declaration": "Paper.BooleanAlgebra.IsRegularEmbedding.comp",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularEmbeddingTransport",
+    "declaration": "Paper.BooleanAlgebra.IsRegularEmbedding.comp",
+    "declarations": [
+      "Paper.BooleanAlgebra.IsRegularEmbedding.comp"
+    ],
+    "statement": "theorem IsRegularEmbedding.comp {A : Type u} {B : Type v} {C : Type w}\n    [BooleanAlgebra A] [BooleanAlgebra B] [BooleanAlgebra C]\n    {f : BoundedLatticeHom A B} {g : BoundedLatticeHom B C}\n    (hg : IsRegularEmbedding g) (hf : IsRegularEmbedding f) :\n    IsRegularEmbedding (g.comp f)",
+    "imports": [
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  },
+  "edge_cases": [
+    "No completeness, ccc or nontriviality is assumed; all three carrier universes may differ."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using sandbox/preflight.py, every compiler through tools/compile_slot.py, with sandbox-only artifacts, two Lean threads and a 60-second limit. Combined-import #print axioms audit passed with exactly the allowed axioms."
+  }
+}

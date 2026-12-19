@@ -1,0 +1,175 @@
+{
+  "id": "paper-7.22",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Proposition 7.22 (Test algebras with complementary omission)",
+  "statement": "There exist an uncountable regular cardinal lambda with lambda^aleph_0 = lambda and a test family (E_gamma,G_gamma) as in Definition 7.5 such that for every insertion chain through lambda starting with a countable dense Boolean subalgebra A_0, and every gamma < lambda, there is no Boolean embedding E_gamma -> (C_lambda restricted to complement(u_gamma)), where u_gamma is the insertion point at stage gamma transported into C_lambda.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.22 (Test algebras with complementary omission)",
+    "pages": [
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6",
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-4.5",
+    "paper-4.10",
+    "paper-3.10",
+    "paper-3.17",
+    "paper-6.17",
+    "paper-7.21",
+    "paper-7.22-tree-algebra-size",
+    "paper-7.22-small-boolean-model",
+    "paper-7.22-knaster-order-iso",
+    "mathlib-cardinal-cantor",
+    "mathlib-cardinal-initial-ordinal"
+  ],
+  "proof": [
+    {
+      "step": "Choose the fixed λ=succ(2^(2^aleph_0)). Cantor twice and strict cardinal successor make it uncountable; cardinal_bounds supplies regularity and λ^aleph_0=λ. Lift the countable-power equality and the infinitude bound to the raw-node universe.",
+      "uses": [
+        "paper-4.5",
+        "mathlib-cardinal-cantor"
+      ]
+    },
+    {
+      "step": "For each stationaryTree γ, use the tree-algebra cardinal bound with β=λ.ord and κ=lift λ. The ordinal interval Iio(λ.ord) has cardinal lift λ. Obtain a small Boolean algebra E γ and an order isomorphism e γ : BA(Iγ)≃o E γ with |E γ|≤λ.",
+      "uses": [
+        "paper-4.10",
+        "paper-3.10",
+        "paper-7.22-tree-algebra-size",
+        "paper-7.22-small-boolean-model",
+        "mathlib-cardinal-initial-ordinal"
+      ]
+    },
+    {
+      "step": "Choose all small models simultaneously. Transport the root generator through e γ; generator_nonzero_and_injective and preservation of bottom show the image is nonzero, making E γ nontrivial. Transfer isKnasterViaFiniteCells along e γ using the universe-aware Knaster order-isomorphism lemma.",
+      "uses": [
+        "paper-3.17",
+        "paper-6.17",
+        "paper-7.22-knaster-order-iso"
+      ]
+    },
+    {
+      "step": "Specify the generator set as the e γ image of the tree-generator range. Pull any Boolean-closed target subset back through e γ. Source presentation generation and preservation of bottom, complement, meet and join prove target generation. Together with the cardinal properties and size bound this defines the full TestFamily F, with its existing countable coproduct factors.",
+      "uses": [
+        "paper-3.10",
+        "paper-7.5",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For an arbitrary chain K with countable initial dense subalgebra, the chosen e γ and generator images give exactly the family-identification hypothesis of Proposition 7.21, with cardinal equality rfl. Compose any proposed injective homomorphism F.E γ→the final complementary interval with e γ regarded as a bounded lattice homomorphism. Its injectivity contradicts Proposition 7.21.",
+      "uses": [
+        "paper-7.6",
+        "paper-7.21",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 7.22",
+    "pages": [
+      57
+    ],
+    "note": "Uses the construction immediately preceding Proposition 7.22 and then invokes Proposition 7.21 for the arbitrary insertion chain and index."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean algebra tree presentation BA(I) with Knaster property and stationary-set indexed branches",
+      "results": "No exact Mathlib declaration for the paper's tree algebras, their generators, or the complementary-interval omission theorem; only generic Boolean algebra and cardinal arithmetic infrastructure is available.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "test Boolean algebras E_gamma countable coproduct factors complementary omission insertion chain",
+      "results": "No matching paper-specific existence theorem found; generic Boolean algebra homomorphism and complete lattice declarations only.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch; rg and direct inspection of pinned Mathlib and the accepted library",
+      "query": "There exists a family of test Boolean algebras omitted in the complementary interval of every insertion chain; BoundedLatticeHom map_compl; TestFamily and InsertionChain",
+      "results": "Semantic search returned generic BoolAlg, AsBoolAlg, BooleanAlgebra and BooleanSubalgebra declarations, with no matching existence theorem. Reused the accepted TestFamily, InsertionChain and BooleanInterval and verified Mathlib map_compl' in Order/Hom/BoundedLattice.lean. No duplicate notion or theorem was introduced.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "bounded-support node count; GeneratedSize; Small Shrink Boolean structure transfer; IsKnaster order iso; BoundedLatticeHom composition",
+      "results": "Reused the proved bounded-support count (paper-4.11-bounded-support-cardinality) and generated-algebra size theorem (paper-8.6-generated-size). Added three fully proved reusable helpers and three exact Mathlib infrastructure leaves. No duplicate tree cardinality, Boolean small-model or Knaster transfer theorem was found. The frozen main signature and docstrings are unchanged."
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.ComplementaryOmission",
+  "declaration": "Paper.exists_testFamily_complementaryOmission",
+  "declarations": [
+    "Paper.exists_testFamily_complementaryOmission"
+  ],
+  "lean_statement": "universe u\n\nnamespace Paper\n\ntheorem exists_testFamily_complementaryOmission :\n    ∃ F : TestFamily.{u}, ∀ K : InsertionChain F,\n      (K.initial.dense : Set K.initial.Carrier).Countable → ∀ γ : F.Index,\n        ∀ f : BoundedLatticeHom (F.E γ)\n          (BooleanInterval\n            ((K.embedding (show (γ : InsertionChainIndex F) ≤ ⊤ from le_top)\n              (K.successor γ).parameters.element)ᶜ)),\n          ¬ Function.Injective f\n\nend Paper",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ComplementaryOmission",
+    "declaration": "Paper.exists_testFamily_complementaryOmission",
+    "declarations": [
+      "Paper.exists_testFamily_complementaryOmission"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem exists_testFamily_complementaryOmission :\n    ∃ F : TestFamily.{u}, ∀ K : InsertionChain F,\n      (K.initial.dense : Set K.initial.Carrier).Countable → ∀ γ : F.Index,\n        ∀ f : BoundedLatticeHom (F.E γ)\n          (BooleanInterval\n            ((K.embedding (show (γ : InsertionChainIndex F) ≤ ⊤ from le_top)\n              (K.successor γ).parameters.element)ᶜ)),\n          ¬ Function.Injective f\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.TestFamily",
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.Interval",
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Paper.Cardinal.Bounds",
+      "Paper.Tree.Stationary",
+      "Paper.Tree.Algebra",
+      "Paper.Tree.Generators",
+      "Paper.Tree.Knaster",
+      "Paper.Tree.KnasterViaFiniteCells",
+      "Paper.Tree.AlgebraSize",
+      "Paper.BooleanAlgebra.KnasterOrderIso",
+      "Paper.BooleanAlgebra.SmallModel",
+      "Targets.ComplementaryIntervalOmission"
+    ]
+  },
+  "statement_notes": [
+    "Checked Proposition 7.22 and its entire proof against the supplied page-numbered text, printed page 57. Definitions 7.5 and 7.6 were checked on printed page 46.",
+    "The existential witness is one TestFamily, including lambda, uncountability, regularity, lambda^aleph_0=lambda, the nontrivial Knaster E_gamma, their size bounds and genuine specified generating sets. Its G_gamma are the already defined countable coproducts. There are no extra assumptions on lambda or the test family.",
+    "Quantifiers are exists F, for every insertion chain K for F, if its initial dense subalgebra is countable, then for every gamma and every bounded lattice homomorphism into the displayed final interval the homomorphism is not injective.",
+    "The source u_gamma is (K.successor gamma).parameters.element in K.stage gamma. K.embedding le_top transports it from that stage to K.stage top before complementation. The source and target of this dependent homomorphism are explicit in the statement.",
+    "The final C_lambda is K.stage top. BooleanInterval is the existing Set.Iic implementation of the relative Boolean algebra, so bounded lattice homomorphisms preserve its relative unit and complement. No arbitrary-join preservation is demanded of a forbidden embedding.",
+    "Countability is Set.Countable of the carrier of K.initial.dense; it does not assert countability of C_0. The initial density and all other chain conditions come from InsertionChain.",
+    "No positivity condition on u_gamma or its complement, no nontriviality assumption on chain stages, and no equality tying F to a particular chosen cardinal or tree family is added to the theorem.",
+    "The complete natural-language proof in the theorem docstring follows the five DAG proof steps, including the node and algebra size bounds, nontriviality from the root generator, Knaster, and application of Proposition 7.21. It also explains harmless carrier resizing to match the TestFamily universe.",
+    "The proof now constructs small carriers via the fully proved small-model helper, explicitly transports the specified generators and Knaster property, and composes the proposed map with the source order isomorphism. No extra hypothesis was added. The frozen import interface requires retaining original imports, including the old Tree.Knaster module, although the proof invokes only Tree.isKnasterViaFiniteCells."
+  ],
+  "edge_cases": [
+    "An insertion point equal to top is transported to top, so the complementary final interval is below bottom. That interval is subsingleton and cannot receive an injective map from the nontrivial E_gamma.",
+    "An insertion point equal to bottom is transported to bottom, so its complementary interval is the entire final algebra. This permitted zero-insertion case remains included; no positivity hypothesis is added.",
+    "Complement commutes with the bounded lattice stage embedding, so transporting the complement and complementing the transported point give the same final interval.",
+    "Every ordinal gamma below lambda is represented by F.Index; WithTop adds just the final stage. gamma=0 and arbitrarily late proper stages are not excluded.",
+    "The two-element or other countable initial dense algebra is permitted. Its complete ambient algebra need not be countable.",
+    "The family is chosen independently of the chain, not anew for each chain or each index."
+  ],
+  "formalization_notes": "Stage 2 introduces one theorem and one named sorry, Paper.exists_testFamily_complementaryOmission. There are no new definitions, axioms or auxiliary nodes. All original statement and proof dependencies are retained. The module imports all four statement dependencies and the stated proof dependencies paper-4.5, paper-4.10, paper-3.10, paper-3.17, paper-6.17. paper-7.21 is not stated in the library at preparation time, so its future import is deferred to stage 3, as the contract requires; no existing module is edited merely to add an import. The prescribed tools/lean_file.sh compile succeeds with only the intended theorem sorry warning. No frozen statement or shared library source is changed. Upstream semantic observation for later chain/target review: the existing frozen InsertionChainStep does not explicitly identify parameters.oldDense with the source stage dense algebra or parameters.generators with F.GGenerators gamma. This task does not add either as an extra hypothesis; the omission concerns the complete stage carriers, whose one-step construction is independent of these dense-subalgebra choices. Any proof that relies on literal equality of those designated dense algebras must justify it or use a reconstructed dense chain. The sandbox-only EdgeCases.lean also compiles with no sorry: it proves the zero-interval nonembedding, the unit and zero insertion-point transport identities, and compatibility of complementation with stage transport. Read-only accept.check_nodes passes. Both compiles used the prescribed compile-slot wrapper within sheafexp.slice; the theorem module took 2.0 seconds and the edge-case file 1.3 seconds.",
+  "verification": {
+    "sorry_count": 0,
+    "command": "tools/lean_file.sh lean/.sandbox/w019/s3-paper-7.22/Check.lean",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "The exact delivered source bodies compile together with hoisted external imports. All three new modules also compile independently without warnings, and their axiom checks have exactly propext, Classical.choice and Quot.sound. The main proof has no own sorry; existing dependencies, including Tree.isKnasterViaFiniteCells and treeAlgebra_not_embeddable_complementary_interval, still contain sorry, hence its transitive sorryAx. A cross-universe singleton/finite-bound small-model edge check is included in Check.lean.",
+    "static_checks": "accept.check_nodes returned []; all four import_prune_check.py invocations exited 0; leanindex.interface_changes for the frozen main module returned []; all delivered Lean lines are at most 100 characters."
+  }
+}

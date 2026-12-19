@@ -1,0 +1,124 @@
+{
+  "id": "paper-4.20-shape-padding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Ordinal-length padding of code shapes",
+  "statement": "Let c = 2^{aleph_0}. For the countable alphabet of finite and countable codes, the set of code shapes has cardinality at most c. Consequently one can choose distinct ordinals xi_sigma < c, one for each shape sigma, and put ell_sigma = omega * (xi_sigma + 1), so that omega <= ell_sigma < c. If a code tau over J has shape sigma and ordered parameter list p_tau, then p_tau followed by roots to length ell_sigma is a tuple f(tau) of length < c in J; its length recovers sigma and its initial parameter positions recover p_tau (whether p_tau is finite or countable).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20 (Three similar successors), proof",
+    "place": "p. 34, section 4.6; the shape-count paragraph after Definition 3.20 is on printed p. 19"
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-4.4"
+  ],
+  "proof_deps": [
+    "paper-4.20-shape-cardinality",
+    "paper-4.20-shape-lengths",
+    "paper-4.20-slot-initial-index",
+    "mathlib-function-extension"
+  ],
+  "proof": [
+    {
+      "step": "Use the proved continuum shape bound and the paper's distinct lengths omega*(xi+1), all at least omega and below continuum.ord.",
+      "uses": [
+        "paper-4.20-shape-cardinality",
+        "paper-4.20-shape-lengths"
+      ]
+    },
+    {
+      "step": "By structural induction, every HasSlot path in a finite shape evaluates to some parameter for every filling. Extend this fact to both outer shape constructors and both sides of every countable pair. Fill a shape with roots to obtain one filling depending only on the shape.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "The frozen reading-order relation implies the list-lexicographic relation of the slot-index theorem. Apply that theorem to HasSlot addresses and the chosen root filling, with o the shape length. Choose one index map per shape, preserving order and having initial range.",
+      "uses": [
+        "paper-4.20-slot-initial-index"
+      ]
+    },
+    {
+      "step": "For a code, extend Code.parameterAt along the injective slot index map, using the root as the value outside its range. At every slot the extension agrees with the original parameter, and outside the range it equals the root. Package this same function and shape length as a ShortTuple.",
+      "uses": [
+        "mathlib-function-extension"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "quantifier-free type|qftp|code shape",
+      "results": "No Mathlib declaration for the paper's code shapes or qftp terminology; only unrelated occurrences of cardinality and model-theory encoding were found.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg",
+      "query": "Cardinal.continuum|two_power_aleph0|Ordinal.omega",
+      "results": "Mathlib has general cardinal and ordinal facts, including Cardinal.continuum and Ordinal.omega, but no theorem packaging this paper's shape-padding construction.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "FiniteCodeShape slots; countability of Term; prefix slot counts; RelEmbedding.collapse; Function.extend",
+      "results": "No exact shape-padding theorem exists. Extracted four reusable modules for shape cardinality, shape lengths, Fin-prefix arithmetic and slot initial indexing. Reused the exact Mathlib function extension and ordinal comparison machinery.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.ShapePadding",
+    "declaration": "Paper.exists_shape_padding",
+    "declarations": [
+      "Paper.ListPathBefore",
+      "Paper.CodeShape.AddressBefore",
+      "Paper.FiniteCodeShape.HasSlot",
+      "Paper.CodeShape.HasSlot",
+      "Paper.CodeShape.PaddingSlot",
+      "Paper.exists_shape_padding"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ndef ListPathBefore : List Nat → List Nat → Prop :=\n  | [], [] => False\n  | [], _ :: _ => True\n  | _ :: _, [] => False\n  | i :: p, j :: q => i < j ∨ (i = j ∧ ListPathBefore p q)\n\ndef CodeShape.AddressBefore : CodeShape.Address → CodeShape.Address → Prop :=\n  | (n, b, p), (n', b', q) =>\n      n < n' ∨\n        (n = n' ∧\n          (b = false ∧ b' = true ∨\n            (b = b' ∧ ListPathBefore p q)))\n\ndef FiniteCodeShape.HasSlot (shape : FiniteCodeShape A) : List Nat → Prop :=\n  | [] => match shape with\n      | .slot => True\n      | .app _ _ => False\n  | i :: path => match shape with\n      | .slot => False\n      | .app (n := n) _ inputs =>\n          ∃ h : i < n, FiniteCodeShape.HasSlot (inputs ⟨i, h⟩) path\n\ndef CodeShape.HasSlot (shape : CodeShape A) : CodeShape.Address → Prop :=\n  | (n, false, path) => match shape with\n      | .finite finiteShape => n = 0 ∧ FiniteCodeShape.HasSlot finiteShape path\n      | .countable countableShape =>\n          FiniteCodeShape.HasSlot (countableShape.pairs n).1 path\n  | (n, true, path) => match shape with\n      | .finite _ => False\n      | .countable countableShape =>\n          FiniteCodeShape.HasSlot (countableShape.pairs n).2 path\n\nabbrev CodeShape.PaddingSlot (shape : CodeShape A) : Type :=\n  {a : CodeShape.Address // shape.HasSlot a}\n\ntheorem exists_shape_padding (A : CodeAlphabet.{u})\n    (L : Set (Ordinal.{u})) (I : Tree L) :\n    Cardinal.mk (CodeShape A) ≤ Cardinal.continuum.{u} ∧\n      ∃ (ell : CodeShape A → Ordinal.{u})\n        (slotIndex : (σ : CodeShape A) →\n          σ.PaddingSlot → (ell σ).ToType)\n        (values : (code : Code A I.Node) →\n          (ell code.shape).ToType → I.Node)\n        (pack : (code : Code A I.Node) →\n          ShortTuple.{u, u + 1} I.Node),\n        (∀ σ : CodeShape A,\n          Ordinal.omega0 ≤ ell σ ∧\n            ell σ < Cardinal.continuum.{u}.ord) ∧\n        Function.Injective ell ∧\n        (∀ σ : CodeShape A,\n          Function.Injective (slotIndex σ) ∧\n            (∀ {a b : σ.PaddingSlot},\n              CodeShape.AddressBefore a.1 b.1 →\n                slotIndex σ a < slotIndex σ b) ∧\n            (∀ {i j : (ell σ).ToType},\n              i < j → j ∈ Set.range (slotIndex σ) →\n                i ∈ Set.range (slotIndex σ))) ∧\n        (∀ code : Code A I.Node,\n          ∃ h : ell code.shape < Cardinal.continuum.{u}.ord,\n            pack code =\n              ⟨ell code.shape, h, values code⟩) ∧\n        (∀ code : Code A I.Node,\n          (∀ a : code.shape.PaddingSlot, ∃ j : I.Node,\n            CodeShape.parameterAt code.shape code.parameterList a.1 = some j ∧\n              (values code) (slotIndex code.shape a) = j) ∧\n            (∀ i : (ell code.shape).ToType,\n              i ∉ Set.range (slotIndex code.shape) →\n                (values code) i = I.root))\n\nend Paper",
+    "imports": [
+      "Paper.Codes.ShapeLengths",
+      "Paper.Codes.ShapeSlotRanks",
+      "Paper.SetTheory.CardinalParameters"
+    ]
+  },
+  "formalization_notes": "Replaced the sole sorry in Paper.exists_shape_padding. All existing definition bodies and theorem statements are unchanged; the frozen interface checker returns no differences. The construction follows the paper's omega*(xi+1) lengths. New public helper modules isolate the continuum count, length injection, generic finite-prefix arithmetic and semantic address ranks. The main proof connects the frozen HasSlot predicate to parameterAt by structural induction, chooses indices using a root filling of each shape, and applies Function.extend to keep real parameters (including roots) and fill all other positions with the root. The shape-count source page was corrected from printed p. 18 to printed p. 19. There are no remaining proof holes or new axioms.",
+  "edge_cases_checked": [
+    "A finite node code has exactly the address (0,false,[]) as a valid slot, and the parameterAt recovery equation reduces to rfl.",
+    "A nullary finite application has no valid empty path, so it contributes no parameter slots.",
+    "The empty valid-slot range is allowed; then every value in the at-least-omega tuple is the root.",
+    "Countable shapes retain both sides of every natural-number pair through the Boolean address component.",
+    "The lexicographic address order puts a path before its proper extension, and initial-segment closure of slotIndex makes all padding positions occur after every actual parameter position.",
+    "Compiled concrete nullary, two-slot and sparse-countable shapes; sparse pairs with no slots do not leave gaps in the slot enumeration.",
+    "All new statements and the existing statement are proved uniformly, including finite empty slot ranges and genuine root-valued slots."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w028 tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "result": "Passed in 1.9 seconds, no errors or warnings; the combined sandbox file checks all delivered definitions and proofs in import order, then the concrete edge cases.",
+    "file": "Paper/Codes/ShapePadding.lean",
+    "sha256": "eb42f923a7a5145f189108f683d2f1afe8a0e404115860794dd65f40201f44e8",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_check": "#print axioms Paper.exists_shape_padding lists only propext, Classical.choice and Quot.sound.",
+    "frozen_interface_changes": [],
+    "import_pruning": "Removed the transitively redundant Similarity direct import; ShapeSlotRanks retains its public reachability. CardinalParameters remains for ShortTuple. New helper imports are restricted to the facts used.",
+    "edge_case_file": "lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "additional_checks": {
+      "FinitePrefix": "Standalone module compile passed in 1.6 seconds.",
+      "ShapeCardinality": "Standalone module compile passed in 1.4 seconds.",
+      "ShapeLengths": "Dependency-minimal combined ShapeCardinality+ShapeLengths compile passed in 1.4 seconds.",
+      "ShapeSlotRanks": "Dependency-minimal combined FinitePrefix+ShapeSlotRanks compile passed in 1.8 seconds."
+    }
+  }
+}

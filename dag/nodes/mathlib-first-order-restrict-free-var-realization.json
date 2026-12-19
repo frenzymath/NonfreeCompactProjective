@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-first-order-restrict-free-var-realization",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Realization of a formula with restricted free names",
+  "statement": "For phi : L.BoundedFormula alpha n, f : phi.freeVarFinset -> beta, assignments v : beta -> M and vprime : alpha -> M agreeing by v (f a) = vprime a on the finite free-name support, and bound assignment xs, (phi.restrictFreeVar f).Realize v xs iff phi.Realize vprime xs. The support can be empty and the formula may contain quantifiers.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Semantics.lean",
+    "label": "FirstOrder.Language.BoundedFormula.realize_restrictFreeVar",
+    "place": "lines 441–462 in the pinned Mathlib checkout"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formulas",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Semantics",
+    "declaration": "FirstOrder.Language.BoundedFormula.realize_restrictFreeVar",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned Mathlib source inspection",
+      "query": "realize_restrictFreeVar; freeVarFinset; restrictFreeVar",
+      "results": "The exact support-realization theorem is in Semantics.lean; Syntax.lean supplies the finite free-name set and restriction syntax. Reuse it rather than reproving realization congruence."
+    }
+  ]
+}

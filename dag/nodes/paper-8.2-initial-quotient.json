@@ -1,0 +1,58 @@
+{
+  "id": "paper-8.2-initial-quotient",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Initial powerset quotient into a nontrivial target",
+  "statement": "For any TestFamily F and TargetData T with nontrivial T.Q, Set ℕ has a bounded lattice homomorphism to T.Q that kills every singleton, and its countable singleton-generated subalgebra is order dense.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2, initial quotient",
+    "pages": [61]
+  },
+  "stmt_deps": ["paper-2.14", "paper-8.3", "mathlib-boolean-hom"],
+  "proof_deps": ["paper-8.2-initial-dense", "paper-2.14"],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the countable singleton-generated dense subalgebra of Set ℕ from the initial-stage helper and the free ultrafilter homomorphism χ : Set ℕ → Bool, which sends every singleton to false.",
+      "uses": ["paper-8.2-initial-dense", "paper-2.14"],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Map Bool to T.Q by sending false to bottom and true to top. The composite with χ is a bounded lattice homomorphism into T.Q and sends every singleton to bottom.",
+      "uses": ["mathlib-boolean-hom"],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2, initial quotient",
+    "pages": [61],
+    "note": "The two-valued map is composed with the canonical two-point map into the target."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and shared library",
+      "query": "bounded lattice homomorphism Bool to an arbitrary complete Boolean algebra",
+      "results": "Constructed the two-point map by cases on Bool; no duplicate local theorem was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.InitialScheduledQuotient",
+  "declaration": "Paper.exists_initial_scheduled_quotient",
+  "declarations": ["Paper.exists_initial_scheduled_quotient"],
+  "lean_statement": "theorem exists_initial_scheduled_quotient (F : TestFamily.{u}) (T : TargetData.{u, u, u} F) [Nontrivial T.Q] : ∃ (A : BooleanSubalgebra (Set ℕ)) (q : BoundedLatticeHom (Set ℕ) T.Q), (A : Set (Set ℕ)).Countable ∧ Paper.IsOrderDense (A : Set (Set ℕ)) ∧ ∀ n : ℕ, q {n} = ⊥",
+  "edge_cases": [
+    "The target need only be nontrivial and complete; no ccc or infinite-join preservation is assumed.",
+    "The singleton family has supremum one in Set ℕ, while the finite Boolean homomorphism kills each singleton."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "combined_compile": "Passed in CombinedInitial.lean with the finite/cofinite helper source preceding this theorem.",
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "formalization_notes": "The helper packages the initial data used by the simultaneous recursion; it does not attempt to choose the chain or successor insertion points."
+}

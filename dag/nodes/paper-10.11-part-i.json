@@ -1,0 +1,141 @@
+{
+  "id": "paper-10.11-part-i",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 10.11(i)",
+  "statement": "For every test space Y, Z[Y](∗) is the ordinary free abelian group on the points of Y; writing [y] for the generator corresponding to y ∈ Y gives the claimed identification.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.11(i)",
+    "place": "pp. 69–70"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-point-maps",
+    "mathlib-free-abelian-group"
+  ],
+  "proof_deps": [
+    "paper-10.11-local-sheafification",
+    "paper-10.11-point-maps",
+    "mathlib-free-abelian-group"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.11-local-sheafification"
+      ],
+      "text": "Take a section s ∈ Z[Y](∗). By local representability for sheafification, represent s on a covering family of ∗ by sections of the presheaf F_Y. A cover of ∗ has a nonempty member U_j."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11-point-maps",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "Choose a point of U_j and pull the representing finite integral combination back along ∗ → U_j. The result is a finite integral combination of maps ∗ → Y, hence an element of the ordinary FreeAbelianGroup on Y."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.11-local-sheafification"
+      ],
+      "text": "If two presheaf combinations represent the same sheafified section, local equality gives a covering family on which they agree. Pulling back along a point of a nonempty member shows that the two combinations already agree over ∗, so sheafification creates no further identifications at ∗."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.11-point-maps",
+        "mathlib-free-abelian-group"
+      ],
+      "text": "The point-map bijection identifies the generators given by maps ∗ → Y with the points y ∈ Y, and therefore identifies Z[Y](∗) with the ordinary free abelian group on Y."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proof of Lemma 10.11(i), p. 70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "FreeAbelianGroup finite integral combinations",
+      "path": "lean/.lake/packages/mathlib/Mathlib/Algebra/FreeAbelianGroup",
+      "result": "FreeAbelianGroup is the Mathlib ordinary free abelian group; the sheafification argument is paper-specific",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "FreeAbelianGroup.lift; lift_apply_of; lift_ext; Unique (FreeAbelianGroup α) for IsEmpty α; AddEquiv.ofBijective; pointwise free condensed group",
+      "path": "lean/.lake/packages/mathlib/Mathlib/GroupTheory/FreeAbelianGroup.lean; Algebra/Group/Equiv/Defs.lean; lean/Paper; dag/nodes",
+      "result": "FreeAbelianGroup.lift extends a function to any additive commutative group, allowing the source point universe u and the sheaf-value universe u+1. lift_apply_of specifies generators, and AddEquiv.ofBijective packages a bijective homomorphism as an additive equivalence. The empty-generator free group has Unique. No existing project declaration identifies the actual sheaf value at the singleton with the free group on Y.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FreeCondensedPoint",
+  "declaration": "Paper.freeCondensedPointLift_bijective",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCondensedPoint",
+    "declaration": "Paper.freeCondensedPointLift_bijective",
+    "declarations": [
+      "Paper.freeCondensedPointLift",
+      "Paper.freeCondensedPointLift_bijective",
+      "Paper.freeCondensedPointEquiv"
+    ],
+    "statement": "noncomputable def Paper.freeCondensedPointLift {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (Y : Paper.TestSpaceCategory κ) :\n    FreeAbelianGroup Y.obj →+\n      (Paper.freeCondensedAbelian hκ Y).obj.obj\n        (Opposite.op (Paper.pointTestSpace hκ)) :=\n  FreeAbelianGroup.lift\n    (fun y ↦ Paper.freeCondensedBracket hκ Y (Paper.pointTestSpace hκ)\n      (Paper.testSpacePointMap hκ Y y))\n\ntheorem Paper.freeCondensedPointLift_bijective {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (Y : Paper.TestSpaceCategory κ) :\n    Function.Bijective (Paper.freeCondensedPointLift hκ Y)\n\nnoncomputable def Paper.freeCondensedPointEquiv {κ : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ) (Y : Paper.TestSpaceCategory κ) :\n    FreeAbelianGroup Y.obj ≃+\n      (Paper.freeCondensedAbelian hκ Y).obj.obj\n        (Opposite.op (Paper.pointTestSpace hκ)) :=\n  AddEquiv.ofBijective (Paper.freeCondensedPointLift hκ Y)\n    (Paper.freeCondensedPointLift_bijective hκ Y)"
+  },
+  "formalization_notes": [
+    "The statement is bijectivity of a specified additive homomorphism, not merely an abstract equivalence of underlying sets. It canonically identifies each FreeAbelianGroup.of y with the sheaf bracket of the actual constant point map at y.",
+    "The additive equivalence is FreeAbelianGroup Y.obj ≃+ Z[Y](∗), where Z[Y](∗) is the actual sheaf evaluation. Its inverse provides the reverse identification when needed.",
+    "The domain uses the actual points Y.obj in universe u. The codomain remains the auxiliary-u+1 coefficient group already used by freeCondensedAbelian; AddEquiv permits different universes, so no universe-lifted replacement of the statement is needed.",
+    "freeCondensedPointLift is concretely FreeAbelianGroup.lift of the existing bracket function. freeCondensedPointEquiv obtains its inverse from the named bijectivity theorem, as permitted for data constructed from a postponed proof; there are no hollow definitions.",
+    "The sole stage-2 sorry is Paper.freeCondensedPointLift_bijective. Its docstring supplies the full proof: pull local representatives and local equalities back along a section of a nonempty cover member over ∗, then identify raw generators by pointMapEquiv and the canonical ULift equivalence.",
+    "Imports include all modules of the statement dependencies and the already-proved local-sheafification proof dependency. No existing module, frozen declaration, or other worker node is changed; no dependency is pruned.",
+    "The source proof is on p. 70, so the earlier node reference to p. 69 for that proof is corrected. The lemma statement itself is on p. 69.",
+    "Stage 3 proof is complete with no local sorry. The proof first establishes by induction on Coverage.Saturate that every cover of a test space contains a point-map over each target point; at the singleton this gives the identity arrow. It applies localSheafification to the image and equalizer sieves of toSheafify, then composes the resulting bijection with the FreeAbelianGroup map induced by the explicit point-map equivalence. No statement or definition is changed."
+  ],
+  "edge_cases": [
+    "Empty Y is allowed. FreeAbelianGroup Y.obj has a unique element, so the additive equivalence makes Z[Y](∗) the zero group. The proof chooses points only in cover members over the nonempty singleton, never in Y.",
+    "For the singleton target the constant map at its unique point is the identity; its free generator therefore corresponds to the identity bracket.",
+    "The forward and inverse generator formulas preserve the paper’s notation [y]. Integer multiples are preserved by the additive equivalence, as needed for the branch formulas.",
+    "The singleton evaluation is used, not the empty-space evaluation: the raw presheaf value at the empty space can be infinite cyclic, whereas its sheafification is zero there.",
+    "There is no extremal-disconnectedness or nonemptiness assumption on Y and no regularity or inaccessibility hypothesis on the fixed uncountable strong-limit κ."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w026 tools/lean_file.sh lean/.sandbox/w026/s3-paper-10.11-part-i/lean/Paper/CategoryTheory/FreeCondensedPoint.lean",
+    "result": "passed",
+    "seconds": 2.2,
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": {
+      "Paper.freeCondensedPointLift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.freeCondensedPointLift_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.freeCondensedPointEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "statement_unchanged": true,
+    "edge_checks": "The proof handles empty Y, arbitrary generated covers of the singleton, and the singleton identity. The raw point presheaf is identified by the explicit point-map equivalence; local sheafification image and equalizer sieves give surjectivity and injectivity.",
+    "compile_gate": "Every Lean invocation used tools/lean_file.sh and therefore tools/compile_slot.py."
+  },
+  "lean_proof_uses": [
+    "Paper.CategoryTheory.localSheafification",
+    "Paper.pointMap_bijective",
+    "Paper.pointMapEquiv",
+    "CategoryTheory.Coverage.Saturate",
+    "CategoryTheory.Sieve.ofArrows_mk",
+    "FreeAbelianGroup.lift_ext",
+    "FreeAbelianGroup.equivOfEquiv",
+    "FreeAbelianGroup.map",
+    "AddEquiv.ofBijective"
+  ]
+}

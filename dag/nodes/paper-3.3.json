@@ -1,0 +1,126 @@
+{
+  "id": "paper-3.3",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Definition 3.3 (Nodes and trees)",
+  "statement": "Fix a set L of ordinals. A triple is (a_0,a_1,a_2) of members of L with a_0 < a_1 < a_2, and a scalar is a member of L, distinguished from a triple. A node over L is the empty sequence o, a finite list of triples followed by one scalar, or an infinite Nat-indexed sequence of triples (a branch). The root has length 0, a list of n triples followed by a scalar has length n+1, and a branch has length omega. Positions start at 0. The raw prefix v restricted to i consists of the first i entries, or all of v if its length is at most i; raw prefixes need not themselves be nodes. For i in Nat and m < 3, define Res_i^m(v) as the raw prefix of length i followed by the scalar a_m if the entry of v at i is a triple (a_0,a_1,a_2); if that entry is a scalar or absent, define Res_i^m(v) = v. A tree I over L is a collection of these nodes containing o and closed under every Res_i^m, so the restrictions induce total maps I -> I.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3, including the length, raw-prefix and total-restriction conventions",
+    "pages": [
+      11,
+      12
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data",
+    "paper-3.3-restriction"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "qftp|quantifier.?free.?type|Resm|sibling|Scalar|triple|structure Tree|def Tree in Mathlib/ModelTheory and Mathlib's tree modules",
+      "results": "No matching triple/scalar node or three-choice restriction structure. Mathlib/SetTheory/Descriptive/Tree.lean defines Descriptive.tree as sets of finite lists closed under taking prefixes, which omits branch nodes and requires raw-prefix closure absent here. Mathlib/Data/Tree/Basic.lean defines BinaryTree, with Tree as a deprecated alias, for binary storage. Mathlib/Order/SuccPred/Tree.lean models rooted predecessor orders. These are different objects; none specializes to Definition 3.3 in one line. Ordinals, finite lists, products and Nat-indexed sequences are available as primitives."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Trees of nodes consisting of finite increasing triples followed by a final ordinal or infinite sequences of triples, with total unary restrictions choosing one of three triple entries",
+      "results": "Returned Ordinal.inductionOn₃, the generic Tree binary-tree declaration, and unrelated ordered-map/trie declarations; no definition of these nodes, trees or restrictions. The generic Tree candidate was checked against the installed source and is not a match."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, rg and installed-source inspection",
+      "query": "Nodes consisting of a root, a finite list of increasing triples followed by a final scalar, or an infinite sequence of triples, with restrictions choosing a triple component; Descriptive.tree|BinaryTree|RootedTree",
+      "results": "The semantic search returned Ordnode, Tree.node.inj and RootedTree, all with different carriers. Descriptive.tree is a prefix-closed collection of finite lists and does not model closure under these total restrictions. No direct Mathlib tree definition matches. The increasing-triple ingredient does specialize the existing OrderEmbedding object; the remaining carrier and restrictions have explicit finite-list/function constructor formulas in the new definition nodes. The existing mathlib-sets-and-functions foundation node was reused rather than duplicated."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned local sources",
+      "query": "Tree/RawNode/Node in the current project; Descriptive.tree in Mathlib/SetTheory/Descriptive/Tree.lean; BinaryTree and RootedTree; SetLike in Mathlib/Basic/SetLike/Basic.lean",
+      "results": "The library has only the accepted raw node and restriction definitions, with no duplicate tree subset object. Descriptive.tree requires prefix closure of finite lists, BinaryTree is recursive binary storage, and RootedTree uses predecessor orders; none has exactly the paper carrier and total restriction closure. Reused Mathlib SetLike for membership and set/sort coercions. Its injectivity field is proved directly by record cases and proof irrelevance, so no new lemma or deferred proof is needed."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If L is empty, the root remains a node and the singleton-root collection is a tree.",
+    "A finite node can consist of a single scalar, with zero triples before it; every restriction fixes it.",
+    "For a finite node with n triple entries and final scalar at n, Res_i^m reads a triple exactly when i < n and fixes the node when i >= n.",
+    "For a branch every Nat position contains a triple, and its restriction at i has finite length i+1.",
+    "Only the three entries within each individual triple are required to increase. Definition 3.3 imposes no comparison between different positions; later tree constructions may add such conditions.",
+    "Tree closure is closure under the Res_i^m maps, not closure under arbitrary raw prefixes.",
+    "For every L, the root-only subset is a tree, and the set of all raw nodes is a tree.",
+    "If L has fewer than three elements, there are no triples or branches; trees can still contain any chosen collection of scalar-only nodes together with the root."
+  ],
+  "scope_note": "Stage 1 decomposition of Definition 3.3: paper-3.3-node-data supplies its raw carrier and sequence observations; paper-3.3-restriction supplies its total node-valued restriction maps; the present node forms the root-containing restriction-closed subsets and the induced subtype operations. Increasing triples are a direct Mathlib OrderEmbedding specialization recorded in paper-3.3-triple, and the existing mathlib-sets-and-functions node supplies the foundational primitives. No proof theorem, additional hypothesis or Lean code is introduced. The independent composition theorem remains in the existing paper-3.6-restriction-composition node.",
+  "construction": [
+    {
+      "step": 1,
+      "text": "Fix L as in the statement. Use its scalar subtype and increasing triples to form the raw node carrier, root, length, tagged entries and raw-prefix operations of paper-3.3-node-data. The root, terminal and branch constructors represent exactly the three node forms in the source.",
+      "uses": [
+        "paper-3.3-node-data"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Use the total maps Res_i^m on this carrier, defined by the constructor cases in paper-3.3-restriction. At a triple they truncate and choose one component; at a scalar or missing entry they fix the original node. The node-valued result is constructed explicitly, so no assumption on a future tree subset is needed to define these maps.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-restriction"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "A tree over L is a subset I of the raw node carrier together with the conditions root belongs to I and, for every v in I, every i in Nat and m in Fin 3, Res_i^m(v) belongs to I. These are precisely the two requirements in Definition 3.3. Impose no further closure, branching, size or order condition.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-restriction"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "The type of nodes of a chosen tree is the subtype of raw nodes belonging to I. Its root pairs the raw root with the root-membership condition. Its restriction sends a subtype node v to the pair consisting of the raw restriction of v and the membership proof supplied by the closure condition. Length, entry and raw prefix are inherited from the underlying raw node. Thus restrictions are total self-maps on the tree, including at scalar and absent positions.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-restriction"
+      ]
+    }
+  ],
+  "module": "Paper.Tree.Basic",
+  "declaration": "Paper.Tree",
+  "lean": {
+    "module": "Paper.Tree.Basic",
+    "declaration": "Paper.Tree",
+    "declarations": [
+      "Paper.Tree",
+      "Paper.Tree.carrier",
+      "Paper.Tree.root_mem",
+      "Paper.Tree.restrict_mem",
+      "Paper.treeSetLike",
+      "Paper.Tree.Node",
+      "Paper.Tree.root",
+      "Paper.Tree.Node.restrict",
+      "Paper.Tree.Node.length",
+      "Paper.Tree.Node.entry",
+      "Paper.Tree.Node.rawPrefix"
+    ],
+    "statement": "structure Paper.Tree (L : Set (Ordinal.{u})) : Type (u + 1) where\n  carrier : Set (Paper.RawNode L)\n  root_mem : Paper.RawNode.root ∈ carrier\n  restrict_mem : ∀ ⦃v : Paper.RawNode L⦄, v ∈ carrier →\n    ∀ (i : ℕ) (m : Fin 3), v.restrict i m ∈ carrier",
+    "supporting_statements": {
+      "Paper.treeSetLike": "instance Paper.treeSetLike {L : Set (Ordinal.{u})} : SetLike (Paper.Tree L) (Paper.RawNode L)",
+      "Paper.Tree.Node": "abbrev Paper.Tree.Node {L : Set (Ordinal.{u})} (I : Paper.Tree L) : Type (u + 1) := {v : Paper.RawNode L // v ∈ I}",
+      "Paper.Tree.root": "def Paper.Tree.root {L : Set (Ordinal.{u})} (I : Paper.Tree L) : I.Node := ⟨.root, I.root_mem⟩",
+      "Paper.Tree.Node.restrict": "def Paper.Tree.Node.restrict {L : Set (Ordinal.{u})} {I : Paper.Tree L} (v : I.Node)\n    (i : ℕ) (m : Fin 3) : I.Node :=\n  ⟨v.val.restrict i m, I.restrict_mem v.property i m⟩",
+      "Paper.Tree.Node.length": "abbrev Paper.Tree.Node.length {L : Set (Ordinal.{u})} {I : Paper.Tree L} (v : I.Node) : Ordinal.{u} := v.val.length",
+      "Paper.Tree.Node.entry": "abbrev Paper.Tree.Node.entry {L : Set (Ordinal.{u})} {I : Paper.Tree L} (v : I.Node) (i : ℕ) : Paper.RawEntry L := v.val.entry i",
+      "Paper.Tree.Node.rawPrefix": "abbrev Paper.Tree.Node.rawPrefix {L : Set (Ordinal.{u})} {I : Paper.Tree L} (v : I.Node) (i : ℕ) : List (Paper.RawEntry L) := v.val.rawPrefix i"
+    },
+    "imports": [
+      "Paper.Tree.Restriction"
+    ]
+  },
+  "formalization_notes": "Paper.Tree L bundles exactly a Set (RawNode L), root membership and closure under every RawNode.restrict for natural i and m : Fin 3. It uses the previously accepted scalar/triple/raw-node representation and total restriction formula without modification. No extra prefix closure, branching, size, nonemptiness of L, global scalar order or decidable-membership assumption is imposed. The structure and node types are universe-polymorphic in u and live in Type (u+1). The SetLike instance gives the actual carrier set and is injective because the remaining record fields are proofs. Tree.Node is exactly the membership subtype and is definitionally the same type as the SetLike sort coercion. The tree root and node restriction have explicit subtype data and use the two structure fields for their membership proofs. Length, entry and rawPrefix are abbreviations for the raw-node observations, so raw prefixes remain lists of tagged optional entries. Every declaration is source-documented. The sole import Paper.Tree.Restriction transitively imports Paper.Tree.NodeData and covers both statement dependencies. There are no sorry declarations, hollow data, new axioms or deferred existence lemmas. The delivered module compiled in 1.3 seconds with tools/lean_file.sh. Sandbox-only checks compiled in 1.3 seconds: root-only trees for every L including empty L, the full raw-node tree including any branch, and trees containing any selected family of scalar-only nodes were constructed directly. Checks also verified root nonemptiness, equality of trees by carrier membership, root fixation on the subtype, definitional coercion of restrictions to the raw restriction, and inheritance of all three observations. Axiom checks of the structure, SetLike instance, root, restrictions and observations list only propext, Classical.choice and Quot.sound. No existing statement or definition was changed."
+}

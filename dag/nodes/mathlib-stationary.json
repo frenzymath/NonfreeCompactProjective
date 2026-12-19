@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-stationary",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Stationary subsets of an uncountable initial ordinal",
+  "statement": "For an uncountable regular cardinal kappa and S contained in its initial ordinal, S is stationary in kappa if S meets every club in kappa. Equivalently, S is nonstationary if some club is disjoint from S.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+    "label": "IsStationary",
+    "line": 228,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [
+    "mathlib-club"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "IsStationary; not_isStationary_iff; IsStationary.nonempty",
+      "results": "IsStationary is exactly the predicate that the intersection with every IsClub set is nonempty. not_isStationary_iff at line 231 is the stated complementary characterization. No existing DAG node defines stationarity."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Club",
+    "declaration": "IsStationary",
+    "match": "exact",
+    "specialization": "Use the declaration as stated."
+  },
+  "edge_cases": [
+    "Stationarity is relative to the indicated ambient ordinal.",
+    "The empty set is nonstationary."
+  ]
+}

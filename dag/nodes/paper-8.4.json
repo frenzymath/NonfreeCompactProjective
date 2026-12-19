@@ -1,0 +1,152 @@
+{
+  "id": "paper-8.4",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 8.4 (Every nonzero target interval contains every test algebra)",
+  "statement": "Let (lambda,E_gamma,G_gamma) be a test family, let H be the Boolean coproduct of the G_gamma, and let Q be any completion of H as in Definition 8.3. For every gamma < lambda and every x in Q with 0 < x, there exists a unital Boolean embedding E_gamma -> (Q restricted to x). In particular the image of 1 is x, not just some smaller nonzero h <= x.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 8.4 (Every nonzero target interval contains every test algebra)",
+    "pages": [
+      59
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-8.3",
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.3",
+    "paper-6.1-completion",
+    "paper-7.5",
+    "paper-2.16",
+    "paper-2.17",
+    "mathlib-boolean-hom",
+    "paper-8.4-rectangle-refinement",
+    "paper-8.4-countable-free-factor",
+    "paper-8.4-interval-extension"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Each G_delta is nontrivial because its copy-zero inclusion of the nontrivial E_delta is injective by the rectangle test. Completion density gives h with positive image below x; h is nonzero because the embedding preserves bottom.",
+      "uses": [
+        "paper-7.5",
+        "paper-2.17",
+        "paper-8.3",
+        "paper-6.1-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose a positive outer rectangle below h. In its gamma factor take a to be the gamma entry if present and the unit otherwise. This a is nonzero. Apply the countable-coproduct free-factor lemma to a in G_gamma, obtaining m such that a meets every positive element from copy m nontrivially.",
+      "uses": [
+        "paper-2.17",
+        "paper-2.16",
+        "paper-7.5",
+        "paper-8.4-countable-free-factor"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For every nonzero e in E_gamma, its copy-m image is nonzero, since its meet with a is nonzero. The rectangle-refinement lemma on the outer coproduct then shows the original outer rectangle meets that copy image positively: when gamma is in the support the compatibility condition is exactly the one supplied by a. Since the rectangle lies below h, the meet with h is positive too.",
+      "uses": [
+        "paper-8.4-rectangle-refinement",
+        "paper-8.4-countable-free-factor",
+        "paper-2.16"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Transport this positive-meet property to Q using preservation of meets and bottom and injectivity of the completion embedding. Apply the interval-extension lemma with g=copyToQ(gamma,m), lower endpoint embedding(h), and prescribed endpoint x. It gives a unital embedding of E_gamma into Q restricted to x.",
+      "uses": [
+        "paper-8.3",
+        "paper-6.1-completion",
+        "paper-8.4-interval-extension",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "Every nonzero interval in the completion of a free product of infinitely many copies of Boolean algebras contains an embedding of each factor",
+      "results": "LeanSearch returned LinearAlgebra.FreeProduct.lift and unrelated perfect-space embeddings; no Boolean interval embedding theorem.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean coproduct/free product finite-support presentation and embedding of a factor into an interval; Set.Iic Boolean algebra interval projection and product decomposition",
+      "results": "Mathlib provides Set.Iic lattice instances and BoundedLatticeHom/map_compl primitives, but no Boolean coproduct finite-support or interval-product theorem matching the paper. The Boolean rectangle and finite-presentation facts remain paper-specific.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct inspection of the pinned Mathlib, current library and DAG",
+      "query": "Every nonzero interval in a Boolean completion of a coproduct of infinitely many copies contains a unital embedding of each original factor; BoundedLatticeHom; BooleanInterval; interval_split",
+      "results": "No matching theorem found. LeanSearch returned general BooleanSubalgebra declarations. Reused TargetData and BooleanInterval; the existing Mathlib BoundedLatticeHom together with Function.Injective expresses exactly a unital Boolean embedding. Found the existing proved interval_split node paper-2.6-interval-split, which is required by the source proof but was omitted from this node proof dependencies.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ],
+    "note": "Follows the supplied proof: choose a positive finite expression below x, use an unused E_gamma copy and the rectangle test below that expression, then fill the complementary piece using a two-valued homomorphism."
+  },
+  "statement_notes": [
+    "The spare factor is a designated copy E_gamma^(m) inside G_gamma and is transported back to E_gamma by the copy isomorphism.",
+    "The embedding into Q restricted to h is unital with unit h; the complementary two-valued coordinate changes its unit to the prescribed x.",
+    "The finite-support argument uses the two-level coproduct presentation H = coproduct of the G_delta and G_gamma = coproduct over m<omega of E_gamma^(m).",
+    "No ccc property of Q is used; only the completion embedding density and injectivity, the rectangle test, and nontriviality of E_gamma are needed.",
+    "The formal theorem quantifies over any TargetData F, not just the default chosen target, with independent test-algebra, coproduct and completion carrier universes u, v and w. Every gamma in F.Index and every x in T.Q with bottom < x is covered.",
+    "The existential witness is a BoundedLatticeHom from F.E gamma into BooleanInterval x, together with Function.Injective. The interval carries its relative Boolean algebra from paper-2.7. map_top forces the ambient image of the source unit to equal x exactly, and map_compl' gives preservation of relative complement.",
+    "No ccc, countability, completeness of the homomorphism, special omission property, nontriviality assumption beyond the existing TestFamily data, or restriction to a smaller endpoint is added."
+  ],
+  "edge_cases": [
+    "If the finite expression for h uses no factors, then h = 1 and the rectangle v is 1.",
+    "If the G_gamma factor is absent from the expression, any copy E_gamma^(m) is spare; if it is present, only finitely many internal copies are used and one remains unused.",
+    "The complementary piece c may be 0 (when h = x); the second coordinate is then the trivial interval and the same formula still gives a unital embedding.",
+    "The endpoint x may be 1; the argument only requires x > 0.",
+    "The zero-kernel-to-injectivity step uses the Boolean symmetric-difference argument, so no preservation of infinite joins is assumed."
+  ],
+  "module": "Paper.BooleanAlgebra.TargetIntervals",
+  "declaration": "Paper.TargetData.exists_testAlgebra_embedding_interval",
+  "declarations": [
+    "Paper.TargetData.exists_testAlgebra_embedding_interval"
+  ],
+  "lean_statement": "universe u v w\nnamespace Paper\n\ntheorem TargetData.exists_testAlgebra_embedding_interval {F : TestFamily.{u}}\n    (T : TargetData.{u, v, w} F) (γ : F.Index) (x : T.Q) (hx : ⊥ < x) :\n    ∃ f : BoundedLatticeHom (F.E γ) (BooleanInterval x), Function.Injective f\n\nend Paper",
+  "formalization_notes": [
+    "The frozen statement and existing theorem docstring are unchanged. The single postponed proof is replaced by a Lean proof using the two-level coproduct rectangle argument from page 59.",
+    "Three reusable steps are exported as fully proved public theorems in their own modules and DAG nodes: booleanRectangle_inf_factor_ne_bot, countableCoproduct_exists_free_factor, and exists_embedding_interval_of_nonzero_meets.",
+    "The main module now imports CountableCoproductFreeFactor, IntervalEmbeddingExtension, and Target only. All original imports remain transitively available. Presentation, TwoValuedPoints, Interval, CompletionData, Coproduct, TestFamily, IntervalSplit, and the Mathlib hom module need no direct import here.",
+    "No data definitions, new axioms, or sorry obligations are introduced. Proof dependencies record the actual route; presentation, two-valued points and interval splitting remain reachable through the existing coproduct/rectangle results and the new helper modules.",
+    "The exact four declaration bodies compile together in the assigned sandbox. The lean_file.sh single-file interface emits no importable sandbox oleans, so validation uses an unsubmitted Combined.lean containing the same declarations with the union of their external imports; frozen submission checks the delivered four-module import graph. RectangleRefinement and IntervalEmbeddingExtension were also checked separately; the countable helper was checked alongside RectangleRefinement before extracting it."
+  ],
+  "local_validation": {
+    "command": "tools/lean_file.sh lean/.sandbox/w020/s3-paper-8.4/lean/Paper/BooleanAlgebra/Combined.lean",
+    "result": "Passed in 2.9 seconds, including an h=x=top edge-case instantiation and #print axioms checks. No sorry or axiom declaration in the four delivered modules.",
+    "axioms": {
+      "interval_extension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "main_and_rectangle_helpers": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "upstream_obligation": "rectangleTest itself still has a named sorry; the main theorem therefore does not yet satisfy the project-wide axiom criterion independently of its dependencies."
+  }
+}

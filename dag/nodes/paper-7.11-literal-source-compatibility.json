@@ -1,0 +1,126 @@
+{
+  "id": "paper-7.11-literal-source-compatibility",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Literal tree parameters satisfy the source compatibility interface",
+  "statement": "For a source-compatible insertion chain with the actual stationary tree factors and old tags below its restart, the literal codeParameters and stationaryTaggedSumInclusion satisfy every field of StageCodeSourceCompatibility over the codeTags interval support. The constructed node equivalences retain raw nodes and identify each factor generator exactly. No ordinariness or Boolean transfer assertion is assumed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 7.4 and Definition 7.11, with Definition 4.11",
+    "pages": [
+      26,
+      27,
+      49,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.11-source-compatibility",
+    "paper-7.11-tagged-sum-inclusion"
+  ],
+  "proof_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.11-tagged-sum-inclusion",
+    "paper-7.21-tagged-sum-inclusion-types",
+    "paper-4.11-label-inclusion",
+    "paper-7.14-literal-marker-lists"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a root the raw tagged-sum inclusion fixes root. For a nonroot node, unfold its chosen summand witness, reconstruct the raw input by that witness, and apply mapLabels_shift. Therefore inclusion is exactly coordinatewise inclusion and sends each old tagged summand node to its same-tag copy in the larger sum.",
+      "uses": [
+        "paper-7.11-tagged-sum-inclusion",
+        "paper-4.11-label-inclusion"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The bounded source tag and the literal family tag are the same ordinal. Subtype extensionality identifies their bounded presentations; the inverse law for Ordinal.ToType.mk then identifies their stationary trees.",
+      "uses": [
+        "paper-7.11-source-tree-parameters",
+        "paper-7.11-source-compatibility"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Equality recursion on these tree presentations constructs node and algebra equivalences together with proofs that the node raw value and its generator are retained. The reflexive case uses Equiv.refl and the given factor isomorphism. Every data field is explicit, and no postponed theorem supplies any data.",
+      "uses": [
+        "paper-7.11-source-tree-parameters"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "An old tag has an index strictly below the restart. At a proper restart reflect this index inequality in literal tag order; at the final stage use the bounded ordinal tag property. The old-tag inclusion is the left union injection. The raw inclusion lemma proves include_tagged, and the accepted inclusion qftp equality proves include_types and include_root.",
+      "uses": [
+        "paper-7.14-literal-marker-lists",
+        "paper-7.21-tagged-sum-inclusion-types"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "A nonzero insertion in the interval belongs to codeTags by its right union witness. Hence codeParameters uses its literal marker and taggedNode branches. Identify the two source tags by their raw ordinal values and the shifted node by the node equivalence raw-value property. This discharges marker_eq, taggedNode_eq, generator_eq and all remaining compatibility fields.",
+      "uses": [
+        "paper-7.11-source-tree-parameters",
+        "paper-7.11-source-compatibility"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Literal interpretations in Definitions 4.11 and 7.11",
+    "pages": [
+      26,
+      27,
+      49,
+      50
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg, source inspection, gated Lean compiler; Lean LSP local search attempted",
+      "query": "source-compatible literal parameters; source tree equality; tagged inclusion raw values; equality transport of tree nodes and algebras",
+      "results": "Reused SourceStage, SourceStageOrdinary, the newly complete SourceStageComparison, TaggedSumLabelInclusion, StationarySumInclusionTypes, and tag_lt_tag_iff. No existing bridge constructs source compatibility for InsertionTreeFamily.codeParameters. Equality recursion and OrderIso.apply_symm_apply provide transport without a new axiom. The LSP search service lacks rg on its PATH; shell rg works."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.TreeStageSourceCompatibility",
+    "declaration": "Paper.InsertionTreeFamily.sourceCompatibility",
+    "declarations": [
+      "Paper.stationaryTaggedSumInclusion_val",
+      "Paper.stationaryTaggedSumInclusion_taggedNode",
+      "Paper.InsertionTreeFamily.sourceTree_eq_tree",
+      "Paper.InsertionTreeFamily.sourceCompatibility"
+    ],
+    "statement": "def sourceCompatibility {F : TestFamily.{u}} (D : InsertionTreeFamily F) (C : InsertionChain F) (hC : C.IsSourceCompatible) (ζ δ : InsertionChainIndex F) (H₀ : Set (Ordinal.{u})) (hH₀ : H₀ ⊆ D.priorTags ζ) : let H",
+    "imports": [
+      "Paper.Codes.SourceStage",
+      "Paper.Codes.TreeStageMarkerPattern",
+      "Paper.Tree.StationarySumInclusionTypes"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile_current.py Paper.Codes.TreeStageSourceCompatibility Paper.Codes.TreeStageOrdinary CurrentVerification",
+    "compiler_gate": "Every Lean CLI invocation acquires tools/compile_slot.py; timeout 60, LEAN_NUM_THREADS=2. Candidate artifacts are only in the assigned sandbox/current-artifacts.",
+    "local_sorry_count": 0,
+    "new_declaration_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": []
+  },
+  "edge_cases": [
+    "Empty old tag support",
+    "Restart at zero or at the final stage",
+    "Zero insertions outside the active-tag branch",
+    "Root and nonroot tagged nodes, including branches",
+    "Different proof witnesses of equal tag membership",
+    "Arbitrary factor node names and repeated generator parameters"
+  ],
+  "formalization_notes": "Three helper theorems and one explicit compatibility definition; all are axiom-clean apart from the allowed three standard axioms. This is proof-side interface data, so no target statement, target definition, frozen declaration or semantic review is changed."
+}

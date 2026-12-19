@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-beth-limit-strong-limit",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Beth numbers at prelimit indices are strong-limit",
+  "statement": "For an ordinal o, Cardinal.IsStrongLimit (Cardinal.beth o) if and only if IsSuccPrelimit o. The zero index is allowed and gives aleph0.",
+  "source": {
+    "document": "Mathlib",
+    "label": "SetTheory/Cardinal/Aleph.lean, isStrongLimit_beth"
+  },
+  "stmt_deps": [
+    "mathlib-beth-function-growth",
+    "mathlib-strong-limit-cardinal"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "isStrongLimit_beth",
+      "results": "Exact iff found at the pinned Mathlib cardinal beth API."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Aleph",
+    "declarations": [
+      "Cardinal.isStrongLimit_beth"
+    ],
+    "specialization": "Apply .mpr to (Ordinal.isSuccLimit_add _ Ordinal.isSuccLimit_omega0).isSuccPrelimit."
+  }
+}

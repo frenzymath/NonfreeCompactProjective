@@ -1,0 +1,87 @@
+{
+  "id": "paper-4.11-support-shift",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Support of a displayed nonroot summand node",
+  "statement": "Under the positive-lambda tagged-sum setup, for xi in H and nonroot v in K_xi, the support of shift(xi,v) is exactly the union of the singleton tag xi and all unshifted scalar labels of v.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11-support-data"
+  ],
+  "proof_deps": [
+    "paper-4.11-construction-validity",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11, pp. 26–27, unique unshifted representation and support"
+  },
+  "proof": [
+    {
+      "step": "The shift fixes only the root constructor; a terminal remains terminal in both list cases, and a branch remains a branch. Thus shifting the given nonroot source produces a nonroot carrier member.",
+      "uses": [
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Apply the unique-pair clause of construction_validity to this member. Both any source pair witnessing support membership and the specified pair (xi,v) satisfy its predicate, hence they are equal.",
+      "uses": [
+        "paper-4.11-construction-validity"
+      ]
+    },
+    {
+      "step": "Decompose the equality of pairs using Prod.mk.inj. Substitute the tag and source-node equalities in support membership to obtain the forward inclusion. The specified pair itself witnesses the reverse inclusion.",
+      "uses": [
+        "paper-4.11-support-data"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the fixed Mathlib and project sources",
+      "query": "scalarSupport, support_shift, tagged sum, support in Mathlib tree modules and lean/Paper/Tree; DAG support-data/support-shift nodes",
+      "results": "No support function or support-representation theorem for the paper RawNode type already exists. Generic Mathlib trees have different carriers. Reuse Paper.TaggedSum.shift, carrier, labels and construction_validity; product equality is decomposed by the existing Prod.mk.inj."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The root is expressly excluded, since a shared root has no tag.",
+    "The unshifted support includes the terminal scalar and every entry of every triple.",
+    "The same formula applies to infinite branches.",
+    "No global monotonicity of the unshifted scalar sequence is assumed."
+  ],
+  "module": "Paper.Tree.TaggedSumSupportShift",
+  "declaration": "Paper.TaggedSum.support_shift",
+  "lean": {
+    "module": "Paper.Tree.TaggedSumSupportShift",
+    "declaration": "Paper.TaggedSum.support_shift",
+    "declarations": [
+      "Paper.TaggedSum.support_shift"
+    ],
+    "statement": "theorem Paper.TaggedSum.support_shift (lam : Ordinal.{u}) (hlam : 0 < lam)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : H → Tree (Set.Iio lam)) (xi : H)\n    (v : RawNode (Set.Iio lam)) (hv : v ∈ K xi) (hnv : v ≠ .root) :\n    support lam H K (shift lam H xi v) = insert xi.val v.scalarSupport",
+    "imports": [
+      "Paper.Tree.TaggedSumSupport"
+    ]
+  },
+  "formalization_notes": "Complete local proof, with no new sorry or axiom. The needed nonroot fact is local to the proof, so it does not duplicate the separate shift/tag-recovery APIs. Prod.mk.inj supplies actual component equalities for simp, fixing the earlier failed simplification of projections. Transitive sorryAx remains only through the existing construction_validity theorem.",
+  "verification": {
+    "command": "SHEAF_GROUP=w019 tools/lean_file.sh lean/.sandbox/w019/s2-paper-4.11/CheckedEdges.lean",
+    "result": "Passed in 1.6 seconds. CheckAll (all exact delivered module bodies, with only cross-delivery imports resolved by concatenation) passed in 1.9 seconds; TaggedSumSupport alone passed in 1.3 seconds. LSP reports no errors or warnings on CheckAll or CheckedEdges.",
+    "edge_checks": "Root support empty; empty-tag tree exactly root; literal scalar-only and first-triple shifts; all entries of the first branch triple shifted and later triples unchanged; scalarSupport contained in the original labels; root belongs to zero cut; zero cut exactly the root; lambda cut all nodes; a support entry equal to the bound excludes membership.",
+    "axioms": "scalarSupport and support: only propext, Classical.choice, Quot.sound. tree, support_shift, omittedStationaryTree, omittedTreeCut additionally inherit sorryAx from existing named upstream theorems; construction_validity still has a sorry. No delivered Lean file contains a sorry or axiom.",
+    "static_checks": "All three import_prune_check.py invocations passed; read-only accept.check_nodes passed, all dependencies exist and the graph has no cycle. All 13 declared names match node metadata and are unique. All delivered Lean lines are at most 100 characters.",
+    "compilation_scope": "No shared library file or compiled artifact was manually installed. Newly delivered modules that import one another are elaborated as exact concatenated source for worker checks; normal submit_frozen.py acceptance will compile the three separate files in dependency order."
+  }
+}

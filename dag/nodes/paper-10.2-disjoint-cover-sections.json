@@ -1,0 +1,87 @@
+{
+  "id": "paper-10.2-disjoint-cover-sections",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Restriction to an injective disjoint finite cover is bijective on sections",
+  "statement": "Let κ satisfy aleph_0 ≤ κ. For a type-valued sheaf P on the bounded compact-Hausdorff site and a finite jointly-surjective family q_j : Y_j → U, assume each q_j is injective and equality q_j(x)=q_k(y) implies j=k. Then the restriction function P(U) → ∏_j P(Y_j) is bijective. The coefficient and finite-index universes are arbitrary and independent of the test-space universe.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, finite-disjoint-union sheaf formula; explicit disjoint-cover form"
+  },
+  "stmt_deps": [
+    "paper-10.1-generated-topology",
+    "paper-10.1-covering-family"
+  ],
+  "proof_deps": [
+    "paper-10.2-finite-cover-type-sheaf",
+    "paper-10.1-overlap-closure"
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, finite-disjoint-union sheaf formula; explicit disjoint-cover form",
+    "note": "Expands the self-overlap and empty-overlap steps in the source formula."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.1-overlap-closure"
+      ],
+      "elementary": true,
+      "text": "For a self-overlap q_j ×_U q_j, injectivity of q_j makes the two coordinate projections equal pointwise and hence as continuous morphisms. Any section on Y_j therefore matches itself on that overlap."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-overlap-closure",
+        "paper-10.2-finite-cover-type-sheaf"
+      ],
+      "text": "If j≠k, a point of the overlap would give equality q_j(x)=q_k(y), contradicting the disjointness hypothesis. Thus this overlap is empty. Apply the finite-cover sheaf criterion to its empty covering family. There is a unique section with no restrictions, so any two sections on this overlap are equal. Every tuple is consequently compatible."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.2-finite-cover-type-sheaf"
+      ],
+      "text": "Apply finite-cover gluing to each compatible tuple. Existence proves surjectivity of restriction. If two global sections have equal restrictions, uniqueness for their common tuple makes them equal, proving injectivity."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Presieve.isSheafFor_arrows_iff; isSheaf_iff_preservesFiniteProducts; finite disjoint covers; existing bounded-site DAG",
+      "scope": "Mathlib/CategoryTheory/Sites/{IsSheafFor,Coherent/ExtensiveSheaves}.lean and dag/nodes",
+      "results": "Mathlib has the general sheaf matching criterion and extensive-topology product preservation, but the latter requires extensive-category and topology instances absent for this explicit fixed-bound site. No existing DAG node states this injective disjoint-cover consequence. The proved finiteCoverTypeSheafCriterion gives the required direct route without new site instances.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The index family may be empty; covering then forces U empty and restriction to the singleton empty product is bijective.",
+    "Individual cover sources and off-diagonal overlaps may be empty.",
+    "No regularity, strong-limit, nonemptiness or coefficient size bound is required."
+  ],
+  "module": "Paper.CategoryTheory.DisjointCoverSections",
+  "declaration": "Paper.disjointCoverSections_bijective",
+  "lean": {
+    "module": "Paper.CategoryTheory.DisjointCoverSections",
+    "declaration": "Paper.disjointCoverSections_bijective",
+    "statement": "theorem disjointCoverSections_bijective\n    {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)\n    (P : (TestSpaceCategory κ)ᵒᵖ ⥤ Type w)\n    (hP : Presieve.IsSheaf (generatedTopology κ hκ) P)\n    {J : Type v} [Fintype J] (U : TestSpaceCategory κ)\n    (Y : J → TestSpaceCategory κ) (q : ∀ j, Y j ⟶ U)\n    (hq : IsCoveringFamily U Y q)\n    (hinj : ∀ j, Function.Injective (q j).hom)\n    (hdisj : ∀ j k (x : (Y j).obj) (y : (Y k).obj),\n      (q j).hom x = (q k).hom y → j = k) :\n    Function.Bijective (fun s : P.obj (op U) ↦ fun j ↦ P.map (q j).op s)"
+  },
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "SHEAF_GROUP=w023 tools/lean_file.sh lean/.sandbox/w023/s3-paper-10.4-finite-coproducts/lean/Paper/CategoryTheory/DisjointCoverSections.lean"
+  }
+}

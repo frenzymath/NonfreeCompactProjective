@@ -1,0 +1,62 @@
+{
+  "id": "paper-4.2",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 4.2 (Bounds and cofinality)",
+  "statement": "For U contained in an ordinal delta, bounded means that some b<delta satisfies u<=b for all u in U; unbounded means that every b<delta is exceeded by some u in U; cofinal means that every a<delta is below or equal to some u in U. The cofinality cf(delta) is the least cardinality of a cofinal subset. An infinite cardinal kappa is regular when every subset of its initial ordinal of cardinality less than kappa is bounded there.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.2 (Bounds and cofinality)",
+    "pages": [
+      22,
+      23
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.2-ordinals",
+    "paper-3.2-cardinals",
+    "mathlib-ordinal-cofinality",
+    "mathlib-cardinal-regular"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "BddAbove, IsCofinal and strict unboundedness in Mathlib.Order.Bounds.Defs and Mathlib.Order.Cofinal",
+      "scope": [
+        "Mathlib/Order/Bounds/Defs.lean",
+        "Mathlib/Order/Cofinal.lean"
+      ],
+      "results": "BddAbove is exactly existence of an upper bound; IsCofinal is exactly the ≤-cofinal predicate. The paper’s strict unbounded condition is kept explicit because it differs from cofinality at successor ordinals."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "Ordinal.cof and Cardinal.IsRegular",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+        "Mathlib/SetTheory/Cardinal/Regular.lean"
+      ],
+      "results": "Ordinal.cof is the least cardinality of a cofinal subset of an ordinal, including cof 0 = 0 and cof (δ+1) = 1. Cardinal.IsRegular is the exact infinite-cardinal regularity notion and provides the equivalent equality κ.ord.cof = κ."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.BoundsCofinality",
+    "declaration": "Paper.IsBoundedIn, Paper.IsUnboundedIn, Paper.IsCofinalIn, Paper.cofinality, Paper.IsRegularCardinal",
+    "statement": "def Paper.IsBoundedIn (δ : Ordinal.{u}) (U : Set δ.ToType) : Prop :=\n  BddAbove U\n\ndef Paper.IsUnboundedIn (δ : Ordinal.{u}) (U : Set δ.ToType) : Prop :=\n  ∀ b : δ.ToType, ∃ u ∈ U, b < u\n\nabbrev Paper.IsCofinalIn (δ : Ordinal.{u}) (U : Set δ.ToType) : Prop :=\n  IsCofinal U\n\nabbrev Paper.cofinality (δ : Ordinal.{u}) : Cardinal.{u} :=\n  Ordinal.cof δ\n\nabbrev Paper.IsRegularCardinal (κ : Cardinal.{u}) : Prop :=\n  Cardinal.IsRegular κ"
+  },
+  "formalization_notes": [
+    "The paper treats a subset of an ordinal δ as a set of elements of δ.ToType, so the hypotheses u<δ and b<δ are implicit in the carrier type. The module is Paper.Ordinal.BoundsCofinality.",
+    "Paper.IsBoundedIn is Mathlib BddAbove on δ.ToType, exactly ∃ b<δ, ∀ u∈U, u≤b. Paper.IsUnboundedIn uses the paper’s strict condition ∀ b<δ, ∃ u∈U, b<u; it is therefore not replaced by ¬BddAbove, since successor ordinals have a top element.",
+    "Paper.IsCofinalIn is a reducible alias for Mathlib IsCofinal on δ.ToType and uses ≤, matching the paper on both successor and limit ordinals. Paper.cofinality and Paper.IsRegularCardinal are reducible aliases for Ordinal.cof and Cardinal.IsRegular, respectively.",
+    "The module has no sorry, proof obligation, hollow definition, or new axiom. Single-file compilation passed with tools/lean_file.sh; sandbox edge checks cover δ=0, δ=1, cf(0)=0, cf(1)=1, and regularity of aleph_0."
+  ],
+  "edge_cases": [
+    "For δ=0, boundedness of the empty subset is false because there is no b<δ, while cofinality and strict unboundedness are vacuous.",
+    "For δ=δ₀+1, a singleton containing the top element is cofinal but no subset is unbounded in the strict sense, exactly as the paper distinguishes these notions.",
+    "Finite subsets of a limit ordinal can be bounded; no limit or nonempty hypothesis is built into the definitions.",
+    "Regularity applies only to infinite cardinals through Cardinal.IsRegular and includes aleph_0."
+  ]
+}

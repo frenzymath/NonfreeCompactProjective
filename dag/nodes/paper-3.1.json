@@ -1,0 +1,91 @@
+{
+  "id": "paper-3.1",
+  "kind": "statement",
+  "label": "Lemma 3.1 (The three-pair obstruction)",
+  "statement": "If a>0 in a Boolean algebra and the three pairs (a,y_m), m=0,1,2, satisfy exactly the same Boolean equations in two variables, then it is impossible to have both a≤y_0 and a∧y_1∧y_2=0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 3.1",
+    "place": "p. 10"
+  },
+  "stmt_deps": [
+    "paper-2.8",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.8",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For every y, Boolean decomposition gives a=(a∧y)∨(a∧¬y), so a∧¬y=0 is equivalent to a≤y.",
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The assumption a≤y_0 makes the equation z_0∧¬z_1=0 true on (a,y_0); equality of the two-variable Boolean-equation types transfers it to (a,y_1) and (a,y_2).",
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The equivalence from step 1 then gives a∧y_1=a and a∧y_2=a, hence a∧y_1∧y_2=a>0, contradicting the second assumed condition.",
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "BooleanAlgebra, BoundedLatticeHom, Boolean subalgebra in lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra and Mathlib/Order/BooleanSubalgebra",
+      "results": "Mathlib provides BooleanAlgebra and BoundedLatticeHom structures, but no exact paper-specific tree-algebra/ordinary-representation notions.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Category.BoolAlg; Mathlib.Order.BooleanSubalgebra"
+    }
+  ],
+  "proof_follows": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 3.1 proof, p. 10"
+  },
+  "status": "proved",
+  "module": "Paper.BooleanAlgebra.FiniteThreePair",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteThreePair",
+    "declaration": "Paper.finiteThreePairObstruction",
+    "declarations": [
+      "Paper.SameFiniteBooleanEquations",
+      "Paper.finiteThreePairObstruction"
+    ],
+    "statement": "namespace Paper\n\ndef SameFiniteBooleanEquations {B : Type*} [BooleanAlgebra B]\n    (a y₀ y₁ y₂ : B) : Prop :=\n  ∀ e : FiniteBooleanEquation 2,\n    (e.Satisfies (fun i ↦ if i = 0 then a else y₀) ↔\n      e.Satisfies (fun i ↦ if i = 0 then a else y₁)) ∧\n      (e.Satisfies (fun i ↦ if i = 0 then a else y₀) ↔\n        e.Satisfies (fun i ↦ if i = 0 then a else y₂))\n\ntheorem finiteThreePairObstruction {B : Type*} [BooleanAlgebra B]\n    {a y₀ y₁ y₂ : B} (ha : ⊥ < a)\n    (h_equations : SameFiniteBooleanEquations a y₀ y₁ y₂) :\n    ¬ (a ≤ y₀ ∧ a ⊓ y₁ ⊓ y₂ = ⊥)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.FiniteTerms"
+    ]
+  },
+  "formalization_notes": "The complete existing three-pair proof is preserved with the finite equation abbreviation and the presentation Satisfies predicate. It transfers exactly the equation z0 meet complement(z1) = 0. No sorry remains in this module. The former metadata incorrectly still said stated and listed a sorry even though the accepted ThreePair source already contained a complete proof; the replacement binding records proved. See coord/changes/compatible-boolean-syntax.md for all bindings and verification.",
+  "verification": {
+    "sorry_count": 0,
+    "command": "python3 lean/.sandbox/w006/repair-compatible-boolean-syntax/preflight.py",
+    "note": "Single-file sandbox module compilation, actual combined imports, consumer and edge-case checks. No full build or shared-library mutation.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection; lean_local_search attempted",
+      "query": "BooleanTerm; BooleanEquation; signedCell; expansionIntoCells; SameBooleanEquations; current library consumers",
+      "results": "The LSP search backend could not locate rg, so shell rg and source reads were used. Presentation already has arbitrary-symbol finite inductive syntax and evaluation; reuse at Fin n. The finite branch has no other Lean consumers beyond CellRestriction, Expansion and ThreePair. paper-6.17 had explicitly deferred importing Expansion and is redirected too; paper-2.17 has no accepted declaration and its retained candidate is checked after its required import is updated."
+    }
+  ]
+}

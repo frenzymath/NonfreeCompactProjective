@@ -1,0 +1,166 @@
+{
+  "id": "paper-10.18",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Theorem 10.18",
+  "statement": "There exists a nonzero compact projective condensed abelian group not isomorphic to the free condensed abelian group on any extremally disconnected compact Hausdorff space.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Theorem 10.18",
+    "pages": [
+      74
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10-global-free",
+    "paper-10.5",
+    "mathlib-stonean-space"
+  ],
+  "proof_deps": [
+    "paper-10.17",
+    "paper-10-global-category-larger-bound",
+    "paper-10.14",
+    "paper-10.16-free-split-kernel-extension",
+    "paper-10.16-global-comparison"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.17"
+      ],
+      "text": "Choose the Stonean spaces S,T and continuous maps i,r satisfying RetractClopenObstruction from Proposition 10.17."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-category-larger-bound"
+      ],
+      "text": "Choose an uncountable strong-limit cardinal κ strictly above max(|S|,|T|). Bundle S,T and their continuous maps in TestSpaceCategory κ. The obstruction retraction equation gives iκ ≫ rκ = id."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "text": "Define P as the actual categorical kernel of freeCondensedMap hκ rκ, and choose its image under globalCondensedInclusion as the existential global object."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.16-free-split-kernel-extension"
+      ],
+      "text": "For each strictly larger uncountable strong-limit μ, the identity-on-spaces site inclusion retains S,T,i,r. The proved canonical kernel isomorphism identifies globalBoundedExtension(P) with Q = kernel(Zμ[r])."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "paper-10.14"
+      ],
+      "text": "The same obstruction and extremal-disconnectedness instances apply at μ. Theorem 10.14 gives nonzeroness, coefficient-universe compactness, projectivity and nonfreeness of Q. Transfer the first three properties across the kernel isomorphism; any free isomorphism for the extension of P would compose with its inverse to give a forbidden free isomorphism for Q."
+    },
+    {
+      "step": 6,
+      "uses": [
+        "paper-10.16-global-comparison"
+      ],
+      "text": "Apply globalCondensed_comparison_of_coefficientCompactness to this stable family. It lowers the bounded diagram universe from u+1 to u and gives precisely the four required global conclusions, with every Stonean space allowed."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Theorem 10.18 and the comparison-of-bounds discussion after Proposition 10.16, pp. 73-74"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "free condensed abelian group",
+      "results": "Mathlib contains the general Condensed.freeAb construction, but no theorem asserting this nonfree compact projective example.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib/Condensed/Module.lean:68 (Condensed.freeAb)"
+    },
+    {
+      "tool": "rg",
+      "query": "strong limit cardinal",
+      "results": "Mathlib contains the general strong-limit-cardinal predicate, but not the bounded condensed-site comparison used here.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib/SetTheory/Cardinal/Order.lean:27 (Cardinal.IsStrongLimit)"
+    },
+    {
+      "tool": "rg",
+      "query": "left adjoint sheafification restriction condensed",
+      "results": "Mathlib contains generic sheafification adjunctions, but no result for the specific change-of-size-bound functor in this theorem.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib/CategoryTheory/Sites/Sheafification.lean:72 (sheafification left adjoint)"
+    },
+    {
+      "tool": "rg",
+      "query": "extremally disconnected compact Hausdorff Stonean",
+      "results": "Mathlib contains the Stonean category and basic extremal-disconnectedness facts, but no theorem combining them with the Boolean retraction obstruction here.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib/Topology/Category/Stonean/Basic.lean:49 (Stonean)"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "IsFinitelyPresentable; Projective; Stonean; IsZero; globalFreeCondensedAbelian; nonfree compact projective",
+      "scope": "lean/Targets, lean/Paper/CategoryTheory, and the pinned Mathlib presentability/projectivity/Stonean sources",
+      "results": "Use Mathlib Projective and IsFinitelyPresentable, categorical Limits.IsZero, and Stonean.toCompHaus. The global category and free functor now exist as project declarations; no existing library theorem states the global nonfree compact projective existence conclusion.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "date": "2026-11-15",
+      "query": "freeCondensedExtensionComparison; freeCondensedHomEquiv_naturality_left; freeCondensedMap_bracket; PreservesKernel.iso; kernel.mapIso; globalBoundedExtension",
+      "scope": "accepted project sources, dag/nodes, and pinned Mathlib CategoryTheory",
+      "results": "The existing comparison has canonical components but no naturality theorem in the generator space. Free evaluation and the bracket formula prove naturality. Mathlib supplies preservation and commuting-square kernel isomorphisms; no existing project declaration identifies the chosen global extension of this free split kernel."
+    }
+  ],
+  "formalization_constraint": "The category and free-object phrases in this target mean the global objects defined by paper-10-global-category and paper-10-global-free. The target must not be stated using a fixed cardinal bound or Mathlib’s universe-indexed CondensedAb unless a proved comparison preserves compactness, projectivity, split kernels, free objects, and the quantifier over all extremally disconnected compact Hausdorff spaces.",
+  "module": "Targets.NonfreeCompactProjective",
+  "declaration": "Paper.exists_nonfree_compact_projective",
+  "lean": {
+    "module": "Targets.NonfreeCompactProjective",
+    "declaration": "Paper.exists_nonfree_compact_projective",
+    "statement": "theorem exists_nonfree_compact_projective :\n    ∃ P : GlobalCondensedCategory.{u},\n      ¬ IsZero P ∧ IsFinitelyPresentable.{u} P ∧ Projective P ∧\n        ∀ X : Stonean.{u},\n          ¬ Nonempty (P ≅ globalFreeCondensedAbelian (Stonean.toCompHaus.obj X))"
+  },
+  "edge_cases": [
+    "The final quantifier includes the empty Stonean space. Its global free object is zero by Paper.globalFreeCondensed_isZero_of_isEmpty; a sandbox proof checks that the no-isomorphism conclusion therefore excludes every zero object.",
+    "No size bound or nonemptiness condition is imposed on the proposed generator space X. Every Stonean space in the test-space universe u is covered.",
+    "The existential object belongs to the global localization, not a single bounded category, and there are no additional retraction, density, or clopen-obstruction hypotheses in the target statement.",
+    "Compactness uses IsFinitelyPresentable.{u}, where u is the test-space universe. Every diagram small in u has a common larger Cardinal.{u} bound. The u+1 coefficient universe is auxiliary; it does not enlarge the universe of small indexing categories in the global common-bound argument.",
+    "The categorical IsZero predicate does not require choosing a global zero object or inventing preadditive data on the localization."
+  ],
+  "formalization_notes": [
+    "The frozen target statement and its existing docstring are unchanged. Its proof now constructs the bounded split kernel and proves the entire stable hypothesis required by the existing global comparison theorem.",
+    "All three delivered modules contain zero sorry expressions. Both new reusable helpers have only propext, Classical.choice and Quot.sound in #print axioms.",
+    "The target still inherits sorryAx from preexisting dependencies: #print axioms separately confirms this for Paper.exists_retractClopenObstruction and Paper.globalCondensed_comparison. No axiom-clean target completion is claimed.",
+    "The canonical free comparison, rather than an arbitrary selected objectwise isomorphism, is used to transport the free map and hence its kernel. This closes the naturality gap in the original proof plan.",
+    "The direct proof dependency paper-10.16 is replaced by the proved free-split-kernel helper; the helper retains the actual Proposition 10.16 dependency. The strong-limit bound existence theorem is recorded directly.",
+    "Redundant direct imports of Projective.Basic, Presentable.Finite, Stonean.Basic, GlobalCondensed, GlobalFreeCondensed and PassageToLargerSite are pruned; every removed import remains publicly reachable through retained imports."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10.18/preflight.py Paper/CategoryTheory/FreeExtensionNaturality.lean Paper/CategoryTheory/FreeSplitKernelExtension.lean Targets/NonfreeCompactProjective.lean; then ProofChecks.lean",
+    "result": "passed",
+    "compiler_gate": "All Lean CLI invocations use tools/compile_slot.py with timeout 60 and LEAN_NUM_THREADS=2.",
+    "sorry_count": 0,
+    "sorries": [],
+    "proof_status": "proved using preexisting named dependencies",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inherited_sorryAx_dependencies": [
+      "Paper.exists_retractClopenObstruction",
+      "Paper.globalCondensed_comparison"
+    ],
+    "edge_case_checks": [
+      "The full frozen global statement typechecks unchanged.",
+      "A free split identity and its zero kernel instantiate the helper without any nonempty assumption.",
+      "The main proof applies at every strict larger bound; the final Stonean quantifier has no cardinal bound or nonempty condition."
+    ],
+    "frozen_interface_changes": []
+  },
+  "sorry_declarations": []
+}

@@ -1,0 +1,110 @@
+{
+  "id": "paper-7.14-paired-successor-comparison",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Local zero-test comparison at paired positive successor stages",
+  "statement": "For two successor stages in a source-compatible restart interval, assume all zero-test comparisons for similar predecessor tuples. Similar successor tuples transfer every zero test if some position is genuinely new and the predecessor-preimage partition agrees. This assertion contains no initial-ordinariness hypothesis or recursive comparison at a successor stage.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-7.11",
+    "paper-3.20",
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin",
+    "paper-7.14-paired-successor-expansion",
+    "paper-7.14-description-zero-comparison",
+    "paper-7.14-source-factor-entry-transfer"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51",
+    "note": "The outer induction uses the well-order of the first current stage; the local successor argument follows the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose the new position. element_ne_bot_of_new gives positivity of the first insertion; the common predecessor-preimage partition gives newness and positivity at the second insertion.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Obtain the explicit common insertion expansion of the tested tuples. Its structural conclusions give matching labels, old-and-piece code similarity, tagged node types and exact description values.",
+      "uses": [
+        "paper-7.14-paired-successor-expansion"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Apply the predecessor-comparison hypothesis to the expansion's old-and-piece tuple. Apply the source factor-entry theorem to its tagged node types. The aligned-description comparison now transfers the expanded zero test.",
+      "uses": [
+        "paper-7.14-description-zero-comparison",
+        "paper-7.14-source-factor-entry-transfer"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Rewrite both description value equations and use subtype extensionality to recover the dense-algebra conclusion.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SourceSuccessorComparison",
+    "declaration": "Paper.StageCodeAssignment.zero_iff_at_paired_source_successors",
+    "declarations": [
+      "Paper.StageCodeAssignment.zero_iff_at_paired_source_successors"
+    ],
+    "statement": "theorem zero_iff_at_paired_source_successors\n    {F : TestFamily.{u}} {C : InsertionChain F}\n    {hlam : F.lam = Cardinals.lam.{u}}\n    {H₀ H : Set (Ordinal.{u})}\n    {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {A : CodeAlphabet.{x}}\n    {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node}\n    {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node}\n    {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node}\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P)\n    (α κ : F.Index) (hζα : ζ ≤ (α : InsertionChainIndex F))\n    (hαδ : InsertionChainIndex.succ F α ≤ δ)\n    (hζκ : ζ ≤ (κ : InsertionChainIndex F))\n    (hκδ : InsertionChainIndex.succ F κ ≤ δ)\n    (hold : ∀ (m : ℕ) (z : Fin m → (C.stage (α : InsertionChainIndex F)).dense)\n      (w : Fin m → (C.stage (κ : InsertionChainIndex F)).dense),\n      CodeTupleSimilarFin\n        (fun i ↦ Code.finite (assignment.code (α : InsertionChainIndex F)\n          hζα ((Order.le_succ _).trans hαδ) (z i)))\n        (fun i ↦ Code.finite (assignment.code (κ : InsertionChainIndex F)\n          hζκ ((Order.le_succ _).trans hκδ) (w i))) →\n      ∀ t : FiniteBooleanTerm m, t.eval z = ⊥ ↔ t.eval w = ⊥)\n    {n : ℕ}\n    (a : Fin n → (C.stage (InsertionChainIndex.succ F α)).dense)\n    (b : Fin n → (C.stage (InsertionChainIndex.succ F κ)).dense)\n    (hsim : CodeTupleSimilarFin\n      (fun i ↦ Code.finite (assignment.code (InsertionChainIndex.succ F α)\n        (hζα.trans (Order.le_succ _)) hαδ (a i)))\n      (fun i ↦ Code.finite (assignment.code (InsertionChainIndex.succ F κ)\n        (hζκ.trans (Order.le_succ _)) hκδ (b i))))\n    (hnew : ∃ i, ¬ ∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n      C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a i)\n    (hmatch : ∀ i, (∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n        C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a i) ↔\n      ∃ z : (C.stage (κ : InsertionChainIndex F)).dense,\n        C.codeDenseMap (Order.le_succ (κ : InsertionChainIndex F)) z = b i)\n    (t : FiniteBooleanTerm n) : t.eval a = ⊥ ↔ t.eval b = ⊥",
+    "imports": [
+      "Paper.Codes.SourceFactorComparison",
+      "Paper.Codes.SourceSuccessorExpansion",
+      "Paper.Codes.StageOrigin",
+      "Paper.Tree.CellTest"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-paired-successor-comparison/check.py Paper.BooleanAlgebra.TermSubstitution Paper.BooleanAlgebra.InsertionComparison Paper.Codes.SourceFactorComparison Paper.Codes.StageDescriptionComparison Paper.Codes.SourceSuccessorExpansion Paper.Codes.SourceSuccessorComparison Paper.Codes.SourceStageComparison Paper.Codes.SourceStageOrdinary Verification",
+    "scope": "Six candidate modules, two exact downstream sources, combined imports, edge-case syntax checks, #print axioms; all compilers gated, two threads, 60 seconds.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "local_sorry_count": 0,
+    "sorry": [],
+    "remaining_named_obligations": [
+      "Paper.StageCodeAssignment.exists_paired_successor_expansion",
+      "Paper.insertion_zero_iff"
+    ],
+    "source_sha256": "5c079ed8d9e4291efbef36548d80ed5a80ddf23077c625cb7ce8d85b70b51156",
+    "frozen_statement_and_docstring_unchanged": true
+  },
+  "edge_cases": [
+    "different successor indices",
+    "empty old lists",
+    "repeated piece/copy labels and generator nodes",
+    "opposite signs at an equal node",
+    "constant Boolean terms"
+  ],
+  "formalization_notes": "The frozen theorem and its docstring are unchanged, and the module has no local sorry. Its proof now composes positive-insertion reduction, a common syntactic expansion, predecessor zero tests, the proved source-factor transfer, and the proved generic insertion comparison. The new expansion theorem is the only local sorry in this delivery; the existing insertion_zero_iff sorry is an independent inherited obligation. This is a decomposition with substantial proved comparison code, not an axiom-complete proof of Proposition 7.14. Redundant SourceStage, FiniteTerms, StageMarkerOrder and InsertionZeroTest direct imports are removed, while their visibility is retained transitively. CellTest is retained to preserve the frozen public import environment.",
+  "complete_natural_language_proof": "A paired successor comparison follows from the comparisons of its old\ninputs, provided the positions that are genuinely new agree.\n\nSource: Proposition 7.14, printed p. 52, second half of its proof, using\nDefinition 7.11, pp. 49–50, Lemma 7.13, p. 51, Lemma 3.8, p. 14, and the\ntree-cell test, Lemma 3.14, pp. 16–17.\n\nProof: choose a predecessor preimage at each old position and the assignment's\ndescription at each new position. The common old/new partition ensures the\nsame choice of kind at corresponding positions. At each new position the\nsuccessor-code equation makes the outer symbol an insertion symbol. Equal\nshapes imply equality of its old and new arities, its Boolean term, and its\nordered list of piece/copy pairs. In particular the sorted distinct-piece\nlists coincide, retaining the positions of repetitions in the new lists.\nThe description-value equations identify the values of these inputs with the\nrecorded insertion terms. Substitute these terms into the tested Boolean\nterm. Retain all old positions, concatenate all old blocks of descriptions,\nand concatenate all new blocks of descriptions. Both sides now evaluate the\nsame Boolean syntax, on the same ordered old/new slots and piece/copy labels.\n\nAppend the piece inputs from all the descriptions to the old list. The code\nat a retained old position is unchanged by retention; a description's old\nand piece codes are literal subcodes at the same paths on both sides. Equal\nshapes give equal subcode shapes. A parameter at a valid subcode address is\nthe parameter at that path prefixed by its enclosing input path. Padding\naddresses have value the root on both sides; their type adds no information\nbecause root is a constant of the tree language. Restrict the original joint\ntype to the prefixed valid addresses by Lemma 3.8. This proves similarity of\nthe concatenated old-and-piece tuples, including every repeated occurrence.\n\nThere is a new position, so its predecessor preimage does not exist. A zero\ninsertion would give such a preimage, so the first insertion is positive.\nThe common partition gives a new position and positivity on the second side\nas well. Apply Lemma 7.13 to the common expanded term in each insertion.\nThe hypothesis `hold` transfers every Boolean zero test of the concatenated\nold-and-piece lists. Consequently it transfers the off-piece test, whose\npieces are the finite join of the selected labels, and each signed old\nrectangle entry. Equality of natural piece labels is equivalent to equality\nof the corresponding actual labels because labels are subtypes of naturals;\nthus the finite sets of selected pieces and copies have corresponding slots.\n\nFor each selected copy and piece, its generator-node list consists of the\nmatching tagged-node positions in the original descriptions. Restricting the\noriginal joint type again gives equal types for these tagged lists. Source\ncompatibility identifies the tagged nodes with the literal shifts of their\nimages under `nodeEquiv`. Such shifts fix the root, commute with total\nrestrictions, and preserve and reflect all tree predicates on a summand.\nHence the two unshifted node lists have the same quantifier-free type, even\nwhen the two insertion indices differ. Lemma 3.14 transfers every Boolean\nequation on their tree generators. The source algebra equivalences and\n`generator_eq` transfer these equations to the actual factor generators;\norder isomorphisms of Boolean algebras preserve all finite Boolean operations.\nApply this to the finite meet with the selected signs. It includes repeated\nnodes, opposite signs, and empty meets, so every corresponding copy entry\nvanishes on exactly the same sign lists. The two evaluations select the same\nsign lists because the expanded syntax is identical. Both disjunctions in\neach rectangle criterion therefore agree. Lemma 7.13 gives equivalence of the\ntwo original zero tests. Coercion of each dense subalgebra into its carrier\npreserves the Boolean operations and reflects bottom, giving the stated\nequivalence in the dense algebras themselves."
+}

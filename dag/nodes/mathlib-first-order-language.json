@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-first-order-language",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Mathlib first-order language indexed by arity",
+  "statement": "A first-order language consists of a family Functions : Nat -> Type of function symbols and a family Relations : Nat -> Type of relation symbols. The index is the number of inputs. Constants are precisely the function symbols of arity zero. The symbol families specify syntax independently of any carrier or interpretation.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Basic.lean",
+    "label": "FirstOrder.Language and FirstOrder.Language.Constants"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and installed-source inspection with rg/sed",
+      "query": "FirstOrder.Language first order language consists of function symbols and relation symbols for every natural number arity",
+      "results": "Returned FirstOrder.Language and FirstOrder.Language.mk in Mathlib.ModelTheory.Basic. The installed v4.35.0 source at Basic.lean lines 59-64 has exactly the Functions and Relations fields; Language.Constants at lines 86-88 is Functions 0. No adaptation is needed."
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/ModelTheory/Basic.lean",
+    "declaration": "FirstOrder.Language"
+  }
+}

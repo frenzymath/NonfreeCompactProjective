@@ -1,0 +1,100 @@
+{
+  "id": "paper-4.20-shape-lengths",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Distinct short ordinal lengths for shapes",
+  "statement": "For each countable code alphabet A there is a specified injective function shapeLength : CodeShape A -> Ordinal, with omega <= shapeLength sigma < continuum.ord. It is omega*(xi_sigma+1) for a fixed injection xi below continuum.ord.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20 proof, printed p. 34",
+    "place": "pp. 18-19 and 34"
+  },
+  "stmt_deps": [
+    "paper-3.19"
+  ],
+  "proof_deps": [
+    "paper-4.20-shape-cardinality",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-continuum-countable-arithmetic",
+    "mathlib-cardinal-product-lt",
+    "mathlib-infinite-cardinal-add-lt",
+    "mathlib-ordinal-cardinality-arithmetic"
+  ],
+  "proof": [
+    {
+      "step": "The shape cardinal bound and Cardinal.le_def provide an injection of shapes into continuum.ord.ToType, whose cardinality is continuum. Fix one such injection xi.",
+      "uses": [
+        "paper-4.20-shape-cardinality",
+        "mathlib-cardinal-initial-ordinal"
+      ]
+    },
+    {
+      "step": "Define the length at sigma to be omega*(xi_sigma+1). Since xi_sigma+1 >= 1, its length is at least omega.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Left multiplication by the nonzero ordinal omega is injective. Ordinal addition of one on the right is injective, so equal lengths give equal xi indices and hence equal shapes.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "The index xi has cardinality below continuum. Its successor still has cardinality below continuum by the strict finite-sum bound. Multiplication by aleph0 remains below continuum by the strict product bound. Ordinal cardinality formulas and initiality of continuum.ord give the required strict ordinal bound.",
+      "uses": [
+        "mathlib-infinite-cardinal-add-lt",
+        "mathlib-cardinal-product-lt",
+        "mathlib-ordinal-cardinality-arithmetic",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-continuum-countable-arithmetic"
+      ]
+    }
+  ],
+  "proof_origin": "Agent-written formal details of the source argument; no additional mathematical hypothesis.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Ordinal.card_mul; card_add_one; omega0_ne_zero; add_right_cancel; shape-specific length assignments",
+      "results": "Mathlib supplies the exact ordinal cancellation and cardinal comparison facts. No existing code-shape length assignment exists. The definition follows the paper literally: omega*(xi+1).",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.ShapeLengths",
+    "declaration": "Paper.ShapePaddingCardinality.shapeLength_bounds",
+    "declarations": [
+      "Paper.ShapePaddingCardinality.shape_embedding",
+      "Paper.ShapePaddingCardinality.shapeEmbed",
+      "Paper.ShapePaddingCardinality.shapeLength",
+      "Paper.ShapePaddingCardinality.shapeLength_injective",
+      "Paper.ShapePaddingCardinality.shapeLength_bounds"
+    ],
+    "statement": "(A : CodeAlphabet.{u}) (σ : CodeShape A) : Ordinal.omega0 ≤ shapeLength A σ ∧ shapeLength A σ < Cardinal.continuum.{u}.ord",
+    "imports": [
+      "Paper.Codes.ShapeCardinality"
+    ]
+  },
+  "formalization_notes": "The length assignment is separate from its shape-count input, so later modules may reuse either result. Classical choice fixes the injection; no target definition or statement is changed.",
+  "edge_cases_checked": [
+    "The least index gets length omega.",
+    "The strict bound uses only aleph0 < continuum, with no regularity assumption on continuum.",
+    "Universe transport goes through the actual Ordinal.ToType order isomorphism."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w028 tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "result": "Combined sandbox verification passed in 1.9 seconds, no errors or warnings; all new module bodies precede the unchanged main statement in import order.",
+    "sha256": "ca5bbbced6e4aa5013b7cb6ace89dadc83f2729affe2396507dde2a2cd2747c6",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "additional_checks": {
+      "FinitePrefix": "Standalone module compile passed in 1.6 seconds.",
+      "ShapeCardinality": "Standalone module compile passed in 1.4 seconds.",
+      "ShapeLengths": "Dependency-minimal combined ShapeCardinality+ShapeLengths compile passed in 1.4 seconds.",
+      "ShapeSlotRanks": "Dependency-minimal combined FinitePrefix+ShapeSlotRanks compile passed in 1.8 seconds."
+    }
+  }
+}

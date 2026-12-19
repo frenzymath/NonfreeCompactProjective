@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-omega-one-countable-initial-segments",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Proper initial segments of ω₁ are countable and ω₁ is uncountable",
+  "statement": "For every ordinal α<ω₁, the proper initial segment Iio α is countable; ω₁ is the first uncountable cardinal, so the type of all ordinals below ω₁ is uncountable. Mathlib also provides that a countable supremum of ordinals below ω₁ remains below ω₁.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Aleph.lean; Mathlib/SetTheory/Cardinal/Regular.lean",
+    "label": "Cardinal.countable_Iio_of_lt_omega_one, Cardinal.aleph0_lt_aleph_one, and Ordinal.iSup_lt_omega_one",
+    "line": 523,
+    "paper_use": "Proof of Lemma 6.17, p.42: at every stage below ω₁ only countably many earlier indices have been selected."
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection in local pinned Mathlib v4.35.0",
+      "query": "countable_Iio_of_lt_omega_one|aleph0_lt_aleph_one|iSup_lt_omega_one",
+      "results": "Verified the exact declarations in Cardinal/Aleph.lean and Cardinal/Regular.lean.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Aleph; Mathlib.SetTheory.Cardinal.Regular",
+    "declaration": "Cardinal.countable_Iio_of_lt_omega_one; Cardinal.aleph0_lt_aleph_one; Ordinal.iSup_lt_omega_one",
+    "match": "exact",
+    "statement": "For h : α < ω₁, (Set.Iio α).Countable; ℵ₀ < ℵ₁; and a countable family f with each f i < ω₁, ⨆ i, f i < ω₁.",
+    "specialization": "The countability of Iio α makes the previously selected indices and their finite-support union countable at stage α; aleph0_lt_aleph_one proves the selected ω₁-range cannot be countable."
+  },
+  "edge_cases": [
+    "At α=0 the initial segment is empty.",
+    "The result applies at every successor and limit α strictly below ω₁; α=ω₁ itself is excluded."
+  ]
+}

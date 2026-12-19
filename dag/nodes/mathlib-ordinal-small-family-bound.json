@@ -1,0 +1,16 @@
+{
+  "id": "mathlib-ordinal-small-family-bound",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "An ordinal family smaller than the cofinality is bounded",
+  "statement": "Let a be an ordinal and f : I -> Ordinal a family in the same universe. If |I| < cof(a) and f(i) < a for every i, then sup_i f(i) < a.",
+  "source": {"document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean", "label": "Ordinal.iSup_lt_of_lt_cof", "line": 269, "paper_use": "Proof of Lemma 8.6, bounding countably many appearance stages by regularity, p. 60"},
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {"tool": "lean_leansearch", "query": "For an ordinal o any family of ordinals less than o indexed by a type of cardinality less than the cofinality of o has supremum less than o", "results": "Found the corresponding cofinality-bound theorem, under old names Ordinal.iSup_lt_ord and Cardinal.iSup_lt_ord_of_isRegular. The installed pinned version must be used to determine the current name.", "date": "2026-11-15"},
+    {"tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)", "query": "iSup_lt.*cof|iSup_lt_ord.*isRegular in Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean and Regular.lean", "results": "The current exact declaration is Ordinal.iSup_lt_of_lt_cof at line 269; its lifted variant is at line 265. Cardinal.IsRegular.cof_ord in Regular.lean identifies the cofinality of lambda.ord with lambda.", "date": "2026-11-15"}
+  ],
+  "mathlib_match": {"module": "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal", "declaration": "Ordinal.iSup_lt_of_lt_cof", "match": "exact", "statement": "{I : Type u} {f : I -> Ordinal.{u}} {a : Ordinal.{u}} (ha : Cardinal.mk I < a.cof) (hf : forall i, f i < a) : iSup f < a", "specialization": "Use I = Nat, a = lambda.ord and f(n) the first chosen stage containing the n-th dense element. Regularity gives a.cof = lambda, and uncountability gives |Nat| = aleph_0 < lambda. Thus the countable supremum is below lambda."}
+}

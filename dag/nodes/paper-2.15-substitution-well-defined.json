@@ -1,0 +1,102 @@
+{
+  "id": "paper-2.15-substitution-well-defined",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Equal coordinate term sets have equal values under every satisfying assignment",
+  "statement": "Let X be the satisfying assignments into 2 for R and let x_s be the coordinate subsets. If finite Boolean terms t and u have equal interpretations in P(X), then for every Boolean algebra D and every assignment d:S -> D satisfying R, eval_D(t,d)=eval_D(u,d).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The sentence To see that substitution into D is well defined in the concrete construction after Definition 2.15",
+    "pages": [
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15-term-syntax",
+    "paper-2.15-coordinate-semantics",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.15-term-syntax",
+    "paper-2.15-coordinate-semantics",
+    "paper-2.15-two-valued-separation",
+    "paper-2.15-term-hom-compatibility"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Separation by Lemma 2.13 and the resulting satisfying assignment in the coordinate space",
+    "pages": [
+      8
+    ]
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Suppose, toward a contradiction, that p=eval_D(t,d) and q=eval_D(u,d) are different. The two-valued separation node gives a Boolean homomorphism f:D -> 2 with f(p) different from f(q).",
+      "uses": [
+        "paper-2.15-two-valued-separation"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Define a:S -> 2 by a(s)=f(d(s)). Because d satisfies every equation in R and f preserves all finite Boolean operations, term-hom compatibility shows that a also satisfies every equation in R. Hence a belongs to X.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "paper-2.15-term-hom-compatibility"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Term-hom compatibility gives eval_2(t,a)=f(p) and eval_2(u,a)=f(q), so these two values in 2 differ. Coordinate semantics says that a belongs to exactly one of the two coordinate term subsets. This contradicts their assumed equality in P(X). Therefore p=q.",
+      "uses": [
+        "paper-2.15-coordinate-semantics",
+        "paper-2.15-term-hom-compatibility"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection (local pinned Mathlib v4.35.0)",
+      "query": "well-defined substitution through Boolean term quotient or coordinate representation",
+      "results": "No Mathlib theorem gives this presentation-specific well-definedness argument. The proof combines the project’s two-valued separation lemma with the coordinate-semantics and term-homomorphism nodes.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of project modules and pinned Mathlib",
+      "query": "substitution; wellDefined; well_defined; coordinate; SatisfiesBooleanRelations; ModelTheory term evaluation and Order Boolean term coordinate semantics",
+      "results": "No existing theorem states this implication for Paper.BooleanTerm. Paper.BooleanTerm.eval_booleanCoordinate supplies its coordinate semantics, and Paper.existsTwoValuedHomSeparating supplies pair separation into Bool. The term-homomorphism node is still split without a module; its planned structural-induction compatibility statement suffices for the recorded proof.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Direct project/source inspection, LeanSearch, shell rg, and Lean LSP validation",
+      "query": "eval_hom; eval_booleanCoordinate; existsTwoValuedHomSeparating; equality of booleans from equivalent truth conditions",
+      "results": "Reused the three existing project lemmas and core Init.Data.Bool Bool.eq_iff_iff (line 67), eliminating a four-case truth-table argument. No new intermediate lemma is needed. LeanSearch returned Bool.le_iff_imp among its candidates; direct pinned-core inspection located the exact equality lemma.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If D is trivial then all term values are equal, so no Nontrivial instance is needed.",
+    "If the satisfying-assignment space X is empty, both coordinate interpretations are equal. Any unequal values under a satisfying d would nevertheless construct a point of X using a separating homomorphism, a contradiction.",
+    "If R contains the equation bot = top, X is empty and satisfying assignments into nontrivial D are impossible. The statement still applies to trivial D.",
+    "If both S and R are empty, X has one point. Constant terms defining the same subset have the same Boolean constant value in every D, including trivial D.",
+    "The satisfaction hypothesis is essential: with one symbol and the relation symbol = bot, that symbol and bot have equal coordinate sets, but an assignment into Bool sending the symbol to true does not satisfy R and gives different values.",
+    "Neither S nor R is assumed finite. Each term is finite by the existing syntax, and symbols may occur repeatedly."
+  ],
+  "module": "Paper.BooleanAlgebra.SubstitutionWellDefined",
+  "declaration": "Paper.BooleanTerm.eval_eq_of_coordinate_eq",
+  "declarations": [
+    "Paper.BooleanTerm.eval_eq_of_coordinate_eq"
+  ],
+  "lean_statement": "import Paper.BooleanAlgebra.CoordinateSemantics\nimport Paper.BooleanAlgebra.TermHomCompatibility\nimport Paper.BooleanAlgebra.TwoValuedSeparation\n\n/-!\n# Well-defined substitution in the coordinate presentation\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, the concrete construction\nfollowing Definition 2.15, p. 8, beginning \"To see that substitution into D is well defined\".\n\nTwo finite terms defining the same subset of the satisfying two-valued assignments\nhave equal values under every satisfying assignment into any Boolean algebra.\nThe coordinate space and its generators are the existing `BooleanSatisfyingAssignment`\nand `booleanCoordinate` from `Paper.BooleanAlgebra.CoordinateSemantics`.\n-/\n\nuniverse u v\n\nnamespace Paper\n\n/-- Equal coordinate term subsets have equal values under every satisfying assignment.\n\nSource: the concrete construction after Definition 2.15, p. 8 of\n`literature/nonfree_tree_algebra_lecture.pdf`, in the paragraph proving that substitution\ninto an arbitrary Boolean algebra is well defined.\n\nProof: suppose the two values in `D` are distinct. Two-valued separation supplies a\nBoolean homomorphism `f : D → Bool` taking them to different values. Put `a s = f (d s)`.\nStructural induction on terms shows that applying `f` to a term value at `d` equals\nevaluating that term at `a`, since `f` preserves bottom, top, meet, join and complement.\nFor each equation in `R`, apply `f` to the equality supplied by `hd` and use this\ncompatibility on both sides. Thus `a` satisfies all of `R` and determines a point of\n`BooleanSatisfyingAssignment R`.\n\nThe two term values at this point are different elements of `Bool`, so exactly one\nis `true`. By coordinate semantics the point belongs to exactly one of the coordinate\nterm subsets, contradicting `hcoord`. Therefore the original values in `D` are equal.\nNo nontriviality or consistency assumption is needed: if `D` is trivial the conclusion\nalready holds, and if the coordinate space is empty the supposed unequal values would\nconstruct a point in that empty space.\n-/\ntheorem BooleanTerm.eval_eq_of_coordinate_eq {S : Type u} {D : Type v} [BooleanAlgebra D]\n    (R : Set (BooleanEquation S)) (t₁ t₂ : BooleanTerm S)\n    (hcoord : t₁.eval (booleanCoordinate R) = t₂.eval (booleanCoordinate R))\n    (d : S → D) (hd : SatisfiesBooleanRelations R d) :\n    t₁.eval d = t₂.eval d := by\n  by_contra hne\n  obtain ⟨f, hf⟩ := existsTwoValuedHomSeparating D hne\n  let a : BooleanSatisfyingAssignment R := ⟨fun s ↦ f (d s), by\n    intro e he\n    change e.lhs.eval (fun s ↦ f (d s)) = e.rhs.eval (fun s ↦ f (d s))\n    rw [← e.lhs.eval_hom f d, ← e.rhs.eval_hom f d]\n    exact congrArg f (hd e he)⟩\n  rw [t₁.eval_booleanCoordinate R, t₂.eval_booleanCoordinate R] at hcoord\n  have ha : (t₁.eval a.val = true) ↔ (t₂.eval a.val = true) := Set.ext_iff.mp hcoord a\n  have hval : t₁.eval a.val = t₂.eval a.val := Bool.eq_iff_iff.mpr ha\n  exact hf ((t₁.eval_hom f d).trans (hval.trans (t₂.eval_hom f d).symm))\n\nend Paper\n",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.SubstitutionWellDefined",
+    "declaration": "Paper.BooleanTerm.eval_eq_of_coordinate_eq",
+    "statement": "theorem BooleanTerm.eval_eq_of_coordinate_eq {S : Type u} {D : Type v} [BooleanAlgebra D]\n    (R : Set (BooleanEquation S)) (t₁ t₂ : BooleanTerm S)\n    (hcoord : t₁.eval (booleanCoordinate R) = t₂.eval (booleanCoordinate R))\n    (d : S → D) (hd : SatisfiesBooleanRelations R d) :\n    t₁.eval d = t₂.eval d"
+  },
+  "formalization_notes": "The frozen theorem signature and all existing module/declaration docstrings are unchanged. The proof is complete with no local sorry and uses the recorded separation argument: choose a separating Bool-valued homomorphism, construct the composed satisfying assignment using BooleanTerm.eval_hom, rewrite the coordinate-set equality with eval_booleanCoordinate, and use Bool.eq_iff_iff to contradict separation. No helper declarations or definitions are added. Empty or inconsistent coordinate spaces, trivial receiving algebras, arbitrary universes, infinite symbol/relation sets and repeated symbols remain covered. The only added import is Paper.BooleanAlgebra.TermHomCompatibility; all three imports are used. Removed direct proof dependencies paper-2.13 and mathlib-boolean-hom because their facts are supplied through the separation and term-compatibility nodes. Statement dependencies are unchanged. Final Lean LSP diagnostics report no errors, warnings or failed dependencies. Axiom verification currently lists propext, Classical.choice, Quot.sound and sorryAx, with sorryAx inherited from the separately owned, still-unproved Paper.BooleanTerm.eval_hom. Independent axiom checks of the coordinate semantics and two-valued separation lemmas list only the permitted three axioms. Thus this node has a complete proof relative to its recorded dependencies; unconditional permitted-axiom certification awaits that dependency proof. The prescribed tools/lean_file.sh attempt is blocked by the stale w034 mirror missing TermHomCompatibility.olean despite its presence in the shared build; no compiler entry point, tools or caches were bypassed or changed during this task. Read-only frozen-interface and node checks pass."
+}

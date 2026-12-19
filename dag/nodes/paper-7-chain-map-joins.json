@@ -1,0 +1,128 @@
+{
+  "id": "paper-7-chain-map-joins",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Arbitrary joins preserved by every insertion-chain embedding",
+  "statement": "Every adjacent map specified by an InsertionChainStep, and every compatible stage embedding in any recorded insertion chain K, preserves the join of every set in its complete domain.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Arbitrary joins preserved by every insertion-chain embedding",
+    "pages": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-7.3",
+    "paper-7.6",
+    "paper-7-chain-index-facts",
+    "paper-8.1-order-density",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For an adjacent map, eliminate the successor stage_eq and old_eq transports from InsertionChainStep, and use the arbitrary-join-preservation conjunct of booleanInsertion_properties.",
+      "uses": [
+        "paper-7.3"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Induct on the target stage beta, proving preservation for every source alpha<=beta and every set X. At zero, alpha is zero and embedding_id gives the identity map. At a successor, either alpha is the successor itself (again identity) or it is at most the predecessor. Factor the embedding through that predecessor by embedding_comp, then apply the induction hypothesis and the adjacent map theorem.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "At a limit delta, the case alpha=delta is identity. Otherwise the supremum of the images is always below the image of the supremum by monotonicity. If the reverse inequality fails, the Boolean remainder is positive. Stage density supplies a positive designated dense element d below that remainder. By limit_union it comes from some gamma<delta.",
+      "uses": [
+        "paper-7.6",
+        "paper-8.1-order-density",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Put eta=max(alpha,gamma)<delta, and transport the preimage of d to b in stage eta. Compatibility makes its final image d. It is disjoint from every transported member of X at eta: injectivity of the eta-to-delta map reflects the zero meet because d is below the complement of the final image supremum.",
+      "uses": [
+        "paper-7.6",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "The induction hypothesis identifies the join of those transported members with the transported original join. Complete distributivity makes b disjoint from it. Mapping this zero meet to delta shows d disjoint from the image of the original join. But d is positive and below that image, a contradiction.",
+      "uses": [
+        "paper-7.6",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Arbitrary joins preserved by every insertion-chain embedding",
+    "pages": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "note": "Direct proof for arbitrary recorded chains, expanding the complete-embedding invariant in the construction after Lemma 7.10. The positive-remainder limit argument avoids assuming the existential well-formedness theorem applies to every chain."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainMapJoins",
+    "declaration": "Paper.InsertionChain.embedding_map_sSup",
+    "declarations": [
+      "Paper.InsertionChainStep.map_sSup",
+      "Paper.InsertionChain.embedding_map_sSup"
+    ],
+    "statement": "theorem InsertionChainStep.map_sSup {F : TestFamily.{u}}\n    {S T : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom S.Carrier T.Carrier} (step : InsertionChainStep S T γ f)\n    (X : Set S.Carrier) : f (sSup X) = sSup (f '' X)\n\ntheorem InsertionChain.embedding_map_sSup {F : TestFamily.{u}} (K : InsertionChain F) :\n    ∀ {α β : InsertionChainIndex F} (h : α ≤ β) (X : Set (K.stage α).Carrier),\n      K.embedding h (sSup X) = sSup (K.embedding h '' X)",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts",
+      "Paper.BooleanAlgebra.InsertionProperties"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "Closes the upstream interface gap: exists_wellFormedInsertionChain asserts existence only, while Lemma 8.6 quantifies over arbitrary recorded chains. No IsWellFormed hypothesis is added. The universal join-preservation proof derives the property directly from the frozen record, using Proposition 7.3. It contains no sorry; sorryAx is inherited through the existing positiveInsertion_coordinates theorem used by Proposition 7.3.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "legacy-interval-term-normal-form",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Terms on old elements below an interval bound and their relative complements admit an old-term normal form plus a complement flag",
+  "statement": "Terms on old elements below an interval bound and their relative complements admit an old-term normal form plus a complement flag. This two-form set is a dense interval Boolean subalgebra when the old algebra is dense. An external bound makes the two forms disjoint, and an old bound permits translation to ordinary terms with one additional variable.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.17, proof",
+    "pages": [
+      54,
+      55
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.5",
+    "paper-2.7",
+    "paper-2.8",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.5",
+    "paper-2.7",
+    "paper-2.8",
+    "paper-3.28"
+  ],
+  "proof_source": {
+    "kind": "agent_written_source_based",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 7.17, pp. 54–55"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Write form(c,false,a)=a and form(c,true,a)=c\\a, with a<=c. Normalize a variable to its given flag and its old variable term; normalize zero to (false,zero) and the relative unit to (true,zero). Relative complementation toggles the flag and retains the coefficient, since c\\(c\\a)=a for a<=c.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For meet, the coefficient/flag table for signs FF, FT, TF and TT is respectively (a meet b,false), (a meet not b,false), (b meet not a,false), (a join b,true). For join the table is (a join b,false), (b meet not a,true), (a meet not b,true), (a meet b,true). Distributivity and relative-complement identities verify every case, and each resulting coefficient is below c. Structural induction proves normal_eval for every term and every tuple, without requiring c to belong to the old algebra.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Term evaluation commutes with subalgebra inclusion by induction on the six term constructors. Thus the normal coefficient evaluated in the old subalgebra has the same ambient value and lies below c.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "If c is outside A, equality e=c\\f with e,f in A and f<=c would imply c=f join e, contradicting c outside A. Hence opposite forms are disjoint. Two old forms agree exactly when their old coefficients agree. Two relative forms agree exactly when their coefficients agree, by applying c\\(-) and using c\\(c\\a)=a. Together this gives form_eq_iff.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.7",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Define the interval subalgebra to consist of elements admitting either form with an old coefficient below c. Zero has old coefficient zero; complementation toggles the flag. Apply the normal-form evaluation theorem to the binary join or meet term on two witnesses to obtain witnesses for their join and meet. All coefficient data are explicit old-term evaluations; there are no postponed structure laws.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "For positive x in the interval, density of A provides positive a in A with a<=x. The old form of a belongs to the two-form algebra and witnesses interval density. If c belongs to A, both displayed forms belong to A because A is closed under relative difference, so the interval subalgebra embeds in A as a set of old elements.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.7",
+        "paper-3.28"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "For the old-bound case, translate every original variable to its successor position, the relative unit to variable zero, and a complement to variable zero meet the complement of the translated term. Keep zero, meet and join. Structural induction shows that evaluating at the tuple formed by c followed by the ambient interval inputs yields exactly the ambient value of the relative term.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    }
+  ],
+  "edge_cases": [
+    "The finite tuple may be empty; zero, unit and complements normalize without inputs.",
+    "Bounds zero and top are allowed in the helpers, including trivial ambient algebras.",
+    "Mixed forms and zero coefficients satisfy the same tables.",
+    "Disjointness is asserted only when c is outside A.",
+    "Repeated inputs are allowed, and no completeness or ccc assumption is used."
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct source inspection; Lean local search attempted",
+      "query": "FirstOrder.Language.Term, finite-code shape/parameterAt extraction; BooleanSubalgebra, sdiff_sup, sdiff_inf, sdiff_sdiff_eq_self, sup_sdiff_cancel_right",
+      "results": "Mathlib supplies the first-order term syntax, Boolean subalgebras and all required Boolean identities. No theorem for these paper-specific wrapped codes or the retained interval-term normal form exists. The existing Tree.qftp_restrictions supplies arbitrary subtuple selection. Lean local search failed because its backend PATH lacks rg; shell rg worked."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.LegacyIntervalTerms",
+  "declaration": "Paper.LegacyIntervalTerms.normal_eval",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.LegacyIntervalTerms",
+    "declaration": "Paper.LegacyIntervalTerms.normal_eval",
+    "declarations": [
+      "Paper.LegacyIntervalTerms.form",
+      "Paper.LegacyIntervalTerms.meetNF",
+      "Paper.LegacyIntervalTerms.joinNF",
+      "Paper.LegacyIntervalTerms.normal",
+      "Paper.LegacyIntervalTerms.normal_eval",
+      "Paper.LegacyIntervalTerms.eval_coe",
+      "Paper.LegacyIntervalTerms.form_eq_iff",
+      "Paper.LegacyIntervalTerms.exists_form_eval",
+      "Paper.LegacyIntervalTerms.subalgebra",
+      "Paper.LegacyIntervalTerms.subalgebra_dense",
+      "Paper.LegacyIntervalTerms.subalgebra_coe_mem",
+      "Paper.LegacyIntervalTerms.relative",
+      "Paper.LegacyIntervalTerms.relative_eval"
+    ],
+    "statement": "theorem normal_eval {C : Type*} [BooleanAlgebra C] {n : Nat} (c : C)\n    (flags : Fin n → Bool) (x : Fin n → C) (hx : ∀ i, x i ≤ c)\n    (d : Fin n → BooleanInterval c)\n    (hd : ∀ i, (d i : C) = form c (flags i) (x i)) (t : BooleanTerm n) :\n    (normal flags t).2.eval x ≤ c ∧\n      ((t.eval d : BooleanInterval c) : C) =\n        form c (normal flags t).1 ((normal flags t).2.eval x)",
+    "imports": [
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.Terms",
+      "Paper.BooleanAlgebra.DenseSubalgebra",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Tactic.FinCases"
+    ]
+  },
+  "formalization_notes": "All declarations are proved or defined without holes. The helper is used by the retained frozen theorem Paper.finite_interval_representation. Existing active paper nodes and the compatible replacement are unchanged. This module is a coherent reusable interface; supporting declarations are listed explicitly.",
+  "verification": {
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "d19a1796c96ae2f1b94f01439cdb91a81affdb418bf834d3812b9b53bc292def",
+    "command": "python3 lean/.sandbox/w002/prove-retained-finite-interval/check.py",
+    "scope": "Every Lean subprocess uses tools/compile_slot.py with timeout 60; imports compile from private sandbox artifacts under their eventual module names."
+  }
+}

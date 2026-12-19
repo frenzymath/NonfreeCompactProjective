@@ -1,0 +1,96 @@
+{
+  "id": "paper-4.11-cut-nat-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Natural-number markers in every cut above theta",
+  "statement": "If theta.ord<=beta, then there is an embedding of Nat into J_gamma[beta]. No upper bound on beta is required.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [
+    "paper-4.11-cut-cardinality",
+    "paper-4.4-cardinals",
+    "mathlib-cardinal-cantor",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-cardinal-infinite-iff",
+    "mathlib-infinite-nat-embedding"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The cut at theta.ord has cardinality lift(theta), by the proved cut-cardinality theorem and theta<lambda=theta^+. Cantor gives aleph_0<=theta, so this cut is infinite after lifting the inequality.",
+      "uses": [
+        "paper-4.11-cut-cardinality",
+        "paper-4.4-cardinals",
+        "mathlib-cardinal-cantor",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-cardinal-infinite-iff"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Take Infinite.natEmbedding in the smaller cut, and include that cut into J_gamma[beta] by transitivity of the strict support bounds with theta.ord<=beta. The inclusion is injective on underlying nodes. Compose the two embeddings.",
+      "uses": [
+        "mathlib-infinite-nat-embedding",
+        "paper-4.11"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The complete source argument is stated in the declaration docstring. Lean checks the complete proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.CutNatEmbedding",
+  "declaration": "Paper.omittedTreeCut_nat_embedding",
+  "lean": {
+    "module": "Paper.Tree.CutNatEmbedding",
+    "declaration": "Paper.omittedTreeCut_nat_embedding",
+    "declarations": [
+      "Paper.omittedTreeCut_nat_embedding"
+    ],
+    "statement": "theorem Paper.omittedTreeCut_nat_embedding (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) (hθβ : (Cardinals.theta.{u}).ord ≤ β) : Nonempty (ℕ ↪ omittedTreeCut γ β)",
+    "imports": [
+      "Paper.Tree.SupportCutCardinality"
+    ]
+  },
+  "edge_cases": [
+    "Works at beta=theta.ord, beta=lambda.ord, and beta>lambda.ord.",
+    "No assumption gamma<beta is made.",
+    "Only the auxiliary theta.ord cut uses a strict upper bound."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on exact-source concatenation, with intra-delivery imports removed; #print axioms",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "fbd083072b5c7b87813acf316d3b0a62a99226d2c2584d3125b2fa5ffc251458",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  }
+}

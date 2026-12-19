@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-first-order-formula-realization",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Truth of a first-order formula under a variable assignment",
+  "statement": "If M is an L-structure, a formula phi : L.Formula A and an assignment A -> M determine phi.Realize assignment : Prop. Terms evaluate variables by the assignment and functions by Structure.funMap; atomic formulas use logical equality or Structure.RelMap; falsum, implication and quantification have their usual meanings.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Semantics.lean",
+    "label": "FirstOrder.Language.Formula.Realize"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formulas",
+    "mathlib-first-order-structure"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Semantics",
+    "declaration": "FirstOrder.Language.Formula.Realize",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned local Mathlib sources",
+      "query": "FirstOrder.Language.Formula.Realize",
+      "results": "Term.realize at Semantics.lean:69-71, BoundedFormula.Realize at lines 247-252 and Formula.Realize at lines 526-527."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-fully-faithful-left-kan-unit",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "The left Kan unit along a fully faithful functor is invertible",
+  "statement": "Let j : C → D be fully faithful and suppose all relevant pointwise left Kan extensions of functors C → A exist. Then j.lanUnit is an isomorphism, naturally in the functor C → A and in the object of C. Its components are the canonical inclusions into colimits whose identity indexing object is terminal.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.Functor.KanExtension.Adjunction"
+  },
+  "stmt_deps": [
+    "mathlib-pointwise-left-kan"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Functor.KanExtension.Adjunction"
+    ],
+    "declarations": [
+      "CategoryTheory.Functor.lanUnit",
+      "CategoryTheory.Functor.coreflective"
+    ]
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CategoryTheory.Functor.lanUnit; CategoryTheory.Functor.coreflective",
+      "scope": "Current DAG and Mathlib/CategoryTheory",
+      "results": "The fully faithful section at lines 251--267 gives componentwise IsIso instances and the coreflective instance for the whole lanUnit. This is a generic Mathlib instance, used directly rather than depending on the still-postponed paper specialization.",
+      "date": "2026-11-15"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "paper-2.10-presentation-cell-zero",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite cell zero test for presentation terms",
+  "statement": "For a Boolean term in a finite symbol type, evaluated at an arbitrary tuple in a Boolean algebra, its value is zero if and only if every signed cell selected by its two-valued evaluation is zero. This uses the arbitrary-symbol presentation syntax of Definition 2.15.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10, finite cell expansion and its zero consequence, with the syntax of Definition 2.15",
+    "pages": [
+      6,
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.15",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For each sign assignment epsilon define its cell as the finite meet of the signed inputs. The cell lies below every signed input. Structural induction on the existing arbitrary-symbol BooleanTerm syntax gives eval(t,b) meet cell(epsilon) = cell(epsilon) when eval(t,epsilon) is true and bottom otherwise. A symbol uses its cell bound. The constants are immediate. Meet and join use distributivity and their four truth-table cases. Complement uses complement(x) meet c = complement(x meet c) meet c, so it exchanges bottom and c even if c is bottom.",
+      "uses": [
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "The finite meet over symbols s of b(s) join complement(b(s)) is top. Finset.inf_sup distributes this meet over all choices of a Boolean sign at each symbol, identifying the resulting join with the join of all cells. The empty symbol type has one empty choice and its empty meet is top.",
+      "uses": [
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Meet the unit partition with eval(t,b), distribute, and use the restriction equality of Step 1. Deleting zero joinands gives the join of the selected cells. Finset.sup_eq_bot_iff says that this join is bottom exactly when every selected cell is bottom.",
+      "uses": [
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 2.10, p. 6"
+  },
+  "lean": {
+    "module": "Paper.BooleanAlgebra.PresentationCellZero",
+    "declaration": "Paper.presentationTerm_zero_iff_cells",
+    "statement": "theorem presentationTerm_zero_iff_cells {S : Type u} [Fintype S]\n    {B : Type v} [BooleanAlgebra B] (t : BooleanTerm S) (b : S → B) :\n    t.eval b = ⊥ ↔ ∀ ε : S → Bool, t.eval ε = true →\n      (Finset.univ.inf (fun s ↦ if ε s then b s else (b s)ᶜ)) = ⊥",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Pi",
+      "Mathlib.Data.Fintype.Pi",
+      "Paper.BooleanAlgebra.Presentation"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "BooleanTerm|signedCell|eval_inf_signedCell|zero_iff|Expansion in shared BooleanAlgebra modules; Mathlib Finset.inf_sup, inf_attach, sup_ite, sup_eq_bot_iff",
+      "results": "Expansion and CellRestriction use the incompatible Fin-n term syntax of Terms.lean. No cell theorem for the arbitrary-symbol Presentation.lean syntax exists. Reused Mathlib finite distribution and fold lemmas; adapted the elementary source proof without adding a term or cell definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Empty symbol type: one empty sign list and top cell.",
+    "Repeated inputs with incompatible signs yield zero cells.",
+    "Zero and unit input values and a trivial Boolean algebra are allowed."
+  ],
+  "formalization_notes": "This theorem adapts the source cell argument to the existing arbitrary-symbol syntax, proving it directly rather than adding another BooleanTerm or signedCell definition. The existing proved paper-2.10 module cannot be imported with coproduct/insertion modules: Terms.lean and Presentation.lean declare incompatible Paper.BooleanTerm and Paper.BooleanEquation names. ImportCollision.lean reproduces that error. This new declaration changes no frozen declaration and does not repair or conceal the existing collision; the collision is reported separately. The entire theorem is proved using the source structural induction and Mathlib finite distribution.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w006/s2-paper-7.13/lean/Paper/BooleanAlgebra/PresentationCellZero.lean",
+    "note": "The single-file compile passes. The exact helper and main bodies are also checked together in Combined.lean by Lean LSP; #print axioms for this helper shows only the permitted axioms."
+  }
+}

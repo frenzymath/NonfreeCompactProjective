@@ -1,0 +1,89 @@
+{
+  "id": "paper-6.10-maximal-family",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A maximal disjoint positive family below an element",
+  "statement": "Let A be a Boolean subalgebra of a Boolean algebra C, let A be dense in C, and let x be an element of C. The collection of subsets M of A whose members are positive, lie below x, and are pairwise disjoint in C has an inclusion-maximal member.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10 (Countable joins from a dense algebra), maximal-family construction",
+    "pages": [
+      39
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-subalgebra",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "mathlib-zorn-subset"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let P be the collection of all subsets M of A such that every m in M satisfies 0 < m and m <= x, and any two distinct members of M have meet 0 in C. The empty set belongs to P.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If K is an inclusion-chain in P, its union is again in P. Positivity and the bound by x hold memberwise. For two elements of the union, the chain condition puts both in one member of K, where they are disjoint. The union is therefore an upper bound in P, including for the empty chain.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the subset form of Zorn's lemma to P and the chain upper bounds from Step 2. It yields an inclusion-maximal M in P, which is the required maximal disjoint positive family below x.",
+      "uses": [
+        "mathlib-zorn-subset"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 6.10, second paragraph",
+    "pages": [
+      39
+    ],
+    "note": "The paper invokes Zorn for a maximal disjoint family. The admissible collection and the chain-union verification are made explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib v4.35.0 source",
+      "query": "zorn_subset|exists_maximal_of_chains_bounded in Mathlib/Order/Zorn.lean",
+      "results": "Exact subset form zorn_subset is available at Mathlib/Order/Zorn.lean:148 and is recorded by mathlib-zorn-subset. No Boolean-specific maximal-antichain theorem was found.",
+      "mathlib_match": "mathlib-zorn-subset"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "maximal pairwise disjoint positive subset below an element Boolean algebra Zorn",
+      "results": "No direct Boolean-algebra theorem was returned; the generic Zorn subset theorem plus the explicit chain-union argument is required.",
+      "mathlib_match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch; rg in the project library, DAG, and pinned Mathlib sources",
+      "query": "In a Boolean algebra any Boolean subalgebra has a maximal set of pairwise disjoint positive elements below any given element by Zorn lemma; exists.*(maximal.*disjoint|disjoint.*maximal); maximal.*pairwise; pairwise.*maximal",
+      "results": "No direct Boolean maximal-family theorem was found. LeanSearch returned BooleanSubalgebra and ideal maximality results. Reuse Mathlib zorn_subset, Maximal, Set.PairwiseDisjoint id, and Paper.IsDenseSubalgebra. The stronger CountableDenseJoins theorem already stated for Lemma 8.6 assumes ambient completeness and ccc, so it cannot replace this arbitrary-Boolean-algebra maximal-family statement.",
+      "mathlib_match": "mathlib-zorn-subset"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The empty family is admissible and is the maximal family when x = 0.",
+    "The family is a set of ambient elements belonging to A; it is not required that A be complete or countable.",
+    "Maximal means maximal under inclusion among the admissible families, not merely maximal cardinality.",
+    "Independent Lean examples prove maximality of the empty family at x = bottom and for arbitrary x in a subsingleton ambient Boolean algebra, without density or the postponed theorem.",
+    "Independent Lean examples verify that PairwiseDisjoint id gives ambient meet equal to bottom for distinct family members, and that every admissible inclusion extension of a Maximal family equals it."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.MaximalFamily",
+    "declaration": "Paper.BooleanAlgebra.exists_maximal_disjoint_family",
+    "statement": "theorem Paper.BooleanAlgebra.exists_maximal_disjoint_family {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : Paper.IsDenseSubalgebra A) (x : C) :\n    ∃ M : Set C,\n      Maximal (fun M : Set C ↦\n        M ⊆ (A : Set C) ∧\n          (∀ a ∈ M, ⊥ < a ∧ a ≤ x) ∧\n          M.PairwiseDisjoint id) M"
+  },
+  "formalization_notes": "The frozen theorem statement, docstring, and all four imports are preserved exactly. The proof applies Mathlib zorn_subset directly to the stated admissible-family predicate. The union of a chain supplies its upper bound: carrier membership and the positive bound descend from a member of the chain; IsChain.total places two members of the union in a common admissible family, proving their disjointness. The same construction covers the empty chain. Density is unused by this existence step, so paper-3.28 and mathlib-boolean-subalgebra are retained as statement dependencies and removed from proof dependencies. No imports are removed because the single-repository interface is frozen; this fixes the earlier rejection caused by import removal. No new declarations, nodes, axioms, or sorries are introduced. The module compiles in 1.8 s; the unused hA warning records the existing mathematically redundant density hypothesis. A sandbox-only copy with #print axioms compiled in 2.0 s and reported exactly [propext, Classical.choice, Quot.sound]. The submit checker reports no frozen interface changes. No sorry remains in the delivered module."
+}

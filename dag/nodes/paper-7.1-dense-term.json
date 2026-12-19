@@ -1,0 +1,101 @@
+{
+  "id": "paper-7.1-dense-term",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite generator expressions in the dense part of one insertion",
+  "statement": "For any indexed generator family whose range equals the specified insertion generators, every element of the insertion dense subalgebra is a finite Boolean term in old dense elements and labeled local piece/generator meets. This includes the zero branch.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.11",
+    "pages": [
+      43,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [
+    "paper-2.15-generated-term-representation",
+    "paper-7.1"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "In a zero insertion the dense element itself is an old dense input, and the symbol term represents it.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "In a nonzero insertion the range of the displayed sum-indexed family is exactly the old dense image union the local piece/generator set, by the generator-range equality.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The insertion dense algebra is the closure of that union. Apply the existing generated-term representation theorem to obtain a finite term.",
+      "uses": [
+        "paper-2.15-generated-term-representation"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.11",
+    "pages": [
+      43,
+      49
+    ],
+    "kind": "source_expansion",
+    "note": "The finite-syntax and retained-code arguments are expanded into explicit Lean constructions."
+  },
+  "module": "Paper.BooleanAlgebra.InsertionDenseTerm",
+  "declaration": "Paper.booleanInsertion_dense_term",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionDenseTerm",
+    "declaration": "Paper.booleanInsertion_dense_term",
+    "declarations": [
+      "Paper.booleanInsertion_dense_term"
+    ],
+    "statement": "theorem booleanInsertion_dense_term {C G : Type u} [CompleteBooleanAlgebra C]\n    [BooleanAlgebra G] (p : BooleanInsertionParameters C G) {N : Type v}\n    (generator : N → G) (hg : Set.range generator = p.generators)\n    (a : (booleanInsertion p).dense) :\n    ∃ t : BooleanTerm (p.oldDense ⊕ (p.labels × N)),\n      t.eval (Sum.elim (fun z ↦ (booleanInsertion p).old z.val)\n        (fun z ↦ (booleanInsertion p).old (p.pieces z.1) ⊓\n          (booleanInsertion p).inserted (generator z.2))) = a.val",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.GeneratedTermRepresentation"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of project sources and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm relabel finite support finite separated slots; insertion dense closure representation; codeDenseMap identity/composition/injectivity; dense_origin; successor order induction and well-founded fix",
+      "results": "Reused existing BooleanTerm.relabel, relabel_relabel, eval_relabel, mem_closure_range_iff_exists_booleanTerm, Fin.append, and the concurrently accepted StageOrigin module. Mathlib has no theorem in the project-specific term syntax or insertion/stage-code structures. SuccOrder successor comparison and InvImage.wf/WellFounded.fix provide the ordinary well-founded recursion machinery. No second syntax, chain, or assignment API is introduced.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero insertion",
+    "Empty or redundant generator family",
+    "Trivial old Boolean algebra",
+    "Arbitrary generator universe"
+  ],
+  "formalization_notes": "All declarations are proved. No sorry, axiom, new hypothesis, frozen-interface change, or shared source edit is made.",
+  "verification": {
+    "command": "SHEAF_GROUP=w008 tools/lean_file.sh lean/.sandbox/w008/s3-paper-7.11-assignment-existence/AxiomCheck.lean",
+    "scope": "Exact delivered bodies in dependency order, with all external imports and no imported old copy of the theorem. Independent file checks for FiniteSumTerms, InsertionDenseTerm, and StageBirth; dependency-only combined check for SuccessorDescription.",
+    "result": "Passed in 2.0 seconds; no warnings or proof holes.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

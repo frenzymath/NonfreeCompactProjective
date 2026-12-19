@@ -1,0 +1,70 @@
+{
+  "id": "paper-2.15-term-relabel",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Renaming symbols in finite Boolean terms",
+  "statement": "For symbol types S,T and a map f:S→T, rename every symbol of a finite Boolean term by f, preserving both constants, complement, meet and join.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15, finite syntax and concrete construction, p. 8"
+  },
+  "stmt_deps": [
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.15, finite syntax and concrete construction, p. 8",
+    "written_by": "agent",
+    "note": "Detailed formal elaboration of the cited finite syntax or cell-test proof, using the existing definitions."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "target": false,
+  "module": "Paper.BooleanAlgebra.PresentationTermRelabel",
+  "declaration": "Paper.BooleanTerm.relabel",
+  "declarations": [
+    "Paper.BooleanTerm.relabel"
+  ],
+  "lean_statement": "def BooleanTerm.relabel {S : Type u} {T : Type v} (f : S → T) :\n    BooleanTerm S → BooleanTerm T\n  | .symbol s => .symbol (f s)\n  | .bot => .bot\n  | .top => .top\n  | .compl t => .compl (t.relabel f)\n  | .inf t r => .inf (t.relabel f) (r.relabel f)\n  | .sup t r => .sup (t.relabel f) (r.relabel f)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.PresentationTermRelabel",
+    "declaration": "Paper.BooleanTerm.relabel",
+    "declarations": [
+      "Paper.BooleanTerm.relabel"
+    ],
+    "statement": "def BooleanTerm.relabel {S : Type u} {T : Type v} (f : S → T) :\n    BooleanTerm S → BooleanTerm T\n  | .symbol s => .symbol (f s)\n  | .bot => .bot\n  | .top => .top\n  | .compl t => .compl (t.relabel f)\n  | .inf t r => .inf (t.relabel f) (r.relabel f)\n  | .sup t r => .sup (t.relabel f) (r.relabel f)",
+    "imports": [
+      "Paper.BooleanAlgebra.TermSyntax"
+    ]
+  },
+  "edge_cases": [
+    "Empty symbol types and noninjective renamings are allowed.",
+    "No Boolean algebra or semantic assignment is needed to rename syntax."
+  ],
+  "formalization_notes": "No existing declaration is redefined or changed. This helper is separately named, sourced and represented by its own node and module.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed exact delivered source concatenation in dependency order; all new external imports are retained, internal imports are replaced by their exact delivered source. Also verified each module with only its transitive delivery dependencies.",
+    "sorry_count": 0,
+    "axioms": []
+  },
+  "construction": [
+    {
+      "step": 1,
+      "text": "Define relabel by structural recursion on the existing BooleanTerm, applying f only in the symbol constructor; all five other constructors retain their operations.",
+      "uses": [
+        "paper-2.15-term-syntax"
+      ],
+      "elementary": false
+    }
+  ]
+}

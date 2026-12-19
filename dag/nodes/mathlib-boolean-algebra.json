@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-boolean-algebra",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 2.3 (Boolean algebra)",
+  "statement": "A Boolean algebra is a bounded distributive lattice in which every element a has a complement, characterized by a meet complement = 0 and a join complement = 1. Positivity means 0 < a, equivalently a is not 0. Nontriviality means 0 is not 1.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.3 (Boolean algebra)",
+    "pages": [
+      4
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "class BooleanAlgebra",
+      "results": "Mathlib/Order/BooleanAlgebra/Defs.lean:101 defines BooleanAlgebra.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.BooleanAlgebra.Defs",
+    "declaration": "BooleanAlgebra",
+    "adaptation": "Exact order-based Boolean algebra structure; use Nontrivial for 0 != 1."
+  }
+}

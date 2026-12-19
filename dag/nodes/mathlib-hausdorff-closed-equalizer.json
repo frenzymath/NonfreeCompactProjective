@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-hausdorff-closed-equalizer",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Equalizer of continuous maps into a Hausdorff space is closed",
+  "statement": "For a topological space X, a Hausdorff space Y, and continuous maps f,g : X → Y, the subset {x ∈ X | f(x) = g(x)} is closed in X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [71],
+    "label": "Proof of Theorem 10.14, Step 2, closed coincidence condition"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [{
+    "tool": "rg and direct source inspection",
+    "query": "isClosed_eq; IsClosed.isClosed_eq; isClosed_diagonal",
+    "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean",
+    "results": "isClosed_eq is exactly this statement. IsClosed.isClosed_eq also handles functions continuous only on a closed subset of the domain. Both use the closed diagonal.",
+    "date": "2026-11-15"
+  }],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Separation.Hausdorff",
+    "declarations": ["isClosed_eq"],
+    "specialization": "Apply isClosed_eq hf hg; in the extraction argument X is the clopen composition domain, f is g ∘ f, and the other map is the inclusion into T."
+  },
+  "edge_cases": ["Only the codomain must be Hausdorff. Closedness is first in the common domain of the two maps."]
+}

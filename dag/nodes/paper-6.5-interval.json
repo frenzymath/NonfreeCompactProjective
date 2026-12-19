@@ -1,0 +1,93 @@
+{
+  "id": "paper-6.5-interval",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Completion commutes with restriction to an old interval",
+  "statement": "If A is a dense Boolean subalgebra of a complete Boolean algebra C and b belongs to A, then A restricted to b is dense in C restricted to b. Consequently, if C is a completion of A, the interval C restricted to b is a completion of A restricted to b; this identification is unique over the restricted algebra. In particular, if K is dense in its completion K-hat and v belongs to K, then K restricted to v is dense in K-hat restricted to v.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, interval paragraph in the uniqueness proof, §6.1, p. 37"
+  },
+  "stmt_deps": [
+    "paper-6.5",
+    "paper-6.1-completion",
+    "paper-2.7",
+    "mathlib-complete-boolean-algebra",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [
+    "paper-6.5",
+    "paper-6.1-completion",
+    "paper-2.7",
+    "mathlib-complete-boolean-algebra",
+    "paper-8.1-order-density"
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 6.5, final paragraphs of the uniqueness proof, §6.1, pp. 36–37",
+    "note": "The source explicitly says that passage to an interval below an old element commutes with completion."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The interval C restricted to b is complete: a join in C of any family of elements below b is still below b, and the relative Boolean operations are inherited from C.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If 0 < x ≤ b in C, density of A in C supplies 0 < a in A with a ≤ x. Then a ≤ b, so a is an element of A restricted to b below x. Hence the restricted inclusion is order dense.",
+      "uses": [
+        "paper-8.1-order-density"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The restricted inclusion preserves the Boolean operations with unit b, and by steps 1–2 it is a dense embedding of A restricted to b into a complete algebra. Therefore it is a completion of that interval algebra; uniqueness of completion identifies it with the interval in any chosen completion of A. Applying this with A = K and b = v gives the final assertion.",
+      "uses": [
+        "paper-6.1-completion",
+        "paper-6.5"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "completion Boolean algebra interval dense subalgebra restriction",
+      "results": "No exact Mathlib theorem found; this is the interval-compatibility consequence stated in the supplied paper's Proposition 6.5 proof.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionInterval",
+    "declaration": "Paper.booleanCompletion_interval",
+    "declarations": [
+      "Paper.booleanIntervalCompleteBooleanAlgebra",
+      "Paper.booleanIntervalEmbedding",
+      "Paper.booleanIntervalEmbeddingHom",
+      "Paper.booleanCompletion_interval"
+    ],
+    "statement": "universe u v w\n\nnamespace Paper\n\ninstance booleanIntervalCompleteBooleanAlgebra {B : Type u} [CompleteBooleanAlgebra B]\n    (b : B) : CompleteBooleanAlgebra (BooleanInterval b)\n\ndef booleanIntervalEmbedding {A : Type u} [BooleanAlgebra A]\n    (C : BooleanCompletionData.{u, v} A) (b : A) :\n    BooleanInterval b → BooleanInterval (C.embedding b)\n\ndef booleanIntervalEmbeddingHom {A : Type u} [BooleanAlgebra A]\n    (C : BooleanCompletionData.{u, v} A) (b : A) :\n    BoundedLatticeHom (BooleanInterval b) (BooleanInterval (C.embedding b))\n\ntheorem booleanCompletion_interval\n    (A : Type u) [BooleanAlgebra A]\n    (C : BooleanCompletionData.{u, v} A) (b : A) :\n    Function.Injective (booleanIntervalEmbeddingHom C b) ∧\n      IsOrderDense (Set.range (booleanIntervalEmbeddingHom C b)) ∧\n      ∀ (D : BooleanCompletionData.{u, w} (BooleanInterval b)),\n        ∃! e : BooleanInterval (C.embedding b) ≃o D.Carrier,\n          ∀ a : BooleanInterval b,\n            e (booleanIntervalEmbeddingHom C b a) = D.embedding a\n\nend Paper",
+    "imports": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Mathlib.Order.CompleteLatticeIntervals",
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.OrderDensity"
+    ]
+  },
+  "formalization_notes": "The theorem uses Paper.BooleanInterval for both restricted algebras. The complete Boolean algebra structure on a lower interval is supplied by Mathlib.Order.CompleteLatticeIntervals together with the explicit relative BooleanAlgebra instance from Definition 2.7. The old embedding restricts to a bundled BoundedLatticeHom; its injectivity is proved directly from the original embedding, while order density and the unique comparison with every BooleanCompletionData on the old interval are postponed in the single named theorem Paper.booleanCompletion_interval. The conclusion is exactly the paper statement, and its specialization with A = K and b = v gives the final assertion. No nontriviality or extra completeness assumptions are added.",
+  "edge_cases": [
+    "For b = 0, both relative interval algebras are trivial and the density assertion is vacuous.",
+    "For b = 1, the relative algebras are the original algebras and the theorem specializes to uniqueness of completion.",
+    "The theorem permits A and completion carriers in independent universes, as in BooleanCompletionData.",
+    "The final assertion for K restricted to v is obtained by instantiating A with K and b with v."
+  ]
+}

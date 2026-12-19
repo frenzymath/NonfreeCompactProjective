@@ -1,0 +1,90 @@
+{
+  "id": "paper-4.11-cut-closure",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Support cuts contain the root and are closed under restrictions",
+  "statement": "For every gamma and ordinal beta, the root of the omitted stationary tree belongs to its cut at beta, and every total restriction of a node in that cut is in the same cut.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Support cuts contain the root and are closed under restrictions",
+    "pages": [
+      27,
+      29
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [
+    "paper-4.11",
+    "paper-4.11-support-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The defining nonroot condition in tagged support makes the support of the root empty; hence it satisfies every ordinal bound.",
+      "uses": [
+        "paper-4.11"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Support restriction monotonicity includes every support member of the restriction in the input support. Apply the input cut membership to get the same strict bound beta.",
+      "uses": [
+        "paper-4.11-support-restriction",
+        "paper-4.11"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Support cuts contain the root and are closed under restrictions, pp. 27, 29",
+    "note": "The source argument is expanded in the declaration docstrings. Only the named pending theorem, when present, uses sorry."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.OmittedCutClosure",
+  "declaration": "Paper.omittedTreeCut_root_mem",
+  "lean": {
+    "module": "Paper.Tree.OmittedCutClosure",
+    "declaration": "Paper.omittedTreeCut_root_mem",
+    "declarations": [
+      "Paper.omittedTreeCut_root_mem",
+      "Paper.omittedTreeCut_restrict_mem"
+    ],
+    "statement": "namespace Paper\n\ntheorem omittedTreeCut_root_mem (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) :\n    (omittedStationaryTree γ).root ∈ omittedTreeCut γ β\n\ntheorem omittedTreeCut_restrict_mem (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u})\n    (w : (omittedStationaryTree γ).Node) (hw : w ∈ omittedTreeCut γ β)\n    (i : ℕ) (m : Fin 3) : w.restrict i m ∈ omittedTreeCut γ β\n\nend Paper",
+    "imports": [
+      "Paper.Tree.StationarySum",
+      "Paper.Tree.SupportRestriction"
+    ]
+  },
+  "edge_cases": [
+    "No lower or upper bound on beta is assumed.",
+    "Both root membership and restriction closure were specialized successfully at beta=0.",
+    "A restriction fixing its input remains inside."
+  ],
+  "verification": {
+    "method": "Exact-source concatenation in assigned sandbox; tools/lean_file.sh; #print axioms",
+    "sha256": "be4f95598f4f92726ad328692da52fa165ed7b4b8149b5519132800c0626f65b",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Exact seven-source CheckAxioms.lean passed tools/lean_file.sh in 1.6 seconds; only the two named pending-theorem warnings. Root-only/empty-label specialization and cut-closure specializations at beta=0 also passed.",
+    "static_checks": "accept.check_nodes passed read-only; no missing dependency, DAG cycle, import cycle, declaration collision or duplicate library statement. All Lean lines are at most 100 characters. Original theorem signature and docstring are byte-for-byte unchanged. Pruned direct imports remain publicly reachable."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-extremally-disconnected-clopen-neighborhood",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Clopen neighborhoods in an extremally disconnected compact Hausdorff space",
+  "statement": "Let X be an extremally disconnected compact Hausdorff space. For every open U ⊆ X and x ∈ U, there is a clopen V ⊆ X with x ∈ V ⊆ U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [68],
+    "label": "Lemma 10.7, second assertion"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct source inspection",
+      "query": "An extremally disconnected compact Hausdorff space is zero dimensional and has a topological basis of clopen sets; exists_isClopen_mem_of_isOpen; instance ZeroDimensionalSpace",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology",
+      "results": "Semantic search returned the older location of the clopen basis theorem. Current sources show exists_isClopen_mem_of_isOpen in Topology/InductiveDimension/Classes.lean, the instance ExtremallyDisconnected + T2Space → TotallySeparatedSpace in Topology/ExtremallyDisconnected.lean, and the instance T2Space + TotallyDisconnectedSpace + WeaklyLocallyCompactSpace → ZeroDimensionalSpace in Topology/Separation/Regular.lean. Compact spaces are locally compact, and totally separated spaces are totally disconnected, so instance synthesis supplies ZeroDimensionalSpace.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.InductiveDimension.Classes",
+    "declarations": ["exists_isClopen_mem_of_isOpen"],
+    "additional_modules": ["Mathlib.Topology.ExtremallyDisconnected", "Mathlib.Topology.Separation.Regular"],
+    "specialization": "With the standard ZeroDimensionalSpace instance inferred from these hypotheses, apply exists_isClopen_mem_of_isOpen hU hx. This theorem holds for every zero-dimensional space."
+  },
+  "edge_cases": ["The conclusion makes V nonempty by containing x. The empty open set has no x to consider."]
+}

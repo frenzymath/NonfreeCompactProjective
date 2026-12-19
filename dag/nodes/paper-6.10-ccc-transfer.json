@@ -1,0 +1,91 @@
+{
+  "id": "paper-6.10-ccc-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The ccc transfers from a dense Boolean subalgebra",
+  "statement": "Let A be a Boolean subalgebra of a Boolean algebra C. If A is dense in C and A is ccc, then C is ccc.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10 (Countable joins from a dense algebra), first assertion",
+    "pages": [
+      39
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-subalgebra",
+    "paper-2.18-ccc",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-subalgebra",
+    "paper-2.18-ccc",
+    "paper-3.28"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Given an ambient positive pairwise-disjoint set s, use IsDenseSubalgebra and classical choice on the subtype s to choose w(m) in A with \u22a5 < w(m) and w(m) \u2264 m for every m. Form the set N = range g in A, where g(m) is the subtype witness w(m).",
+      "uses": [
+        "paper-3.28"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "The set N is positive. For distinct m and n, the ambient pairwise disjointness of s, together with w(m) \u2264 m and w(n) \u2264 n, gives Disjoint w(m) w(n), hence disjointness of g(m) and g(n) in A. If g(m)=g(n), positivity and the same disjointness force w(m)=\u22a5, a contradiction, so g is injective and N is an antichain in A.",
+      "uses": [
+        "paper-2.18-ccc",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the ccc of A to N to obtain N.Countable. The injective map from the subtype s into the subtype N induced by g then makes s.Countable. Since s was arbitrary, this is IsCCC C.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 6.10, first paragraph",
+    "pages": [
+      39
+    ],
+    "note": "The source says to choose a positive old element below each member of an antichain and observes that the choices are disjoint and distinct. The injectivity argument is written out here."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib v4.35.0 source",
+      "query": "ccc|countable_chain_condition for Boolean algebras; dense subalgebra antichain transfer",
+      "results": "No packaged Boolean-algebra ccc-transfer theorem was found. The proof uses the project ccc predicate, BooleanSubalgebra membership, and elementary order/disjointness facts.",
+      "mathlib_match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "dense Boolean subalgebra ccc ambient Boolean algebra",
+      "results": "No direct theorem was returned; generic pairwise-disjoint and countability results do not state this Boolean-algebra specialization.",
+      "mathlib_match": null
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The ambient antichain may be empty; its selected witness set is empty and countable.",
+    "No completeness assumption on C is used anywhere in the transfer.",
+    "Strict positivity of selected witnesses is essential for distinctness; zero witnesses would not suffice.",
+    "The full Boolean subalgebra is dense by choosing the ambient element itself, and the statement permits subsingleton Boolean algebras."
+  ],
+  "module": "Paper.BooleanAlgebra.CCCTransfer",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CCCTransfer",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_dense_subalgebra",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_of_dense_subalgebra {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : Paper.IsDenseSubalgebra A)\n    (hA_ccc : Paper.BooleanAlgebra.IsCCC A) : Paper.BooleanAlgebra.IsCCC C"
+  },
+  "formalization_notes": "The theorem uses Mathlib BooleanSubalgebra for the subalgebra A, the existing Paper.IsDenseSubalgebra abbreviation for positive-element order density, and Paper.BooleanAlgebra.IsCCC on the subtype A and ambient type C. Its conclusion is exactly that every positive pairwise-disjoint subset of C is countable. No completeness, nontriviality, or countability assumption is added. The proof in the theorem docstring follows Lemma 6.10 p. 39: choose, by density and choice, a positive A-witness below each member of an ambient antichain; witnesses remain pairwise disjoint and are distinct; ccc of A gives countability, and injectivity transfers countability back to the ambient antichain. The stage-2 theorem has one named sorry for the proof. The proved module uses the subtype of the ambient antichain for choice, the range of the selected subtype witnesses as the A-antichain, and Countable subtype injection to transfer countability back. The actual proof uses no dependencies beyond the existing three proof dependencies."
+}

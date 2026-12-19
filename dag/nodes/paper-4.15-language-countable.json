@@ -1,0 +1,91 @@
+{
+  "id": "paper-4.15-language-countable",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Countability of the tree language",
+  "statement": "The disjoint union of all function and relation symbols of the tree language is countable.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Countability of the tree language",
+    "pages": [
+      12,
+      13,
+      30,
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.5"
+  ],
+  "proof_deps": [
+    "paper-3.5"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.5 and proof of Lemma 4.15, pp. 12–13 and 30–31",
+    "note": "The finite-syntax count and name relabeling details are made explicit in the formal proof."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Code the root by one constructor tag and code Res_i^m by a different tag paired with i and m<3. Constructor discrimination and injectivity of natural pairing give an injection from the dependent sum of function symbols into Nat.",
+      "uses": [
+        "paper-3.5"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Use distinct tags for finite levels, the omega level, initial segment, equal-prefix tests, sibling order, and successors. Pair each tag with the natural index and finite choice when present. This gives an injection from the dependent sum of relation symbols into Nat.",
+      "uses": [
+        "paper-3.5"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "A disjoint sum of two countable types is countable, so the common language symbol type is countable.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted DAG, project modules, and pinned Mathlib sources",
+      "query": "Countable tree language symbols; BoundedFormula.card_le; quantifier-free types over parameters determined by singleton and parameter-free types",
+      "results": "No existing project or Mathlib declaration gives these paper-specific countability, QF record, or type-determination results. Mathlib.ModelTheory.Encoding supplies the generic finite-syntax cardinal bound, now recorded as a Mathlib leaf. Reused qftpWith_pullback_names, atomicTest_usesAtMostTwo, and realize_iff_of_freeNameSupport_eqOn; qftp_sum_of_singletons adjoins fixed entries to a varying tuple and is a different assertion."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.LanguageCountable",
+  "declaration": "Paper.Tree.language_symbols_countable",
+  "lean": {
+    "module": "Paper.Tree.LanguageCountable",
+    "declaration": "Paper.Tree.language_symbols_countable",
+    "declarations": [
+      "Paper.Tree.language_symbols_countable"
+    ],
+    "statement": "instance language_symbols_countable : Countable language.Symbols",
+    "imports": [
+      "Mathlib.Data.Nat.Pairing",
+      "Paper.Tree.Language"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source sandbox single-file compilation with tools/lean_file.sh; #print axioms",
+    "compile_result": "Passed; no sorry in this module",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "The nullary root function is included.",
+    "The code retains the arity and distinguishes all relation constructors and finite choice indices."
+  ]
+}

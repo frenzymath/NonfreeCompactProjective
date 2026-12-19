@@ -1,0 +1,103 @@
+{
+  "id": "paper-7.21-dense-code-isomorphism",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Dense ordinary representations under a Boolean isomorphism",
+  "statement": "An order isomorphism between ambient Boolean algebras transports a dense subalgebra with an ordinary representation finite on all its elements to such a subalgebra of the other algebra, with unchanged tree, alphabet and codes.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Dense ordinary representations under a Boolean isomorphism",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.22",
+    "paper-3.28",
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-subalgebra",
+    "paper-3.28",
+    "paper-3.22",
+    "paper-2.15-term-hom-compatibility"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take the image subalgebra under the Boolean homomorphism of the order isomorphism. Its inverse restricts to an injective Boolean homomorphism to the old subalgebra, using mem_map_equiv.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a positive new ambient element, apply old density to its inverse image. Map the resulting positive element and its bound forward. Order isomorphisms preserve bottom and strict order, so this proves density.",
+      "uses": [
+        "paper-3.28"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Pull the code assignment back by the restricted inverse. Ordinariness follows by commuting every Boolean term with this homomorphism and reflecting equality by its injectivity. The codes themselves are unchanged, so all are finite.",
+      "uses": [
+        "paper-3.22",
+        "paper-2.15-term-hom-compatibility"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Dense ordinary representations under a Boolean isomorphism",
+    "pages": [
+      56,
+      57
+    ],
+    "note": "General interface implementing the source argument; the proof steps spell out the generalization."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and Paper",
+      "query": "BooleanSubalgebra.map/mem_map_equiv; BooleanTerm.eval_hom; density under OrderIso",
+      "results": "No theorem with this full statement exists. Reuses the accepted project definitions and the Mathlib primitives named in the query; no duplicate definition of ordinary representation, tagged sums, or insertion chains is introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Trivial Boolean algebras are permitted.",
+    "The two ambient algebra universes may differ.",
+    "Empty tuples and constants follow from the Boolean homomorphism laws."
+  ],
+  "module": "Paper.BooleanAlgebra.DenseCodeIsomorphism",
+  "declaration": "Paper.CodeRepresentation.exists_dense_representation_of_orderIso",
+  "lean_statement": "theorem exists_dense_representation_of_orderIso\n    {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}}\n    {B : Type w} {C : Type w'} [BooleanAlgebra B] [BooleanAlgebra C]\n    (e : B \u2243o C) (S : BooleanSubalgebra B) (hS : IsDenseSubalgebra S)\n    (c : Assignment I A S) (hc : IsOrdinary c) (hfin : \u2200 a, (c a).IsFinite) :\n    \u2203 (T : BooleanSubalgebra C) (d : Assignment I A T),\n      IsDenseSubalgebra T \u2227 IsOrdinary d \u2227 \u2200 a, (d a).IsFinite",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseCodeIsomorphism",
+    "declaration": "Paper.CodeRepresentation.exists_dense_representation_of_orderIso",
+    "declarations": [
+      "Paper.CodeRepresentation.exists_dense_representation_of_orderIso"
+    ],
+    "statement": "theorem exists_dense_representation_of_orderIso\n    {L : Set (Ordinal.{u})} {I : Tree L} {A : CodeAlphabet.{v}}\n    {B : Type w} {C : Type w'} [BooleanAlgebra B] [BooleanAlgebra C]\n    (e : B \u2243o C) (S : BooleanSubalgebra B) (hS : IsDenseSubalgebra S)\n    (c : Assignment I A S) (hc : IsOrdinary c) (hfin : \u2200 a, (c a).IsFinite) :\n    \u2203 (T : BooleanSubalgebra C) (d : Assignment I A T),\n      IsDenseSubalgebra T \u2227 IsOrdinary d \u2227 \u2200 a, (d a).IsFinite",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation",
+      "Paper.BooleanAlgebra.DenseSubalgebra",
+      "Paper.BooleanAlgebra.TermHomCompatibility"
+    ]
+  },
+  "formalization_notes": "No existing statement, definition, or target type is changed. This module has a complete Lean proof with no local sorry; inherited obligations remain visible in the recorded proof dependencies.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/preflight.py Paper.Codes.FiniteCodeTransport Paper.Tree.StationarySumInclusionTypes Paper.BooleanAlgebra.TreeStageCodeRepresentation Paper.BooleanAlgebra.ComplementaryIntervalRestart Paper.BooleanAlgebra.DenseCodeIsomorphism Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes Check",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "log": "lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/verification.log",
+    "local_sorry_count": 0
+  }
+}

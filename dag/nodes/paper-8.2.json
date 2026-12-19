@@ -1,0 +1,215 @@
+{
+  "id": "paper-8.2",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Theorem 8.2",
+  "statement": "There are nontrivial complete ccc Boolean algebras D ⊆ B and a retraction p : B → D with order-dense kernel, such that D below any positive d cannot embed into B below any positive kernel element b.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Theorem 8.2",
+    "pages": [
+      58,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-complete-boolean-algebra",
+    "paper-2.18-ccc",
+    "mathlib-boolean-subalgebra",
+    "paper-8.1-retraction",
+    "paper-8.1-kernel",
+    "paper-8.1-order-density",
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7.22",
+    "paper-7.5",
+    "paper-8.3",
+    "paper-2.17",
+    "paper-7.6",
+    "paper-8.2-scheduled-quotient",
+    "paper-2.16",
+    "paper-8.2-dense-lift-section",
+    "paper-8.2-split-retraction",
+    "paper-8.2-kernel-cover-density",
+    "paper-8.4",
+    "mathlib-order-iso-iic"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose the family F from complementary omission. Set T=F.target. The rectangle test embeds nontrivial E_gamma into each G_gamma and a G factor into T.H. The completion embedding is injective, so T.Q is nontrivial.",
+      "uses": [
+        "paper-7.22",
+        "paper-7.5",
+        "paper-8.3",
+        "paper-2.17"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply the scheduled insertion quotient construction to obtain K, its compatible quotient maps, the final factor lifts g, the killed countable cover a, and the complementary insertion point for every positive final kernel element. Set B=K.stage top. It is complete and ccc by the chain fields; its bounded homomorphism to nontrivial T.Q makes it nontrivial.",
+      "uses": [
+        "paper-7.6",
+        "paper-8.2-scheduled-quotient"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The coproduct universal property assembles g into j:T.H -> B. Both qj and the completion embedding have the same composites with every factor, so uniqueness in the universal property identifies them.",
+      "uses": [
+        "paper-2.16"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The dense-lift section theorem supplies s:T.Q -> B with qs=id.",
+      "uses": [
+        "paper-8.2-dense-lift-section"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Apply the split-quotient theorem. It gives the literal subalgebra D=s(T.Q), its nontriviality, internal completeness and ccc, an order isomorphism e:T.Q -> D, and a retraction p:B -> D with ker p=ker q.",
+      "uses": [
+        "paper-8.2-split-retraction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "The killed countable cover has supremum one in B. The kernel-cover density theorem makes ker q dense, and equality of kernels gives density of ker p.",
+      "uses": [
+        "paper-8.2-kernel-cover-density"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 7,
+      "text": "For positive b in ker p, use kernel equality and the scheduled construction to find gamma whose transported insertion point has complement b. Complementary omission therefore forbids embeddings E_gamma -> B below b.",
+      "uses": [
+        "paper-7.22",
+        "paper-8.2-scheduled-quotient"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 8,
+      "text": "For positive d in D, e inverse d is positive. The target-interval theorem embeds E_gamma into T.Q below this element. Restrict e to these lower intervals and transport its endpoint to d. Composing with any proposed injective map D below d -> B below b would give the forbidden embedding. Hence every such homomorphism is noninjective.",
+      "uses": [
+        "paper-8.4",
+        "mathlib-order-iso-iic"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Theorem 8.2",
+    "pages": [
+      61,
+      62
+    ],
+    "note": "The source proof is factored into a simultaneous insertion/quotient recursion and three proved generic lemmas. Coproduct assembly and the final interval contradiction are fully formalized in the target module."
+  },
+  "statement_notes": [
+    "D is complete for its internal joins. Its inclusion into B is only a Boolean embedding, and is not required to preserve arbitrary joins.",
+    "All embeddings between relative algebras are injective Boolean homomorphisms preserving their relative units.",
+    "p and the auxiliary maps q_alpha are ordinary Boolean homomorphisms; they are not required to preserve infinite joins."
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "There exist complete ccc Boolean algebras with a retraction and order dense kernel such that no positive interval of the retract embeds into a positive kernel interval",
+      "results": "LeanSearch returned generic CompleteBooleanAlgebra/CompleteDistribLattice declarations, not this existence theorem.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "sikorski|Boolean.*[Cc]oproduct|Boolean.*[Cc]ompletion|countable_chain_condition in Mathlib",
+      "results": "No one-line Mathlib specialization supplies the target. Only Rasiowa-Sikorski was found under Sikorski, a different result.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and pinned local Mathlib source inspection; Lean LSP diagnostics",
+      "query": "Boolean retraction with dense kernel and forbidden positive-interval embeddings; IsLUB; completeLatticeOfSup",
+      "results": "No exact target theorem found. Reuse CompleteBooleanAlgebra, BooleanSubalgebra, BoundedLatticeHom, IsLUB and the previously stated project predicates. All-subset least-upper-bound existence characterizes internal completeness; sandbox Lean checks construct a compatible complete Boolean structure from it. lean_local_search still reports rg missing on its own PATH, so local searches use shell rg.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and shared library",
+      "query": "Boolean completion dense lifting section; split Boolean quotient image retraction; order dense kernel containing a family of supremum one; scheduled insertion quotient",
+      "results": "LeanSearch found BooleanSubalgebra.subtype, comap and generic lattice kernels, not any of these packaged theorems. Local searches found no duplicate construction or generic statement. Reused the existing proved ccc pullback theorem, Sikorski extension, dense-fixing lemma, BooleanSubalgebra.map, Equiv.ofBijective, inf_iSup_eq, and OrderIso.Iic with Set.orderIsoOfEq. The transfinite construction is specific to the paper and has no Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The quantified b and d are strictly positive; intervals below 0 are trivial and are not covered by the nonembedding claim.",
+    "Empty schedule turns and turns assigned to nonkernel or zero elements use b_alpha = 0 and u_alpha = 1; Definition 7.1 allows this.",
+    "Q is proved nontrivial before Lemma 8.8 is used, ensuring u_alpha > 0. No ccc assumption on Q is used to construct the chain or section.",
+    "Lemma 8.6 rules out first appearance at the final index lambda. Hence every final positive kernel element receives a turn below lambda.",
+    "The finite/cofinite dense algebra at stage 0 is countable, as required by the universal omission clause in Proposition 7.22.",
+    "Only embeddings among insertion stages preserve arbitrary joins. The proof transfers joins internally to D and does not assume s or the inclusion D -> B preserves arbitrary joins.",
+    "The interval embeddings supplied by Lemma 8.4 and the restriction of s preserve the relative top elements x and d, so their composite has the exact required interval unit.",
+    "Compiled-language-server checks show that the internal least-upper-bound clause constructs a complete Boolean algebra with exactly the inherited Boolean operations; the empty set has least upper bound 0.",
+    "An included positive member d of D cannot also belong to ker p, since p fixes D. The obstruction therefore does not accidentally forbid a self-embedding of one common positive interval.",
+    "The identity retraction on any nontrivial algebra fails the dense-kernel condition; the trivial Boolean algebras are explicitly excluded by Nontrivial B and Nontrivial D.",
+    "Sandbox-only checks verify map_top and map_compl' for homomorphisms from D below d into B below b. The zero D interval is a singleton and imposes no positive-d condition. At b = 0, a homomorphism from a positive D interval cannot be injective."
+  ],
+  "lean": {
+    "module": "Targets.BooleanRetractionObstruction",
+    "declaration": "Paper.exists_booleanRetractionObstruction",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem exists_booleanRetractionObstruction :\n    ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),\n      Nontrivial B ∧ BooleanAlgebra.IsCCC B ∧\n        ∃ D : BooleanSubalgebra B,\n          Nontrivial D ∧ (∀ S : Set D, ∃ d : D, IsLUB S d) ∧ BooleanAlgebra.IsCCC D ∧\n            ∃ p : BoundedLatticeHom B D,\n              IsBooleanRetraction D p ∧ IsOrderDense (booleanKernel p) ∧\n                ∀ b : B, ⊥ < b → b ∈ booleanKernel p → ∀ d : D, ⊥ < d →\n                  ∀ f : BoundedLatticeHom (BooleanInterval d) (BooleanInterval b),\n                    ¬ Function.Injective f\n\nend Paper",
+    "declarations": [
+      "Paper.exists_booleanRetractionObstruction"
+    ],
+    "imports": [
+      "Mathlib.Order.Hom.Set",
+      "Paper.BooleanAlgebra.ComplementaryOmission",
+      "Paper.BooleanAlgebra.CompletionSection",
+      "Paper.BooleanAlgebra.KernelJoinDensity",
+      "Paper.BooleanAlgebra.ScheduledInsertionQuotient",
+      "Paper.BooleanAlgebra.SplitQuotientRetraction",
+      "Paper.BooleanAlgebra.TargetIntervals"
+    ]
+  },
+  "formalization_notes": "The target declaration, its elaborated signature, existing definitions and docstring are unchanged. The original target sorry is replaced by a proof assembling the coproduct lift, constructing a section and literal image retraction, proving dense kernel and composing unital interval embeddings for the final contradiction. Three generic auxiliary theorems are fully proved in their own modules with only standard axioms. The remaining new sorry is Paper.exists_scheduledInsertionQuotient, whose independent construction data and complete source proof have their own node and module. Thus the target proof body contains no sorry but #print axioms still includes sorryAx through the unproved recursion and existing upstream obligations; the project completion criterion has not yet been met. Former direct recursion dependencies are now owned by the scheduled-quotient node. All fifteen former direct imports are transitively retained through the seven used imports; submit_frozen.frozen_changes returns [] and target signatures compare equal.",
+  "local_validation": {
+    "single_file": "All four new modules passed tools/lean_file.sh with SHEAF_GROUP=w022.",
+    "combined": "Exact new declarations and target proof passed as a sandbox combined file in 2.1 s; the only sorry warning is the scheduled insertion quotient theorem.",
+    "frozen_interface": "submit_frozen.frozen_changes=[]; target theorem signatures equal.",
+    "axioms": {
+      "Paper.exists_section_of_dense_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.exists_retraction_of_section": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.isOrderDense_kernel_of_iSup_eq_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.exists_booleanRetractionObstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "sorryAx"
+      ]
+    },
+    "direct_sorry_count": 0,
+    "remaining_new_obligation": "Paper.exists_scheduledInsertionQuotient"
+  }
+}

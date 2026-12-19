@@ -1,0 +1,110 @@
+{
+  "id": "paper-2.15-two-valued-separation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Distinct Boolean values are separated by a two-valued homomorphism",
+  "statement": "For every Boolean algebra D and distinct p,q in D, there is a Boolean homomorphism f:D -> 2 with f(p) != f(q).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Separation paragraph immediately after Lemma 2.13, used in the concrete construction after Definition 2.15",
+    "pages": [
+      7,
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.13",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.13",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-symmetric-difference-zero",
+    "mathlib-boolean-hom-symmetric-difference"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Use the positive symmetric difference and the final assertion of Lemma 2.13",
+    "pages": [
+      7,
+      8
+    ]
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For distinct p and q, their symmetric difference r=(p meet complement(q)) join (q meet complement(p)) is nonzero. Mathlib symmDiff_eq_bot states that a symmetric difference is bottom exactly when its two arguments are equal, so r=0 would contradict p != q.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-symmetric-difference-zero"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply the last assertion of Paper.twoValuedPoints to the nonzero symmetric difference to obtain a bounded lattice homomorphism f:D -> Bool with f(r)=true. Mathlib map_symmDiff' says f(r) is the symmetric difference of f(p) and f(q). If these values were equal, symmDiff_self would make f(r)=bottom=false, contradicting f(r)=true. Thus f separates p and q.",
+      "uses": [
+        "paper-2.13",
+        "mathlib-boolean-hom",
+        "mathlib-symmetric-difference-zero",
+        "mathlib-boolean-hom-symmetric-difference"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection (local pinned Mathlib v4.35.0)",
+      "query": "Boolean algebra homomorphism to Bool separates distinct elements; symmetric difference separation",
+      "results": "No exact Mathlib theorem was found. Lemma 2.13 in the project supplies the needed positive-element-to-2 homomorphism, and the symmetric-difference argument is written here.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of the local pinned Mathlib and project library",
+      "query": "two-valued; separation by Boolean homomorphisms; BoundedLatticeHom Bool; BooleanAlgebra/Defs.lean; Hom/BoundedLattice.lean; Paper/BooleanAlgebra/TwoValuedPoints.lean",
+      "results": "Reused Paper.twoValuedPoints, whose final conjunct supplies a Bool-valued homomorphism taking each nonzero element to true. Bool.instBooleanAlgebra and BoundedLatticeHom are the existing notions; map_compl' ensures complement preservation. No exact pair-separation theorem was found. The LSP local-search tool was attempted but its own environment could not find rg; shell rg was available and used instead.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP goal inspection, shell rg, and direct inspection of pinned Mathlib v4.35.0",
+      "query": "symmDiff_eq_bot; symmDiff_self; map_symmDiff'; twoValuedPoints",
+      "results": "Mathlib.Order.SymmDiff supplies symmDiff_eq_bot and symmDiff_self; Mathlib.Order.Hom.BoundedLattice supplies map_symmDiff' and already imports the symmetric difference module. Reused (Paper.twoValuedPoints D).2.2. No exact pair-separation theorem or existing DAG leaf for the symmetric-difference lemmas was found. Lean LSP local search failed because its server PATH lacks rg; shell rg, live goals, and live diagnostics worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If D is trivial, p != q is impossible, so the theorem is vacuous; there is no added Nontrivial hypothesis.",
+    "For D = Bool and either ordered pair of distinct Boolean values, the identity bounded lattice homomorphism separates them.",
+    "The only input hypothesis is p != q; neither positivity nor an ordering of the pair is required. In particular, either element may be bottom or top.",
+    "The domain D is universe-polymorphic, while the two-element codomain Bool lies in Type. Infinite Boolean algebras are included."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TwoValuedSeparation",
+    "declaration": "Paper.existsTwoValuedHomSeparating",
+    "statement": "theorem existsTwoValuedHomSeparating (D : Type*) [BooleanAlgebra D]\n    {p q : D} (hpq : p ≠ q) :\n    ∃ f : BoundedLatticeHom D Bool, f p ≠ f q"
+  },
+  "formalization_notes": "Paper.existsTwoValuedHomSeparating is proved with no sorry, no new Lean declarations, and no changes to its frozen statement, docstring, or imports. The proof follows the separation paragraph after Lemma 2.13 on page 7, checked directly against the local PDF, using Mathlib symmetric-difference lemmas for the elementary calculations. The only project theorem used is Paper.twoValuedPoints, whose proof is already available and uses only standard axioms. Two Mathlib leaves record the actual reusable facts used by the proof. The original Mathlib.Order.BooleanAlgebra.Defs import is transitively supplied by the other imports but is retained because submit_frozen.py treats removal of an existing import as a forbidden frozen-interface change. No other node or library file is modified.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "SHEAF_GROUP=w020 tools/lean_file.sh lean/.sandbox/w020/s3-paper-2.15-two-valued-separation/lean/Paper/BooleanAlgebra/TwoValuedSeparation.lean",
+    "compile_seconds": 1.5,
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "imports_unchanged": true,
+    "edge_cases": [
+      "If D is trivial, p != q is impossible, so the theorem is vacuous; there is no added Nontrivial hypothesis.",
+      "For D = Bool and either ordered pair of distinct Boolean values, the identity bounded lattice homomorphism separates them.",
+      "The only input hypothesis is p != q; neither positivity nor an ordering of the pair is required. In particular, either element may be bottom or top.",
+      "The domain D is universe-polymorphic, while the two-element codomain Bool lies in Type. Infinite Boolean algebras are included."
+    ]
+  }
+}

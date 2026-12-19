@@ -1,0 +1,87 @@
+{
+  "id": "paper-3.7-realization-support",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Formula realization depends only on its free-name support",
+  "statement": "For every first-order language L, L-structure M, bounded formula phi with free-name type alpha and n bound variables, assignments a,a' agreeing on phi.freeNameSupport and a common bound assignment xs give phi.Realize a xs iff phi.Realize a' xs. This includes quantified formulas and empty supports without a nonemptiness condition on alpha.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Formula realization depends only on its free-name support",
+    "pages": [
+      14,
+      34
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.7",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_deps": [
+    "paper-3.7",
+    "mathlib-first-order-terms",
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_source": {
+    "kind": "agent_written",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.6 and Proposition 3.7, pp. 13-14; proof of Lemma 4.19, pp. 33-34",
+    "note": "The generic language and quantified-formula version is an agent-written structural-induction generalization of the source support argument."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Prove term-value congruence by structural induction. For a free variable use agreement at its singleton support. For a bound variable the two values are the common xs entry. For a function application, each argument support is included in the union support; apply the induction hypotheses and function congruence.",
+      "uses": [
+        "paper-3.7",
+        "mathlib-first-order-terms"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Induct on the bounded formula. Falsum has identical truth value. For equality apply the term-value result to both terms; for a relation apply it to every argument and then the same relation interpretation.",
+      "uses": [
+        "paper-3.7",
+        "mathlib-first-order-formula-realization"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For implication restrict the support hypothesis to each side of the union and apply implication congruence. For a universal quantifier, use the induction hypothesis for every new bound value with the identical Fin.snoc extension of xs on both sides. The quantified formula has the same free support as its body.",
+      "uses": [
+        "paper-3.7",
+        "mathlib-first-order-formula-realization"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct inspection of installed Mathlib, library and DAG",
+      "query": "Realize eqOn freeVar support congr; realize_restrictFreeVar; realize_restrictVar; Term.realize",
+      "results": "No existing declaration states this result for the project qftp or custom freeNameSupport. Reused the existing Mathlib syntax, realization and quantifier-free relabeling leaves. The existing qftpOverList_singleton_controls handles only a singleton named parameter, and is not this general result."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RealizeSupport",
+  "declaration": "FirstOrder.Language.BoundedFormula.realize_iff_of_freeNameSupport_eqOn",
+  "lean": {
+    "module": "Paper.Tree.RealizeSupport",
+    "declaration": "FirstOrder.Language.BoundedFormula.realize_iff_of_freeNameSupport_eqOn",
+    "declarations": [
+      "FirstOrder.Language.BoundedFormula.realize_iff_of_freeNameSupport_eqOn"
+    ],
+    "statement": "universe u v w x\n\nnamespace FirstOrder.Language.BoundedFormula\n\ntheorem realize_iff_of_freeNameSupport_eqOn\n    {L : Language.{u, v}} {M : Type w} [L.Structure M] {α : Type x}\n    {n : ℕ} (φ : L.BoundedFormula α n) (a a' : α → M) (xs : Fin n → M)\n    (h : ∀ i ∈ φ.freeNameSupport, a i = a' i) :\n    φ.Realize a xs ↔ φ.Realize a' xs\n\nend FirstOrder.Language.BoundedFormula",
+    "imports": [
+      "Paper.Tree.AtomicType"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source combined sandbox single-file compile with tools/lean_file.sh; #print axioms; boundary specializations",
+    "compile_result": "Passed without errors or warnings",
+    "local_sorry_count": 0,
+    "axioms": [
+      "Quot.sound"
+    ]
+  }
+}

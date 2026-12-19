@@ -1,0 +1,84 @@
+{
+  "id": "category-localization-multiplicative-closure",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Adjoining identities and composites does not change explicit localization",
+  "statement": "For every category C and morphism property W, the original explicit localization functor W.Q is also a localization for W.multiplicativeClosure.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Localization/Predicate.lean strict universal property; MorphismProperty/Composition.lean multiplicative closure"
+  },
+  "stmt_deps": [
+    "mathlib-category-localization-construction",
+    "mathlib-morphism-property-multiplicative-closure"
+  ],
+  "proof_deps": [
+    "mathlib-category-localization-strict-universal",
+    "mathlib-morphism-property-multiplicative-closure"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-morphism-property-multiplicative-closure"
+      ],
+      "text": "For any functor F, the inverse image of isomorphisms is multiplicative. If F inverts W, the minimality of multiplicative closure therefore implies that F inverts W.multiplicativeClosure."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-category-localization-construction"
+      ],
+      "text": "If F inverts the closure, it inverts W, so use the original explicit localization lift. The factorization and uniqueness equalities are exactly Construction.fac and Construction.uniq."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-category-localization-strict-universal"
+      ],
+      "text": "The preceding construction is the strict universal property of W.Q for the closure, for every target category. Apply IsLocalization.mk' with targets W.Localization and W.multiplicativeClosure.Localization."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "Mathlib",
+    "place": "The strict universal property of explicit localization",
+    "expansion": "Both classes have exactly the same inverting functors; reuse the strict lifts and their uniqueness."
+  },
+  "module": "Paper.CategoryTheory.LocalizationMultiplicativeClosure",
+  "declaration": "Paper.localization_multiplicativeClosure",
+  "declarations": [
+    "Paper.inverts_multiplicativeClosure",
+    "Paper.closureUniversalProperty",
+    "Paper.localization_multiplicativeClosure"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.LocalizationMultiplicativeClosure",
+    "declaration": "Paper.localization_multiplicativeClosure",
+    "statement": "lemma localization_multiplicativeClosure {C : Type u} [Category.{v} C] (W : MorphismProperty C) : W.Q.IsLocalization W.multiplicativeClosure"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "edge_cases": [
+    "Empty or already multiplicative W; identities are always inverted.",
+    "No smallness or existence of a common object is assumed."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10-global-category-homs/preflight.py",
+    "compiler_gate": "Every Lean invocation uses tools/compile_slot.py, timeout 60 seconds and two Lean threads.",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

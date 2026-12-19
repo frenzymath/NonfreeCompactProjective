@@ -1,0 +1,99 @@
+{
+  "id": "paper-8.7-history-kernel-recognition",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A recorded chain recognizes its reserved kernel element locally",
+  "statement": "Let xi index a new element x at beta by indexStageSubset, gamma=tau(beta,xi), and y the transported image in stage gamma. If tau(beta,xi)>=beta and y is positive and killed by q_gamma, then kernelPoint on the restricted chain history at gamma is y.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "A recorded chain recognizes its reserved kernel element locally",
+    "pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-local-kernel-point",
+    "paper-8.7-stage-indexing"
+  ],
+  "proof_deps": [
+    "paper-8.7-history-new-elements",
+    "paper-8.7-local-kernel-recognition"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The lower bound on tau puts beta in the restricted history. The new-element equality makes x a valid candidate in that history.",
+      "uses": [
+        "paper-8.7-history-new-elements"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Its local index is definitionally the same: indexStageSubset applies the same chosen carrier embedding to the same underlying x, and size proofs are propositionally irrelevant. Its turn is therefore gamma and its current image is y.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the local kernel recognition theorem with the given positivity and zero-image hypotheses.",
+      "uses": [
+        "paper-8.7-local-kernel-recognition"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "A recorded chain recognizes its reserved kernel element locally",
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+  "declaration": "Paper.InsertionChain.quotientHistory_kernelPoint_eq",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+    "declaration": "Paper.InsertionChain.quotientHistory_kernelPoint_eq",
+    "declarations": [
+      "Paper.InsertionChain.quotientHistory_kernelPoint_eq"
+    ],
+    "statement": "theorem Paper.InsertionChain.quotientHistory_kernelPoint_eq {F : TestFamily.{u}} (K : InsertionChain F) {Q : Type v} [CompleteBooleanAlgebra Q] (q : ∀ α, BoundedLatticeHom (K.stage α).Carrier Q) (hsize : ∀ β : F.Index, Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam) (τ : (F.Index × F.Index) ↪ F.Index) (hτ : ∀ β ξ : F.Index, β ≤ τ (β, ξ)) (β : F.Index) (x : K.newElements β) : let ξ := indexStageSubset F.lam (K.newElements β) (hsize β) x let γ := τ (β, ξ) let y := K.embedding (WithTop.coe_le_coe.mpr (hτ β ξ)) x.val ⊥ < y → q (γ : InsertionChainIndex F) y = ⊥ → (K.quotientHistory q hsize γ).kernelPoint τ = y",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "The index comparison is rfl, not an assumption that arbitrary enumerations of equal-sized sets agree. The same fixed indexStageSubset rule is retained exactly.",
+  "edge_cases": [
+    "At zero the earlier-image union is empty, so all initial-stage elements are new.",
+    "Unused turns and an empty candidate type select bottom.",
+    "A reserved turn may equal the birth stage: only beta<=gamma is used.",
+    "No infinite-join preservation by any quotient is assumed."
+  ]
+}

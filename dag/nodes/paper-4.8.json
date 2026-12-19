@@ -1,0 +1,164 @@
+{
+  "id": "paper-4.8",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.8 (Intersections of clubs)",
+  "statement": "For an uncountable regular cardinal kappa, the intersection of fewer than kappa clubs in kappa is a club, including the empty intersection. Consequently a union of fewer than kappa nonstationary sets is nonstationary, and deleting a bounded subset from a stationary set leaves a stationary set.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.8 (Intersections of clubs)",
+    "pages": [
+      25
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.2",
+    "paper-4.6"
+  ],
+  "proof_deps": [
+    "paper-4.2",
+    "paper-4.6",
+    "paper-4.6-club-mathlib",
+    "mathlib-small-club-intersection",
+    "mathlib-ordinal-cofinality",
+    "mathlib-cardinal-regular",
+    "mathlib-infinite-cardinal-ordinal-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Regularity identifies Order.cof κ.ord.ToType with κ by Ordinal.cof_toType and Cardinal.IsRegular.cof_ord. Uncountability makes this cofinality different from aleph0, and infinitude gives NoMaxOrder. The new bridge theorem identifies Paper.IsClubIn with Mathlib IsClub on this carrier.",
+      "uses": [
+        "paper-4.2",
+        "paper-4.6",
+        "paper-4.6-club-mathlib",
+        "mathlib-ordinal-cofinality",
+        "mathlib-cardinal-regular",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Translate every club in the family to Mathlib IsClub. IsClub.sInter gives a club intersection because the family cardinality is strictly below the ambient cofinality; translating back gives the first clause. The Mathlib theorem already includes the empty family.",
+      "uses": [
+        "paper-4.6-club-mathlib",
+        "mathlib-small-club-intersection"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For every member A of a small nonstationary family choose a club C_A disjoint from A. IsClub.iInter applies with index type equal to the family subtype; its cardinal-size condition reduces to the given bound after identifying cofinality with κ and simplifying the equal-universe cardinal lifts. Translate this intersection back to Paper.IsClubIn. If x belonged to both the union of the original family and this intersection, union membership gives some A containing x, while intersection membership gives x in C_A, contradicting disjointness. This also treats the empty family.",
+      "uses": [
+        "paper-4.6",
+        "paper-4.6-club-mathlib",
+        "mathlib-small-club-intersection",
+        "mathlib-ordinal-cofinality"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Unpack boundedness of A as an upper bound b. The strict tail Ioi b is closed because it is an upper set; it is cofinal because an element above max(a,b) exists for every a. Given any Paper club D, translate it to a Mathlib club and use IsClub.inter to make D intersect Ioi b club, then translate back. Stationarity of S gives x in S, in D and strictly above b. Since every member of A is at most b, x is outside A. This witnesses that every club meets S minus A.",
+      "uses": [
+        "paper-4.2",
+        "paper-4.6",
+        "paper-4.6-club-mathlib",
+        "mathlib-small-club-intersection",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+    "location": "IsClub.sInter, IsClub.iInter and IsClub.inter; the nonstationary-union and bounded-deletion consequences follow the last paragraph of the paper Lemma 4.8 proof, p. 25."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "IsClub IsStationary club intersection stationary deletion bounded",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean"
+      ],
+      "results": "Mathlib supplies generic club and stationary predicates and cofinality infrastructure, but not the paper-specific branch construction or disjoint stationary family."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the pinned Mathlib and accepted library",
+      "query": "IsClub.sInter; IsClub.iInter; isStationary_iUnion_iff; IsClubIn; IsNonstationaryIn; stationary_tail",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Paper/Ordinal/BoundsCofinality.lean",
+        "Paper/Ordinal/ClubStationary.lean",
+        "Paper/Ordinal/StationaryTail.lean"
+      ],
+      "results": "Mathlib IsClub.sInter and IsClub.iInter give the standard cofinality-based intersection result; isStationary_iUnion_iff gives its stationary-union dual. Paper.stationary_tail already proves a generic-Mathlib bounded-deletion result. This node states all three source conclusions with the already accepted Paper predicates, retaining their explicit strict-unboundedness convention. No new notion is introduced."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection",
+      "query": "IsClub.sInter; IsClub.iInter; IsClub.inter; Cardinal.noMaxOrder; Ordinal.cof_toType; IsUpperSet.dirSupClosed",
+      "results": "The standard Mathlib intersection theorems prove the first clause directly after translating predicates. The second clause uses chosen disjoint club witnesses and the indexed theorem. The third uses the strict-tail club and binary intersection. A reusable Paper-to-Mathlib club equivalence is extracted to the new paper-4.6-club-mathlib node rather than kept private or embedded as a hidden auxiliary declaration."
+    }
+  ],
+  "module": "Paper.Ordinal.ClubIntersections",
+  "declaration": "Paper.club_intersections",
+  "lean": {
+    "module": "Paper.Ordinal.ClubIntersections",
+    "declaration": "Paper.club_intersections",
+    "statement": "theorem Paper.club_intersections {κ : Cardinal.{u}} (hregular : IsRegularCardinal κ)\n    (huncountable : Cardinal.aleph0 < κ) :\n    (∀ 𝒞 : Set (Set κ.ord.ToType), Cardinal.mk 𝒞 < κ →\n      (∀ C ∈ 𝒞, IsClubIn κ C) → IsClubIn κ (⋂₀ 𝒞)) ∧\n    (∀ 𝒜 : Set (Set κ.ord.ToType), Cardinal.mk 𝒜 < κ →\n      (∀ A ∈ 𝒜, IsNonstationaryIn κ A) → IsNonstationaryIn κ (⋃₀ 𝒜)) ∧\n    (∀ S A : Set κ.ord.ToType,\n      IsStationaryIn κ S → IsBoundedIn κ.ord A → IsStationaryIn κ (S \\ A))"
+  },
+  "formalization_notes": [
+    "Stage 3 fills the only sorry in Paper.club_intersections, keeping the frozen statement and its source/proof docstring exactly unchanged. No sorry remains in either delivered module.",
+    "The reusable predicate comparison Paper.isClubIn_iff_isClub is a separate public theorem in its own new node/module. It assumes only aleph0 <= κ and introduces no new definition.",
+    "The proof uses the exact small-intersection Mathlib leaf in place of a new transfinite recursion. Nonstationary unions are handled by chosen disjoint clubs, and bounded deletion by intersecting with a strict tail. All previous paper definition dependencies remain; the actual Mathlib dependencies and bridge node are recorded.",
+    "All original imports are retained because their definitions occur in the frozen statement and proof. The added ClubMathlib import supplies the new bridge and the Mathlib club API. No existing file other than this task module is adapted.",
+    "The Mathlib-only scratch ExpandedCheck.lean contains literal local-notation expansions of the accepted Paper predicates and the exact delivered bridge and main proof bodies. It passed tools/lean_file.sh in 1.9 seconds; #print axioms expanded_club_intersections_check listed only propext, Classical.choice and Quot.sound.",
+    "Actual project-import compilation is blocked by the known w016 mirror defect. The bridge compile stops because local/build/w016/Paper/Ordinal/ClubStationary.olean is absent, and the final main-module compile stops because local/build/w016/Paper/Ordinal/BoundsCofinality.olean is absent; both accepted shared artifacts exist. Normal submit_frozen.py acceptance must compile the final two-module delivery against its fresh shared-library mirror. No tools, stamps, mirror links, shared sources or shared artifacts were changed to bypass this issue."
+  ],
+  "edge_cases": [
+    "The empty club family has cardinality zero and intersection equal to the whole ordinal, which is closed and strictly unbounded since κ is infinite.",
+    "The empty nonstationary family has empty union; the whole ordinal is its disjoint club witness.",
+    "A singleton family recovers its original set. Repeated members of an indexed family disappear on passage to its range without changing the result.",
+    "The family size bound is strict: fewer than κ, not at most κ. Closure alone holds for all intersections, but unboundedness requires the small-family bound.",
+    "Uncountability is essential even for two clubs: on ω the even and odd natural numbers are separately closed and unbounded but their intersection is empty.",
+    "A bounded set may be empty, may meet the stationary set arbitrarily, and may contain its upper bound; the avoiding tail must be strictly above that bound.",
+    "Deleting the empty set leaves S itself. No assumption that the deleted set is a subset of S is needed, since set difference only removes its intersection with S."
+  ],
+  "lean_proof_uses": [
+    "Paper.isClubIn_iff_isClub",
+    "Cardinal.noMaxOrder",
+    "Ordinal.cof_toType",
+    "Cardinal.IsRegular.cof_ord",
+    "Cardinal.IsRegular.aleph0_le",
+    "IsClub.sInter",
+    "IsClub.iInter",
+    "IsClub.inter",
+    "isUpperSet_Ioi",
+    "IsUpperSet.dirSupClosed",
+    "Set.disjoint_left",
+    "Set.mem_sUnion",
+    "Set.mem_iInter"
+  ],
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w016/s3-paper-4.8/ExpandedCheck.lean",
+    "checked_source": "Exact delivered proof bodies, with literal local-notation expansions of the accepted Paper predicates and the bridge as a local theorem. This supplements, and does not replace, actual two-module acceptance compilation.",
+    "exit_code": 0,
+    "compile_seconds": 1.9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "actual_module_compile": "Blocked at first import by absent w016 BoundsCofinality artifact; bridge compile likewise blocked by absent ClubStationary artifact. Both shared dependency artifacts exist.",
+    "frozen_interface_changes": [],
+    "import_prune_check": "passed"
+  }
+}

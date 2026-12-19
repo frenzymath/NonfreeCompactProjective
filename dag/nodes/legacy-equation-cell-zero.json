@@ -1,0 +1,104 @@
+{
+  "id": "legacy-equation-cell-zero",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Signed-cell terms and equation zero tests for the frozen Nat-indexed syntax",
+  "statement": "For the retained Nat-indexed Paper.BooleanTerm n syntax of Definition 2.8, every signed cell is the evaluation of an explicit term in that same syntax, and an equation holds at a tuple exactly when every signed cell on whose two-valued assignment the terms differ is zero. Empty tuples, repeated entries, and trivial Boolean algebras are included.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10, cell restriction and expansion argument, p. 6",
+    "pages": [
+      6
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "paper-2.8",
+    "paper-2.10",
+    "paper-2.10-cell-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Recursively meet the signed variable terms along the toList enumeration of Finset.univ, using top for the empty list. The legacy var constructor gives the chosen input and compl gives its complement. Evaluation commutes with the recursive list meet, List.foldr_inf_eq_inf_toFinset changes the list fold to a finite meet, and inf_image identifies it with the frozen signedCell. Thus cellTerm_eval holds also at arity zero.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If an equation holds, meet both sides with a signed cell. The cell restriction theorem makes each side either the cell or zero according to its bit value. Distinct bit values force the cell to be zero. No nonzero-cell assumption is required.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely expand each term as the finite join of the cells where its bit value is true. A cell occurring on only one side has distinct bits and is zero by hypothesis. Each remaining joinand occurs on both sides, so prove both lattice inequalities. This includes empty tuples, repeated entries and trivial algebras.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 2.10, cell restriction and expansion argument, p. 6",
+    "note": "The omitted elementary address, finite-fold, or reindexing calculation is written out in the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection in the pinned Mathlib, project library and DAG",
+      "query": "cell zero tests; BooleanTerm.eval_inf_signedCell; expansionIntoCells; List.foldr_inf_eq_inf_toFinset; Finset.inf_image",
+      "results": "Mathlib supplies the finite-fold identities but has no statement for the paper-specific frozen BooleanTerm syntax. The retained CellRestriction and Expansion modules are fully proved and provide restriction and expansion. The accepted FiniteCellEquation module provides the analogous results for the distinct presentation syntax, but cannot be imported with Terms because their frozen Paper.BooleanTerm declarations collide. This helper specializes the same source argument to the legacy typed objects without replacing either frozen API."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.LegacyCellEquation",
+    "declaration": "Paper.LegacyCellEquation.equation_iff_cells_zero",
+    "declarations": [
+      "Paper.LegacyCellEquation.cellTerm",
+      "Paper.LegacyCellEquation.cellTerm_eval",
+      "Paper.LegacyCellEquation.equation_iff_cells_zero"
+    ],
+    "imports": [
+      "Paper.BooleanAlgebra.Expansion"
+    ],
+    "statement": "theorem equation_iff_cells_zero {B : Type*} [BooleanAlgebra B] {n : Nat}\n    (b : Fin n → B) (t t' : BooleanTerm n) :\n    t.eval b = t'.eval b ↔\n      ∀ ε : Fin n → Bool, t.eval ε ≠ t'.eval ε → signedCell b ε = ⊥",
+    "statements": {
+      "Paper.LegacyCellEquation.cellTerm": "noncomputable def cellTerm {n : Nat} (ε : Fin n → Bool) : BooleanTerm n",
+      "Paper.LegacyCellEquation.cellTerm_eval": "theorem cellTerm_eval {B : Type*} [BooleanAlgebra B] {n : Nat}\n    (b : Fin n → B) (ε : Fin n → Bool) :\n    (cellTerm ε).eval b = signedCell b ε"
+    }
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w007/prove-retained-completion-ordinary/check.py Paper.BooleanAlgebra.LegacyCellEquation Paper.BooleanAlgebra.CompletionOrdinaryRepresentation Verification",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Single-file compilation under the final module names into a private sandbox artifact mirror; every Lean subprocess passes through tools/compile_slot.py with a 60-second timeout. No shared source or artifact mutation, full build or Mathlib rebuild."
+  },
+  "edge_cases": [
+    "Empty tuples give the top cell; the result holds in trivial Boolean algebras.",
+    "Repeated tuple entries and zero cells are allowed."
+  ],
+  "module": "Paper.BooleanAlgebra.LegacyCellEquation",
+  "declaration": "Paper.LegacyCellEquation.equation_iff_cells_zero",
+  "formalization_notes": "This is the legacy typed counterpart of paper-2.10-equation-cell-zero, needed to complete a retained frozen theorem. The separate helper node records declarations on the incompatible Nat-indexed BooleanTerm, not new mathematical assumptions. No current node binding changes. The proof dependencies paper-2.8, paper-2.10 and paper-2.10-cell-restriction are used through their retained frozen incarnations Paper.BooleanAlgebra.Terms, Paper.expansionIntoCells and Paper.BooleanTerm.eval_inf_signedCell. All helper definitions have explicit data and all proofs are complete."
+}

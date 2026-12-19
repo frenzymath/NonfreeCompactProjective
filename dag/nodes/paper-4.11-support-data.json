@@ -1,0 +1,90 @@
+{
+  "id": "paper-4.11-support-data",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Tagged-sum tree packaging and explicit support",
+  "statement": "For lambda>0, H subset Iio lambda, and H-indexed trees K, package the existing explicit ordinal-block carrier as a Tree using only the root/closure proofs of construction_validity. The scalar support of a raw node is empty for root, its final scalar and every entry of every triple for a terminal, and every indexed triple entry for a branch. Define support on a shifted ambient raw node w to be the set of a such that w is nonroot and there exists a nonroot source v in K_xi with shift(xi,v)=w and a is xi or an unshifted scalar label of v. In particular the root support is empty.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data",
+    "paper-4.11-construction-validity"
+  ],
+  "proof_deps": [],
+  "definition_components": [
+    {
+      "name": "unshifted scalar support",
+      "uses": [
+        "paper-3.3"
+      ],
+      "text": "Read each raw-node constructor explicitly, including all three entries of each triple and all Nat-indexed positions on a branch."
+    },
+    {
+      "name": "tree packaging",
+      "uses": [
+        "paper-4.11-tagged-sum-data",
+        "paper-4.11-construction-validity"
+      ],
+      "text": "Keep the explicit tagged carrier as data and take only the two required proof fields from construction_validity."
+    },
+    {
+      "name": "tagged support",
+      "uses": [
+        "paper-4.11-tagged-sum-data"
+      ],
+      "text": "Use the existential graph of displayed nonroot representations; no shifted value is used as a support label."
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the fixed Mathlib and project sources",
+      "query": "scalarSupport, support_shift, tagged sum, support in Mathlib tree modules and lean/Paper/Tree; DAG support-data/support-shift nodes",
+      "results": "No support function or support-representation theorem for the paper RawNode type already exists. Generic Mathlib trees have different carriers. Reuse Paper.TaggedSum.shift, carrier, labels and construction_validity; product equality is decomposed by the existing Prod.mk.inj."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Root support is empty even if H is inhabited.",
+    "Empty H gives precisely the root.",
+    "Terminal scalars and all triple entries count, regardless of labels at distinct positions decreasing.",
+    "A branch uses every Nat-indexed position.",
+    "The positivity assumption is required only for packaging from the existing validity theorem."
+  ],
+  "module": "Paper.Tree.TaggedSumSupport",
+  "declaration": "Paper.TaggedSum.support",
+  "lean": {
+    "module": "Paper.Tree.TaggedSumSupport",
+    "declaration": "Paper.TaggedSum.support",
+    "declarations": [
+      "Paper.RawNode.scalarSupport",
+      "Paper.TaggedSum.tree",
+      "Paper.TaggedSum.support"
+    ],
+    "statement": "def Paper.TaggedSum.support (lam : Ordinal.{u}) (H : Set (Ordinal.{u}))\n    (K : H → Tree (Set.Iio lam)) (w : RawNode (labels lam H)) : Set (Ordinal.{u}) :=\n  {a | w ≠ .root ∧ ∃ xi : H, ∃ v : RawNode (Set.Iio lam),\n    v ∈ K xi ∧ v ≠ .root ∧ shift lam H xi v = w ∧\n      a ∈ insert xi.val v.scalarSupport}",
+    "supporting_statements": {
+      "Paper.RawNode.scalarSupport": "def RawNode.scalarSupport {L : Set (Ordinal.{u})} : RawNode L → Set (Ordinal.{u})\n  | .root => ∅\n  | .terminal triples scalar =>\n      {scalar.val} ∪ {a | ∃ t ∈ triples, ∃ m : Fin 3, (t m).val = a}\n  | .branch f => {a | ∃ n : ℕ, ∃ m : Fin 3, (f n m).val = a}\n\nnamespace TaggedSum",
+      "Paper.TaggedSum.tree": "def tree (lam : Ordinal.{u}) (hlam : 0 < lam)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam)\n    (K : H → Tree (Set.Iio lam)) : Tree (labels lam H) where\n  carrier := carrier lam H K\n  root_mem := (construction_validity lam hlam H hH K).2.2.2.1\n  restrict_mem := (construction_validity lam hlam H hH K).2.2.2.2"
+    },
+    "imports": [
+      "Paper.Tree.TaggedSumValidity"
+    ]
+  },
+  "formalization_notes": "All three definitions have explicit data, with no sorry in this module. The tree uses construction_validity only for proposition-valued fields; scalarSupport and support are independent of any unfinished theorem. The graph definition agrees with every unique representation by paper-4.11-support-shift. This node keeps generic support data independent of the stationary-tree specialization and prevents cycles.",
+  "verification": {
+    "command": "SHEAF_GROUP=w019 tools/lean_file.sh lean/.sandbox/w019/s2-paper-4.11/CheckedEdges.lean",
+    "result": "Passed in 1.6 seconds. CheckAll (all exact delivered module bodies, with only cross-delivery imports resolved by concatenation) passed in 1.9 seconds; TaggedSumSupport alone passed in 1.3 seconds. LSP reports no errors or warnings on CheckAll or CheckedEdges.",
+    "edge_checks": "Root support empty; empty-tag tree exactly root; literal scalar-only and first-triple shifts; all entries of the first branch triple shifted and later triples unchanged; scalarSupport contained in the original labels; root belongs to zero cut; zero cut exactly the root; lambda cut all nodes; a support entry equal to the bound excludes membership.",
+    "axioms": "scalarSupport and support: only propext, Classical.choice, Quot.sound. tree, support_shift, omittedStationaryTree, omittedTreeCut additionally inherit sorryAx from existing named upstream theorems; construction_validity still has a sorry. No delivered Lean file contains a sorry or axiom.",
+    "static_checks": "All three import_prune_check.py invocations passed; read-only accept.check_nodes passed, all dependencies exist and the graph has no cycle. All 13 declared names match node metadata and are unique. All delivered Lean lines are at most 100 characters.",
+    "compilation_scope": "No shared library file or compiled artifact was manually installed. Newly delivered modules that import one another are elaborated as exact concatenated source for worker checks; normal submit_frozen.py acceptance will compile the three separate files in dependency order."
+  }
+}

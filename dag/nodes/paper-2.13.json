@@ -1,0 +1,113 @@
+{
+  "id": "paper-2.13",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 2.13 (Two-valued points)",
+  "statement": "Every proper filter in a Boolean algebra extends to an ultrafilter; ultrafilters are exactly inverse images of 1 under homomorphisms to the two-element Boolean algebra; and every positive element is sent to 1 by some such homomorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.13",
+    "pages": [
+      7
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-order-filter"
+  ],
+  "proof_deps": [
+    "mathlib-order-ideal-maximal-extension",
+    "mathlib-boolean-prime-ideal",
+    "mathlib-boolean-order-filter",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Given a proper filter F, regard F.dual as an ideal in the dual Boolean algebra. The element top of the dual is bottom of B, which is absent, so this ideal is proper. Apply Order.Ideal.IsProper.exists_le_maximal and wrap the resulting ideal back as a PFilter. The underlying subsets and inclusion orders are definitionally the same.",
+      "uses": [
+        "mathlib-order-ideal-maximal-extension",
+        "mathlib-boolean-order-filter"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For a maximal proper filter U, Mathlib makes U.dual a prime ideal of the dual Boolean algebra. Thus bottom of B is absent, and a join x sup y belongs to U exactly when x or y belongs to U: the forward implication is IsPrime.mem_or_mem in the dual order and the converse is upward closure. A meet belongs exactly when both factors do. Define the characteristic function to Bool by membership. These membership rules, together with top membership and bottom absence, prove all four BoundedLatticeHom laws by the four Boolean cases. Its true-fiber equals U.",
+      "uses": [
+        "mathlib-boolean-prime-ideal",
+        "mathlib-boolean-order-filter",
+        "mathlib-boolean-hom"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For a BoundedLatticeHom f to Bool, let U be its true-fiber. Top preservation makes U nonempty; meet preservation gives a common lower bound in U; monotonicity gives upward closure. Bottom preservation makes U proper. If f(x) is not true, then it is false, and map_compl' makes f(complement x) true. Hence U.dual decides every complementary pair. Mathlib isPrime_of_mem_or_compl_mem makes it prime, and IsPrime.isMaximal makes it maximal. This constructs the required ultrafilter without assuming in advance that the subset is a filter.",
+      "uses": [
+        "mathlib-boolean-prime-ideal",
+        "mathlib-boolean-order-filter",
+        "mathlib-boolean-hom"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "The preceding two constructions prove the true-fiber equivalence for every subset. For nonzero b, the principal filter of b omits bottom, because b <= bottom would imply b = bottom. Extend it by Step 1 and apply the characteristic homomorphism of Step 2. The principal-filter inclusion puts b in the true-fiber, so the homomorphism takes b to true.",
+      "uses": [
+        "mathlib-boolean-order-filter",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n -i \"ultrafilter.*Boolean|Boolean.*ultrafilter|exists.*ultrafilter|Filter.*extend\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and local source inspection (pinned Mathlib v4.35.0)",
+      "query": "PFilter; IsProper.exists_le_maximal; IsMaximal; BoundedLatticeHom Bool; map_compl'",
+      "results": "Order.Ideal.IsProper.exists_le_maximal proves maximal extension for dual ideals. Order.PrimeIdeal supplies the maximal/prime Boolean ideal decision property. Order.Hom.BoundedLattice supplies BoundedLatticeHom and map_compl'. No packaged correspondence of arbitrary Boolean ultrafilters and Bool-valued bounded lattice homomorphisms was found. Set-based Filter/Ultrafilter APIs concern filters on a powerset and are not the right type for arbitrary Boolean algebras.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0; sandbox Lean compilation",
+      "query": "Order.Ideal.IsProper.exists_le_maximal; IsMaximal.isPrime; IsPrime.mem_or_mem; isPrime_of_mem_or_compl_mem; IsPrime.isMaximal; BoundedLatticeHom; map_compl'",
+      "results": "Found exact maximal extension in Mathlib.Order.Ideal and exact prime/maximal and complement-decision facts in Mathlib.Order.PrimeIdeal. Applied them to dual ideals. No existing project node records these theorem matches, so two Mathlib leaves are added. The characteristic homomorphism and its inverse fiber construction remain the proof of Paper.twoValuedPoints itself; no helper declaration is added. Lean LSP local search was attempted but failed because rg is absent from the server PATH; shell rg and direct source inspection worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TwoValuedPoints",
+    "declaration": "Paper.twoValuedPoints",
+    "statement": "theorem twoValuedPoints (B : Type*) [BooleanAlgebra B] :\n    (∀ F : Order.PFilter B, (⊥ : B) ∉ F →\n      ∃ U : Order.PFilter B, F ≤ U ∧ U.dual.IsMaximal) ∧\n    (∀ S : Set B,\n      (∃ U : Order.PFilter B, U.dual.IsMaximal ∧ (U : Set B) = S) ↔\n        ∃ f : BoundedLatticeHom B Bool, S = f ⁻¹' {true}) ∧\n    (∀ b : B, b ≠ ⊥ → ∃ f : BoundedLatticeHom B Bool, f b = true)"
+  },
+  "formalization_notes": "All three assertions of Paper.twoValuedPoints are proved, with its frozen statement and existing docstrings unchanged. The subset characterization includes construction of a proper maximal filter from every true-fiber. Boolean homomorphisms are existing BoundedLatticeHom maps and complement preservation is map_compl'. The trivial Boolean algebra remains allowed: all three clauses are vacuous when appropriate, with no Nontrivial instance added. The proof uses only Mathlib plus local proofs of the clauses of this theorem, with no new public auxiliary declarations and no sorry. Actual proof dependencies are maximal ideal extension, prime/maximal Boolean ideals, the existing PFilter and homomorphism APIs, and Boolean algebra laws. The only new import is Mathlib.Order.PrimeIdeal. The existing Mathlib.Order.PFilter import is transitively supplied by it but is retained because submit_frozen.py rejects removal of any existing import as a frozen interface change; this process limitation is reported in the delivery.",
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 2.13 and its proof, p. 7",
+    "note": "Zorn maximal extension and the prime/maximal Boolean ideal facts are supplied by Mathlib. Primality on the dual directly proves preservation of joins, replacing the explicit De Morgan calculation in the source."
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "SHEAF_GROUP=w024 tools/lean_file.sh lean/.sandbox/w024/s3-paper-2.13/lean/Paper/BooleanAlgebra/TwoValuedPoints.lean",
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "edge_cases": [
+      "No Nontrivial assumption is needed, so the trivial Boolean algebra is included.",
+      "An arbitrary subset, including the empty set and the whole algebra, is covered by the fiber equivalence.",
+      "The last clause assumes exactly b != bottom; the principal-filter properness proof uses no stronger hypothesis."
+    ]
+  }
+}

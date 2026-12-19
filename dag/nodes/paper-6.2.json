@@ -1,0 +1,32 @@
+{
+  "id": "paper-6.2",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Lemma 6.2 (Meeting with a fixed element preserves joins)",
+  "statement": "In a complete Boolean algebra C, for any element b and any indexed family c_i, b meet the join of the c_i equals the join of the elements b meet c_i. This is the complete-algebra instance of the paper's version for any existing join.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.2 (Meeting with a fixed element preserves joins)",
+    "pages": [
+      36
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "theorem inf_iSup_eq in Mathlib/Order/CompleteBooleanAlgebra.lean",
+      "results": "inf_iSup_eq at line 365 states exactly a meet (iSup f) = iSup (a meet f).",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.CompleteBooleanAlgebra",
+    "declaration": "inf_iSup_eq",
+    "adaptation": "Specialize the Frame theorem to CompleteBooleanAlgebra; this is the only version used by Theorem 8.2."
+  }
+}

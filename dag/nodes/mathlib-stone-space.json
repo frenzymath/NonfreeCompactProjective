@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-stone-space",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 9.1 (Stone or profinite space)",
+  "statement": "A Stone space, also called a profinite space, is a compact Hausdorff topological space with a basis of clopen subsets. Empty spaces are allowed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 9.1",
+    "pages": [63]
+  },
+  "stmt_deps": ["mathlib-clopen-subset"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "abbrev Profinite; zeroDimensionalSpace_iff_isTopologicalBasis_isClopen; TotallyDisconnectedSpace; ZeroDimensionalSpace",
+      "results": "Mathlib.Topology.Category.Profinite.Basic defines Profinite as CompHausLike (fun X => TotallyDisconnectedSpace X). Mathlib.Topology.Separation.Regular provides the compact Hausdorff totally disconnected => ZeroDimensionalSpace instance. Mathlib.Topology.InductiveDimension.Classes identifies ZeroDimensionalSpace with a clopen basis, and Mathlib.Topology.Connected.TotallyDisconnected provides T0 plus ZeroDimensionalSpace => TotallySeparatedSpace, hence TotallyDisconnectedSpace.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Category.Profinite.Basic",
+    "declaration": "Profinite",
+    "supporting_declarations": [
+      "Profinite.of",
+      "zeroDimensionalSpace_iff_isTopologicalBasis_isClopen",
+      "isTopologicalBasis_isClopen"
+    ],
+    "adaptation": "Use Profinite directly as the bundled general Stone space. Compactness and Hausdorffness make the Mathlib total-disconnectedness condition equivalent to the paper's clopen-basis condition. Conversely, a compact Hausdorff type with a clopen basis can be bundled using Profinite.of. There is no nonemptiness condition. This is distinct from Stonean, which additionally requires extremal disconnectedness."
+  }
+}

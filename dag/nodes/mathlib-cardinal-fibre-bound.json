@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-cardinal-fibre-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "A bound on all fibres bounds the domain",
+  "statement": "For types A and B in the same universe, a function f : A -> B and a cardinal mu, if every fibre f^(-1)({b}) has cardinality at most mu, then |A| <= |B| times mu.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.mk_le_mk_mul_of_mk_preimage_le",
+    "line": 487,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "mk_le_mk_mul_of_mk_preimage_le; infinite_pigeonhole_card_lt; fibre cardinality; existing DAG fibre bounds",
+      "results": "Cardinal.mk_le_mk_mul_of_mk_preimage_le is exactly this uniform fibre bound. The same application could use infinite_pigeonhole_card_lt in Cardinal/Pigeonhole.lean, but the uniform bound follows the explicit contradiction in the paper. Existing mathlib-cardinal-indexed-union-bound concerns unions; this theorem directly counts fibres of a function."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.mk_le_mk_mul_of_mk_preimage_le",
+    "match": "exact",
+    "specialization": "Use A of cardinality lambda, B of cardinality theta, f(alpha)=i(alpha), and mu=theta. If all fibres have size at most theta, the bound is lambda<=theta*theta; existing mathlib-infinite-cardinal-square reduces the right side to theta."
+  }
+}

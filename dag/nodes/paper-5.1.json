@@ -1,0 +1,128 @@
+{
+  "id": "paper-5.1",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Proposition 5.1",
+  "statement": "An ordinary representation over the other trees, finite on a dense subalgebra, excludes an embedding of the omitted tree algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 5.1",
+    "pages": [
+      35
+    ],
+    "place": "Proposition 5.1 and proof, p. 35; notation E_gamma and J_gamma fixed on p. 34"
+  },
+  "stmt_deps": [
+    "paper-3.10",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-3.22",
+    "paper-3.28",
+    "paper-2.5",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-4.20",
+    "paper-3.29"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For the omitted tree Iγ and the tagged sum Jγ of all the other trees, Lemma 4.20 says that every assignment of codes over Jγ to nodes of Iγ, finite on branches, has a branch η and level n for which the three pairs (g(η), g(Resⁿ_m(η))) for m = 0, 1, 2 are similar.",
+      "uses": [
+        "paper-4.20"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 4.20 and the paragraph immediately before Proposition 5.1"
+      }
+    },
+    {
+      "step": 2,
+      "text": "Apply Proposition 3.29 with source tree I = Iγ, parameter tree J = Jγ, tree algebra Eγ = BA(Iγ), target algebra C, and its dense subalgebra A. The ordinary representation over Jγ is finite on A, and Step 1 supplies the proposition's code-assignment hypothesis, so Proposition 3.29 concludes that no Boolean embedding Eγ → C exists.",
+      "uses": [
+        "paper-3.29",
+        "paper-4.20"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 5.1, p. 35"
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "ordinary representation, tree algebra, IsBooleanEmbedding, and omitted stationary tree exclusion in the accepted library, DAG, and Mathlib Boolean algebra/order files",
+      "results": "The accepted Paper.Tree.Algebra, stationaryTree, omittedStationaryTree, CodeRepresentation.Assignment/IsOrdinary/IsFiniteOnSubalgebra, IsDenseSubalgebra, and IsBooleanEmbedding supply all notions. Mathlib supplies BooleanAlgebra, BooleanSubalgebra and BoundedLatticeHom; map_compl' supplies complement preservation. No new definition or direct Mathlib exclusion theorem is used.",
+      "date": "2026-11-15",
+      "match": "BooleanAlgebra; BooleanSubalgebra; BoundedLatticeHom; BoundedLatticeHom.map_compl'"
+    }
+  ],
+  "statement_dependency_roles": {
+    "paper-3.10": "Definition 3.10: the presented Boolean algebra BA(I_gamma), denoted E_gamma in Section 5.",
+    "paper-4.10": "The actual Section 4 family I_gamma at the fixed cardinal lambda, indexed by gamma < lambda.",
+    "paper-4.11": "The specific tagged sum J_gamma of the trees with indices other than gamma.",
+    "paper-3.22": "An ordinary representation over J_gamma and its finiteness on the subalgebra A.",
+    "paper-3.28": "The positive-element density predicate for the subalgebra A of C.",
+    "paper-2.5": "Boolean embeddings and subalgebras, reusing the existing Mathlib-based API.",
+    "mathlib-boolean-algebra": "The ambient Boolean algebra structure on C."
+  },
+  "diagnosis": {
+    "task": "diagnose-s2-paper-5.1-5",
+    "about": "s2-paper-5.1",
+    "cause": "The accepted stage-1 node omitted all statement dependencies. Its nonempty proof made it split, and the stage-2 gate correctly regarded the empty dependency list as satisfied. All five failed attempts lacked the same paper-specific declarations.",
+    "repair": "Record the actual immediate statement dependencies and keep the node split until their declarations are landed. This is a DAG metadata repair, not a completed Lean statement.",
+    "preserved": "The target statement, target flag, split status, proof dependencies and mathematical proof steps are unchanged. Only the incorrect proof source page is corrected.",
+    "current_blockers": [],
+    "available_notions": "paper-3.28 now supplies Paper.IsDenseSubalgebra, and paper-2.5 supplies Paper.IsBooleanEmbedding. Reuse these declarations.",
+    "process": "A gave-up delivery returns before node checking and landing, so the previous repair drafts did not change the DAG. This diagnose delivery contains the repaired node and uses result delivered. No tool or machine change is needed to repair this item.",
+    "resolution": "All statement dependencies are now accepted and the paper-3.22 compatible CodeRepresentation binding jointly imports with Tree.Algebra. The stage-2 target statement compiles in this delivery."
+  },
+  "edge_cases": [
+    "Use gamma < lambda and the family fixed in Section 4; arbitrary trees are not a replacement for I_gamma and J_gamma.",
+    "The ordinary representation is finite on A only; elements outside A may have countable codes.",
+    "No additional nontriviality, completeness, ccc, topology or cardinality assumption is imposed on C.",
+    "Density supplies 0 < a <= c with a in A for every 0 < c; equality a = c is permitted.",
+    "A Boolean embedding preserves finite Boolean operations and is injective; it need not preserve arbitrary joins.",
+    "The small ordinal index allows gamma = 0 and all gamma < lambda, and excludes gamma = lambda by its type.",
+    "The alphabet is any at most countable alphabet, including an empty alphabet or nullary symbols; no injectivity of the code assignment is assumed.",
+    "The subalgebra may be top; its members, including bottom and top, have finite codes. Density allows a witness equal to the element approximated.",
+    "The ambient Boolean algebra may be trivial; this is not excluded by a hypothesis. The same nonembedding conclusion applies because the fixed source tree algebra is nontrivial.",
+    "C, the tree labels and the code alphabet have independent universes; no same-universe restriction is added."
+  ],
+  "module": "Targets.TreeAlgebraExclusion",
+  "declaration": "Paper.no_embedding_of_ordinaryRepresentation",
+  "lean_statement": "namespace Paper\n\nuniverse u v w\n\n/-- The omitted tree algebra cannot embed into an algebra ordinarily represented over\nthe other trees with finite codes on a dense Boolean subalgebra.\n\nSource: Proposition 5.1 and its proof, printed page 35 of\n`literature/nonfree_tree_algebra_lecture.pdf`; the family is fixed on printed page 34.\n\nThe index type expresses `gamma < lambda` for the fixed Section 4 cardinal parameters.\nThe source is exactly `BA(I_gamma)` and the parameter tree is exactly `J_gamma`, the\ntagged sum omitting `I_gamma`. Only members of `S` must have finite codes; codes outside\n`S` may be countable. An embedding preserves the finite Boolean operations and is\ninjective, with no requirement to preserve arbitrary joins.\n\nProof: Fix `gamma`, the code alphabet, the representation `c`, and the dense subalgebra\n`S`. Lemma 4.20 applied to `I_gamma` and `J_gamma` says that every assignment of codes\nover `J_gamma` to all nodes of `I_gamma`, finite on its infinite branches, has a branch\n`eta` and a natural level `n` such that the three pairs consisting of its branch code\nand the codes of its three level-`n` restrictions are similar. This is precisely the\ncode-assignment hypothesis of Proposition 3.29, with source tree `I_gamma` and parameter\ntree `J_gamma`. Apply that proposition to `c`, its ordinariness, the density of `S`, and\nthe finiteness of `c` on `S`. It concludes that there is no injective Boolean\nhomomorphism from `BA(I_gamma)` to `C`, which is the asserted nonembedding.\n-/\ntheorem no_embedding_of_ordinaryRepresentation\n    (γ : (Cardinals.lam.{u}).ord.ToType) (A : CodeAlphabet.{v})\n    {C : Type w} [BooleanAlgebra C]\n    (c : CodeRepresentation.Assignment (omittedStationaryTree γ) A C)\n    (hc : CodeRepresentation.IsOrdinary c)\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hfinite : CodeRepresentation.IsFiniteOnSubalgebra c S) :\n    ¬ ∃ h : BoundedLatticeHom (stationaryTree γ).Algebra C, IsBooleanEmbedding h\n\nend Paper\n",
+  "lean": {
+    "module": "Targets.TreeAlgebraExclusion",
+    "declaration": "Paper.no_embedding_of_ordinaryRepresentation",
+    "declarations": [
+      "Paper.no_embedding_of_ordinaryRepresentation"
+    ],
+    "statement": "namespace Paper\n\nuniverse u v w\n\n/-- The omitted tree algebra cannot embed into an algebra ordinarily represented over\nthe other trees with finite codes on a dense Boolean subalgebra.\n\nSource: Proposition 5.1 and its proof, printed page 35 of\n`literature/nonfree_tree_algebra_lecture.pdf`; the family is fixed on printed page 34.\n\nThe index type expresses `gamma < lambda` for the fixed Section 4 cardinal parameters.\nThe source is exactly `BA(I_gamma)` and the parameter tree is exactly `J_gamma`, the\ntagged sum omitting `I_gamma`. Only members of `S` must have finite codes; codes outside\n`S` may be countable. An embedding preserves the finite Boolean operations and is\ninjective, with no requirement to preserve arbitrary joins.\n\nProof: Fix `gamma`, the code alphabet, the representation `c`, and the dense subalgebra\n`S`. Lemma 4.20 applied to `I_gamma` and `J_gamma` says that every assignment of codes\nover `J_gamma` to all nodes of `I_gamma`, finite on its infinite branches, has a branch\n`eta` and a natural level `n` such that the three pairs consisting of its branch code\nand the codes of its three level-`n` restrictions are similar. This is precisely the\ncode-assignment hypothesis of Proposition 3.29, with source tree `I_gamma` and parameter\ntree `J_gamma`. Apply that proposition to `c`, its ordinariness, the density of `S`, and\nthe finiteness of `c` on `S`. It concludes that there is no injective Boolean\nhomomorphism from `BA(I_gamma)` to `C`, which is the asserted nonembedding.\n-/\ntheorem no_embedding_of_ordinaryRepresentation\n    (γ : (Cardinals.lam.{u}).ord.ToType) (A : CodeAlphabet.{v})\n    {C : Type w} [BooleanAlgebra C]\n    (c : CodeRepresentation.Assignment (omittedStationaryTree γ) A C)\n    (hc : CodeRepresentation.IsOrdinary c)\n    (S : BooleanSubalgebra C) (hS : IsDenseSubalgebra S)\n    (hfinite : CodeRepresentation.IsFiniteOnSubalgebra c S) :\n    ¬ ∃ h : BoundedLatticeHom (stationaryTree γ).Algebra C, IsBooleanEmbedding h\n\nend Paper\n",
+    "imports": [
+      "Targets.ConditionalExclusion",
+      "Targets.ThreeSimilarSuccessors"
+    ]
+  },
+  "formalization_notes": "Stage 3: the frozen target signature and both existing docstrings are unchanged. The proof directly applies Tree.conditional_exclusion to stationaryTree gamma, omittedStationaryTree gamma and A, using three_similar_successors gamma A as its code-assignment hypothesis. All original assumptions are passed unchanged. The exact proof dependencies remain paper-4.20 and paper-3.29. The module has no local sorry, new helper, definition, axiom, or statement change. Only Targets.ConditionalExclusion and Targets.ThreeSimilarSuccessors are directly imported; the seven removed direct imports remain publicly reachable through them. Status proved records completion of this module proof body. The current axiom audit still inherits sorryAx from the postponed three_similar_successors (Lemma 4.20); conditional_exclusion now uses only the three allowed standard axioms. Final global axiom acceptance therefore awaits Lemma 4.20.",
+  "verification": {
+    "command": "SHEAF_GROUP=w013 tools/lean_file.sh lean/.sandbox/w013/s3-paper-5.1/lean/Targets/TreeAlgebraExclusion.lean",
+    "result": "Exit 0, compiled in 1.3 seconds, no warnings or errors.",
+    "lsp": "lean_diagnostic_messages: success=true, partial=false, timed_out=false, items=[], failed_dependencies=[].",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_source": "lean_verify independently confirms conditional_exclusion uses only propext, Classical.choice and Quot.sound; three_similar_successors still uses sorryAx and its current source has its named stage-2 sorry.",
+    "source_check": "Byte-for-byte comparison of the frozen signature and existing module/theorem docstrings passed; zero local sorry/admit, all lines fit 100 characters, frozen_changes is empty, and redundant_imports confirms public reachability of all seven removed direct imports.",
+    "import_prune_check": "python3 tools/import_prune_check.py Targets.TreeAlgebraExclusion lean/Targets/TreeAlgebraExclusion.lean lean/.sandbox/w013/s3-paper-5.1/lean/Targets/TreeAlgebraExclusion.lean: exit 0.",
+    "scope": "Assigned sandbox only; single-file slot-gated compilation and LSP checks. No shared Lean source or DAG mutation, accept/submit, whole-library build, or Mathlib rebuild."
+  }
+}

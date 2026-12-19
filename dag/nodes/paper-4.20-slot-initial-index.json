@@ -1,0 +1,113 @@
+{
+  "id": "paper-4.20-slot-initial-index",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Parameter addresses occupy an initial segment of an ordinal at least omega",
+  "statement": "Given a code shape sigma, any parameter filling, a set valid of addresses at which parameterAt is some value, and an ordinal o >= omega, the valid addresses admit an injective reading-order-preserving map into o.ToType whose range is an initial segment.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.19, pp. 18-19, and Lemma 4.20 padding proof, p. 34",
+    "place": "pp. 18-19 and 34"
+  },
+  "stmt_deps": [
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-4.20-finite-prefix",
+    "mathlib-relation-embedding-collapse",
+    "mathlib-ordinal-lift-initial-segment"
+  ],
+  "proof": [
+    {
+      "step": "Define the finite slot count recursively: one at a slot and the sum of the child counts at an application. Rank a valid path by preceding child slot counts plus its rank in its own child. Structural induction proves that this is below the total count.",
+      "uses": [
+        "paper-4.20-finite-prefix"
+      ]
+    },
+    {
+      "step": "For two valid finite paths in lexicographic order, different first children are separated by the finite-prefix inequality; equal first children reduce to induction. A slot has only the empty valid path, so no proper-prefix case remains.",
+      "uses": [
+        "paper-4.20-finite-prefix"
+      ]
+    },
+    {
+      "step": "For a countable shape sum both slot counts in all preceding pairs. Add the first member count when taking a slot in the second member. The sum through an earlier pair is bounded by any later pair prefix, so valid addresses are strictly ranked in the naturals. Finite shapes use only index zero and the first side.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Lexicographic address order is trichotomous. Strict ranks therefore give an injective relation embedding of every valid-address subtype into Nat.lt. Collapse its range to an initial segment, filling any gaps.",
+      "uses": [
+        "mathlib-relation-embedding-collapse"
+      ]
+    },
+    {
+      "step": "The omega <= o hypothesis yields an initial-segment embedding from the naturals to o.ToType by the ordinal comparison theorem, including across universes. Compose the two initial segments. Their defining properties give injectivity, strict order preservation and downward closure of the range.",
+      "uses": [
+        "mathlib-ordinal-lift-initial-segment"
+      ]
+    }
+  ],
+  "proof_origin": "Agent-written formal details of the source argument; no additional mathematical hypothesis.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "List.Lex.trichotomous; finite-tree slot count; RelEmbedding.collapse; Ordinal.lift_type_le",
+      "results": "Mathlib has trichotomy for list lexicographic order, range collapse and ordinal initial-segment comparisons. It has no paper-specific finite-tree slot rank. The new proof uses these exact general results and the extracted Fin-prefix arithmetic.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.ShapeSlotRanks",
+    "declaration": "Paper.ShapeSlotRank.exists_initialSlotIndex",
+    "declarations": [
+      "Paper.ShapeSlotRank.fslotCount",
+      "Paper.ShapeSlotRank.fpathRank",
+      "Paper.ShapeSlotRank.cprefix",
+      "Paper.ShapeSlotRank.cblock",
+      "Paper.ShapeSlotRank.cprefix_add_block_le",
+      "Paper.ShapeSlotRank.acode",
+      "Paper.ShapeSlotRank.fpathRank_lt",
+      "Paper.ShapeSlotRank.fpathRank_strict",
+      "Paper.ShapeSlotRank.acode_strict",
+      "Paper.ShapeSlotRank.AddressLex",
+      "Paper.ShapeSlotRank.addressLex_trichotomy",
+      "Paper.ShapeSlotRank.exists_initialSlotIndex"
+    ],
+    "statement": "{A : CodeAlphabet.{u}} {J : Type v} (σ : CodeShape A) (params : σ.ParameterList J) (valid : CodeShape.Address → Prop) (hvalid : ∀ a, valid a → (CodeShape.parameterAt σ params a).isSome) (o : Ordinal.{u}) (ho : Ordinal.omega0 ≤ o) : ∃ e : {a // valid a} → o.ToType, Function.Injective e ∧ (∀ {a b}, AddressLex a.1 b.1 → e a < e b) ∧ (∀ {i j}, i < j → j ∈ Set.range e → i ∈ Set.range e)",
+    "imports": [
+      "Mathlib.Data.List.Lex",
+      "Mathlib.SetTheory.Ordinal.Basic",
+      "Paper.Codes.Similarity",
+      "Paper.Order.FinitePrefix"
+    ]
+  },
+  "formalization_notes": "The rank theorem uses parameterAt.isSome rather than the later frozen HasSlot declaration, so it is independent of ShapePadding and creates no import or DAG cycle. The set of valid addresses need only be a subset of actual addresses; after collapse even a sparse subset has initial range.",
+  "edge_cases_checked": [
+    "Nullary finite shapes have zero slot count.",
+    "Empty valid sets give the empty initial segment.",
+    "A single slot has rank zero.",
+    "The checked sparse countable shape has two empty preceding pairs and ranks 0,1,2 for the three actual slots of its third pair.",
+    "Both sides of each pair remain distinct.",
+    "Only actual leaf paths are ranked strictly; the false assertion that all finite paths are well-ordered lexicographically is not used."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w028 tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "result": "Combined sandbox verification passed in 1.9 seconds, no errors or warnings; all new module bodies precede the unchanged main statement in import order.",
+    "sha256": "c1780e615904045a8bd0578872e5e9f6681627341b919fb61f83638711474191",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "additional_checks": {
+      "FinitePrefix": "Standalone module compile passed in 1.6 seconds.",
+      "ShapeCardinality": "Standalone module compile passed in 1.4 seconds.",
+      "ShapeLengths": "Dependency-minimal combined ShapeCardinality+ShapeLengths compile passed in 1.4 seconds.",
+      "ShapeSlotRanks": "Dependency-minimal combined FinitePrefix+ShapeSlotRanks compile passed in 1.8 seconds."
+    }
+  }
+}

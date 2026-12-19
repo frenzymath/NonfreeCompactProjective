@@ -1,0 +1,152 @@
+{
+  "id": "paper-4.16",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.16 (One step of the construction)",
+  "statement": "Fix gamma<lambda and f:I_gamma -> <c J_gamma. For every input (beta,sigma), with theta<=beta<lambda and sigma a finite list of increasing triples whose scalars are below beta, there are scalars beta<a_0<a_1<a_2<R(beta,sigma)<lambda such that f(sigma concatenated with the scalar a_m), m<3, have a common length rho<c and the same quantifier-free type over J_gamma[beta], while every entry of all three tuples lies in J_gamma[R(beta,sigma)]. The choices may be fixed simultaneously for all inputs.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.16 (One step of the construction)",
+    "pages": [
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.6",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.4"
+  ],
+  "proof_deps": [
+    "paper-4.15",
+    "paper-4.16-small-family-cut-bound",
+    "paper-4.10",
+    "paper-4.4",
+    "paper-3.6",
+    "mathlib-cardinal-infinite-fiber",
+    "mathlib-cardinal-cantor",
+    "mathlib-infinite-cardinal-square",
+    "mathlib-initial-cardinal-segment-bound",
+    "mathlib-infinite-cardinal-ordinal-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For each scalar x below lambda take the finite terminal node (sigma,x) in I_gamma and color it by the Sigma pair of its output ordinal length and quantifier-free type over J_gamma[beta]. Its color range is a subset of the range counted by Lemma 4.15, so has cardinality at most theta.",
+      "uses": [
+        "paper-4.10",
+        "paper-4.4",
+        "paper-3.6",
+        "paper-4.15"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The initial segment through beta injects into (beta+1).ToType. Since beta+1<lambda.ord and lambda is the successor cardinal of theta, that segment has cardinality at most theta. Extend the color map to all lambda scalars by giving each scalar in this initial segment its own separate color, disjoint from the original colors. The enlarged range still has size at most theta+theta=theta<lambda. Cardinal.exists_infinite_fiber gives an infinite fiber. An added initial-segment color has a singleton fiber, hence this fiber has an original color and consists entirely of scalars above beta. Choose a three-element finite subset and sort it increasingly; this defines the required order embedding t.",
+      "uses": [
+        "mathlib-cardinal-infinite-fiber",
+        "mathlib-initial-cardinal-segment-bound",
+        "mathlib-infinite-cardinal-square",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Equality of Sigma colors gives equal ordinal lengths and heterogeneous equality of their quantifier-free types. Eliminating the length equality rewrites each output as ShortTuple.mk rho h_rho v_m on the exact common index type rho.ToType, and gives equality of their types over the cut. This preserves the ordered entries and also handles rho=0.",
+      "uses": [
+        "paper-3.6",
+        "paper-4.4"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The three entry functions form a family indexed by Fin 3 times rho.ToType. Its cardinality is at most 3 times continuum, hence at most continuum<lambda. Apply the small-family cut-bound theorem with this family and the third selected scalar t(2), obtaining R strictly above t(2) and containing every entry in J_gamma[R].",
+      "uses": [
+        "paper-4.16-small-family-cut-bound",
+        "mathlib-cardinal-cantor",
+        "mathlib-infinite-cardinal-square"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Apply classical choice simultaneously to the pointwise triple and cut endpoint witnesses for every admissible beta and finite prefix sigma. The chosen a and R have the exact dependent input types in the frozen statement, and their pointwise witness supplies all the assertions.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.16, p. 31",
+    "note": "Follows the source coloring and common-support-bound proof; singleton colors on the excluded initial segment allow direct use of Mathlib infinite-fiber pigeonhole. The source chooses least triples; the formal proof uses classical choice of eligible triples, as permitted by the existential statement."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "matching three tuple types pigeonhole finite cut",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+        "Mathlib/ModelTheory"
+      ],
+      "results": "No paper-specific one-step construction was found. Generic cardinal pigeonhole and arithmetic are only ingredients; the stated rule is paper-specific."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted; shell rg and pinned source inspection",
+      "query": "exists_infinite_fiber; ShortTuple; qftpOver; stationaryTree; terminal_mem_stationaryTree; omittedTreeCut; club_recursion_bounds",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+        "Paper/Tree",
+        "Paper/SetTheory/CardinalParameters.lean",
+        "Paper/Ordinal/RecursionBounds.lean",
+        "dag/nodes"
+      ],
+      "results": "No exact existing one-step theorem was found. Mathlib Cardinal.exists_infinite_fiber is a possible generic pigeonhole ingredient. Reused the existing tree, finite membership, short-tuple, quantifier-free-type, cut and recursion-input interfaces. The LSP local search backend lacks rg; shell rg worked. LSP diagnostics succeeded."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg, pinned-source inspection and single-file Lean checks",
+      "query": "Cardinal.exists_infinite_fiber; Finset.sortedLT_sort; Sigma.mk.inj; Ordinal.iSup_lt_of_lt_cof; ScalarSupport; DAG search for existing cut-bound helper",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+        "Mathlib/Data/Finset/Sort.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean",
+        "Paper/Tree",
+        "dag/nodes"
+      ],
+      "results": "Reused Mathlib infinite-fiber pigeonhole and finite sorting. Found and reused the already-proved terminal_scalarSupport_finite theorem. No existing small-family common cut-bound theorem was found; extracted the paper-specific helper in a new module and node."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Tree.OneStep",
+    "declaration": "Paper.exists_stationary_one_step",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem exists_stationary_one_step\n    (γ : (Cardinals.lam.{u}).ord.ToType)\n    (f : (stationaryTree γ).Node → ShortTuple.{u, u + 1} (omittedStationaryTree γ).Node) :\n    ∃ (a : (β : lambda.{u}.ord.ToType) → theta.{u}.ord ≤ (β : Ordinal.{u}) →\n        (σ : List (Triple (Set.Iio lambda.{u}.ord))) →\n        (∀ t ∈ σ, ∀ m : Fin 3, (t m).val < (β : Ordinal.{u})) →\n        Triple (Set.Iio lambda.{u}.ord))\n      (R : (β : lambda.{u}.ord.ToType) → theta.{u}.ord ≤ (β : Ordinal.{u}) →\n        (σ : List (Triple (Set.Iio lambda.{u}.ord))) →\n        (∀ t ∈ σ, ∀ m : Fin 3, (t m).val < (β : Ordinal.{u})) →\n        lambda.{u}.ord.ToType),\n      ∀ (β : lambda.{u}.ord.ToType) (hβ : theta.{u}.ord ≤ (β : Ordinal.{u}))\n        (σ : List (Triple (Set.Iio lambda.{u}.ord)))\n        (hσ : ∀ t ∈ σ, ∀ m : Fin 3, (t m).val < (β : Ordinal.{u})),\n        let t := a β hβ σ hσ\n        let r := R β hβ σ hσ\n        (β : Ordinal.{u}) < (t 0).val ∧\n        (t 2).val < (r : Ordinal.{u}) ∧\n        ∃ (ρ : Ordinal.{u}) (hρ : ρ < Cardinal.continuum.{u}.ord)\n          (v : Fin 3 → ρ.ToType → (omittedStationaryTree γ).Node),\n          (∀ m : Fin 3,\n            f ⟨RawNode.terminal σ (t m), terminal_mem_stationaryTree γ σ (t m)⟩ =\n              ShortTuple.mk ρ hρ (v m)) ∧\n          (∀ m : Fin 3,\n            Tree.qftpOver (v m) (omittedTreeCut γ (β : Ordinal.{u})) =\n              Tree.qftpOver (v 0) (omittedTreeCut γ (β : Ordinal.{u}))) ∧\n          (∀ (m : Fin 3) (i : ρ.ToType),\n            v m i ∈ omittedTreeCut γ (r : Ordinal.{u}))\n\nend Paper"
+  },
+  "formalization_notes": "The frozen theorem statement and existing docstring are unchanged. The exact output ordinal length is retained using equality of Sigma colors, and the three original output tuples are rewritten with a common slot type; no cardinal-length substitution is used. All choices are made simultaneously with the original admissible dependent input convention. The family cut bound is extracted to Paper.Tree.SmallFamilyCutBound as a reusable theorem, with its own node. The direct proof no longer calls paper-4.5 or the support formulas; those dependencies are used inside the new bound theorem. Existing direct imports StationarySum, QuantifierFreeType, CardinalParameters and Bounds are transitively provided by TupleTypeCount and the bound module. The use of Lemma 4.15 is its corrected source-strength statement for tuples from the whole J_gamma over cut parameters.",
+  "edge_cases_checked": [
+    "The empty prefix satisfies the scalar-bound input predicate at every beta (compiled check).",
+    "The boundary beta = theta.ord is admitted, and theta.ord < lambda.ord (compiled checks).",
+    "A prefix may repeat a triple: there is no increase requirement between successive triples (compiled check).",
+    "Zero-length tuples are allowed, even over an empty entry type (compiled check with a universe-correct ULift Empty); their cut-entry condition is vacuous.",
+    "The image lengths of f may vary with the scalar; the selected three must equal one common ordinal rho, not merely have equal cardinalities.",
+    "No tuple entries are required to be distinct, and f may be constant, noninjective, or otherwise arbitrary.",
+    "Strict cut membership bounds every support ordinal, including the tag, and excludes equality at the cut endpoint.",
+    "R is below lambda intrinsically; it is explicitly strictly above the largest selected scalar. Neither beta nor R is assumed to be a limit ordinal.",
+    "The lower-bound and prefix-bound proofs are input arguments, so the choice rules are only required on admissible inputs; proof irrelevance prevents extra choices of proof representatives.",
+    "The two existing cardinal-parameter packages are definitionally equal, so the selected R can be passed to the Lemma 4.17 input interface without transport (compiled equality checks)."
+  ],
+  "verification": {
+    "single_file_compile": "Both exact delivered modules compiled without warnings in dependency order, using a sandbox-only compiled overlay and tools/compile_slot.py; tools/lean_file.sh also checked SmallFamilyCutBound directly.",
+    "frozen_interface": "submit_frozen.frozen_changes reports [] for OneStep; no frozen declaration or signature changed.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": "SmallFamilyCutBound: [propext, Classical.choice, Quot.sound]. OneStep additionally inherits sorryAx from the existing unproved Paper.omittedTree_shortTuple_type_count (paper-4.15); no sorry or axiom is introduced in either delivered source.",
+    "edge_checks": "Sandbox checks passed for an empty small family and existence of zero-length tuple maps. The proof uniformly handles empty tuple index sets and repeated entries, and keeps beta<first scalar and third scalar<R strict."
+  }
+}

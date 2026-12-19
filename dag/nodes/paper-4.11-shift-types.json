@@ -1,0 +1,104 @@
+{
+  "id": "paper-4.11-shift-types",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Literal first-coordinate shifts preserve quantifier-free tree types",
+  "statement": "A fixed-tag literal shift is injective, commutes with restrictions, preserves and reflects all tree-language predicates, and leaves every parameter-free quantifier-free tuple type unchanged, including the root and arbitrary tuple sizes.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11-tagged-sum-data",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6-label-embedding",
+    "paper-3.3-prefix-entry-ext",
+    "paper-4.11-restriction-commutation"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cancel the block embedding at coordinate zero and the unchanged-label inclusion at positive coordinates in each terminal or branch constructor; the root remains distinct.",
+      "uses": [
+        "paper-3.6-label-embedding",
+        "paper-3.3-prefix-entry-ext",
+        "paper-4.11-restriction-commutation"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Compute entry_shift with the block embedding at zero and inclusion at every positive position. Entrywise prefix extensionality reflects raw-prefix equality.",
+      "uses": [
+        "paper-3.6-label-embedding",
+        "paper-3.3-prefix-entry-ext",
+        "paper-4.11-restriction-commutation"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Package the shift as a first-order embedding: it fixes root, commutes with restrictions, preserves length, and reflects equality, prefixes, scalar order and actual triples. Apply Mathlib quantifier-free realization invariance to the joint assignment.",
+      "uses": [
+        "paper-3.6-label-embedding",
+        "paper-3.3-prefix-entry-ext",
+        "paper-4.11-restriction-commutation"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Tree.ShiftTypes",
+  "declaration": "Paper.TaggedSum.qftp_shift",
+  "lean": {
+    "module": "Paper.Tree.ShiftTypes",
+    "declaration": "Paper.TaggedSum.qftp_shift",
+    "declarations": [
+      "Paper.TaggedSum.shift_injective",
+      "Paper.TaggedSum.entry_shift",
+      "Paper.TaggedSum.rawPrefix_shift_eq_iff",
+      "Paper.TaggedSum.qftp_shift"
+    ],
+    "statement": "theorem qftp_shift (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) (xi : H) {I : Tree (Set.Iio lam)} {J : Tree (labels lam H)} (e : I.Node → J.Node) (he : ∀ x, (e x).val = shift lam H xi x.val) {ι : Type v} (a : ι → I.Node) : Tree.qftp a = Tree.qftp (e ∘ a)",
+    "imports": [
+      "Paper.Tree.LabelEmbedding",
+      "Paper.Tree.PrefixEntryExt",
+      "Paper.Tree.ShiftRestriction"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

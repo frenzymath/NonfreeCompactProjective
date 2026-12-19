@@ -1,0 +1,82 @@
+{
+  "id": "paper-4.14-length-code-recovery",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Natural length marker recovers ordinal length",
+  "statement": "For raw nodes v and w over the same ordinal label set, lengthCode(v)=lengthCode(w) implies length(v)=length(w).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, first-exit and counting-record arguments",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data",
+    "paper-4.14-node-length-code"
+  ],
+  "proof_deps": [
+    "paper-3.3-node-data",
+    "paper-4.14-node-length-code"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Split both raw nodes by constructor. Distinct constructors have disjoint markers. For terminals, cancel the added two to recover equal numbers of triples, and hence equal ordinal lengths. Root lengths are both zero and branch lengths both omega.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-4.14-node-length-code"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, first-exit and counting-record arguments, pp. 29-30",
+    "note": "The complete source argument is stated in the declaration docstring. Lean checks the complete proof."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.LengthCode",
+  "declaration": "Paper.RawNode.length_eq_of_lengthCode_eq",
+  "lean": {
+    "module": "Paper.Tree.LengthCode",
+    "declaration": "Paper.RawNode.length_eq_of_lengthCode_eq",
+    "declarations": [
+      "Paper.RawNode.length_eq_of_lengthCode_eq"
+    ],
+    "statement": "theorem Paper.RawNode.length_eq_of_lengthCode_eq {L : Set (Ordinal.{u})} {v w : RawNode L} (h : v.lengthCode = w.lengthCode) : v.length = w.length",
+    "imports": [
+      "Mathlib.SetTheory.Ordinal.Arithmetic",
+      "Paper.Tree.NodeData"
+    ]
+  },
+  "edge_cases": [
+    "No label-set nonemptiness is required.",
+    "Equal length markers need not imply equal nodes; only equal lengths are claimed."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on exact-source concatenation, with intra-delivery imports removed; #print axioms",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "81e5b50998cbf39329f1b48c924856abf4376011ad7b317b2a64d8eac113ac3c",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  }
+}

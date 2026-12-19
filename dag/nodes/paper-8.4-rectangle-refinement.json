@@ -1,0 +1,90 @@
+{
+  "id": "paper-8.4-rectangle-refinement",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Refining a coproduct rectangle by one factor",
+  "statement": "In a Boolean coproduct of nontrivial factors, let a finite rectangle have nonzero entries. If a is nonzero in factor i, and its meet with the old entry is nonzero whenever i belongs to the support, then the meet of the rectangle with the image of a is nonzero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "paper-2.17",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.17",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Insert i into the finite support. At i use the old entry met with a if an old entry exists, and a otherwise; leave all other entries unchanged. The hypotheses make every new entry nonzero.",
+      "uses": [
+        "paper-2.16"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply the nonzero-rectangle criterion to this new rectangle.",
+      "uses": [
+        "paper-2.17"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The finite-meet bounds and monotonicity of each factor map put the new rectangle below the original rectangle and below the image of a. Their meet therefore cannot vanish.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ],
+    "note": "The finite-support and two-coordinate arguments are written out from the source proof."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0, the shared library, and the DAG",
+      "query": "Boolean coproduct rectangle meets one factor; countable coproduct unused factor; injective Boolean hom into a larger principal interval",
+      "results": "No matching theorem or duplicate project declaration. Reused rectangleTest, interval_split, twoValuedPoints, Finset.inf_le/le_inf, Infinite.exists_notMem_finset, and bounded lattice homomorphism preservation laws. The Lean LSP name search was unavailable because its process could not find rg; shell rg searches succeeded.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.RectangleRefinement",
+  "declaration": "Paper.booleanRectangle_inf_factor_ne_bot",
+  "declarations": [
+    "Paper.booleanRectangle_inf_factor_ne_bot"
+  ],
+  "lean_statement": "theorem booleanRectangle_inf_factor_ne_bot {ι : Type u} {B : ι → Type v}\n    [∀ i, BooleanAlgebra (B i)] [∀ i, Nontrivial (B i)]\n    {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hc : IsBooleanCoproduct B inclusion) (s : Finset ι) (b : ∀ j : s, B j.1)\n    (hb : ∀ j : s, b j ≠ ⊥) (i : ι) (a : B i) (ha : a ≠ ⊥)\n    (hab : ∀ hi : i ∈ s, b ⟨i, hi⟩ ⊓ a ≠ ⊥) :\n    booleanRectangle inclusion s b ⊓ inclusion i a ≠ ⊥",
+  "edge_cases": [
+    "Empty support: insert i with entry a.",
+    "If i already occurs, the compatibility hypothesis is precisely nonvanishing of the refined entry.",
+    "No nonempty-support or finite-index-type assumption is used."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "command": "tools/lean_file.sh lean/.sandbox/w020/s3-paper-8.4/lean/Paper/BooleanAlgebra/Combined.lean",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "No sorry in this declaration. The axiom check still contains sorryAx from upstream rectangleTest; the dependency remains explicitly recorded."
+  }
+}

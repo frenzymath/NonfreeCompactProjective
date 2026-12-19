@@ -1,0 +1,69 @@
+{
+  "id": "paper-2.7-nested-interval",
+  "kind": "definition",
+  "status": "proved",
+  "target": false,
+  "label": "Flattening nested Boolean intervals",
+  "statement": "For a Boolean algebra B, c∈B and v∈B restricted to c, the specified order isomorphism from (B restricted to c) restricted to v to B restricted to the ambient value of v retains the ambient element in both directions.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.7, relative interval carrier, p. 5"
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.7, relative interval carrier, p. 5",
+    "note": "Explicit elementary consequence of the cited definition or universal property."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "An element of the nested interval has ambient value a≤v≤c. Send it to a in the ambient interval below v, keeping its proof a≤v.",
+      "uses": [
+        "paper-2.7"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Conversely an ambient a≤v also satisfies a≤c by transitivity. Insert that witness to regard a as an element of the nested interval. Both composites retain all values, so subtype extensionality gives both inverse laws. The inherited order in both types is precisely the ambient order.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg over pinned Mathlib v4.35.0 and the current project; direct source inspection",
+      "query": "Iic nested IicIic flatten subtype OrderIso OrderIso.Iic",
+      "results": "Mathlib OrderIso.Iic transports intervals along an existing ambient isomorphism; no direct nested-interval flattening declaration was found. The two maps are explicit subtype constructors, with inherited order and definitional inverse laws.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "v=0 gives the canonical map between two trivial intervals.",
+    "v=c gives flattening below the relative unit; the same ambient formula applies.",
+    "The construction uses no completeness or positivity assumption."
+  ],
+  "module": "Paper.BooleanAlgebra.IntervalNested",
+  "declaration": "Paper.booleanInterval_nested",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalNested",
+    "declaration": "Paper.booleanInterval_nested",
+    "statement": "universe u v w x\n\nnamespace Paper\n\ndef booleanInterval_nested {B : Type u} [BooleanAlgebra B] {c : B}\n    (v : BooleanInterval c) : BooleanInterval v ≃o BooleanInterval (v : B)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.Interval"
+    ]
+  },
+  "formalization_notes": "Mathlib OrderIso.Iic transports intervals along an existing ambient isomorphism; no direct nested-interval flattening declaration was found. The two maps are explicit subtype constructors, with inherited order and definitional inverse laws. The declaration compiles without sorry. Its data and inverse maps are explicit."
+}

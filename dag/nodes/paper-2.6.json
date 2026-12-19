@@ -1,0 +1,58 @@
+{
+  "id": "paper-2.6",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.6 (Direct product)",
+  "statement": "For Boolean algebras B and D, the direct product B × D has carrier B × D, with bottom, top, meet, join, and complement computed coordinatewise. The same coordinatewise construction applies to any finite product.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.6 (Direct product), §2.1, p. 5"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "coordinatewise direct product BooleanAlgebra instance",
+      "results": "Mathlib has product instances for lattice-like structures, but no paper-specific named direct-product construction; use the standard coordinatewise product.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "Prod.instBooleanAlgebra; Pi.instBooleanAlgebra; coordinatewise Boolean operations",
+      "results": "Mathlib.Order.BooleanAlgebra.Basic contains the exact constructions: Prod.instBooleanAlgebra at line 600 and Pi.instBooleanAlgebra at line 609. Their inherited product and function operations compute bottom, top, meet, join, and complement coordinatewise. The Pi instance specializes to every finite index type, including Fin 0. No paper-specific product definition is needed. Local LSP searches were attempted but the server could not find rg on its own PATH; shell rg worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DirectProduct",
+    "declaration": "Prod.instBooleanAlgebra",
+    "declarations": [
+      "Prod.instBooleanAlgebra",
+      "Pi.instBooleanAlgebra"
+    ],
+    "statement": "instance Prod.instBooleanAlgebra {B : Type u} {C : Type v} [BooleanAlgebra B] [BooleanAlgebra C] : BooleanAlgebra (B × C)",
+    "supporting_statements": {
+      "Pi.instBooleanAlgebra": "instance Pi.instBooleanAlgebra {ι : Type u} {B : ι → Type v} [∀ i, BooleanAlgebra (B i)] : BooleanAlgebra (∀ i, B i)"
+    },
+    "notion_map": {
+      "binary direct product B × C": "B × C with Prod.instBooleanAlgebra",
+      "finite direct product of a family B indexed by a finite type ι": "(∀ i, B i) with Pi.instBooleanAlgebra",
+      "product of n factors": "(∀ i : Fin n, B i) with Pi.instBooleanAlgebra",
+      "bottom and top": "the pairs (⊥, ⊥), (⊤, ⊤), or the corresponding constant dependent functions",
+      "meet, join, and complement": "the existing coordinatewise product or function operations"
+    }
+  },
+  "formalization_notes": "Definition 2.6 is exactly Mathlib’s existing binary and dependent indexed product construction. The new module documents the source and exposes both instances through the single necessary import Mathlib.Order.BooleanAlgebra.Basic. It introduces no duplicate definition, new instance, axiom, theorem, or sorry. The stage-1 search had missed these exact Mathlib instances by looking for a paper-specific construction name. Neither factor nontriviality nor a nonempty index set is assumed. The indexed instance is more general in availability, but its specialization to finite index types is exactly the paper’s finite product.",
+  "edge_cases": [
+    "All five binary operation formulas are definitionally equal to their coordinatewise descriptions.",
+    "All five indexed operation formulas are definitionally equal at each coordinate, including dependent families in independent universes.",
+    "The instances apply to all finite index types Fin n; there is no Nonempty hypothesis.",
+    "PUnit × Bool and Bool × PUnit permit a trivial factor, and PUnit × Bool is nontrivial.",
+    "PUnit × PUnit is trivial, with bottom definitionally equal to top.",
+    "Fin 0 → Bool is a subsingleton Boolean algebra, so the empty finite product has bottom equal to top."
+  ]
+}

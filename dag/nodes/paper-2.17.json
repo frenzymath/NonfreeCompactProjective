@@ -1,0 +1,185 @@
+{
+  "id": "paper-2.17",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 2.17 (Rectangle test)",
+  "statement": "Let H be the Boolean coproduct of a family of nontrivial Boolean algebras B_i, with its canonical maps. A finite meet of entries taken from distinct factors is nonzero exactly when every entry is nonzero (the empty meet is 1). Each factor map is injective, and every positive element of H lies above a positive rectangle of this form.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.17 (Rectangle test)",
+    "pages": [
+      8,
+      9
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.13",
+    "paper-2.16",
+    "paper-2.17-point-factor-meet",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-finite-meet-fold",
+    "mathlib-symmetric-difference-zero",
+    "mathlib-boolean-hom-symmetric-difference"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a rectangle whose entries are all nonzero, choose a Bool-valued homomorphism on each supported factor taking its entry to true by Lemma 2.13. On every other factor apply that lemma to its nonzero top. Choice supplies a family of such maps. Compose each map with Bool -> Set (ULift.{w} Unit), taking true to the whole singleton and false to the empty set. This is a bounded lattice homomorphism to a nontrivial two-element algebra in the universe of H. The coproduct universal property extends the resulting family to a homomorphism g on H.",
+      "uses": [
+        "paper-2.13",
+        "paper-2.16",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The homomorphism g sends the rectangle to top: map_finset_inf maps its attached finite meet to the meet of the images of its entries, all of which are top. If the rectangle were bottom, g would send it to bottom, contradicting nontriviality of the lifted singleton powerset. Empty supports and the empty index type are included, since the same finite meet and universal property still apply.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra",
+        "mathlib-finite-meet-fold"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely, if b_j = 0 for some j in F, then iota_j(b_j) = 0. The rectangle is below this meet factor, so it is 0. Together with Steps 1-2, this proves the nonzero-rectangle equivalence for every finite F.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-boolean-hom",
+        "mathlib-finite-meet-fold"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The singleton instance of the criterion, padded outside its support by top, gives inclusion_i(a) != bottom iff a != bottom. If inclusion_i(a)=inclusion_i(b) but a!=b, symmDiff_eq_bot makes their symmetric difference nonzero. The singleton criterion makes its image nonzero. Preservation of symmetric difference and symmDiff_self make that same image bottom, a contradiction. Thus each inclusion_i is injective.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-boolean-hom",
+        "mathlib-finite-meet-fold",
+        "mathlib-symmetric-difference-zero",
+        "mathlib-boolean-hom-symmetric-difference"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "For x != bottom, Lemma 2.13 gives f:H -> Bool with f(x)=true. Apply existsPointFactorMeet to the generating clause of the coproduct and this f. It gives a finite support F and a total factor assignment b whose meet r has f(r)=true and r<=x. This pointwise generation helper replaces the finite-cell expansion in the paper proof.",
+      "uses": [
+        "paper-2.13",
+        "paper-2.16",
+        "paper-2.17-point-factor-meet"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "Restrict the total assignment b to the subtype F. Finset.inf_attach identifies its finite meet r with booleanRectangle inclusion F b. If this rectangle were bottom, preservation of bottom would contradict f(r)=true. The same equality transfers r<=x. Thus the restricted assignment is the nonzero rectangle below x, including the empty-support case.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "mathlib-boolean-hom",
+        "mathlib-finite-meet-fold"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "mixed",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 2.17, with an alternative direct generation argument for density",
+    "pages": [
+      8,
+      9
+    ],
+    "note": "The rectangle criterion and symmetric-difference injectivity follow the paper. The density proof uses the worker-written pointwise generation helper instead of finiteExpansionIntoCells. Its complete argument is recorded in paper-2.17-point-factor-meet."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "In the coproduct of Boolean algebras a finite meet of nonzero elements from distinct factors is nonzero",
+      "results": "LeanSearch returned unrelated coproduct and FinBoolAlg declarations, not a Boolean rectangle criterion.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "In the coproduct of nontrivial Boolean algebras, a finite meet of nonzero elements from distinct factors is nonzero, and every nonzero element lies above such a rectangle.",
+      "results": "Returned nonempty_psum, AlgebraicGeometry.isCompl_range_inl_inr, AsBoolAlg, FinBoolAlg, Filter.prod_neBot and Pi.instBooleanAlgebra. None supplies a Boolean-algebra coproduct rectangle test or a one-line generalization of it.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of local pinned Mathlib v4.35.0",
+      "query": "coproduct|Coproduct|FreeProduct|free.product in Mathlib/Order; closure_bot_sup_induction|mem_closure_iff_sup_sdiff in Order/BooleanSubalgebra.lean; symmDiff_eq_bot in Order/SymmDiff.lean",
+      "results": "Coproduct hits in Mathlib/Order concern filters, not Boolean algebras. BooleanSubalgebra.closure_bot_sup_induction and mem_closure_iff_sup_sdiff provide general finite-generation tools, and symmDiff_eq_bot supplies the elementary zero test for symmetric difference. These are building blocks only; no coproduct rectangle theorem was found. Searched the existing DAG by rectangle, two-valued points, cell and source label: paper-2.13 already exists and is reused; Lemma 2.10 did not have a node.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP local search (failed because its server PATH lacks rg), shell rg, and direct inspection of local pinned Mathlib and project DAG",
+      "query": "inf_fiberwise; closure_bot_sup_induction; mem_closure_iff_sup_sdiff; generated Boolean algebra point finite factor meet; factor meet and point rectangle in project library and DAG",
+      "results": "Mathlib BooleanSubalgebra provides closure induction and finite-sup normal forms, but no theorem about a two-valued point and a dependent family of factor homomorphisms. The project has IsBooleanGenerating in paper-2.15. The direct closure argument specializes that existing definition and uses finite-fold order bounds from Fold.lean; no duplicate theorem or node was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "statement_notes": [
+    "A rectangle is indexed by a finite subset F of the factor index set, with one chosen element b_i of B_i for each i in F; its value is the finite meet of their canonical images. No additional nonempty-index or nonempty-rectangle hypothesis is imposed.",
+    "The generatedness and universal property used in the proof are both parts of the existing paper-2.16 statement. The proof does not assume beforehand that factor maps are embeddings."
+  ],
+  "edge_cases": [
+    "The empty rectangle is 1 and is nonzero, even when the whole factor index set is empty: the universal property still supplies H -> 2.",
+    "Distinct factor indices are essential. Within a single nontrivial factor two nonzero entries can be disjoint. Repeated factor indices in a term are combined inside that factor before applying the rectangle criterion.",
+    "All factors, including those not mentioned in the rectangle, must be nontrivial so that two-valued maps can be selected on them. A trivial unspecified factor would prevent the family of maps into 2 used in Step 1.",
+    "A term with no factor inputs is covered by the empty-list case of cell expansion. A nonzero constant term has value 1 and lies above the empty rectangle.",
+    "No finiteness of the number of factors, completeness, or chain-condition hypothesis is used. Only each individual term and each rectangle have finite support."
+  ],
+  "module": "Paper.BooleanAlgebra.RectangleTest",
+  "declaration": "Paper.rectangleTest",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RectangleTest",
+    "declaration": "Paper.rectangleTest",
+    "declarations": [
+      "Paper.booleanRectangle",
+      "Paper.rectangleTest"
+    ],
+    "statement": "def Paper.booleanRectangle {ι : Type u} {B : ι → Type v} [∀ i, BooleanAlgebra (B i)]\n    {H : Type w} [BooleanAlgebra H] (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (F : Finset ι) (b : ∀ i : F, B i.1) : H :=\n  F.attach.inf (fun i ↦ inclusion i.1 (b i))\n\ntheorem Paper.rectangleTest {ι : Type u} {B : ι → Type v} [∀ i, BooleanAlgebra (B i)]\n    [∀ i, Nontrivial (B i)] {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : Paper.IsBooleanCoproduct B inclusion) :\n    (∀ (F : Finset ι) (b : ∀ i : F, B i.1),\n      Paper.booleanRectangle inclusion F b ≠ ⊥ ↔ ∀ i : F, b i ≠ ⊥) ∧\n    (∀ i, Function.Injective (inclusion i)) ∧\n    (∀ x : H, x ≠ ⊥ →\n      ∃ (F : Finset ι) (b : ∀ i : F, B i.1),\n        Paper.booleanRectangle inclusion F b ≠ ⊥ ∧ Paper.booleanRectangle inclusion F b ≤ x)",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Paper.BooleanAlgebra.Coproduct",
+      "Paper.BooleanAlgebra.FiniteExpansion",
+      "Paper.BooleanAlgebra.PointRectangle",
+      "Paper.BooleanAlgebra.TwoValuedPoints"
+    ]
+  },
+  "formalization_notes": "The frozen definition booleanRectangle, theorem statement rectangleTest, and their existing docstrings are unchanged. All three conjuncts are proved without sorry. The Bool-valued factor maps are lifted through the powerset of a lifted singleton so the universal property has a codomain in universe w. Density uses the new general theorem existsPointFactorMeet, proved from IsBooleanGenerating and an arbitrary Bool-valued homomorphism; this prunes paper-2.10 from the proof dependencies. The legacy FiniteExpansion import is retained because it is publicly visible through this frozen module and cannot be removed under the current frozen export rule. Other legacy imports are likewise preserved; the new helper imports only the two modules it uses. Existing DAG nodes for the two symmetric-difference facts are reused. Only this existing node and new nodes are delivered; no other worker module is adapted.",
+  "verification": {
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "definition_unchanged": true,
+    "docstrings_unchanged": true,
+    "frozen_interface_changes": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "The new helper compiled independently through tools/lean_file.sh. CombinedCheck.lean, containing the exact helper and rectangle sources with imports hoisted and the duplicate universe command removed, compiled in 1.9 s. LSP diagnostics also report success and only the two axiom-print information messages. The delivery gate will compile the actual separate modules in dependency order.",
+    "edge_cases_checked": [
+      "The empty rectangle is 1 and is nonzero, even when the whole factor index set is empty: the universal property still supplies H -> 2.",
+      "Distinct factor indices are essential. Within a single nontrivial factor two nonzero entries can be disjoint. Repeated factor indices in a term are combined inside that factor before applying the rectangle criterion.",
+      "All factors, including those not mentioned in the rectangle, must be nontrivial so that two-valued maps can be selected on them. A trivial unspecified factor would prevent the family of maps into 2 used in Step 1.",
+      "A term with no factor inputs is covered by the empty-list case of cell expansion. A nonzero constant term has value 1 and lies above the empty rectangle.",
+      "No finiteness of the number of factors, completeness, or chain-condition hypothesis is used. Only each individual term and each rectangle have finite support."
+    ],
+    "imports_pruned": [],
+    "proof_dependencies_pruned": [
+      "paper-2.10"
+    ]
+  }
+}

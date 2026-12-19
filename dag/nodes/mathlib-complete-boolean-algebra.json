@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-complete-boolean-algebra",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 6.1 (Complete Boolean algebra)",
+  "statement": "A Boolean algebra C is complete if every subset has a least upper bound computed among elements of C. Complements then give all greatest lower bounds. Completeness of a Boolean subalgebra refers to its own order and does not assert preservation of arbitrary joins by its inclusion into another algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.1 (Complete Boolean algebra)",
+    "pages": [
+      35
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "class CompleteBooleanAlgebra",
+      "results": "Mathlib/Order/CompleteBooleanAlgebra.lean:603 extends CompleteLattice and BooleanAlgebra.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.CompleteBooleanAlgebra",
+    "declaration": "CompleteBooleanAlgebra",
+    "adaptation": "Exact structure, with the lattice operations shared with the BooleanAlgebra structure."
+  }
+}

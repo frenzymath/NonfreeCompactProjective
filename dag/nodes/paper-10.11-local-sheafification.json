@@ -1,0 +1,89 @@
+{
+  "id": "paper-10.11-local-sheafification",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Local representatives and local equality for sheafification",
+  "statement": "For any category C with a Grothendieck topology J, and any abelian-group-valued presheaf F with coefficient universe max u v (where u and v are the object and morphism universes of C), the canonical map F → sheafify J F has two local properties. For every object U and section s of sheafify J F over U, the sieve of arrows f : V → U along which s has a representative in F(V) is J-covering. For every x,y in F(U) with equal images under the unit, the sieve of arrows along which their restrictions in F agree is J-covering. On the paper’s finite-cover test site these give exactly the covering-family assertions following Definition 10.3.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Properties following Definition 10.3",
+    "place": "p. 67"
+  },
+  "stmt_deps": [
+    "mathlib-abelian-sheafification",
+    "mathlib-sheafification-local-properties"
+  ],
+  "proof_deps": [
+    "mathlib-sheafification-local-properties"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-sheafification-local-properties"
+      ],
+      "text": "For each object U and sheafified section s, apply Presheaf.imageSieve_mem J (toSheafify J F) s. The IsLocallySurjective instance for the abelian sheafification unit is supplied by Mathlib, using the abelian colimits, filtered-colimit preservation, and limits instances."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-sheafification-local-properties"
+      ],
+      "text": "For each U and x,y with equal unit images h, apply Presheaf.equalizerSieve_mem J (toSheafify J F) x y h. Mathlib synthesizes IsLocallyInjective for the same unit. Pair these two universally quantified assertions to prove the conjunction."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "paragraph after Definition 10.3, p. 67"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "sheafificationAdjunction local existence local equality",
+      "path": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/Sheafification.lean",
+      "result": "Mathlib provides GrothendieckTopology.sheafificationAdjunction; its unit supplies the sheafification local-representative and local-equality facts used here.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.GrothendieckTopology.sheafificationAdjunction"
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources; sandbox Lean compilation",
+      "query": "isLocallySurjective_toSheafify'; isLocallyInjective_toSheafify'; imageSieve_mem; equalizerSieve_mem; abelian sheafification instances",
+      "path": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites",
+      "result": "Exact local-unit instances are in LocallySurjective.lean and LocallyInjective.lean. The local-search MCP failed because its server PATH lacks rg; shell rg worked. The old node incorrectly names CategoryTheory.GrothendieckTopology.sheafificationAdjunction: the generic adjunction is CategoryTheory.sheafificationAdjunction, and the local properties have separate instances. The new Mathlib leaf records the exact matches. Grp.Colimits, Grp.FilteredColimits, and Grp.Limits provide the required abelian instances. A scratch proof of the full delivered statement compiles with only propext, Classical.choice, and Quot.sound.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.LocalSheafification",
+    "declaration": "Paper.CategoryTheory.localSheafification",
+    "statement": "theorem Paper.CategoryTheory.localSheafification {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)\n    (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) :\n    (∀ (U : C) (s : (sheafify J F).obj (op U)),\n      Presheaf.imageSieve (toSheafify J F) s ∈ J U) ∧\n    (∀ (U : C) (x y : F.obj (op U)),\n      (toSheafify J F).app (op U) x = (toSheafify J F).app (op U) y →\n        Presheaf.equalizerSieve x y ∈ J U)"
+  },
+  "formalization_notes": [
+    "The paper concerns abelian presheaves. The theorem is generic in the site, so it specializes to the fixed cardinal-bounded test category without replacing the paper’s size bound or restricting its allowed test spaces.",
+    "The coefficient universe is max u v, accommodating both site universes; all required sheafification instances are synthesized, with no sheafification/locality assumptions added to the theorem.",
+    "Presheaf.imageSieve contains precisely the arrows with an actual F-section representing the restriction. Presheaf.equalizerSieve contains precisely the arrows where F-restrictions agree. Membership in J is the covering-sieve formulation; extracting a finite covering family on the paper’s site uses the site definition and is not a finiteness assertion for an arbitrary topology.",
+    "The source paragraph is on p. 67. The proof of Lemma 10.11 using it is on p. 70 (the lemma statement begins on p. 69).",
+    "Single-file statement compilation passed in 1.6 seconds. A sandbox-only full proof and minimal/maximal-topology edge checks passed in 1.7 seconds. No library build or direct library edits were performed.",
+    "Stage 3: Paper.CategoryTheory.localSheafification is now proved by the two existing local-unit properties. Its statement and existing Lean docstrings are unchanged; no auxiliary declarations or new axioms were introduced.",
+    "Stage 3: single-file compilation passed in 1.7 seconds with no warnings and no sorry. A separate sandbox-only copy with #print axioms confirmed exactly propext, Classical.choice, and Quot.sound.",
+    "Stage 3 import audit: all four existing imports remain necessary. Grp.Colimits supplies abelian colimits, Grp.FilteredColimits supplies preservation of filtered colimits, Grp.Limits supplies limits and their preservation, and Sites.LocallySurjective supplies local surjectivity and (transitively) local injectivity. None of the four is supplied transitively by another direct import.",
+    "The proof uses only the already-recorded Mathlib local-properties leaf. No proof dependency is pruned, and no other node or module is adapted."
+  ],
+  "edge_cases": [
+    "The empty category makes both universal assertions vacuous; no object-existence assumption is needed.",
+    "For the maximal topology every sieve covers, including the empty sieve, so the claims may be witnessed vacuously locally. In particular they assert no sectionwise injectivity or surjectivity.",
+    "For the minimal topology only the maximal sieve covers. Its identity arrow then supplies a global representative and global equality, consistent with sheafification being isomorphic to the original presheaf.",
+    "The paper allows the empty test space and its empty covering family. The theorem does not require a nonempty cover or nonempty domains; it permits F(∅) to change on sheafification (for example the raw free presheaf has value Z there)."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "SHEAF_GROUP=w004 tools/lean_file.sh lean/.sandbox/w004/s3-paper-10.11-local-sheafification/lean/Paper/CategoryTheory/LocalSheafification.lean",
+    "statement_unchanged": true,
+    "docstrings_unchanged": true
+  }
+}

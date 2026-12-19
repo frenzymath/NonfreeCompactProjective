@@ -1,0 +1,123 @@
+{
+  "id": "paper-4.14-singleton-control-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Control of arbitrary tuples from control of varying single entries",
+  "statement": "For any tree I, subset K of its nodes, fixed node w and finite list P of K, suppose that equal singleton types over P of x,x-prime in K imply equal joint parameter-free types of (w,x) and (w,x-prime). Then for any index type iota and K-valued tuples a,a-prime, equality of their types over P implies equality of the joint parameter-free types (w,a) and (w,a-prime).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14 final atomic-test argument and Proposition 3.7",
+    "pages": [
+      14,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.7",
+    "paper-3.6-type-name-pullback",
+    "paper-3.7-realization-support",
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Forget the parameter names by pulling back along the unique map from Empty. This gives equal parameter-free types of the varying tuples. Pull the equality over P back along each constant Unit-to-iota slot map; the singleton-control hypothesis yields equality of the corresponding two-slot joint types.",
+      "uses": [
+        "paper-3.6-type-name-pullback"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For each varying index i, pull that two-slot joint equality back along Sum.map id (fun _ : iota => ()). It now compares the large joint slot type with every varying slot assigned the single value a_i or a-prime_i.",
+      "uses": [
+        "paper-3.6-type-name-pullback"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "An atomic formula has free-name support enumerated by Fin r for r<=2. Remove impossible Empty parameter names. Empty support gives agreement by support invariance; one name is treated as a repeated pair; two names give a pair of joint slots.",
+      "uses": [
+        "paper-3.7",
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "If both slots are fixed, the assignments agree on the support. If both vary, pull the parameter-free tuple equality back along a map fixing varying indices and sending the fixed slot to one of the two varying indices. Support invariance identifies the evaluations.",
+      "uses": [
+        "paper-3.6-type-name-pullback",
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "In a mixed pair there is exactly one varying index. Use its equality from step 2. On the atom support, both the fixed slot and that varying slot have precisely their original values; apply support invariance in both directions. This treats both orientations.",
+      "uses": [
+        "paper-3.7-realization-support"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "Induct on the quantifier-free proof: falsum agrees, each atom agrees by the cases above, and implication preserves agreement. Extensionality of the records gives equality of the joint types.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-quantifier-free"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29-30, final atomic-test paragraph; Proposition 3.7, p. 14",
+    "note": "The singleton-to-tuple reduction is stated independently of the tree-specific first-exit construction, and the support and relabeling cases are explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over accepted Lean sources, DAG, pinned Mathlib ModelTheory; source text inspection",
+      "query": "qftp singleton pointwise control; atomicTest_usesAtMostTwo; freeNameSupport; qftpWith_pullback_names; first exit",
+      "results": "No existing theorem transfers control of each varying singleton to a varying tuple. qftp_sum_of_singletons varies the whole tuple and adjoins many fixed entries, so it is a different statement. Reused atomicTest_usesAtMostTwo, realize_iff_of_freeNameSupport_eqOn and qftpWith_pullback_names. Read the first-exit construction and mixed atomic tests in the supplied paper, pp. 29-30. The current omittedTree_exists_first_exit is already proved and is reused without editing its node."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.SingletonControlTransfer",
+  "declaration": "Paper.Tree.qftpOverList_controls_of_singletons",
+  "lean": {
+    "module": "Paper.Tree.SingletonControlTransfer",
+    "declaration": "Paper.Tree.qftpOverList_controls_of_singletons",
+    "declarations": [
+      "Paper.Tree.qftpOverList_controls_of_singletons"
+    ],
+    "statement": "namespace Paper.Tree\nuniverse u v\n\ntheorem qftpOverList_controls_of_singletons\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L} {ι : Type v}\n    (K : Set I.Node) (w : I.Node) (P : List K)\n    (hsingle : ∀ x x' : K,\n      qftpOverList (fun _ : Unit ↦ x.val) (P.map Subtype.val) =\n        qftpOverList (fun _ : Unit ↦ x'.val) (P.map Subtype.val) →\n      qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x.val)) =\n        qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x'.val)))\n    (a a' : ι → K)\n    (h : qftpOverList (fun i ↦ (a i).val) (P.map Subtype.val) =\n      qftpOverList (fun i ↦ (a' i).val) (P.map Subtype.val)) :\n    qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a i).val)) =\n      qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a' i).val))\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.TypeNamePullback",
+      "Paper.Tree.RealizeSupport",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.IntervalCases"
+    ]
+  },
+  "edge_cases": [
+    "The varying slot type may be empty; the proof uses the empty-support case and never chooses a varying slot without a witness.",
+    "P may be empty and repeated list entries remain separate names.",
+    "K may be empty; then the singleton hypothesis is vacuous and K-valued tuples can only have empty slot types.",
+    "Repeated tuple entries and fixed nodes already in K require no separate assumption.",
+    "The tuple slot universe is independent of the universe of the tree nodes."
+  ],
+  "verification": {
+    "method": "Standalone tools/lean_file.sh and combined exact-source compile with #print axioms",
+    "compile_result": "Passed with no warnings",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_sha256": "af07c7bc073e02f47c5882cf28b73aeab5dd27ca8dc2b64fa4ccced48e9a6d14"
+  }
+}

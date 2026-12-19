@@ -1,0 +1,107 @@
+{
+  "id": "paper-6.5-regular-ideal-boolean-structure",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Boolean structure on regular ideals",
+  "statement": "Every complete lattice structure L on RegularIdeal(A) whose partial order is the inherited ideal-inclusion order extends to a complete Boolean algebra B with B.toCompleteLattice = L and complement equal to annihilation on underlying sets. Consequently, for the complete lattice of paper-6.5-regular-ideal-complete-lattice, meet is intersection, join is generated double annihilator, bottom is {0}, and top is A. Meet with a fixed regular ideal distributes over arbitrary joins, and complements are unique and involutive.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, Boolean verification from the paragraph beginning We verify that this lattice is Boolean through the final complement paragraph",
+    "pages": [
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.5-regular-ideal-complete-lattice",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-6.5-regular-ideal-distributivity",
+    "paper-6.5-regular-ideal-complement",
+    "mathlib-order-ideal",
+    "mathlib-complete-boolean-algebra",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use hL to identify inequalities in the supplied complete lattice L with inclusion of underlying ideals. Choose the annihilator complement supplied by exists_annihilator_complement for each I. The intersection law makes every member of I meet c(I) equal to bottom, which belongs to the underlying ideal of the bottom element of L. Applying the common-upper-bound law to I join c(I) shows its underlying set is universal. These give the two complement inequalities in L without using the existence theorem for a complete lattice.",
+      "uses": [
+        "paper-6.5-regular-ideal-complement",
+        "mathlib-order-ideal"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Specialize inf_iSup_eq to the Boolean-indexed family with values J and K. Mathlib iSup_bool_eq gives binary meet-over-join distribution. DistribLattice.ofInfSupLe supplies the distributive lattice structure while retaining the lattice operations of L.",
+      "uses": [
+        "paper-6.5-regular-ideal-distributivity",
+        "mathlib-boolean-algebra",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Assemble CompleteBooleanAlgebra from L, this distributive lattice, the chosen complement operation, and its two inequalities. Mathlib supplies the standard difference and implication operations. The complete-lattice projection is definitionally L, proved by rfl, and the complement-set formula is the first conjunct of the chosen complement witness. Involutivity and uniqueness follow from the BooleanAlgebra structure, so the annihilator closure theorem is not a separate direct proof dependency.",
+      "uses": [
+        "paper-6.5-regular-ideal-complement",
+        "mathlib-complete-boolean-algebra",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and local pinned Mathlib/source inspection",
+      "query": "CompleteBooleanAlgebra extends; CompleteLattice order-determined operations; Compl.compl; IsCompl.compl_eq; compl_involutive; paper RegularIdeal modules",
+      "results": "Mathlib CompleteBooleanAlgebra extends CompleteLattice and BooleanAlgebra, with finite-meet distribution over arbitrary joins inherited as a theorem rather than a complete-distributivity axiom. No paper-specific extension on this RegularIdeal carrier exists. Reuse the inherited carrier/order and stated lattice, complement, and annihilator-closure nodes. The already stated parent RegularIdealComplete is not imported, avoiding a dependency cycle.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg/source inspection of pinned Mathlib; Lean LSP goal and diagnostics",
+      "query": "DistribLattice.ofInfSupLe; iSup_bool_eq; BooleanAlgebra fields and default operations; CompleteBooleanAlgebra; Order.Ideal.bot_mem",
+      "results": "Reuse the Boolean-indexed specialization of inf_iSup_eq and DistribLattice.ofInfSupLe. CompleteBooleanAlgebra extends exactly CompleteLattice and BooleanAlgebra, so L can be retained definitionally. Order.Ideal.bot_mem avoids needing formulas for the bottom of L. Lean LSP local search was unavailable because its tool environment could not find rg; shell rg worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, Boolean verification from the paragraph beginning We verify that this lattice is Boolean through the final complement paragraph",
+    "pages": [
+      37
+    ]
+  },
+  "edge_cases": [
+    "The complete Boolean algebra may be trivial when A is trivial.",
+    "The construction supplies internal joins and meets; no claim is made that the inclusion into the original ideal lattice preserves arbitrary joins.",
+    "The compatible complete lattice is an input already supplied by the preceding node; its entire structure is retained. Complete distributivity of independently varying infinite meets and joins is not claimed."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularIdealBooleanStructure",
+    "declaration": "Paper.BooleanAlgebra.regularIdeal_completeBooleanAlgebra",
+    "statement": "theorem Paper.BooleanAlgebra.regularIdeal_completeBooleanAlgebra {A : Type*} [BooleanAlgebra A]\n    (L : CompleteLattice (RegularIdeal A))\n    (hL : L.toPartialOrder = RegularIdeal.instPartialOrder (A := A)) :\n    ∃ B : CompleteBooleanAlgebra (RegularIdeal A),\n      B.toCompleteLattice = L ∧\n      ∀ I : RegularIdeal A,\n        ((@Compl.compl (RegularIdeal A) B.toCompl I).val : Set A) =\n          upperPolar (fun x a : A ↦ a ⊓ x = ⊥) (I.val : Set A)"
+  },
+  "formalization_notes": [
+    "This is a stage-2 extension theorem, not a new carrier, operation-data definition, or global structure chosen from sorry. It is distinct from the parent RegularIdeal.exists_completeBooleanAlgebra, which states existence with all formulas. The parent is neither imported nor used, so no proof-dependency cycle is introduced.",
+    "Inputs are any complete lattice L on the existing RegularIdeal A and equality of its partial order to the explicitly named RegularIdeal.instPartialOrder. The complete-lattice dependency supplies such L unconditionally. Any other compatible L has identical bounds, binary operations and arbitrary infima/suprema by uniqueness of those order-theoretic bounds. Thus the extension statement preserves exactly all formulas of the preceding node without adding hypotheses on A.",
+    "The conclusion existentially supplies B : CompleteBooleanAlgebra (RegularIdeal A), requires B.toCompleteLattice = L, and fixes the underlying set of every complement to the existing upperPolar disjointness formula. CompleteBooleanAlgebra provides Boolean laws, unique involutive complementation and finite-meet distribution over arbitrary joins. No assertion about arbitrary joins of underlying sets is made.",
+    "Corrected the informal phrase arbitrary meet distributes over arbitrary joins to meet with a fixed regular ideal distributes over arbitrary joins. This is the exact equation in the source proof and in the distributivity dependency; independently varying infinite meet/join complete distributivity is stronger and is not asserted for general complete Boolean algebras.",
+    "Edge cases checked: hL is equality to the inherited order rather than any arbitrary reordered lattice; the empty join obeys the same distribution law; annihilation interchanges bottom and top; the original algebra may be trivial, in which case RegularIdeal has one element. No Nontrivial, DecidableEq, atomicity, or cardinality restriction appears.",
+    "Stage 3: regularIdeal_completeBooleanAlgebra now has a complete proof with no local sorry, unchanged type, and unchanged operation definitions. No other library module or node is changed, and no new lemma/module is needed.",
+    "The proof chooses annihilator complements from RegularIdeal.exists_annihilator_complement, transfers inclusion using hL, derives the finite distributive law from RegularIdeal.inf_iSup_eq with a Bool index, and assembles CompleteBooleanAlgebra. Its toCompleteLattice projection is definitionally L.",
+    "Add the direct import RegularIdealDistributivity. The complete-lattice existence and annihilator-closure nodes are removed from direct proof_deps, since their theorems are not used; the pre-existing complete-lattice statement dependency is retained. The proof uses the existing mathlib-order-ideal node for Order.Ideal.bot_mem. The original direct imports AnnihilatorClosure and RegularIdealCompleteLattice are retained because the frozen interface checker rejects removal as an interface change.",
+    "Lean LSP diagnostics report success with no errors or warnings. lean_verify reports propext, Classical.choice, Quot.sound and sorryAx; the latter is inherited from the still-stated RegularIdeal.exists_annihilator_complement and RegularIdeal.inf_iSup_eq. This is local proof completion, not yet a transitively axiom-clean target.",
+    "Process issue: tools/lean_file.sh could not import RegularIdealComplement.olean from local/build/w030 even though the corresponding shared lean/.lake/build/lib/lean artifact exists. The group mirror stamp is newer than the top-level shared build directory, while dependency files inside the shared Paper directory are newer than the stamp, so refresh_mirror skips their new links. No scripts, group mirror, or shared sources were changed to work around this. submit_frozen.py uses the shared build directly and will independently compile the delivery.",
+    "Process issue: leanindex.interface_changes classifies removal of unused imports as [(imports removed)], so submit_frozen.py would refuse the requested stage-3 import pruning even with the declaration type unchanged. The original imports were restored; no tool was modified or bypassed. The main agent should resolve the mismatch between this frozen guard and the stage-3 pruning contract."
+  ]
+}

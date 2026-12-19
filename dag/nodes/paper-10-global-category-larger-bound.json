@@ -1,0 +1,86 @@
+{
+  "id": "paper-10-global-category-larger-bound",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Arbitrarily large uncountable strong-limit bounds",
+  "statement": "Every cardinal κ lies strictly below an uncountable strong-limit cardinal in the same universe. Applying this to a finite maximum supplies all common larger bounds needed in the localization calculus.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.1 and §10.5 common-bound construction",
+    "pages": [
+      65,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.1-strong-limit-cardinal"
+  ],
+  "proof_deps": [
+    "mathlib-beth-function-growth",
+    "mathlib-beth-limit-strong-limit",
+    "mathlib-ordinal-add-omega-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "elementary": true,
+      "text": "Set c = max κ aleph0 and o = c.ord + omega0."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-ordinal-add-omega-limit",
+        "mathlib-beth-function-growth"
+      ],
+      "text": "The index o is strictly above c.ord, so strict growth of beth and c ≤ beth(c.ord) give c < beth(o)."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-ordinal-add-omega-limit",
+        "mathlib-beth-limit-strong-limit"
+      ],
+      "text": "The ordinal o is a nonzero limit, hence a successor prelimit. Thus beth(o) is strong-limit."
+    },
+    {
+      "step": 4,
+      "elementary": true,
+      "text": "Since κ ≤ c and aleph0 ≤ c, the preceding strict inequality makes beth(o) both uncountable and strictly above κ."
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 10.1 and §10.5",
+    "expansion": "The beth hierarchy implements the countable power-set iteration starting at a cardinal dominating the prescribed input."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "exists isStrongLimit; isStrongLimit_beth; le_beth_ord; beth_strictMono",
+      "results": "No exact paper-predicate bound-existence declaration found; combine the three precise Mathlib leaves listed in proof_deps."
+    }
+  ],
+  "module": "Paper.SetTheory.LargerStrongLimit",
+  "declaration": "Paper.exists_uncountableStrongLimit_gt",
+  "lean": {
+    "module": "Paper.SetTheory.LargerStrongLimit",
+    "declaration": "Paper.exists_uncountableStrongLimit_gt",
+    "statement": "theorem Paper.exists_uncountableStrongLimit_gt (κ : Cardinal.{u}) :\n    ∃ μ : Cardinal.{u}, Paper.IsUncountableStrongLimit μ ∧ κ < μ"
+  },
+  "edge_cases": [
+    "κ = 0 and κ = aleph0 are allowed; the output is still strictly uncountable.",
+    "Applying the theorem repeatedly shows that no greatest strong-limit bound is selected."
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w002/s2-paper-10-global-category/lean/Paper/SetTheory/LargerStrongLimit.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

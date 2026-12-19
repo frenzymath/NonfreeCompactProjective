@@ -1,0 +1,55 @@
+{
+  "id": "paper-6.5-regular-ideals",
+  "kind": "definition",
+  "status": "stated",
+  "label": "The ordered set of double-annihilator-fixed ideals",
+  "statement": "For a Boolean algebra A, let RegIdeal(A) be the subtype of order ideals I of A for which the underlying subset satisfies I = I-perp-perp. Order this subtype by inclusion of its underlying ideals. This defines only its carrier and order; its complete Boolean algebra structure is the assertion of paper-6.5-regular-ideals-complete, not an assumed field of the definition.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, displayed completion model and first two proof paragraphs",
+    "pages": [
+      36,
+      37
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-order-ideal",
+    "paper-6.4-annihilator"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "regular.?ideal|annihilat|Boolean.*completion|completion.*Boolean in Mathlib/Order; Regular in Mathlib/Order/Heyting/Regular.lean; DedekindCut in Mathlib/Order/Completion.lean",
+      "results": "No subtype of double-annihilator-fixed Boolean ideals was found. Heyting.Regular is the subtype fixed by double pseudocomplement in an already supplied Heyting algebra; Order.Ideal A has no supplied Heyting-algebra instance. DedekindCut is a general complete lattice, without the required Boolean-algebra structure. Define the indicated subtype directly.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "regular.?ideal|RegularIdeal|RegIdeal|double.?annihil in Mathlib/Order and lean/Paper; Order.Ideal, upperPolar, Heyting.Regular, Subtype.partialOrder",
+      "results": "No existing regular-ideal carrier was found. Reuse Order.Ideal for the paper ideal, upperPolar (fun x a ↦ a ⊓ x = ⊥) for each annihilation, and Subtype.partialOrder for the inherited inclusion order. Heyting.Regular requires a supplied Heyting algebra and is not this definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The improper ideal A and the zero ideal are allowed. No Nontrivial A assumption is part of this definition."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularIdeal",
+    "declaration": "Paper.BooleanAlgebra.RegularIdeal",
+    "statement": "def Paper.BooleanAlgebra.RegularIdeal (A : Type*) [BooleanAlgebra A] :=\n  {I : Order.Ideal A // (I : Set A) =\n    upperPolar (fun x a : A ↦ a ⊓ x = ⊥)\n      (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) (I : Set A))}",
+    "supporting_declarations": [
+      "Paper.BooleanAlgebra.RegularIdeal.instPartialOrder"
+    ]
+  },
+  "formalization_notes": [
+    "Checked the local source text of Definition 6.4 and Proposition 6.5, printed pp. 36–37. The carrier is exactly the subtype of ideals whose underlying sets equal their double annihilators.",
+    "Order.Ideal agrees with the paper definition: nonempty downward-closed sets contain zero; directedness together with downward closure gives binary joins, while finite-join closure supplies directedness. There is no properness or nontriviality restriction.",
+    "The relation passed to upperPolar has arguments x,a and result a ⊓ x = ⊥, exactly as in the Mathlib match for paper-6.4-annihilator. Both applications use that same relation.",
+    "Paper.BooleanAlgebra.RegularIdeal.instPartialOrder is Subtype.partialOrder on Order.Ideal A. Thus I ≤ J is definitionally (I.val : Set A) ⊆ (J.val : Set A). No Boolean or completeness structure is assumed by this carrier definition.",
+    "The library module passed tools/lean_file.sh in 1.1 seconds with no warnings. Sandbox-only EdgeCases.lean checks the literal universal-quantifier annihilator formula and the inherited order, proves every principal ideal fixed (hence includes the zero and improper ideals), and verifies that the carrier is a subsingleton when the original algebra is a subsingleton. These checks are not additional library declarations.",
+    "There are no sorries, postponed proof obligations, hollow definitions, or new axioms. #print axioms for RegularIdeal and its order instance lists only propext, Classical.choice, and Quot.sound.",
+    "The statement dependencies and empty proof dependencies are unchanged. The new module imports only Mathlib.Order.BooleanAlgebra.Defs, Mathlib.Order.Ideal, and Mathlib.Order.Concept. The complete Boolean algebra construction remains the separate node paper-6.5-regular-ideals-complete."
+  ]
+}

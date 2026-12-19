@@ -1,0 +1,105 @@
+{
+  "id": "paper-4.7-tail-club",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Example 4.7 (Strict tails are clubs)",
+  "statement": "For every uncountable regular cardinal kappa and b<kappa, the strict tail {delta<kappa:b<delta} is a club in kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 4.7 (Strict tails are clubs)",
+    "pages": [
+      24
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.6",
+    "paper-4.2"
+  ],
+  "proof_deps": [
+    "paper-4.6",
+    "paper-4.2",
+    "mathlib-cardinal-regular",
+    "mathlib-infinite-cardinal-ordinal-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Unfold Paper.IsClosedIn. For a nonempty directed subset d of the strict tail, choose x in d. The least-upper-bound property gives x <= a, while d subset Set.Ioi b gives b < x; hence b < a and the least upper bound lies in the tail.",
+      "uses": [
+        "paper-4.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Unfold Paper.IsUnboundedIn. Cardinal.noMaxOrder, obtained from regularity's aleph0_le field, gives c > max a b in kappa.ord.ToType. The two max projections show a < c and b < c, so c is a tail element above a.",
+      "uses": [
+        "paper-4.2",
+        "mathlib-cardinal-regular",
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The closure and strict unboundedness proofs form the conjunction defining Paper.IsClubIn.",
+      "uses": [
+        "paper-4.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Example 4.7, p. 24"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "strict tail club; IsClub Ioi; upper-set DirSupClosed; no maximum on infinite initial ordinals",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+        "Mathlib/Order/DirSupClosed.lean",
+        "Mathlib/SetTheory/Cardinal/Regular.lean"
+      ],
+      "results": "No paper-specific theorem for the tail was found. The proof uses DirSupClosed directly for closure and Cardinal.noMaxOrder plus exists_gt for strict unboundedness; the existing Paper definitions are sufficient, so no extra import is required."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.TailClub",
+    "declaration": "Paper.strict_tail_is_club",
+    "statement": "theorem Paper.strict_tail_is_club {\u03ba : Cardinal.{u}}\n    (h\u03ba : Paper.IsRegularCardinal \u03ba)\n    (h\u03ba_uncountable : Cardinal.aleph0 < \u03ba)\n    (b : \u03ba.ord.ToType) :\n    Paper.IsClubIn \u03ba (Set.Ioi b)"
+  },
+  "formalization_notes": "Paper.strict_tail_is_club is fully proved with the frozen declaration and original source/proof docstring unchanged. The closure part unfolds Paper.IsClosedIn and DirSupClosed: a point of a nonempty tail subset lies below its least upper bound, so the upper bound remains above b. For strict unboundedness, Cardinal.noMaxOrder supplies an element above max a b in kappa.ord.ToType, which lies in the tail and above a. The existing import Paper.Ordinal.ClubStationary supplies all paper definitions and the order-theoretic closure predicate; no import was added or removed. No auxiliary declaration or new node is introduced, and no sorry remains.",
+  "edge_cases": [
+    "The tail is strict: b itself is excluded by Set.Ioi b.",
+    "The theorem\u2019s uncountability hypothesis excludes the finite and countable ambient cardinals where the source\u2019s regular uncountable context does not apply.",
+    "The proof only needs that the ambient infinite initial ordinal has no greatest element; regularity remains in the statement because the paper quantifies over uncountable regular cardinals.",
+    "Closure is required only for nonempty subsets whose supremum lies in the ambient \u03ba.ord.ToType, exactly as encoded by DirSupClosed."
+  ],
+  "lean_proof_uses": [
+    "Paper.IsClosedIn",
+    "DirSupClosed",
+    "IsLUB",
+    "Paper.IsUnboundedIn",
+    "Cardinal.IsRegular.aleph0_le",
+    "Cardinal.noMaxOrder",
+    "exists_gt",
+    "max",
+    "le_max_left",
+    "le_max_right"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w023/s3-paper-4.7-tail-club/ProofCheck.lean",
+    "compile_seconds": 1.7,
+    "note": "ProofCheck.lean is an exact copy of the delivered module followed only by #print axioms Paper.strict_tail_is_club; it compiled successfully and reports exactly the permitted axioms."
+  }
+}

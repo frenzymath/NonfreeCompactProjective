@@ -1,0 +1,78 @@
+{
+  "id": "paper-10.16-inclusion-cocontinuous",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The bounded-site inclusion is cocontinuous",
+  "statement": "For uncountable strong-limit cardinals κ < κ′, the inclusion j : Cκ → Cκ′ is cocontinuous: the functor pullback of every covering sieve on j(U) is a covering sieve on U in Cκ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.15 and its use in the unit argument of Proposition 10.16",
+    "location": "printed pp.72--73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "mathlib-cocontinuous-local-bijections"
+  ],
+  "proof_deps": [
+    "paper-10.1-finite-cover-basis",
+    "paper-10.15"
+  ],
+  "proof_origin": {
+    "kind": "agent",
+    "description": "Expand the source finite-refinement argument into Mathlib's covering-sieve definition of cocontinuity."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.1-finite-cover-basis"
+      ],
+      "text": "For a covering sieve S on j(U), choose a finite covering family q_i : Y_i → j(U) whose arrows all belong to S."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.15"
+      ],
+      "text": "Refine this family by smaller test spaces p_a : V_a → U, with every j(p_a) factoring as g_a followed by some q_i."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-site-pair"
+      ],
+      "elementary": true,
+      "text": "Downward closure of S puts every j(p_a) in S. Hence its functor pullback contains the covering presieve formed by the p_a. The generating coverage and upward closure make this pullback a covering sieve."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "IsCocontinuous; cover_lift; mem_toGrothendieck_sieves_of_superset; boundedSiteInclusion",
+      "scope": "Existing Paper library, DAG, and Mathlib/CategoryTheory/Sites",
+      "results": "Mathlib defines the general covering-sieve lifting property, but no existing node or declaration specializes it to these two bounded sites. Reuse the proved finite-cover basis and small-cover refinement.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedSiteCocontinuous",
+  "declaration": "Paper.boundedSiteInclusion_isCocontinuous",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteCocontinuous",
+    "declaration": "Paper.boundedSiteInclusion_isCocontinuous",
+    "statement": "theorem Paper.boundedSiteInclusion_isCocontinuous\n    {κ κ' : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ') (hκκ' : κ < κ') :\n    (boundedSiteInclusion hκκ'.le).IsCocontinuous\n      (generatedTopology κ hκ.1.le) (generatedTopology κ' hκ'.1.le)"
+  },
+  "edge_cases": [
+    "The finite covering family and its refinement may be empty. No nonempty target, regularity, or inaccessible-bound hypothesis is added."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.16-unit-iso/compile.py Paper/CategoryTheory/BoundedSiteCocontinuous.lean",
+    "compiler_gate": "tools/compile_slot.py; two Lean threads; 60-second file timeout"
+  }
+}

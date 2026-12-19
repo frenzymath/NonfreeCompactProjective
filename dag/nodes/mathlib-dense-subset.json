@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-dense-subset",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Dense subset",
+  "statement": "A subset A of a topological space X is dense if every point of X belongs to the closure of A, equivalently its closure is all of X.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Defs/Basic.lean",
+    "label": "Dense, lines 143–145"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "def Dense; dense_iff_closure_eq; interior_eq_empty_iff_dense_compl",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Dense is defined in Topology/Defs/Basic.lean; Topology/Closure.lean, lines 400–406, supplies dense_iff_closure_eq and interior_eq_empty_iff_dense_compl. Existing DAG nodes were searched for dense subset: no node with this statement exists.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Defs.Basic",
+    "declaration": "Dense",
+    "specialization": "Apply Dense to the complement of Set.range i in S. The paper uses density in all of S, not density in the complement considered as a subspace."
+  },
+  "edge_cases": [
+    "The empty set is dense exactly when the ambient space is empty.",
+    "For closed K, density of its complement is equivalent to nowhere density of K, because closure K = K. Closedness is needed for this last formulation."
+  ]
+}

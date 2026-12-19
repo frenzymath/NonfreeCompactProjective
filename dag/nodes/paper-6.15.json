@@ -1,0 +1,99 @@
+{
+  "id": "paper-6.15",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Definition 6.15 (Prepared cell)",
+  "statement": "For a tree I, finite disjoint node sets P,N and a natural number k, the signed cell c(P,N) with support S=P union N is prepared at k if k>=1, every finite node in S has length at most k, any two distinct branches in S have different raw prefixes of length k, and Res_i^m(eta) belongs to S for every branch eta in S, every i<k and every m in {0,1,2}. Preparedness does not itself require the cell to be nonzero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.15, the three numbered conditions",
+    "pages": [
+      41
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.13",
+    "paper-3.3"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "construction": [
+    {
+      "step": 1,
+      "text": "Form the finite support S=P union N and impose k>=1. Use the finite-node length and the raw-prefix operations of Definition 3.3. The first condition concerns all finite support nodes, including the root. The second condition is injectivity of the raw-prefix-of-length-k map on all branches in S, regardless of their signs.",
+      "uses": [
+        "paper-3.13",
+        "paper-3.3"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For every support branch, add the support-membership requirement for each of its three restrictions at each i<k. This is a condition on the signed support, not a prescription of the signs of those restrictions. It is a finite list of requirements because S and {i : i<k} are finite. Take the conjunction of these requirements with those in Step 1 as the predicate prepared at k.",
+      "uses": [
+        "paper-3.13",
+        "paper-3.3"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg in local pinned Mathlib v4.35.0 and the existing DAG",
+      "query": "prepared|PreparedCell|signed.*cell in dag/nodes, lean/Paper and Mathlib/Order; delta.?system|sunflower in Mathlib/Combinatorics",
+      "results": "No prepared-cell definition for the paper's tree nodes was found. The predicate is built directly from the finite support of paper-3.13 and the lengths, raw prefixes and three restriction maps of paper-3.3. Generic finite-set APIs do not supply this tree-specific conjunction.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the shared library, DAG, pinned Mathlib and source PDF",
+      "query": "Prepared|prepared|cellSupport|rawPrefix k in lean/Paper and dag/nodes; PreparedCell|prepared cell|prepared.*support in Mathlib/Order and Mathlib/Combinatorics",
+      "results": "No existing Lean predicate formalizes this paper-specific preparation condition. The shared Tree.Cells module supplies the finite support; Tree.Basic supplies node lengths, raw prefixes and total restrictions. Reused these declarations and Mathlib Disjoint and ordinal comparisons. Definition 6.15 was checked directly in the supplied PDF at page 41. No separate preparation theorem or nonzero-cell result is needed to define this predicate.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "An empty support is prepared at every k>=1.",
+    "If there are no support branches, the last two conditions are vacuous; only k>=1 and the finite-length bound remain.",
+    "Negative branches also enter the prefix-separation and restriction requirements.",
+    "A branch restriction at i<k has length i+1<=k, so adding these restrictions preserves the finite-length bound.",
+    "Raw prefixes need not be nodes of I. The predicate compares raw sequences and does not assume that I is closed under raw prefixes.",
+    "For a nonzero prepared cell, the tree relations constrain the signs of the recorded restrictions, but those constraints belong to the cell test, not to the definition of preparedness.",
+    "Typechecked: IsPrepared empty empty k is equivalent to 1 <= k, and no cell is prepared at k = 0.",
+    "Typechecked: a singleton root with either sign is prepared at k = 1, including in the root-only tree over the empty label set.",
+    "Typechecked: a singleton node cannot occur with both signs in a prepared cell.",
+    "Typechecked: swapping positive and negative sets preserves preparation.",
+    "Typechecked: negative branches participate in the three-restriction requirement and the raw-prefix distinction, and negative finite nodes satisfy the length bound.",
+    "Axiom check of Tree.IsPrepared lists only propext, Classical.choice and Quot.sound."
+  ],
+  "module": "Paper.Tree.PreparedCells",
+  "declaration": "Paper.Tree.IsPrepared",
+  "declarations": [
+    "Paper.Tree.IsPrepared"
+  ],
+  "lean_statement": "def Tree.IsPrepared {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) (k : ℕ) : Prop :=\n  let S := I.cellSupport P N\n  Disjoint P N ∧ 1 ≤ k ∧\n    (∀ v ∈ S, v.length < Ordinal.omega0 → v.length ≤ (k : Ordinal.{u})) ∧\n    (∀ η ∈ S, η.length = Ordinal.omega0 →\n      ∀ ζ ∈ S, ζ.length = Ordinal.omega0 →\n        η ≠ ζ → η.rawPrefix k ≠ ζ.rawPrefix k) ∧\n    (∀ η ∈ S, η.length = Ordinal.omega0 →\n      ∀ i : ℕ, i < k → ∀ m : Fin 3, η.restrict i m ∈ S)",
+  "lean": {
+    "module": "Paper.Tree.PreparedCells",
+    "declaration": "Paper.Tree.IsPrepared",
+    "declarations": [
+      "Paper.Tree.IsPrepared"
+    ],
+    "statement": "def Tree.IsPrepared {L : Set (Ordinal.{u})} (I : Tree L)\n    (P N : Finset I.Node) (k : ℕ) : Prop :=\n  let S := I.cellSupport P N\n  Disjoint P N ∧ 1 ≤ k ∧\n    (∀ v ∈ S, v.length < Ordinal.omega0 → v.length ≤ (k : Ordinal.{u})) ∧\n    (∀ η ∈ S, η.length = Ordinal.omega0 →\n      ∀ ζ ∈ S, ζ.length = Ordinal.omega0 →\n        η ≠ ζ → η.rawPrefix k ≠ ζ.rawPrefix k) ∧\n    (∀ η ∈ S, η.length = Ordinal.omega0 →\n      ∀ i : ℕ, i < k → ∀ m : Fin 3, η.restrict i m ∈ S)",
+    "imports": [
+      "Paper.Tree.Cells"
+    ],
+    "notion_map": {
+      "tree I": "I : Paper.Tree L",
+      "finite positive and negative node sets": "P N : Finset I.Node",
+      "signed-cell consistency from Definition 3.13": "Disjoint P N",
+      "support P union N": "let S := I.cellSupport P N",
+      "cutoff integer k at least 1": "k : Nat with 1 ≤ k",
+      "finite support node v": "v ∈ S and v.length < Ordinal.omega0",
+      "finite length at most k": "v.length ≤ (k : Ordinal.{u})",
+      "support branch eta": "eta ∈ S and eta.length = Ordinal.omega0",
+      "distinct support branches have distinct raw prefixes": "eta ≠ zeta → eta.rawPrefix k ≠ zeta.rawPrefix k",
+      "all three restrictions at each small level": "∀ i : Nat, i < k → ∀ m : Fin 3, eta.restrict i m ∈ S",
+      "prepared at k": "I.IsPrepared P N k"
+    }
+  },
+  "formalization_notes": "Formalized Definition 6.15 directly from the three numbered conditions on PDF p. 41. The sole new declaration Tree.IsPrepared is an explicit Prop-valued definition. Its first conjunct Disjoint P N records the existing signed-cell domain convention of Definition 3.13, rather than a new geometric hypothesis; the remaining conjuncts are precisely 1 <= k and the three preparation conditions. The support is the already defined I.cellSupport P N. Finite nodes are those of ordinal length below omega0, which selects exactly the existing root and terminal constructors; the length bound compares that ordinal with the natural cutoff cast to Ordinal. Branches are selected by equality with omega0, consistently with the tree-algebra relations. The prefix condition compares raw lists for every distinct pair of support branches, with no assumption that these lists are tree nodes. The final conjunct covers all support branches, all i < k, and every m : Fin 3. No signs are prescribed for those restrictions, and no nonzero-cell condition is included. Negative branches and finite nodes are covered because all conditions use the whole support. Both existing statement dependencies are retained; the sole import Paper.Tree.Cells imports Paper.Tree.Basic transitively. No data definition with unknown contents, axiom, theorem, new node or sorry is introduced. tools/lean_file.sh with SHEAF_GROUP=w018 compiled the final module in 1.3 s and the sandbox-only EdgeCases.lean in 2.2 s. Lean LSP reports clean diagnostics. The edge checks cover the empty support, the excluded zero cutoff, root-only supports with both possible signs, invalid overlapping signs, invariance under swapping signs, restrictions and prefix distinction for negative branches, negative finite-node length bounds, and empty ordinal labels. #print axioms Tree.IsPrepared reports only propext, Classical.choice and Quot.sound. The user's latest group and sandbox instructions name w018, and that group was used explicitly for both compiles. No process script, build mirror, existing Lean file or other DAG node was changed. There was no compilation or process failure in this task."
+}

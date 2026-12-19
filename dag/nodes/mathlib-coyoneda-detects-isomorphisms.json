@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-coyoneda-detects-isomorphisms",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "An arrow is invertible if precomposition induces bijections into every object",
+  "statement": "In any category, a morphism f : X → Y is an isomorphism if and only if, for every object T, the precomposition map Hom(Y,T) → Hom(X,T), g ↦ f ≫ g, is bijective.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Yoneda.lean",
+    "label": "isIso_of_coyoneda_map_bijective and isIso_iff_coyoneda_map_bijective"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "isIso_iff_coyoneda_map_bijective; isIso_of_coyoneda_map_bijective",
+      "scope": "Mathlib/CategoryTheory/Yoneda.lean and dag/nodes",
+      "results": "Both exact generic declarations occur in Yoneda.lean; no existing DAG node records this criterion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Yoneda",
+    "declarations": [
+      "CategoryTheory.isIso_of_coyoneda_map_bijective",
+      "CategoryTheory.isIso_iff_coyoneda_map_bijective"
+    ],
+    "specialization": "Apply to the comparison from a finite biproduct of free condensed groups to the free object on their union."
+  },
+  "edge_cases": [
+    "No nonempty hypothesis on the category or on the Hom sets is added."
+  ]
+}

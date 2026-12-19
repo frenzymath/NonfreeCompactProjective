@@ -1,0 +1,108 @@
+{
+  "id": "paper-10-global-free-naturality",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Normalized global free maps agree naturally with every bounded free functor",
+  "statement": "For every uncountable strong-limit bound κ, κ-test spaces X and Y, and continuous map f : X → Y, the explicit global map followed by the comparison at Y equals the comparison at X followed by the bounded free map. The comparisons are precisely the identity-bracket-normalized comparisons defined in GlobalFreeData.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-free-data"
+  ],
+  "proof_deps": [
+    "paper-10-global-free-bound-comparison-common",
+    "paper-10-global-free-map-common",
+    "paper-10-global-free-enlargement-naturality",
+    "paper-10-global-category-larger-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-category-larger-bound"
+      ],
+      "text": "Let α and β be the chosen bounds of X and Y. Choose ν above the maximum of the common bounds used for the global map, the X comparison and the Y comparison. It is then strictly above α, β and κ."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-free-bound-comparison-common"
+      ],
+      "text": "The comparison at X, followed by enlargement from κ to ν, equals direct enlargement from α to ν. The analogous identity at Y gives direct enlargement from β to ν."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10-global-free-map-common"
+      ],
+      "text": "Postcomposing the global map with direct enlargement of Y to ν yields direct enlargement of X to ν followed by the ν-bounded free map of f."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10-global-free-enlargement-naturality"
+      ],
+      "text": "Postcompose the desired equality with the isomorphism from the κ-representative of Y to its ν-representative. Use Step 2 on the left and Step 3. On the right, naturality moves the κ-to-ν enlargement past the κ-bounded free map, and Step 2 identifies its source factors. Cancel the postcomposed isomorphism."
+    }
+  ],
+  "complete_natural_language_proof": "Proof: First consider bounds `α < β` and an `α`-test space `T`. Compose the\nraw extension unit on `Z_α[T]` with the bounded map\n`freeCondensedExtensionComparison`. This is a raw arrow from the free\nrepresentative at `α` to the free representative at `β`. Call it `d_αβ(T)`.\nBy the adjunction hom-equivalence, its underlying map into restriction is\nprecisely the smaller free morphism corresponding to the identity bracket\nof `T` in the larger free sheaf: the inverse `hR` used to define the\ncomparison cancels the `hR` in the raw unit. Thus, over any smaller test\nspace `U`, it sends `[g : U → T]` to the larger bracket `[g]`, by\n`freeCondensedHomEquiv_symm_app`. Equality of maps into any restricted larger\nsheaf can be checked on the identity bracket by injectivity of the smaller\nfree evaluation equivalence. Here restriction is a sheaf because it is\nidentified with the right adjoint by `globalBoundedRestrictionIso`.\n\nThese descriptions give two identities of raw arrows. For `α < β < γ`,\n`d_αβ(T)` followed by `d_βγ(T)` equals `d_αγ(T)`: on the identity bracket,\nboth composites give `[id_T]` at `γ`. For a continuous map `a : T → T'`\nbetween smaller test spaces, applying the smaller free map and then\n`d_αβ(T')` equals applying `d_αβ(T)` and then the larger free map. Both\nsend the identity bracket to `[a]`, using `freeCondensedMap_bracket`.\nThe same identities with an unchanged bound use the ordinary bounded\nidentity and bounded free map. This proves transitivity and naturality\nbefore localization, so the localization functor preserves both identities.\n\nThe image of `d_αβ(T)` is exactly the hom of `globalFreeEnlargeIso`: its\nfirst factor is the localized raw unit and its second is the image of the\nspecified bounded comparison. Hence these images are invertible. Given\nany finite collection of bounds, choose an uncountable strong-limit `ν`\nstrictly above all of them, by applying `exists_uncountableStrongLimit_gt`\nto their finite maximum. Transitivity rewrites every two-bound comparison\nas `d_αν(T)` followed by the inverse of `d_βν(T)`, regardless of the\nintermediate common bound chosen in `globalFreeBoundComparison`. Indeed,\npostcomposition with the invertible image of `d_μν(T)` identifies the\ncomparison through `μ` with this expression through `ν`, and cancellation\nremoves that image. Thus comparisons are independent of that auxiliary\ncommon bound and satisfy the cocycle identity.\n\nApply this observation with a bound `ν` above `κ`, the chosen bounds of\n`X.obj` and `Y.obj`, the common bound defining `globalFreeMap f.hom`, and\nthe two common bounds defining `globalFreeComparison hκ X` and its `Y`\ncounterpart. Rewrite all comparisons through `ν`. The defining expression\nfor the global map becomes `d_Xν ≫ Z_ν[f] ≫ d_Yν⁻¹`. Compose it with the\ncomparison from the chosen representative of `Y` to its `κ`-representative.\nCancel the inverse pair at `Y`; naturality of `d_κν` changes the remaining\nbounded free map to `Z_κ[f]`. The result is the comparison at `X` followed\nby `Z_κ[f]`, which is exactly the displayed equation. Empty spaces are\nallowed throughout: free evaluation and the bracket formula already include\nthe empty-cover sheaf condition, and no step requires a nonzero generator.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ],
+    "expansion": "Expands the canonical free-object comparison and its coherence under the common-bound assembly; the full argument is in the docstring."
+  },
+  "module": "Paper.CategoryTheory.GlobalFreeNaturality",
+  "declaration": "Paper.globalFreeMap_comparison",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeNaturality",
+    "declaration": "Paper.globalFreeMap_comparison",
+    "statement": "theorem globalFreeMap_comparison {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) {X Y : TestSpaceCategory κ} (f : X ⟶ Y) :\n    globalFreeMap f.hom ≫ (globalFreeComparison hκ Y).hom =\n      (globalFreeComparison hκ X).hom ≫ (globalFreeAtBound κ hκ).map f"
+  },
+  "declarations": [
+    "Paper.globalFreeMap_comparison"
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, the existing DAG and paper",
+      "date": "2026-11-15",
+      "query": "Condensed.freeAb; freeCondensedHomEquiv; freeCondensedExtensionIso; ObjectProperty.homMk; globalCondensedExtensionIso; finite empty coproduct",
+      "results": "The bounded free functor and the identity-generator-normalized extension comparison already exist. Compose their actual data with the global inclusion. Mathlib Condensed.freeAb does not provide the requested arbitrary strong-limit global construction. The coherence and global empty-space statements are paper-specific and receive their own reachable nodes."
+    }
+  ],
+  "edge_cases": [
+    "Empty sources or targets are allowed.",
+    "No choice of a point, injectivity of the sheafification unit, regularity of the bound, or bounded cardinality of coefficients is assumed.",
+    "The statement quantifies over every admissible bound, not only the bounds chosen for the definition of the map."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w008/s3-paper-10-global-free-naturality/preflight.py (all 14 delivery modules, then Audit.lean)",
+    "result": "passed with no warnings",
+    "compiler_gate": "tools/compile_slot.py, timeout 60 seconds, two Lean threads",
+    "sorry_count": 0,
+    "axioms_checked": [
+      "Paper.globalFreeMap_comparison"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and all existing definitions are preserved.",
+    "Reusable raw generator formulas, extensionality, enlargement coherence, and common-bound formulas are separate public modules with individual DAG nodes.",
+    "No use is made of the still-unproved globalCondensedCommonBoundMap_bijective theorem. The axiom audit contains no sorryAx."
+  ]
+}

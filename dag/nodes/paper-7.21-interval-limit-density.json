@@ -1,0 +1,102 @@
+{
+  "id": "paper-7.21-interval-limit-density",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "At a nonzero limit above a seed, images of arbitrary dense subalgebras of the earlier relative intervals form an order-dense subset of the actual limit interval",
+  "statement": "At a nonzero limit above a seed, images of arbitrary dense subalgebras of the earlier relative intervals form an order-dense subset of the actual limit interval. No containment in the original designated dense algebras is needed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-3.28",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Given positive x in the limit interval, choose a positive element a of the ORIGINAL dense stage algebra below x and use the original limit-union clause to represent it at a proper earlier stage alpha.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Increase alpha to beta=max(seed,alpha), still properly below the limit. Composition shows its transported representative b has image a and that the transported bound maps to the limit bound. Injectivity reflects positivity and, by reflecting the meet equation b meet c=b, the relative upper bound.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Density of the newly chosen algebra in the relative beta interval supplies positive d below b. Its final image belongs to the displayed union, is positive by injectivity, and lies below x.",
+      "uses": [
+        "paper-3.28",
+        "paper-7.6"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The limit may be the final stage.",
+    "The interval bound may be zero.",
+    "The original representative may precede the seed."
+  ],
+  "module": "Paper.BooleanAlgebra.IntervalChainLimitDensity",
+  "declaration": "Paper.InsertionChain.interval_union_orderDense",
+  "lean_statement": "theorem interval_union_orderDense {F : TestFamily.{u}} (C : InsertionChain F)\n    {η ζ δ : InsertionChainIndex F} (hηζ : η ≤ ζ) (hζδ : ζ < δ)\n    (hδ : Order.IsSuccLimit δ) (c : (C.stage η).Carrier)\n    (D : ∀ β (hηβ : η ≤ β),\n      BooleanSubalgebra (BooleanInterval (C.embedding hηβ c)))\n    (hD : ∀ β (hηβ : η ≤ β), ζ ≤ β → IsDenseSubalgebra (D β hηβ)) :\n    IsOrderDense\n      {x : BooleanInterval (C.embedding (hηζ.trans hζδ.le) c) |\n        ∃ (β : InsertionChainIndex F) (hηβ : η ≤ β) (hβδ : β < δ),\n          ζ ≤ β ∧ ∃ d ∈ D β hηβ,\n            C.embedding hβδ.le (d : (C.stage β).Carrier) = x.val}",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalChainLimitDensity",
+    "declaration": "Paper.InsertionChain.interval_union_orderDense",
+    "declarations": [
+      "Paper.InsertionChain.interval_union_orderDense"
+    ],
+    "statement": "theorem interval_union_orderDense {F : TestFamily.{u}} (C : InsertionChain F)\n    {η ζ δ : InsertionChainIndex F} (hηζ : η ≤ ζ) (hζδ : ζ < δ)\n    (hδ : Order.IsSuccLimit δ) (c : (C.stage η).Carrier)\n    (D : ∀ β (hηβ : η ≤ β),\n      BooleanSubalgebra (BooleanInterval (C.embedding hηβ c)))\n    (hD : ∀ β (hηβ : η ≤ β), ζ ≤ β → IsDenseSubalgebra (D β hηβ)) :\n    IsOrderDense\n      {x : BooleanInterval (C.embedding (hηζ.trans hζδ.le) c) |\n        ∃ (β : InsertionChainIndex F) (hηβ : η ≤ β) (hβδ : β < δ),\n          ζ ≤ β ∧ ∃ d ∈ D β hηβ,\n            C.embedding hβδ.le (d : (C.stage β).Carrier) = x.val}",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

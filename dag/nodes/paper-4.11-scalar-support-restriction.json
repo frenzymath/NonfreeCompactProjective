@@ -1,0 +1,100 @@
+{
+  "id": "paper-4.11-scalar-support-restriction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction does not enlarge raw scalar support",
+  "statement": "For any label set L, raw node v over L, natural index i and m < 3, the scalar support of Res_i^m(v) is a subset of the scalar support of v.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 support-cut closure, p. 27; Lemma 4.14 term closure, p. 29",
+    "pages": [
+      27,
+      29
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-support-data"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11-support-data"
+  ],
+  "proof": [
+    {
+      "text": "For the root, restriction fixes the node and the supports are both empty.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-support-data"
+      ],
+      "elementary": true,
+      "step": 1
+    },
+    {
+      "text": "For a terminal, if i is past its triple list the restriction fixes the terminal. Otherwise its new scalar is coordinate m of the old triple at i; its other labels belong to triples in take i of the old list. List.get_mem and List.mem_of_mem_take place each such label in the original support.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-support-data"
+      ],
+      "elementary": true,
+      "step": 2
+    },
+    {
+      "text": "For a branch f, the selected scalar is f(i)(m); a prefix triple is f(n) for n in Fin i, by List.mem_ofFn. Each coordinate is a scalar in the original branch support.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-support-data"
+      ],
+      "elementary": true,
+      "step": 3
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11 support-cut closure, p. 27; Lemma 4.14 term closure, p. 29",
+    "note": "The source argument is expanded explicitly in the declaration docstring and the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.ScalarSupportRestriction",
+  "declaration": "Paper.RawNode.scalarSupport_restrict_subset",
+  "lean": {
+    "module": "Paper.Tree.ScalarSupportRestriction",
+    "declaration": "Paper.RawNode.scalarSupport_restrict_subset",
+    "declarations": [
+      "Paper.RawNode.scalarSupport_restrict_subset"
+    ],
+    "statement": "theorem Paper.RawNode.scalarSupport_restrict_subset {L : Set (Ordinal.{u})} (v : RawNode L)\n    (i : ℕ) (m : Fin 3) : (v.restrict i m).scalarSupport ⊆ v.scalarSupport",
+    "imports": [
+      "Paper.Tree.TaggedSumSupport"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the root case does not require any label.",
+    "i = 0 retains no prefix triple.",
+    "At or beyond the terminal scalar the node and support are fixed.",
+    "For an infinite branch every selected scalar and prefix coordinate is an original branch coordinate."
+  ],
+  "verification": {
+    "sha256": "67c682be9a5a1019e6ae3a5aaeff4f461fbf992a03499a4c83eaafc0e07ecb5d",
+    "method": "Exact source bodies concatenated in import order in sandbox CheckAxioms.lean, with only intra-delivery imports removed; tools/lean_file.sh and #print axioms",
+    "compile": "Passed in 1.9 seconds with SHEAF_GROUP=w010; only the two declared pending-theorem sorry warnings",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "standalone_compile": "Passed without diagnostics in 1.5 seconds using tools/lean_file.sh"
+  }
+}

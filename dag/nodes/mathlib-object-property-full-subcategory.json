@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-object-property-full-subcategory",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Mathlib full subcategory on an object property",
+  "statement": "For a category C and an object predicate P : C → Prop, Mathlib's ObjectProperty.FullSubcategory P is the category whose objects are pairs (X : C, P X) and whose morphisms are exactly the morphisms X ⟶ Y in C. The inclusion into C is fully faithful, and homMk packages any ambient morphism as a subcategory morphism.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory/ObjectProperty/FullSubcategory.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "ObjectProperty.FullSubcategory; FullSubcategory; homMk; fullyFaithfulι",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/ObjectProperty/FullSubcategory.lean",
+      "results": "FullSubcategory is a structure with fields obj : C and property : P obj, carrying the induced full category structure. ObjectProperty.homMk packages ambient morphisms, and ObjectProperty.fullyFaithfulι gives the fully faithful inclusion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory",
+    "declarations": [
+      "CategoryTheory.ObjectProperty.FullSubcategory",
+      "CategoryTheory.ObjectProperty.homMk",
+      "CategoryTheory.ObjectProperty.fullyFaithfulι"
+    ],
+    "match": "exact"
+  },
+  "edge_cases": [
+    "The object predicate may be empty; the full subcategory then has no objects.",
+    "Different objects with the same underlying ambient object remain equal only through the subcategory structure, while all ambient morphisms between admitted objects are retained.",
+    "No closure, size, topology, or algebraic condition is supplied by this generic construction; those belong to P."
+  ]
+}

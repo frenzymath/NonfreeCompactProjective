@@ -1,0 +1,82 @@
+{
+  "id": "paper-3.3-prefix-entry",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The entries of a raw prefix are the original entries below its cutoff.",
+  "statement": "The entries of a raw prefix are the original entries below its cutoff.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data"
+  ],
+  "proof_deps": [
+    "paper-3.3-node-data",
+    "mathlib-sets-and-functions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "for a terminal, taking a list preserves precisely indices below the cutoff; its mapped triple list and scalar singleton reproduce the entry definition. A branch uses the same finite indexing function, and the root is empty.",
+      "uses": [
+        "paper-3.3-node-data",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.PrefixEntry",
+  "declaration": "Paper.RawNode.getElem?_rawPrefix",
+  "lean": {
+    "module": "Paper.Tree.PrefixEntry",
+    "declaration": "Paper.RawNode.getElem?_rawPrefix",
+    "declarations": [
+      "Paper.RawNode.getElem?_rawPrefix"
+    ],
+    "statement": "namespace Paper\n\ntheorem {L : Set (Ordinal.{u})} (w : RawNode L) (i j : ℕ) : (w.rawPrefix i)[j]? = if j < i then (w.entry j).map some else none\n\nend",
+    "imports": [
+      "Paper.Tree.NodeData",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "8224d23951f8cc01f57f65d1274bc098439fc78e8c16d00420e00bd85a46a3ad"
+  }
+}

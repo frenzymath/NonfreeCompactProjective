@@ -1,0 +1,109 @@
+{
+  "id": "paper-10.11-finite-cover-partition",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Finite covering families split into clopen pieces",
+  "statement": "If X is extremally disconnected compact Hausdorff and (q_j : U_j → X)_j is a finite covering family of compact Hausdorff test spaces, then X has a finite clopen partition X = ⨿_k V_k and, for each k, a continuous map s_k : V_k → U_{j(k)} with q_{j(k)} ∘ s_k equal to the inclusion V_k ↪ X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Corollary in Lemma 10.8 (Splitting surjections)",
+    "place": "pp. 68–69"
+  },
+  "stmt_deps": [
+    "paper-10.8",
+    "mathlib-clopen-subset",
+    "mathlib-continuous-map",
+    "mathlib-compact-hausdorff"
+  ],
+  "proof_deps": [
+    "paper-10.8",
+    "mathlib-clopen-subset",
+    "mathlib-continuous-map",
+    "mathlib-compact-hausdorff",
+    "mathlib-clopen-preimage"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-compact-hausdorff",
+        "mathlib-continuous-map"
+      ],
+      "text": "Set Q(j,y) = q_j(y) on the finite topological sum Sigma U. continuous_sigma proves continuity, and the covering hypothesis proves surjectivity. The finite sigma compact-space instance and Sigma.t2Space give compact Hausdorffness."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.8",
+        "mathlib-compact-hausdorff",
+        "mathlib-continuous-map"
+      ],
+      "text": "Lift X to ULift.{max v w} X and Sigma U to ULift.{u} (Sigma U), so both have universe max u v w. Transfer extremal disconnectedness along Homeomorph.ulift.symm; compactness and Hausdorffness of the lifts are Mathlib instances. Apply CompactT2.ExtremallyDisconnected.projective to the identity on the lifted X and to the lifted Q. Compose the resulting continuous section with ULift.up and ULift.down to obtain t : X -> Sigma U. Projecting its section equation gives Q(t(x)) = x."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-clopen-subset",
+        "mathlib-clopen-preimage"
+      ],
+      "text": "Set V_j = t^{-1}(range(Sigma.mk j)). Each range is clopen by isClopen_range_sigmaMk, and IsClopen.preimage gives clopenness of V_j. If a point lies in V_i and V_j, applying Sigma.fst to its two summand representations gives i = j, proving pairwise disjointness. Every t(x) has an index and value, so the V_j cover X."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-continuous-map"
+      ],
+      "text": "Use Topology.IsEmbedding.sigmaMk.toHomeomorph to identify U_j with range(Sigma.mk j). Restrict t continuously to V_j and compose with the inverse homeomorphism to define s_j. The homeomorphism inverse identity gives Sigma.mk j (s_j(x)) = t(x); applying Q and then Q(t(x)) = x proves q_j(s_j(x)) = x.val."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "last paragraph of Lemma 10.8 proof, p. 69"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "finite disjoint union section clopen partition compact Hausdorff",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "Mathlib supplies disjoint-union topology and IsClopen; the finite-family corollary is the paper consequence of paper-10.8",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct source inspection",
+      "query": "finite jointly surjective cover over an extremally disconnected compact Hausdorff space admits sections on a clopen partition; continuous_sigma; isClopen_range_sigmaMk",
+      "path": "lean/.lake/packages/mathlib/Mathlib/Topology",
+      "result": "No exact finite-cover partition theorem found. LeanSearch returned effectiveEpiFamily_of_jointly_surjective in Stonean/CompHaus and CompactT2.ExtremallyDisconnected.projective. Verified the latter in ExtremallyDisconnected.lean, continuous_sigma and the open/closed embeddings Sigma.mk in Constructions.lean, isClopen_range_sigmaMk in Clopen.lean, and the finite sigma CompactSpace instance in Compactness/Compact.lean. Lean LSP local search failed because its server PATH lacks rg; shell rg worked.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.FiniteCoverPartition",
+    "declaration": "Paper.exists_clopen_partition_of_finite_cover",
+    "statement": "theorem Paper.exists_clopen_partition_of_finite_cover\n    {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]\n    [ExtremallyDisconnected X] {J : Type v} [Finite J]\n    (U : J → Type w) [∀ j, TopologicalSpace (U j)] [∀ j, CompactSpace (U j)]\n    [∀ j, T2Space (U j)] (q : ∀ j, C(U j, X))\n    (hcover : ∀ x : X, ∃ j, ∃ y : U j, q j y = x) :\n    ∃ V : J → Set X,\n      (∀ j, IsClopen (V j)) ∧\n      Pairwise (fun i j ↦ Disjoint (V i) (V j)) ∧\n      (⋃ j, V j) = Set.univ ∧\n      ∃ s : ∀ j, C(V j, U j), ∀ (j : J) (x : V j), q j (s j x) = x.val"
+  },
+  "edge_cases": [
+    "No nonemptiness assumption is needed: if X is empty, all partition pieces can be empty and each required map has empty domain, even when its codomain is empty.",
+    "If J is empty, joint surjectivity forces X to be empty; the empty indexed union then equals Set.univ in X and all other requirements are vacuous.",
+    "If U j is empty, its corresponding partition piece is empty. No choice of a point of an empty cover member is required.",
+    "For a singleton covering family, the single piece is X and the conclusion is the splitting-surjection theorem paper-10.8.",
+    "An individual q j need not be surjective. For example, inclusions of two points cover the discrete two-point space and the two singleton pieces give the required local sections.",
+    "Repeated cover members and maps are allowed. The partition may assign empty pieces to redundant members.",
+    "Only X is required to be extremally disconnected; the spaces U j need only be compact Hausdorff.",
+    "Empty pieces are allowed by the explicit convention preceding Lemma 10.8 on page 68. Discarding them gives a finite partition by nonempty pieces with j(k) the original index."
+  ],
+  "formalization_notes": "Stage 3 proves Paper.exists_clopen_partition_of_finite_cover with its exact frozen statement, independent universe levels, and empty-space/empty-family cases. Reused the complete earlier w006 proof: lift X and Sigma U to one common universe, apply CompactT2.ExtremallyDisconnected.projective, transport the section back, take inverse images of the clopen summand ranges, and define continuous local sections through the inverse summand homeomorphisms. No new declarations or intermediate lemmas were required; no sorry remains. The existing docstrings and theorem header are byte-for-byte unchanged. All original imports are retained, and Mathlib.Topology.Clopen is added for isClopen_range_sigmaMk. The previous delivery was rejected solely because it removed redundant imports; retaining them follows the frozen-interface requirement even though stage 3 normally asks for import pruning. No dependency nodes are pruned. The existing mathlib-clopen-preimage leaf is added to proof_deps for IsClopen.preimage. tools/lean_file.sh compiled the exact delivered file in 1.7 seconds. LSP diagnostics were empty and lean_verify reported exactly propext, Classical.choice and Quot.sound. The LSP source scan could not find rg on its own PATH; shell source checks verified no sorry and a maximum line width of 100. The same leanindex.interface_changes check used by submit_frozen.py returned no changes.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w028/s3-paper-10.11-finite-cover-partition/lean/Paper/Topology/FiniteCoverPartition.lean",
+    "result": "passed",
+    "seconds": 1.7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "paper-7-chain-dense-normalization",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Definition 7.6: dense recursion in a fixed complete-stage diagram",
+  "statement": "Every insertion chain has order-dense Boolean subalgebras A_alpha on its original complete stage carriers, equal to the original designated algebra at zero, preserved by all recorded embeddings, with source-compatible recorded successor steps at the original points, and with the exact earlier-image union at each nonzero limit.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.6: dense recursion in a fixed complete-stage diagram",
+    "pages": [
+      43,
+      46,
+      47,
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.5"
+  ],
+  "proof_deps": [
+    "paper-7-chain-redense-step",
+    "paper-7-chain-index-facts",
+    "mathlib-succ-order-limit-induction",
+    "mathlib-boolean-subalgebra",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the successor-order limit recursion with values in the subtype of dense Boolean subalgebras of each fixed original complete carrier. At the minimal index retain the original dense algebra. At a successor select the dense algebra and step supplied by exists_redense.",
+      "uses": [
+        "mathlib-succ-order-limit-induction",
+        "paper-7-chain-redense-step"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "At a nonzero limit take the Boolean closure of all earlier new dense images. For any positive element of the limit carrier, original density gives a positive original dense element below it. Original limit_union represents it in an earlier stage. Its representative is positive since embeddings preserve bottom. New density there gives a smaller positive new dense element; injectivity and order preservation make its image positive and below the given limit element.",
+      "uses": [
+        "paper-7.6",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Prove preservation of the new dense algebras by induction on the target stage. At zero and equal indices use embedding_id. At a successor factor the map through the predecessor, apply induction and the new step inclusion. At a proper limit the image is one of the generators of the chosen closure.",
+      "uses": [
+        "paper-7-chain-index-facts",
+        "paper-7.6",
+        "paper-7-chain-redense-step"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "For the exact limit-union clause, apply Boolean closure induction. A generator already has an earlier representative. Bottom comes from any proper earlier stage, available because a successor limit is not minimal. For two representatives use the maximum of their indices, still below the limit, carry both into that stage and take their join there. Compatibility and homomorphism laws recover the required image. Complements use the same earlier stage. Thus closure adds no elements.",
+      "uses": [
+        "mathlib-boolean-subalgebra",
+        "paper-7.6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "InsertionChain dense reconstruction; SuccOrder.limitRecOn computation rules; BooleanSubalgebra.closure_bot_sup_induction; closure of directed dense images",
+      "results": "No insertion-specific theorem exists in Mathlib or the accepted library. Reused the project prerequisites and the Mathlib subalgebra and order APIs recorded in the dependencies.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Works at the final stage as well as proper limit stages.",
+    "No countability assumption on the initial dense algebra is used.",
+    "Trivial carriers and zero insertion points are included.",
+    "Taking closure before proving compatibility avoids assuming the recursion invariant in the limit definition."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChainDenseNormalization",
+  "declaration": "Paper.InsertionChain.exists_sourceDense_algebras",
+  "lean_statement": "universe u\n\nnamespace Paper.InsertionChain\n\ntheorem exists_sourceDense_algebras {F : TestFamily.{u}} (C : InsertionChain F) :\n    \u2203 A : \u2200 \u03b1, BooleanSubalgebra (C.stage \u03b1).Carrier,\n      A (InsertionChainIndex.zero F) = (C.stage (InsertionChainIndex.zero F)).dense \u2227\n      (\u2200 \u03b1, IsOrderDense (A \u03b1 : Set (C.stage \u03b1).Carrier)) \u2227\n      (\u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2) (a : (C.stage \u03b1).Carrier), a \u2208 A \u03b1 \u2192\n        C.embedding h a \u2208 A \u03b2) \u2227\n      (\u2200 \u03b3 : F.Index,\n        \u2203 s : InsertionChainStep\n          { C.stage \u03b3 with dense := A \u03b3 }\n          { C.stage (InsertionChainIndex.succ F \u03b3) with\n            dense := A (InsertionChainIndex.succ F \u03b3) } \u03b3\n          (C.embedding (Order.le_succ (\u03b3 : InsertionChainIndex F))),\n          s.parameters.oldDense = A \u03b3 \u2227\n          s.parameters.generators = F.GGenerators \u03b3 \u2227\n          s.parameters.element = (C.successor \u03b3).parameters.element) \u2227\n      \u2200 \u03b4, Order.IsSuccLimit \u03b4 \u2192 \u2200 a \u2208 A \u03b4,\n        \u2203 \u03b1, \u2203 h\u03b1 : \u03b1 < \u03b4, \u2203 x, x \u2208 A \u03b1 \u2227 C.embedding h\u03b1.le x = a\n\nend Paper.InsertionChain",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainDenseNormalization",
+    "declaration": "Paper.InsertionChain.exists_sourceDense_algebras",
+    "statement": "universe u\n\nnamespace Paper.InsertionChain\n\ntheorem exists_sourceDense_algebras {F : TestFamily.{u}} (C : InsertionChain F) :\n    \u2203 A : \u2200 \u03b1, BooleanSubalgebra (C.stage \u03b1).Carrier,\n      A (InsertionChainIndex.zero F) = (C.stage (InsertionChainIndex.zero F)).dense \u2227\n      (\u2200 \u03b1, IsOrderDense (A \u03b1 : Set (C.stage \u03b1).Carrier)) \u2227\n      (\u2200 {\u03b1 \u03b2} (h : \u03b1 \u2264 \u03b2) (a : (C.stage \u03b1).Carrier), a \u2208 A \u03b1 \u2192\n        C.embedding h a \u2208 A \u03b2) \u2227\n      (\u2200 \u03b3 : F.Index,\n        \u2203 s : InsertionChainStep\n          { C.stage \u03b3 with dense := A \u03b3 }\n          { C.stage (InsertionChainIndex.succ F \u03b3) with\n            dense := A (InsertionChainIndex.succ F \u03b3) } \u03b3\n          (C.embedding (Order.le_succ (\u03b3 : InsertionChainIndex F))),\n          s.parameters.oldDense = A \u03b3 \u2227\n          s.parameters.generators = F.GGenerators \u03b3 \u2227\n          s.parameters.element = (C.successor \u03b3).parameters.element) \u2227\n      \u2200 \u03b4, Order.IsSuccLimit \u03b4 \u2192 \u2200 a \u2208 A \u03b4,\n        \u2203 \u03b1, \u2203 h\u03b1 : \u03b1 < \u03b4, \u2203 x, x \u2208 A \u03b1 \u2227 C.embedding h\u03b1.le x = a\n\nend Paper.InsertionChain",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChainRedenseStep",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts"
+    ]
+  },
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.6: dense recursion in a fixed complete-stage diagram",
+    "pages": [
+      43,
+      46,
+      47,
+      48,
+      49
+    ],
+    "kind": "written_by_agent",
+    "note": "Derived explicitly from the source definitions; all Lean proofs are complete."
+  },
+  "remaining_sorries": []
+}

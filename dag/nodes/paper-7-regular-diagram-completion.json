@@ -1,0 +1,103 @@
+{
+  "id": "paper-7-regular-diagram-completion",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Simultaneously complete a regular cone and retain its composition equations",
+  "statement": "A compatible cone of regular Boolean maps admits a same-universe completion of its vertex and simultaneous complete extensions from the given stage completions. These extensions commute with every supplied transition between those completions that extends the dense transition and preserves arbitrary joins.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Simultaneously complete a regular cone and retain its composition equations",
+    "pages": [
+      39,
+      40,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.1-completion",
+    "paper-6.12",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-6.5",
+    "paper-6.12",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose a completion of the cone vertex in its original universe. At each stage choose the unique complete embedding extending its regular cone map from the specified stage completion.",
+      "uses": [
+        "paper-6.5",
+        "paper-6.12"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "A chosen vertex extension composed with an earlier complete transition remains injective and preserves arbitrary joins, using composition of injections and the image-of-image identity. The old extension equations and cone compatibility prove the dense commuting square.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-6.12"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Uniqueness of the direct completion extension identifies this composite with the chosen earlier vertex extension.",
+      "uses": [
+        "paper-6.12"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Simultaneously complete a regular cone and retain its composition equations",
+    "pages": [
+      39,
+      40,
+      49
+    ],
+    "note": "Expands the explicit directed-union/limit argument with dependent carriers and bundled Boolean maps."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Simultaneously complete a regular cone and retain its composition equations; DirectLimit; AsBoolRing; regular cone; directed quotient",
+      "results": "No theorem with this Boolean diagram interface exists in Mathlib or the project. Reused the exact dependencies listed above.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The index may be empty, need not be directed, and may be only a preorder.",
+    "The stage completions may inhabit a universe different from the dense algebras.",
+    "No cardinal or ccc hypotheses are needed."
+  ],
+  "module": "Paper.BooleanAlgebra.RegularDiagramCompletion",
+  "declaration": "Paper.BooleanAlgebra.exists_completion_of_regular_cone",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularDiagramCompletion",
+    "declaration": "Paper.BooleanAlgebra.exists_completion_of_regular_cone",
+    "declarations": [
+      "Paper.BooleanAlgebra.exists_completion_of_regular_cone"
+    ],
+    "statement": "theorem exists_completion_of_regular_cone {ι : Type u} [Preorder ι]\n    (A : ι → Type v) [∀ i, BooleanAlgebra (A i)]\n    {B : Type v} [BooleanAlgebra B]\n    (f : ∀ i k, i ≤ k → BoundedLatticeHom (A i) (A k))\n    (j : ∀ i, BoundedLatticeHom (A i) B)\n    (hj : ∀ i k h, (j k).comp (f i k h) = j i)\n    (hregular : ∀ i, IsRegularEmbedding (j i))\n    (CA : ∀ i, BooleanCompletionData.{v, w} (A i))\n    (e : ∀ i k, i ≤ k → BoundedLatticeHom (CA i).Carrier (CA k).Carrier)\n    (he : ∀ i k h, IsCompletionExtension (f i k h) (CA i) (CA k) (e i k h)) :\n    ∃ (CB : BooleanCompletionData.{v, v} B)\n      (E : ∀ i, BoundedLatticeHom (CA i).Carrier CB.Carrier),\n      (∀ i, IsCompletionExtension (j i) (CA i) CB (E i)) ∧\n      ∀ i k h, (E k).comp (e i k h) = E i",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.CompletionExtension"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "single_file_compile": "Passed through tools/lean_file.sh in the assigned sandbox; combined import and axiom audit uses tools/compile_slot.py.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

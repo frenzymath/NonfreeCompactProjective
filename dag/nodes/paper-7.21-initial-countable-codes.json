@@ -1,0 +1,89 @@
+{
+  "id": "paper-7.21-initial-countable-codes",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Nullary ordinary codes for a countable Boolean algebra",
+  "statement": "Every countable Boolean algebra has a finite ordinary code representation over any parameter tree, using its elements as nullary symbols.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, proof: Stop just before the omitted factor",
+    "pages": [
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.22",
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.22",
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Take the elements of the countable Boolean algebra as the alphabet, all of arity zero. Code each element by the application of its own symbol to the empty input tuple. This alphabet is countable and every code is finite.",
+      "uses": [
+        "paper-3.18"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Equality of corresponding code shapes recovers the application symbol, so similarity of two code tuples implies equality of their corresponding algebra elements. The tree parameters impose no further condition because the codes use no nodes.",
+      "uses": [
+        "paper-3.19",
+        "paper-3.20"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The two algebra tuples are equal, hence every finite Boolean equation has the same truth value. This is the ordinary-representation predicate.",
+      "uses": [
+        "paper-3.22"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, proof: Stop just before the omitted factor",
+    "pages": [
+      56
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib and Paper sources",
+      "query": "ordinary code representation; countable nullary codes; finite-on-dense completion extension; complementary interval finite codes",
+      "results": "No existing theorem packages this statement. Reuses the accepted CodeRepresentation predicates, BooleanSubalgebra, and the recorded paper dependencies."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The algebra may be finite or subsingleton.",
+    "Empty tuples are covered by equality of functions on Fin 0.",
+    "The parameter tree and algebra may have independent universes.",
+    "No enumeration, nontriviality, or branching assumption is needed."
+  ],
+  "module": "Paper.BooleanAlgebra.CountableCodeRepresentation",
+  "declaration": "Paper.CodeRepresentation.exists_finite_ordinary_of_countable",
+  "lean_statement": "theorem exists_finite_ordinary_of_countable\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    (B : Type v) [BooleanAlgebra B] [Countable B] :\n    ∃ (A : CodeAlphabet.{v}) (c : Assignment I A B),\n      IsOrdinary c ∧ ∀ b, (c b).IsFinite",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CountableCodeRepresentation",
+    "declaration": "Paper.CodeRepresentation.exists_finite_ordinary_of_countable",
+    "statement": "theorem exists_finite_ordinary_of_countable\n    {L : Set (Ordinal.{u})} (I : Tree L)\n    (B : Type v) [BooleanAlgebra B] [Countable B] :\n    ∃ (A : CodeAlphabet.{v}) (c : Assignment I A B),\n      IsOrdinary c ∧ ∀ b, (c b).IsFinite",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation"
+    ]
+  },
+  "formalization_notes": "The proof is complete, with no sorry and only propext, Classical.choice and Quot.sound in its axiom list. Uses the input algebra elements directly as nullary symbols. Equal shapes are projected to their outer symbol, avoiding any assumption about the tree parameter type. The production module compiles independently through the prescribed compile-slot gate."
+}

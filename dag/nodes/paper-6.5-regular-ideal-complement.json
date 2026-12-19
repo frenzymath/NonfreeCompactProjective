@@ -1,0 +1,119 @@
+{
+  "id": "paper-6.5-regular-ideal-complement",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Annihilator complement laws for regular ideals",
+  "statement": "For every regular ideal I, I-perp is a regular ideal, I intersect I-perp = {0}, and I join I-perp = A. Thus annihilation is the Boolean complement operation on RegIdeal(A).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, final paragraph beginning Finally, I intersect I-perp = {0}",
+    "pages": [
+      37
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.5-regular-ideals",
+    "paper-6.4-annihilator"
+  ],
+  "proof_deps": [
+    "paper-6.5-regular-ideals",
+    "paper-6.4-annihilator",
+    "paper-6.5-annihilator-ideal",
+    "paper-6.5-annihilator-closure",
+    "paper-6.5-annihilator-density-test",
+    "mathlib-boolean-algebra",
+    "mathlib-order-ideal"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let P be the upperPolar annihilator of I. The annihilator-ideal theorem gives P an Order.Ideal structure, and the triple-annihilator identity gives P = P⊥⊥, so the subtype witness J := P is a RegularIdeal with exactly the required underlying set.",
+      "uses": [
+        "paper-6.5-annihilator-ideal",
+        "paper-6.5-annihilator-closure",
+        "paper-6.5-regular-ideals"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "If a belongs to I ∩ J, then a annihilates I and a itself belongs to I, so a ⊓ a = ⊥ and hence a = ⊥. Conversely ⊥ belongs to both order ideals, so the intersection is {⊥}.",
+      "uses": [
+        "paper-6.4-annihilator",
+        "mathlib-boolean-algebra",
+        "mathlib-order-ideal"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Let K be a regular common upper bound of I and J and suppose a is outside K. The fixed-ideal consequence of the double-annihilator density test gives a positive d ≤ a annihilating every element of K. Since I ≤ K, d annihilates I and therefore d ∈ J; since J ≤ K, d ∈ K. Applying the disjointness witness to d ∈ K gives d ⊓ d = ⊥, contradicting positivity. Thus every a lies in K and K.val = Set.univ.",
+      "uses": [
+        "paper-6.5-annihilator-density-test",
+        "paper-6.4-annihilator",
+        "paper-6.5-regular-ideals",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "RegularIdeal|RegIdeal|regular.?ideal|double.?annihilat in Mathlib/Order; Order.Ideal, upperPolar, IsCompl and IsLUB",
+      "results": "No Mathlib theorem for the paper regular-ideal carrier was found. IsCompl requires a BoundedOrder on that carrier, which has not yet been constructed. The complement laws are therefore expressed as an existential regular annihilator, the literal intersection formula, and the assertion that every regular common upper bound is the improper ideal. This is the join-top universal property for the inherited inclusion order.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 6.5, final paragraph beginning Finally, I intersect I-perp = {0}",
+    "pages": [
+      37
+    ]
+  },
+  "edge_cases": [
+    "The formulas remain valid for the zero and improper ideals.",
+    "In a trivial Boolean algebra the complement is the unique element."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularIdealComplement",
+    "declaration": "Paper.BooleanAlgebra.RegularIdeal.exists_annihilator_complement",
+    "statement": "theorem Paper.BooleanAlgebra.RegularIdeal.exists_annihilator_complement\n    {A : Type*} [BooleanAlgebra A] (I : Paper.BooleanAlgebra.RegularIdeal A) :\n    ∃ J : Paper.BooleanAlgebra.RegularIdeal A,\n      (J.val : Set A) = upperPolar (fun x a : A ↦ a ⊓ x = ⊥) (I.val : Set A) ∧\n      (I.val : Set A) ∩ (J.val : Set A) = {⊥} ∧\n      ∀ K : Paper.BooleanAlgebra.RegularIdeal A,\n        I ≤ K → J ≤ K → (K.val : Set A) = Set.univ"
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and its source documentation are unchanged. The delivered proof constructs the annihilator directly as an Order.Ideal subtype and proves the three stated complement laws without assuming a CompleteLattice structure on RegularIdeal A.",
+    "The annihilator-ideal theorem supplies the carrier data. Paper.annihilator_closure supplies the triple-polar equality; its symmetric form is exactly the RegularIdeal fixed-point field for the annihilator carrier.",
+    "The final common-upper-bound assertion uses Paper.annihilator_density_test on the regular ideal K. If a were outside K, its fixed-point corollary gives a positive d below a disjoint from K. Inclusion I ≤ K makes d an annihilator of I, so d is in J; inclusion J ≤ K then puts d in K, contradicting disjointness from K at d itself.",
+    "The proof prunes the previously listed regular-ideal complete-lattice and join-test dependencies: neither declaration is used by the Lean term. It imports only RegularIdeal and the three theorem modules needed by the proof, while retaining the Mathlib Boolean-algebra and Order.Ideal infrastructure transitively.",
+    "The exact delivered module compiles with tools/lean_file.sh without warnings and contains no sorry. A #print axioms check on the module reports the allowed propext, Classical.choice and Quot.sound together with sorryAx only because the currently imported stage-2 annihilator-closure theorem is still postponed; no sorry remains in this module. Once that dependency is proved, the theorem has no additional postponed axioms."
+  ],
+  "proof_lean_declarations": [
+    "Paper.BooleanAlgebra.annihilator_isIdeal",
+    "Paper.annihilator_closure",
+    "Paper.annihilator_density_test",
+    "Order.IsIdeal.toIdeal",
+    "Order.Ideal.bot_mem",
+    "upperPolar",
+    "inf_idem",
+    "bot_lt_iff_ne_bot"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "SHEAF_GROUP=w027 tools/lean_file.sh: passed in 1.2 s, no warnings",
+    "axiom_check": "Exact delivered module followed by #print axioms compiled; the only extra current axiom is sorryAx inherited from the still-stated Paper.annihilator_closure dependency.",
+    "frozen_interface_changes": []
+  }
+}

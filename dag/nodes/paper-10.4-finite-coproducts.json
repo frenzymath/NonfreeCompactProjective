@@ -1,0 +1,143 @@
+{
+  "id": "paper-10.4-finite-coproducts",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The bounded free object sends finite disjoint unions to finite biproducts",
+  "statement": "Fix the uncountable strong-limit bound κ and the abelian sheaf category of Definition 10.4. For a finite family (Y_a) of test spaces, its topological disjoint union Y = ⨿_a Y_a is again a test space, and the morphisms Z[Y_a] → Z[Y] induced by the summand inclusions exhibit Z[Y] as their coproduct. Equivalently, the canonical map ⊕_a Z[Y_a] → Z[Y] is an isomorphism. This includes the empty family, so Z[∅] is a zero object.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "label": "Definitions 10.2–10.4, especially the Hom identity and finite disjoint-union formula after Definition 10.4"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "mathlib-finite-biproducts",
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.9-free-evaluation",
+    "paper-10.2-disjoint-cover-sections",
+    "aux-addcommgrp-sheaf-forget",
+    "mathlib-coyoneda-detects-isomorphisms"
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66,
+      67
+    ],
+    "location": "Sheaf condition after Definition 10.2, presheaf calculation preceding Definition 10.3, and paragraph following Definition 10.4",
+    "note": "Writes out the displayed universal-property calculation and the elementary finite-union size check."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.16-site-pair"
+      ],
+      "elementary": true,
+      "text": "Use the existing bounded finite sigma coproduct and its strict size bound. Let e be finiteCoproductIndexEquiv and E the inverse sigmaCongrLeft equivalence. Unfolding the chosen inclusion shows that q_j(x)=E(j,x): equality transport agrees with the corresponding dependent sigma transport. Since E is bijective, the family is jointly surjective, each inclusion is injective, and equality of images forces equality of labels."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "aux-addcommgrp-sheaf-forget",
+        "paper-10.2-disjoint-cover-sections"
+      ],
+      "text": "For each abelian sheaf M, pass to its underlying type-valued sheaf by addCommGrpSheaf_iff_forget. Apply the disjoint-cover section theorem to the summand inclusions from Step 1. This gives a bijection M(union) → ∏_j M(Y_j)."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.9-free-evaluation"
+      ],
+      "text": "Use freeCondensedHomEquiv for the union and each summand. Its left naturality identifies evaluation of q_j-induced precomposition with restriction along q_j. Compose the bijection in Step 2 with evaluation, then cancel the pointwise evaluation equivalence to obtain a bijection Hom(Z[union],M) → ∏_j Hom(Z[Y_j],M), g ↦ (Z[q_j] ≫ g)_j."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-finite-biproducts",
+        "mathlib-coyoneda-detects-isomorphisms"
+      ],
+      "text": "Precomposition with the canonical biproduct.desc comparison induces a bijection into M: injectivity follows from the bijection in Step 3 after precomposing each equality by biproduct.ι, and surjectivity follows by applying that same bijection to the components of a map from the biproduct, then checking equality by biproduct.hom_ext'. Since this holds for every M, the coyoneda isomorphism criterion proves the canonical comparison is invertible. The existing isomorphism, colimit and empty-family zero-object corollaries now depend only on this completed proof."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Condensed.freeAb; Condensed.freeForgetAdjunction; preserves finite coproducts; coherent sheaves disjoint unions",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Condensed/Module.lean has Condensed.freeAb and the free-forgetful adjunction, and general categorical finite-biproduct infrastructure exists. These are not an exact theorem for the paper’s site at an arbitrary fixed strong-limit κ. The source proves the bounded formula directly from the free-object universal property and the finite summand cover, as recorded above. The generic biproduct and cardinal ingredients are separate Mathlib leaves.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "A summand may be empty; it contributes the zero object.",
+    "For the empty family, the sheaf condition at ∅ proves that Z[∅] is initial, hence zero in the abelian category.",
+    "κ is not assumed regular; the maximum is over a finite family only."
+  ],
+  "module": "Paper.CategoryTheory.FreeCondensedFiniteCoproducts",
+  "declaration": "Paper.freeCondensedFiniteCoproduct_isIso",
+  "declarations": [
+    "Paper.finiteCoproductIndexEquiv",
+    "Paper.testSpaceFiniteCoproduct",
+    "Paper.testSpaceFiniteCoproductι",
+    "Paper.freeCondensedFiniteCoproductComparison",
+    "Paper.freeCondensedFiniteCoproduct_isIso",
+    "Paper.freeCondensedFiniteCoproductIso",
+    "Paper.freeCondensedFiniteCoproductIso_ι",
+    "Paper.freeCondensedFiniteCoproduct_isColimit",
+    "Paper.freeCondensedFiniteCoproduct_isZero_of_isEmpty"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeCondensedFiniteCoproducts",
+    "declaration": "Paper.freeCondensedFiniteCoproduct_isIso",
+    "declarations": [
+      "Paper.finiteCoproductIndexEquiv",
+      "Paper.testSpaceFiniteCoproduct",
+      "Paper.testSpaceFiniteCoproductι",
+      "Paper.freeCondensedFiniteCoproductComparison",
+      "Paper.freeCondensedFiniteCoproduct_isIso",
+      "Paper.freeCondensedFiniteCoproductIso",
+      "Paper.freeCondensedFiniteCoproductIso_ι",
+      "Paper.freeCondensedFiniteCoproduct_isColimit",
+      "Paper.freeCondensedFiniteCoproduct_isZero_of_isEmpty"
+    ],
+    "statement": "theorem Paper.freeCondensedFiniteCoproduct_isIso\n    {κ : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ)\n    {J : Type v} [Fintype J] (Y : J → Paper.TestSpaceCategory κ) :\n    CategoryTheory.IsIso (Paper.freeCondensedFiniteCoproductComparison hκ Y)"
+  },
+  "formalization_notes": [
+    "The frozen definitions, theorem statements and existing docstrings are preserved. Only the main proof and its imports change.",
+    "All finite index universes remain independent of the site universe through the existing lifted finite ordinal reindexing. Empty families and summands are allowed; the bound remains the original strict κ.",
+    "The proof reuses the now-proved paper-10.9-free-evaluation rather than introducing another free-object correspondence.",
+    "The reusable disjoint-cover section theorem is extracted to its own module and node. The exact generic coyoneda criterion is recorded as a Mathlib leaf.",
+    "The old direct FreeCondensed import is redundant through the retained FreeEvaluation import and is pruned. Finite biproduct and sheaf limit imports remain required.",
+    "There are no remaining placeholders in the delivered Lean modules, and the primary theorem and every derived construction have only the permitted axioms."
+  ],
+  "verification": {
+    "result": "passed",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "bash lean/.sandbox/w023/s3-paper-10.4-finite-coproducts/compile.sh <sandbox Lean file>",
+    "resource_gate": "The sandbox compile wrapper uses tools/compile_slot.py, timeout 60, and LEAN_NUM_THREADS=2 for every Lean invocation; helper artifacts and shared-artifact symlinks live only in the assigned sandbox.",
+    "edge_case_command": "bash lean/.sandbox/w023/s3-paper-10.4-finite-coproducts/compile.sh lean/.sandbox/w023/s3-paper-10.4-finite-coproducts/Check.lean",
+    "edge_cases": [
+      "PEmpty family in an arbitrary index universe gives IsZero.",
+      "PUnit family in an arbitrary index universe allows every test space.",
+      "Fin m families work for an arbitrary test-space universe, including zero."
+    ],
+    "axiom_check": "Check.lean prints the permitted three axioms only for the helper, main theorem, canonical isomorphism, inclusion compatibility, coproduct universal property and empty-family zero-object theorem.",
+    "dag_validation": "accept.check_nodes passed without errors.",
+    "frozen_interface": "submit_frozen.frozen_changes returned []; existing statements, definitions and docstrings are unchanged.",
+    "import_pruning": "import_prune_check.py passed for the main module and the new helper module.",
+    "style": "Both delivered Lean modules have no sorry tokens and no lines exceeding 100 characters."
+  }
+}

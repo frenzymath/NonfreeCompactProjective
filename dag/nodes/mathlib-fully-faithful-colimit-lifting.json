@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-fully-faithful-colimit-lifting",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Lifting diagrams and colimit cocones through fully faithful images",
+  "statement": "A fully faithful functor lifts any diagram whose objects lie in its essential image, up to a specified natural isomorphism. If the vertex of a colimit cocone also lies in the essential image, its colimit can be lifted. Fully faithful functors reflect colimits.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.EssentialImage; Mathlib.CategoryTheory.Limits.Creates; Mathlib.CategoryTheory.Limits.Preserves.Basic"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.EssentialImage",
+      "Mathlib.CategoryTheory.Limits.Creates",
+      "Mathlib.CategoryTheory.Limits.Preserves.Basic"
+    ],
+    "declarations": [
+      "CategoryTheory.Functor.essImage.liftFunctor",
+      "CategoryTheory.Functor.essImage.liftFunctorCompIso",
+      "CategoryTheory.Limits.createsColimitOfFullyFaithfulOfIso'",
+      "CategoryTheory.Limits.liftColimit",
+      "CategoryTheory.Limits.liftedColimitMapsToOriginal",
+      "CategoryTheory.Limits.isColimitOfReflects"
+    ],
+    "specialization": "Use the universe-polymorphic APIs for an arbitrary fully faithful functor; filtered diagrams have their object and hom universe equal to the compactness indexing universe."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "paper-4.20-padding-parameters",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite shape slots and root defaults at invalid addresses",
+  "statement": "A finite code shape has finitely many parameter paths and canonical padding slots. For any finite or countable shape, an address not satisfying HasSlot has parameterAt equal to none; the corresponding Code.parameterAt therefore equals the tree root.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20, proof",
+    "place": "printed p. 34; shape reading rule on pp. 18-19"
+  },
+  "stmt_deps": [
+    "paper-4.20-shape-padding"
+  ],
+  "proof_deps": [
+    "mathlib-finite-of-injective"
+  ],
+  "proof": [
+    {
+      "step": "Induct on a finite shape. A slot has only the empty path. For an application, encode a valid nonempty path by its first child in Fin n and the valid remaining path in that child. Constructor injectivity shows the encoding is injective into a finite dependent sum.",
+      "uses": [
+        "mathlib-finite-of-injective"
+      ]
+    },
+    {
+      "step": "A canonical address of a finite shape must have index zero and the first side. Forgetting these fixed coordinates injects its padding slots into the finite valid-path type.",
+      "uses": [
+        "mathlib-finite-of-injective"
+      ]
+    },
+    {
+      "step": "Induct on a finite shape and split the path into empty or nonempty. Slots reject nonempty paths, and applications reject empty paths. A nonempty application path has no value if its child index is out of bounds; otherwise apply induction at the indicated child.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "For a finite outer shape, all nonzero pair indices and the second side are invalid. For a countable shape, use the finite result at the indicated pair and side. Thus invalid canonical addresses always return none.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Unfold Code.parameterAt: its none branch is exactly the tree root.",
+      "uses": [],
+      "kind": "elementary"
+    }
+  ],
+  "proof_origin": "Agent-written structural details of the source parameter-reading rule.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "Finite.of_injective; finite HasSlot paths; invalid CodeShape.parameterAt",
+      "results": "Finite.of_injective supplies the exact generic finiteness principle. No existing library or Mathlib declaration proves finiteness or invalid-address defaults for the paper-specific HasSlot predicate.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.PaddingParameters",
+    "declaration": "Paper.PaddingParameters.finite_padding_slots",
+    "declarations": [
+      "Paper.PaddingParameters.finite_path_slots",
+      "Paper.PaddingParameters.finite_padding_slots",
+      "Paper.PaddingParameters.finite_parameterAt_none",
+      "Paper.PaddingParameters.shape_parameterAt_none",
+      "Paper.PaddingParameters.code_parameterAt_root"
+    ],
+    "imports": [
+      "Paper.Codes.ShapePadding"
+    ]
+  },
+  "edge_cases_checked": [
+    "Nullary applications have no slots, checked by a compiled IsEmpty example.",
+    "The slot shape has only the empty path.",
+    "Both canonical sides of a countable sequence remain distinct.",
+    "A real root-valued slot returns that value; an invalid address returns the root, both checked by compiled examples."
+  ],
+  "verification": {
+    "method": "Actual-module sandbox preflight using tools/compile_slot.py for every Lean CLI, plus combined tools/lean_file.sh check",
+    "command": "python3 lean/.sandbox/w004/s3-paper-4.20/preflight.py",
+    "result": "Passed without errors or warnings; module imports checked against sandbox-compiled delivery artifacts",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "a2af1a86c09cb3a3d96b473345ffad8c2c9abcf0cbdc97bb2360439f34a66765"
+  }
+}

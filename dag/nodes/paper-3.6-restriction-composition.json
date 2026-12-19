@@ -1,0 +1,117 @@
+{
+  "id": "paper-3.6-restriction-composition",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction composition and normalization of terms",
+  "statement": "Let I be a tree of Definition 3.3 with the total restrictions used in Definition 3.6. For every node v, i,j in Nat and m,s < 3, Res_i^m(Res_j^s(v)) equals Res_i^m(v) if i < j, and equals Res_j^s(v) if j <= i. Consequently every finite composition of restrictions starting from a node evaluates to that node or to one restriction of it; all restrictions fix the root.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Composition identity and explanation following Definition 3.6",
+    "pages": [
+      13
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix a node v, natural numbers i and j, and choices m,s < 3. Use the total restriction convention from Definition 3.3: at a triple position a restriction truncates just after that position and appends the selected scalar, while at a scalar or a missing position it returns its input unchanged. We analyze the relative order of i and j.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Assume i < j. If position i of v is a triple, the restriction at j either leaves the entries before j unchanged (when position j is a triple) or fixes v (when position j is scalar or missing). In the first subcase, applying Res_i^m after the inner restriction reads the same triple at i and the same raw prefix of length i as in v, so it equals Res_i^m(v); in the second subcase this is immediate. If position i is scalar or missing, the node ends at or before i. Hence position j is missing, and both restrictions fix v. Therefore Res_i^m(Res_j^s(v)) = Res_i^m(v).",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Assume j <= i. If position j of v is a triple, Res_j^s(v) is a finite node ending in the selected scalar at position j. At position i, this result has a scalar when i = j and a missing position when i > j, so the outer restriction fixes it; therefore Res_i^m(Res_j^s(v)) = Res_j^s(v). If position j of v is scalar or missing, the inner restriction fixes v. A scalar at j makes every position i >= j scalar-or-missing, and a missing position at j means v already ends before i; in either case the outer restriction also fixes v, which equals Res_j^s(v).",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The two cases cover all i and j, proving the displayed composition identity. For a finite sequence of restrictions applied to v, induct on its number of restrictions. The empty sequence has value v. For a nonempty sequence, apply the induction hypothesis to the inner sequence: its value is v itself or Res_j^s(v). In the former case the next restriction has value Res_i^m(v). In the latter case the two-restriction identity from steps 2-3 reduces the value to Res_i^m(v) or Res_j^s(v), according to the comparison of indices. Thus every finite composition evaluates to v or one restriction of v. Finally, every position of the root is missing, so each restriction fixes the root and therefore every finite composition fixes it as well.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Composition of two unary tree restrictions at levels i and j equals the restriction at the smaller level, with the inner choice at equal levels",
+      "results": "lean_leansearch returned Finset.restrict₂_comp_restrict, Set.restrict₂_comp_restrict₂ and Preorder.frestrictLe₂_comp_frestrictLe₂. Those restrict functions to domains rather than selecting a scalar from a tree triple; none specializes to this identity."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "Res.*Res|restriction.*compos in the installed generic tree modules and ModelTheory",
+      "results": "No operation has the paper's scalar/triple conventions or its total restriction rule; no exact match."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and rg source inspection",
+      "query": "Composition of total restrictions on a tree of finite sequences of triples ending in a scalar chooses the restriction at the smaller index; restrict_restrict in the library",
+      "results": "LeanSearch returned Descriptive.Tree.take_take, Set.restrict₂_comp_restrict₂, Finset.restrict₂_comp_restrict and Preorder.frestrictLe₂_comp_frestrictLe. Source inspection shows Descriptive.Tree.take is ordinary prefix truncation on a prefix-closed set of finite lists, so it neither selects a scalar nor represents infinite branches. The other results restrict function domains. There is no matching library theorem. lean_local_search failed because its backend lacks rg; shell rg source searches were used."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "Stages 1, 2 and 3 are complete for this node. Paper.Tree.restriction_composition proves the displayed composition formula, normalization of every finite string and root fixation with exactly the frozen stage-2 statement. The composition formula is the local hcomp, which is itself the first conjunct of this node, not an additional theorem or definition. No sorry, new node or additional import is needed.",
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Composition identity and explanation following Definition 3.6, p. 13"
+  },
+  "module": "Paper.Tree.RestrictionComposition",
+  "declaration": "Paper.Tree.restriction_composition",
+  "lean": {
+    "module": "Paper.Tree.RestrictionComposition",
+    "declaration": "Paper.Tree.restriction_composition",
+    "statement": "theorem Paper.Tree.restriction_composition {L : Set (Ordinal.{u})} (I : Tree L) :\n    (∀ (v : I.Node) (i j : ℕ) (m s : Fin 3),\n      (v.restrict j s).restrict i m =\n        if i < j then v.restrict i m else v.restrict j s) ∧\n    (∀ (v : I.Node) (rs : List (ℕ × Fin 3)),\n      rs.foldr (fun r (w : I.Node) ↦ w.restrict r.1 r.2) v = v ∨\n        ∃ (i : ℕ) (m : Fin 3),\n          rs.foldr (fun r (w : I.Node) ↦ w.restrict r.1 r.2) v = v.restrict i m) ∧\n    (∀ (i : ℕ) (m : Fin 3), (I.root.restrict i m) = I.root)",
+    "imports": [
+      "Paper.Tree.Basic"
+    ]
+  },
+  "edge_cases": [
+    "The label set L may be empty and the tree may consist of the root alone; there is no Nonempty L hypothesis.",
+    "The indices may be equal and the choices may differ: the inner choice s survives.",
+    "At the final scalar of a terminal node, and at any larger index, restriction fixes that node.",
+    "A scalar-only terminal has no triple position, so every restriction fixes it.",
+    "The inner restriction may fix its input while an earlier outer restriction genuinely truncates it.",
+    "Restrictions of infinite branches are finite terminal nodes, so the outer restriction at the same or a later index fixes them.",
+    "The empty restriction list evaluates to its starting node; one-element lists give exactly one restriction.",
+    "Lists may contain repeated pairs, equal indices and arbitrary order; no monotonicity hypothesis is imposed."
+  ],
+  "formalization_notes": "The accepted theorem signature, source docstring and sole import Paper.Tree.Basic are unchanged. The proof establishes its first conjunct by comparing i and j, passing to raw-node values with Subtype.ext and then considering the root, terminal and branch constructors. For terminals, List.length_take, List.take_take and List.getElem_take identify the retained prefix and selected scalar. For branches, List.length_ofFn and List.getElem_ofFn identify the finite restriction; List.ext_getElem checks equality of the earlier triple lists. When j ≤ i the terminal result has no triple at i, so RawNode.restrict fixes it. A structural induction on the restriction list uses that first conjunct to establish normalization. Root fixation is definitional reflexivity. The actual paper-specific proof dependency remains paper-3.3; all list and natural-order lemmas are existing elementary Mathlib/Lean primitives provided by its module. No separate reusable auxiliary theorem was introduced. No proof dependency or import could be pruned. LSP single-file elaboration of the exact sandbox module completed with zero errors, warnings or failed dependencies. lean_verify of Paper.Tree.restriction_composition reports exactly propext, Classical.choice and Quot.sound. The verification backend source-pattern scan could not run because its PATH lacks rg; an independent local source scan confirmed no sorry or admit, unchanged frozen interface and 100-column formatting. The prescribed tools/lean_file.sh attempt still fails before elaboration: the w013 private mirror lacks Paper/Tree/Basic.olean although the shared compiled module exists. This is the same stale-mirror refresh defect reported in stage 2. The process tool, caches and shared library were not edited. Normal LSP single-file diagnostics and axiom verification passed; the normal submit command will perform its independent fresh-cache compilation.",
+  "verification": {
+    "file": "Paper/Tree/RestrictionComposition.lean",
+    "sha256": "11268a34ab24a7eacab1f48475619cd632215188266edb6642fae17a7ee5dade",
+    "method": "Lean LSP single-file diagnostics and lean_verify",
+    "diagnostics": [],
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "shell_compile": "Blocked before elaboration by existing w013 private-mirror cache defect; see report."
+  }
+}

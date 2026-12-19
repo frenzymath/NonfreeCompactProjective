@@ -1,0 +1,106 @@
+{
+  "id": "paper-8.6-appearance",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Earlier appearance of final insertion-chain elements",
+  "statement": "For any test family F and insertion chain K, every x in the final complete stage is K.embedding le_top y for some proper index beta:F.Index and some y in the complete carrier at beta. No initial cardinal-size hypothesis is required for this appearance conclusion.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Earlier appearance of final insertion-chain elements",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-8.6-countable-dense-joins",
+    "paper-7-chain-index-facts",
+    "paper-7-chain-map-joins",
+    "paper-7.6",
+    "mathlib-infinite-cardinal-ordinal-limit"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The proper index is nonempty and has no maximum, since lambda is infinite. Hence top in WithTop F.Index is a nonzero successor limit.",
+      "uses": [
+        "mathlib-infinite-cardinal-ordinal-limit"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Use the countable-dense-join representation of x at the final stage. Apply limit_union to each term. Each earlier index is not top, so it is a proper index beta_n, giving a representative y_n with final image equal to the term.",
+      "uses": [
+        "paper-8.6-countable-dense-joins",
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The countable-upper-bound index theorem gives a proper gamma above every beta_n. Transport y_n to z_n at gamma and take their ambient join there.",
+      "uses": [
+        "paper-7-chain-index-facts"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The gamma-to-top map preserves that join, and compatibility makes the image of each z_n the original sequence term. The resulting join is x.",
+      "uses": [
+        "paper-7-chain-map-joins",
+        "paper-7.6"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Earlier appearance of final insertion-chain elements",
+    "pages": [
+      60
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainAppearance",
+    "declaration": "Paper.InsertionChain.appears_before_top",
+    "declarations": [
+      "Paper.InsertionChain.appears_before_top"
+    ],
+    "statement": "theorem appears_before_top {F : TestFamily.{u}} (K : InsertionChain F)\n    (x : (K.stage ⊤).Carrier) :\n    ∃ β : F.Index, ∃ y : (K.stage (β : InsertionChainIndex F)).Carrier,\n      K.embedding le_top y = x",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChainMapJoins",
+      "Paper.BooleanAlgebra.CountableDenseJoins"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "The proof is independent of hA0. No sorry is introduced. The remaining transitive sorryAx is inherited from positiveInsertion_coordinates via the universal stage-map join theorem.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

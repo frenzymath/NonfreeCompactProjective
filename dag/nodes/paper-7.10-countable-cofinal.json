@@ -1,0 +1,80 @@
+{
+  "id": "paper-7.10-countable-cofinal",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A ccc union with countable cofinal stage family",
+  "statement": "An increasing family of ccc Boolean subalgebras covering B has ccc union if its index preorder has cofinality at most aleph_0.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10; for maximal families also Lemma 7.8",
+    "pages": [
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "mathlib-boolean-subalgebra",
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof_deps": [
+    "mathlib-order-cofinal-subset",
+    "mathlib-countable-set-unions",
+    "paper-2.18-ccc"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use Order.exists_cof_eq to choose a cofinal set of indices with cardinality the cofinality, which is countable.",
+      "uses": [
+        "mathlib-order-cofinal-subset",
+        "mathlib-countable-set-unions",
+        "paper-2.18-ccc"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For a positive disjoint subset M of B, pull M back along each stage inclusion. Positivity and disjointness pull back because the operations are inherited and the inclusion is injective; ccc makes each pullback countable.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The images of these pullbacks at the cofinal indices form a countable family of countable sets. Cofinality, monotonicity and coverage show that their union contains M. Thus M is countable.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48
+    ],
+    "note": "The elementary set/order arguments of the source are expanded; this node has a complete Lean proof."
+  },
+  "mathlib_match": null,
+  "mathlib_searches": [
+    {
+      "tool": "rg and pinned source inspection",
+      "query": "A ccc union with countable cofinal stage family; Paper.BooleanAlgebra.isCCC_of_countable_cofinal_chain",
+      "results": "No exact ready-made Boolean-chain lemma found. Reuse the recorded Mathlib primitives and the existing IsCCC definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The argument includes a last stage, and does not need continuity or regular inclusions.",
+    "The empty-index case is harmless: coverage is then impossible for a Boolean algebra, which contains bottom. Trivial Boolean algebras and finite antichains require no separate cases."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CountableCofinalUnion",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_countable_cofinal_chain",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_of_countable_cofinal_chain {B : Type u} [BooleanAlgebra B]\n    {I : Type v} [Preorder I] (A : I → BooleanSubalgebra B)\n    (hmono : Monotone A) (hccc : ∀ i, Paper.BooleanAlgebra.IsCCC (A i))\n    (hcover : ∀ b : B, ∃ i, b ∈ A i)\n    (hcof : Order.cof I ≤ Cardinal.aleph0) : Paper.BooleanAlgebra.IsCCC B"
+  },
+  "formalization_notes": [
+    "Fully proved with no sorry. Single-file compilation passed.",
+    "A combined sandbox-only axiom check for all four proved helper modules passed in 1.8 s and listed only propext, Classical.choice and Quot.sound for this declaration."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "paper-2.14",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Example 2.14 (A free ultrafilter on the natural numbers)",
+  "statement": "There exists a Boolean homomorphism chi : P(omega) -> 2, with 2 the two-element Boolean algebra, such that chi({n}) = 0 for every natural number n. It can be obtained as the characteristic function of an ultrafilter extending the cofinite filter.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 2.14 (A free ultrafilter on the natural numbers)",
+    "pages": [
+      7
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-order-filter"
+  ],
+  "proof_deps": [
+    "paper-2.13",
+    "mathlib-boolean-order-filter"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let F be the collection of cofinite subsets of N. It contains N because the empty set is finite. If A is cofinite and A is contained in B, then N minus B is a subset of the finite set N minus A, so B is cofinite. If A and B are cofinite, the complement of their intersection is the union of their finite complements and is finite. Thus F is a filter in the power-set Boolean algebra. It is proper because the complement of the empty set is the infinite set N, so the empty set is not cofinite.",
+      "uses": [
+        "mathlib-boolean-order-filter"
+      ],
+      "elementary": true,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Example 2.14, first two sentences; elementary filter checks expanded",
+        "pages": [
+          7
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "Apply the proper-filter extension assertion of Lemma 2.13 to F in P(N). Obtain a proper ultrafilter U containing every cofinite subset of N.",
+      "uses": [
+        "paper-2.13"
+      ],
+      "elementary": false,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Example 2.14, application of Lemma 2.13",
+        "pages": [
+          7
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "For any finite A contained in N, its complement is cofinite and hence belongs to U. If A also belonged to U, closure under intersection would put the empty set in U, contradicting properness. Therefore no finite subset of N belongs to U; this is exactly the freeness assertion in the example.",
+      "uses": [
+        "mathlib-boolean-order-filter"
+      ],
+      "elementary": true,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Example 2.14, exclusion of finite sets",
+        "pages": [
+          7
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "text": "Use the ultrafilter-to-homomorphism assertion of Lemma 2.13 to define chi(A) = 1 if A belongs to U and chi(A) = 0 otherwise. More explicitly, properness and the filter axioms give chi(empty) = 0 and chi(N) = 1; A intersection B belongs to U exactly when both A and B do; and the ultrafilter decision property says exactly one of A and its complement belongs to U. These give preservation of bottom, top, meet and complement, and De Morgan's law gives preservation of join. Hence chi is a Boolean homomorphism in the sense of Definition 2.5.",
+      "uses": [
+        "paper-2.13"
+      ],
+      "elementary": false,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Example 2.14 and the characteristic-function argument in the proof of Lemma 2.13",
+        "pages": [
+          7
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "text": "Each singleton {n} is finite, so Step 3 gives {n} not in U and therefore chi({n}) = 0. This proves the stated existence. As the final sentence of the example observes, if A is nonempty, choose n in A; then the nonzero set {n} is contained in A and lies in the zero fiber of chi. Thus this same witness has the kernel-density consequence used in the retraction construction.",
+      "uses": [
+        "mathlib-boolean-order-filter"
+      ],
+      "elementary": true,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Example 2.14, last two sentences",
+        "pages": [
+          7
+        ]
+      }
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 2.14, using Lemma 2.13",
+    "pages": [
+      7
+    ],
+    "note": "Follows the supplied paper. Closure and properness of the cofinite filter, exclusion of finite sets, and the singleton kernel witness are written out. Lemma 2.13 is reused from its existing node."
+  },
+  "edge_cases": [
+    "The empty set is excluded from U and maps to 0, while N belongs to U and maps to 1; the map is unital and nonconstant.",
+    "Every finite set, including the empty set and all singletons, maps to 0. Every cofinite set maps to 1. These conclusions are consistent because N is infinite.",
+    "The kernel-density observation applies only to nonempty subsets: a singleton witness is then available.",
+    "No preservation of countable joins is claimed: the singletons all map to 0 although their union N maps to 1."
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "There exists a Boolean algebra homomorphism from the power set of natural numbers to Bool that maps every singleton to false",
+      "results": "LeanSearch returned BoolAlg morphisms and the Set Boolean algebra instance but no packaged characteristic homomorphism.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "hyperfilter|hyperfilter_le_cofinite|compl_mem_hyperfilter_of_finite in Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+      "results": "Filter.hyperfilter, Filter.hyperfilter_le_cofinite, Filter.notMem_hyperfilter_of_finite, and Filter.compl_mem_hyperfilter_of_finite provide a free ultrafilter and exclusion of finite sets. Packaging its membership characteristic function as a Boolean homomorphism is still needed.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources and project DAG)",
+      "query": "ultrafilter.*(boundedlatticehom|latticehom|bool)|boundedlatticehom.*ultrafilter|hom.*hyperfilter|hyperfilter.*hom|ultrafilter.*characteristic; cofinite_neBot; compl_mem_iff_notMem; union_mem_iff; Bool.instBooleanAlgebra; Set.instCompleteAtomicBooleanAlgebra",
+      "results": "No packaged Boolean characteristic homomorphism was found. Mathlib/Order/Filter/Cofinite.lean provides Filter.cofinite, Filter.mem_cofinite and Filter.cofinite_neBot; Ultrafilter/Defs.lean provides Ultrafilter.compl_mem_iff_notMem and Ultrafilter.union_mem_iff. Mathlib/Order/BooleanAlgebra/Defs.lean provides Bool.instBooleanAlgebra, and Mathlib/Data/Set/BooleanAlgebra.lean provides the power-set Boolean algebra. Existing node paper-2.13 already supplies precisely the extension and characteristic-map results used by the source, so it is reused rather than duplicated.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and local source inspection (pinned Mathlib v4.35.0 and project library)",
+      "query": "Order.PFilter; Order.Ideal.IsMaximal; Paper.twoValuedPoints; Set.instCompleteAtomicBooleanAlgebra; Bool.instBooleanAlgebra; existsFreeUltrafilterHom",
+      "results": "Mathlib.Order.PFilter represents filters of the Boolean algebra Set ℕ; IsMaximal on the dual ideal expresses maximal proper filterhood under inclusion. Paper.BooleanAlgebra.TwoValuedPoints is now stated and provides the two assertions used in the source proof. Mathlib.Data.Set.BooleanAlgebra and Mathlib.Order.BooleanAlgebra.Defs provide the source and target instances. No existing free-ultrafilter characteristic homomorphism declaration was found in the project library.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and local source inspection (pinned Mathlib v4.35.0)",
+      "query": "Order.IsPFilter.of_def; Order.PFilter.inf_mem; Order.Ideal.IsProper.top_notMem; Set.Finite.union; Set.Finite.subset; Set.infinite_univ; Bool.eq_false_of_not_eq_true",
+      "results": "The existing Mathlib order-filter construction, meet closure and properness APIs and finite-set API supply all elementary proof steps. Paper.twoValuedPoints supplies maximal extension and the characteristic homomorphism. No additional reusable helper theorem is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FreeUltrafilter",
+    "declaration": "Paper.existsFreeUltrafilterHom",
+    "statement": "theorem existsFreeUltrafilterHom :\n    ∃ χ : BoundedLatticeHom (Set ℕ) Bool,\n      (∀ n : ℕ, χ {n} = false) ∧\n      ∃ U : Order.PFilter (Set ℕ),\n        U.dual.IsMaximal ∧\n        (∀ A : Set ℕ, (Aᶜ).Finite → A ∈ U) ∧\n        (∀ A : Set ℕ, χ A = true ↔ A ∈ U)"
+  },
+  "formalization_notes": "The frozen statement is unchanged: χ is a BoundedLatticeHom (Set ℕ) Bool killing every singleton, and the explicit Order.PFilter witness is maximal proper, contains every set with finite complement, and has χ as its characteristic map. The proof constructs the cofinite order filter using Order.IsPFilter.of_def, Set.Finite.union, Set.Finite.subset and Set.infinite_univ, then uses the extension and characteristic-map conjuncts of Paper.twoValuedPoints. Membership of a singleton and its complement would put bottom in the proper ultrafilter, proving that each singleton maps to false. There are no local sorry declarations or auxiliary declarations, and all existing module and theorem docstrings are unchanged. No general new lemma or definition is introduced. The theorem remains transitively dependent on the current sorry in Paper.twoValuedPoints; its current axiom audit therefore includes sorryAx as well as the three standard axioms. The two-import version using Mathlib.Data.Set.Finite.Basic and Paper.BooleanAlgebra.TwoValuedPoints compiles, but all original direct imports are retained because leanindex.interface_changes treats removal of any existing import as a frozen-interface change. The only added import is Mathlib.Data.Set.Finite.Basic. The proof no longer needs mathlib-boolean-hom as a separate proof dependency; it remains a statement dependency, so no node is removed from reachability.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "transitive_unproved": [
+      "Paper.twoValuedPoints"
+    ],
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-2.14/lean/Paper/BooleanAlgebra/FreeUltrafilter.lean"
+  }
+}

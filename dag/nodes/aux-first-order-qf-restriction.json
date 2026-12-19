@@ -1,0 +1,87 @@
+{
+  "id": "aux-first-order-qf-restriction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction of free names preserves quantifier-freeness",
+  "statement": "For any first-order language L, quantifier-free bounded formula phi, and map f from its finite free-name support to any type beta, phi.restrictFreeVar f remains quantifier-free. Neither the source nor target name type is required to be nonempty.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and Proposition 7.14, Base-code case",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formulas",
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof_deps": [
+    "mathlib-first-order-formulas",
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof_origin": {
+    "kind": "agent_written",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; finite-name argument in Proposition 3.7, p.14",
+    "note": "A general-language structural-induction expansion of the constructor argument in Proposition 3.7; the paper gives the tree-language instance."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the derivation of IsQF. Restriction leaves falsum unchanged.",
+      "uses": [
+        "mathlib-first-order-quantifier-free"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For an atomic equality, restriction changes only its two term arguments; for a relation it changes only its ordered term arguments. Both resulting formulas are atomic and therefore quantifier-free.",
+      "uses": [
+        "mathlib-first-order-formulas",
+        "mathlib-first-order-quantifier-free"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Restriction commutes with implication and restricts each premise to its own support. Apply both induction hypotheses to the induced support maps and combine them with IsQF.imp.",
+      "uses": [
+        "mathlib-first-order-formulas",
+        "mathlib-first-order-quantifier-free"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local source inspection",
+      "query": "IsQF.restrictFreeVar; IsQF.subst; IsQF.relabel",
+      "results": "Pinned Mathlib has quantifier-free relabeling and realization of restricted formulas, but no IsQF closure theorem for the dependent finite-support restriction. The project QuantifierFreeSubstitution result concerns a total term substitution, so is not the same dependent-support statement."
+    }
+  ],
+  "lean": {
+    "module": "Paper.ModelTheory.QFRestriction",
+    "declaration": "FirstOrder.Language.BoundedFormula.IsQF.restrictFreeVar",
+    "declarations": [
+      "FirstOrder.Language.BoundedFormula.IsQF.restrictFreeVar"
+    ],
+    "statement": "{L : Language.{u, v}} {α : Type w} {β : Type x} [DecidableEq α] {n : ℕ} {φ : L.BoundedFormula α n} (h : φ.IsQF) (f : φ.freeVarFinset → β) : (φ.restrictFreeVar f).IsQF",
+    "imports": [
+      "Mathlib.ModelTheory.Complexity"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py",
+    "scope": "Sandbox-local exact modules and Verification.lean; every Lean invocation runs through tools/compile_slot.py with two threads and a 60-second timeout.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": []
+  },
+  "edge_cases": [
+    "empty name types and empty support",
+    "arbitrary bound-variable count",
+    "relations and terms of arbitrary finite arity"
+  ],
+  "formalization_notes": "All listed declarations are proved. There is no sorry, new axiom, or change to an existing statement or definition. These lemmas do not use the disputed unrestricted stage_codes_ordinary theorem."
+}

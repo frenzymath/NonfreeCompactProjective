@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-boolean-order-filter",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 2.12 (Filter and ultrafilter)",
+  "statement": "A filter on a Boolean algebra contains the unit, is upward closed and closed under binary meets. It is proper when it omits zero. An ultrafilter is a proper filter maximal under inclusion.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.12",
+    "pages": [7]
+  },
+  "stmt_deps": ["mathlib-boolean-algebra"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and local source inspection (pinned Mathlib v4.35.0)",
+      "query": "structure PFilter; class IsProper; class IsMaximal; top_mem; inf_mem_iff",
+      "results": "Mathlib.Order.PFilter defines Order.PFilter as nonempty downward-directed upward-closed subsets, via Order.Ideal on the dual order. On a Boolean algebra this is equivalent to containing top and being closed under meets. Order.Ideal.IsProper and Order.Ideal.IsMaximal apply to F.dual and express properness and maximality under the same subset inclusion order.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.PFilter",
+    "declaration": "Order.PFilter",
+    "supporting_declarations": [
+      "Order.PFilter.dual",
+      "Order.PFilter.top_mem",
+      "Order.PFilter.inf_mem_iff",
+      "Order.Ideal.IsProper",
+      "Order.Ideal.IsMaximal"
+    ],
+    "adaptation": "Use (bottom : B) not in F for properness and Order.Ideal.IsMaximal F.dual for ultrafilterhood. The dual ideal has exactly the same underlying elements as F, and both ideal and PFilter orderings are inclusion, so this is maximal proper filterhood, not minimality. No new filter definition is introduced."
+  }
+}

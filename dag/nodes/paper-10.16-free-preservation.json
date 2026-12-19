@@ -1,0 +1,116 @@
+{
+  "id": "paper-10.16-free-preservation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Free objects on small spaces are preserved",
+  "statement": "For every Cκ test space X, the canonical comparison identifies L(Z[X]) with the free condensed abelian group Z[X] formed on the larger site.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16, sentence “For a smaller test space X”",
+    "location": "p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.16-free-object"
+  ],
+  "proof_deps": [
+    "paper-10.9-free-evaluation",
+    "paper-10.16-free-object",
+    "paper-10.16-site-pair",
+    "mathlib-coyoneda-detects-isomorphisms"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.9-free-evaluation",
+        "paper-10.16-free-object",
+        "paper-10.16-site-pair"
+      ],
+      "elementary": true,
+      "text": "Fix a larger-site sheaf G. Compose the hom equivalence of the supplied adjunction L ⊣ R, the smaller free evaluation equivalence, and the underlying-set equivalence of the component of hR at G and X. This yields a bijection e_G : Hom(LZ[X],G) ≃ G(jX). The abstract adjunction is an explicit hypothesis, so its existence theorem is not used."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.9-free-evaluation",
+        "paper-10.16-site-pair"
+      ],
+      "elementary": true,
+      "text": "For g : Z[jX] → G, apply naturality of the adjunction hom equivalence and of smaller free evaluation to the composite c ≫ g, where c is the frozen comparison. Unfold c and cancel the inverse laws of these two equivalences. Naturality of hR.hom at g, evaluated at X and at hR.inv([id_jX]), identifies the result with g applied to hR.hom(hR.inv([id_jX])). The component isomorphism inverse law reduces this to g([id_jX]), exactly the larger free evaluation of g."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.9-free-evaluation",
+        "mathlib-coyoneda-detects-isomorphisms"
+      ],
+      "elementary": true,
+      "text": "The preceding calculation identifies e_G composed with precomposition by c with the bijective larger free evaluation map. Since e_G is an equivalence, precomposition by c is bijective. Apply CategoryTheory.isIso_of_coyoneda_map_bijective for all G. The existing freeCondensedExtensionIso definition then packages c as an isomorphism."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"FreeAbelianGroup|yoneda.*represent|Hom.*evaluation\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib has the abstract Yoneda and free-group constructions, but no declaration of the paper-specific free condensed object or this comparison.",
+      "date": "2026-11-15",
+      "match": "General Yoneda/free constructions only"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "isIso_of_coyoneda_map_bijective; Adjunction.homEquiv_naturality_right; Iso.inv_hom_id_apply; Function.Bijective.of_comp_iff'",
+      "scope": "Pinned Mathlib CategoryTheory/Yoneda.lean, CategoryTheory/Adjunction/Basic.lean, Logic/Function/Basic.lean; current library and DAG",
+      "results": "The existing mathlib-coyoneda-detects-isomorphisms node records the exact isomorphism criterion. Adjunction hom naturality, component isomorphism cancellation, and composition with bijections complete the proof with the existing freeCondensedHomEquiv; no new helper declarations or modules are required.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FreePreservation",
+  "declaration": "Paper.extension_preserves_free_objects",
+  "declarations": [
+    "Paper.freeCondensedExtensionComparison",
+    "Paper.extension_preserves_free_objects",
+    "Paper.freeCondensedExtensionIso"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.FreePreservation",
+    "declaration": "Paper.extension_preserves_free_objects",
+    "declarations": [
+      "Paper.freeCondensedExtensionComparison",
+      "Paper.extension_preserves_free_objects",
+      "Paper.freeCondensedExtensionIso"
+    ],
+    "statement": "noncomputable def Paper.freeCondensedExtensionComparison\n    {κ κ' : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    (L : CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n    (R : CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (adj : L ⊣ R)\n    (hR : R ⋙ CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ hκ.1.le)\n      AddCommGrpCat ≅\n      CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ' hκ'.1.le)\n        AddCommGrpCat ⋙\n      (CategoryTheory.Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n        (Paper.boundedSiteInclusion hκκ'.le).op)\n    (X : Paper.TestSpaceCategory κ) :\n    L.obj (Paper.freeCondensedAbelian hκ X) ⟶\n      Paper.freeCondensedAbelian hκ'\n        ((Paper.boundedSiteInclusion hκκ'.le).obj X)\n\ntheorem Paper.extension_preserves_free_objects\n    {κ κ' : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    (L : CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n    (R : CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (adj : L ⊣ R)\n    (hR : R ⋙ CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ hκ.1.le)\n      AddCommGrpCat ≅\n      CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ' hκ'.1.le)\n        AddCommGrpCat ⋙\n      (CategoryTheory.Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n        (Paper.boundedSiteInclusion hκκ'.le).op)\n    (X : Paper.TestSpaceCategory κ) :\n    CategoryTheory.IsIso\n      (Paper.freeCondensedExtensionComparison hκ hκ' hκκ' L R adj hR X)\n\nnoncomputable def Paper.freeCondensedExtensionIso\n    {κ κ' : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    (L : CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n    (R : CategoryTheory.Sheaf (Paper.generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n      CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (adj : L ⊣ R)\n    (hR : R ⋙ CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ hκ.1.le)\n      AddCommGrpCat ≅\n      CategoryTheory.sheafToPresheaf (Paper.generatedTopology κ' hκ'.1.le)\n        AddCommGrpCat ⋙\n      (CategoryTheory.Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n        (Paper.boundedSiteInclusion hκκ'.le).op)\n    (X : Paper.TestSpaceCategory κ) :\n    L.obj (Paper.freeCondensedAbelian hκ X) ≅\n      Paper.freeCondensedAbelian hκ'\n        ((Paper.boundedSiteInclusion hκκ'.le).obj X)"
+  },
+  "formalization_notes": [
+    "All original theorem headers, definition bodies, docstrings, and imports are unchanged; only the proof of extension_preserves_free_objects is filled. leanindex.interface_changes returns [].",
+    "The proof works at the original auxiliary coefficient universe u+1 with the explicit L, R, adj, and hR. It does not instantiate or depend on the lower-universe boundedSiteExtensionAdjunction_exists declaration; that proof dependency is pruned.",
+    "The comparison remains the explicit adjoint transpose of the inverse restricted identity generator. Its composite with any outgoing morphism has exactly the larger free evaluation value.",
+    "The existing Mathlib coyoneda isomorphism criterion is recorded as a direct proof dependency. Both existing imports supply directly used declarations, so neither is removed.",
+    "No new declaration, new axiom, statement change, definition change, or sorry is introduced. The proof covers every X, including empty test spaces, without nonemptiness or injectivity assumptions.",
+    "The concrete bounded extension still requires the universe-correct instantiation described by the existing interface; this theorem proves precisely its frozen abstract statement and does not alter that interface."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w015 tools/lean_file.sh lean/.sandbox/w015/s3-paper-10.16-free-preservation/lean/Paper/CategoryTheory/FreePreservation.lean",
+    "result": "passed",
+    "compile_seconds": 2.1,
+    "sorry_count": 0,
+    "sorries": [],
+    "warnings": [],
+    "axiom_command": "SHEAF_GROUP=w015 tools/lean_file.sh lean/.sandbox/w015/s3-paper-10.16-free-preservation/CheckAxioms.lean",
+    "axiom_compile_seconds": 2.0,
+    "axiom_declarations": [
+      "Paper.freeCondensedExtensionComparison",
+      "Paper.extension_preserves_free_objects",
+      "Paper.freeCondensedExtensionIso"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "original_imports_retained": true,
+    "edge_checks": "The unchanged theorem quantifies over all smaller test spaces, including empty X. Its proof uses only the free evaluation equivalences, adjunction and naturality of hR, so no nonemptiness or extra cardinal bound is imposed."
+  }
+}

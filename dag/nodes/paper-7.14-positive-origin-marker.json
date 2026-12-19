@@ -1,0 +1,83 @@
+{
+  "id": "paper-7.14-positive-origin-marker",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Literal outside marker at a positive new origin",
+  "statement": "Every nonbase element in a restart interval has a genuinely new positive successor origin whose literal marker is read at outside address (0,false,[0]) of its final retained code.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-7.11"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin",
+    "paper-7.14-marker-stage-pattern"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–52; predecessor comparisons use Lemma 7.13, p.51",
+    "note": "The outer induction uses the well-order of the first current stage; the local successor argument follows the source."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use origin classification. A base representative contradicts the nonbase premise, so retain the new-successor representative and its code equation.",
+      "uses": [
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "A genuinely new element implies a nonzero insertion. Evaluate the insertion code at its first address and replace the marker by the literal source marker using source compatibility.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.14-marker-stage-pattern",
+        "paper-7.11-source-compatibility"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SourceOriginMarker",
+    "declaration": "Paper.StageCodeAssignment.positive_origin_marker",
+    "declarations": [
+      "Paper.StageCodeAssignment.positive_origin_marker"
+    ],
+    "statement": "variable {F : TestFamily.{u}} {C : InsertionChain F}\n    {hlam : F.lam = Cardinals.lam.{u}}\n    {H₀ H : Set (Ordinal.{u})}\n    {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord}\n    {A : CodeAlphabet.{x}}\n    {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node}\n    {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node}\n    {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node}\n\ntheorem positive_origin_marker\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P)\n    (β : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ)\n    (a : (C.stage β).dense)\n    (hnonbase : ¬ ∃ a₀ : (C.stage ζ).dense, C.codeDenseMap hζβ a₀ = a) :\n    ∃ (α : F.Index) (hζα : ζ ≤ (α : InsertionChainIndex F))\n      (hαβ : InsertionChainIndex.succ F α ≤ β)\n      (a₀ : (C.stage (InsertionChainIndex.succ F α)).dense)\n      (_hnew : ¬ ∃ z : (C.stage (α : InsertionChainIndex F)).dense,\n        C.codeDenseMap (Order.le_succ (α : InsertionChainIndex F)) z = a₀)\n      (hu : (C.successor α).parameters.element ≠ ⊥),\n      C.codeDenseMap hαβ a₀ = a ∧\n      (Code.finite (assignment.code β hζβ hβδ a)).parameterAt (0, false, [0]) =\n        stageCodeMarker H hH\n          ⟨(stageCodeSourceTag hlam α).val,\n            source.activeTag_mem α hζα (hαβ.trans hβδ) hu⟩",
+    "imports": [
+      "Paper.Codes.SourceStage",
+      "Paper.Codes.StageOrigin",
+      "Paper.Codes.StageMarkerOrder"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-positive-source-comparison/check.py Paper/Codes/SourceTagOrder.lean Paper/Codes/StageOriginPreimage.lean Paper/Codes/SourceOriginMarker.lean Paper/Codes/SourceJointOrigin.lean Paper/Codes/SourceSuccessorComparison.lean Paper/Codes/SourceStageComparison.lean Downstream.lean Verification.lean",
+    "scope": "Exact sandbox sources compiled into a private artifact mirror, then the current SourceStageOrdinary source and importing edge-case/axiom checks; every compiler goes through tools/compile_slot.py, two threads, timeout 60 seconds; no full build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "320aadfc1ce5197c01c04d1c4706180c6830772834abd5d4fb1e4cdb694cb41d"
+  },
+  "edge_cases": [
+    "zero insertions have no witness",
+    "empty old/new description blocks",
+    "different current and origin stages"
+  ],
+  "formalization_notes": "Fully proved without sorry or new axioms. Existing statements and definitions are unchanged."
+}

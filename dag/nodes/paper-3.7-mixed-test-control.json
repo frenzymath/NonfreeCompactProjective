@@ -1,0 +1,95 @@
+{
+  "id": "paper-3.7-mixed-test-control",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Joint singleton types from normalized mixed tests",
+  "statement": "Equal singleton types over a fixed finite parameter list yield equal joint types with fixed first node w whenever equality and both orientations of every binary relation agree between each normalized value of w and the evaluations of every singleton-and-parameter term.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Joint singleton types from normalized mixed tests",
+    "pages": [
+      13,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-3.6-term-normal-form",
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use uniform term normalization to classify every joint term either as a fixed normalized value of w or as a term on the varying singleton and fixed parameters. Treat the root as a singleton-language constant term.",
+      "uses": [
+        "paper-3.6-term-normal-form"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Equal singleton records preserve all atomic equalities and relation tests in singleton-language terms. Fixed-only tests agree identically. The mixed-test hypothesis handles the remaining equalities and both orientations of each binary relation. A unary test has no mixed pair.",
+      "uses": [
+        "paper-3.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Induct on quantifier-freeness: falsum agrees and implication preserves the two induction hypotheses. Extensionality proves equality of the joint truth records.",
+      "uses": [
+        "mathlib-first-order-quantifier-free",
+        "paper-3.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Joint singleton types from normalized mixed tests, pp. 13, 29, 30",
+    "note": "The complete natural-language proof is also in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.MixedTestControl",
+  "declaration": "Paper.Tree.qftpOverList_controls_of_mixed_tests",
+  "lean": {
+    "module": "Paper.Tree.MixedTestControl",
+    "declaration": "Paper.Tree.qftpOverList_controls_of_mixed_tests",
+    "declarations": [
+      "Paper.Tree.qftpOverList_controls_of_mixed_tests"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem qftpOverList_controls_of_mixed_tests {L : Set (Ordinal.{u})} {I : Paper.Tree L}\n    (w x x' : I.Node) (P : List I.Node)\n    (h : qftpOverList (fun _ : Unit ↦ x) P = qftpOverList (fun _ : Unit ↦ x') P)\n    (hmixed : ∀ s : I.Node, (s = w ∨ ∃ i m, s = w.restrict i m) →\n      ∀ t : language.Term ((Unit ⊕ Fin P.length) ⊕ Fin 0),\n        let y := t.realize (Sum.elim (Sum.elim (fun _ : Unit ↦ x) P.get) default)\n        let y' := t.realize (Sum.elim (Sum.elim (fun _ : Unit ↦ x') P.get) default)\n        (s = y ↔ s = y') ∧ ∀ r : RelationSymbol 2,\n          (RelMap (L := language) r ![s, y] ↔ RelMap (L := language) r ![s, y']) ∧\n          (RelMap (L := language) r ![y, s] ↔ RelMap (L := language) r ![y', s])) :\n    qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x)) =\n      qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x'))\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.TermNormalForm",
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in the assigned sandbox",
+    "source_sha256": "b3bd35452e00ec36c33ed25d32efbf2c7fddbd5a4574f33aa6e5755923a91e71",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed; only the named geometric theorem has the intended sorry warning.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  }
+}

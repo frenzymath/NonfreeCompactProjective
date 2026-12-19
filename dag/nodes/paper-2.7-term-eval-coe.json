@@ -1,0 +1,93 @@
+{
+  "id": "paper-2.7-term-eval-coe",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "booleanInterval_term_eval_coe",
+  "statement": "If each input b_s is restricted to the relative interval below q, the coercion of the Boolean-term evaluation there is the ambient term value met with q.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "paper-2.15"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "paper-2.15",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the term. A symbol is b_s meet q; bottom coerces to ambient bottom and the interval top coerces to q.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For a complement, the interval formula is q meet complement(previous restricted value). Substitute the induction hypothesis, use De Morgan on complement(previous ambient value meet q), and discard q meet complement(q). The result is complement(previous ambient value) meet q.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For a meet, the two induction hypotheses and idempotence of q give the ambient meet restricted to q. For a join, distribute meet with q over the join. All term constructors are covered.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.15",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalTermEval",
+    "declaration": "Paper.booleanInterval_term_eval_coe",
+    "statement": "lemma booleanInterval_term_eval_coe {S : Type v} {B : Type u} [BooleanAlgebra B]\n    (q : B) (b : S → B) (t : BooleanTerm S) :\n    ((t.eval (fun s ↦ (⟨b s ⊓ q, inf_le_right⟩ : BooleanInterval q)) : BooleanInterval q) : B) =\n      t.eval b ⊓ q",
+    "imports": [
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.Presentation"
+    ]
+  },
+  "edge_cases": [
+    "q may be bottom or top.",
+    "No Fintype or nontriviality assumption on symbols or the Boolean algebra is used."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

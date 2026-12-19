@@ -1,0 +1,49 @@
+{
+  "id": "mathlib-sheafification-local-properties",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Local surjectivity and local injectivity of the sheafification unit",
+  "statement": "For a concrete coefficient category D whose forgetful functor preserves sheaves and sheafification, with underlying type universe max u v and a sheafification adjunction, the canonical presheaf unit toSheafify J P is both Presheaf.IsLocallySurjective J and Presheaf.IsLocallyInjective J. The first property says its image sieve is covering for every sheafified section. The second says that the equalizer sieve of two presheaf sections is covering whenever their images under the unit agree. These assumptions are supplied by Mathlib instances for AddCommGrpCat.{max u v}.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Sites.LocallySurjective and CategoryTheory.Sites.LocallyInjective"
+  },
+  "stmt_deps": [
+    "mathlib-abelian-sheafification"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Presheaf.isLocallySurjective_toSheafify'",
+      "CategoryTheory.Presheaf.isLocallyInjective_toSheafify'",
+      "CategoryTheory.Presheaf.IsLocallySurjective",
+      "CategoryTheory.Presheaf.IsLocallyInjective",
+      "CategoryTheory.Presheaf.imageSieve",
+      "CategoryTheory.Presheaf.equalizerSieve",
+      "CategoryTheory.Presheaf.imageSieve_mem",
+      "CategoryTheory.Presheaf.equalizerSieve_mem"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.LocallySurjective",
+      "Mathlib.CategoryTheory.Sites.LocallyInjective",
+      "Mathlib.Algebra.Category.Grp.Colimits",
+      "Mathlib.Algebra.Category.Grp.FilteredColimits",
+      "Mathlib.Algebra.Category.Grp.Limits"
+    ],
+    "specialization": "Use the two primed toSheafify instances with D = AddCommGrpCat.{max u v}. imageSieve_mem and equalizerSieve_mem then give the two covering assertions; no local-property assumptions are required of F."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg, direct source inspection, and single-file scratch proof",
+      "query": "isLocallySurjective_toSheafify'; isLocallyInjective_toSheafify'; imageSieve_mem; equalizerSieve_mem",
+      "results": "The exact instances are in Sites/LocallySurjective.lean:306 and Sites/LocallyInjective.lean:194. Specialization to arbitrary abelian presheaves compiles; the resulting full theorem uses only the three allowed axioms.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "Local surjectivity does not imply surjectivity on sections over an arbitrary object.",
+    "Local injectivity does not imply injectivity on sections of an arbitrary presheaf.",
+    "Covering sieves can be empty when the topology permits an empty cover."
+  ]
+}

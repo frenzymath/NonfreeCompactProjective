@@ -1,0 +1,103 @@
+{
+  "id": "paper-7.21-tree-stage-code-extension",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite stage codes over any containing stationary tagged sum",
+  "statement": "For a source-compatible tree insertion chain on zeta <= delta, finite ordinary base codes whose tags precede zeta extend to finite ordinary codes on the delta dense algebra over any tag set containing the old tags and the active insertion tags.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite stage codes over any containing stationary tagged sum",
+    "pages": [
+      52,
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.6",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-7.21-finite-code-transport",
+    "paper-7.14",
+    "paper-7.21-tagged-sum-inclusion-types"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose finite forms of the input assignment, retaining exact equality to its codes and hence its ordinary property.",
+      "uses": [
+        "paper-7.21-finite-code-transport"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply the corrected existential Proposition 7.14 to obtain the stage assignment and its ordinary property on the exact codeTags tree.",
+      "uses": [
+        "paper-7.14"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Use the literal inclusion of codeTags into the requested larger tag set. Its root identity and quantifier-free type equality supply the hypotheses of finite code transport. Relabel every final finite term; its alphabet is stageCodeAlphabet of the original alphabet and therefore has the same universe.",
+      "uses": [
+        "paper-7.21-tagged-sum-inclusion-types",
+        "paper-7.21-finite-code-transport"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite stage codes over any containing stationary tagged sum",
+    "pages": [
+      52,
+      56,
+      57
+    ],
+    "note": "General interface implementing the source argument; the proof steps spell out the generalization."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and Paper",
+      "query": "exists_ordinary_tree_stage_codes; finite ordinary representations over larger tag sets",
+      "results": "No theorem with this full statement exists. Reuses the accepted project definitions and the Mathlib primitives named in the query; no duplicate definition of ordinary representation, tagged sums, or insertion chains is introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "zeta may equal delta.",
+    "Idle insertions need no extra tag.",
+    "The containing tag set may have unused additional summands."
+  ],
+  "module": "Paper.BooleanAlgebra.TreeStageCodeRepresentation",
+  "declaration": "Paper.exists_finite_ordinary_stage_codes_in",
+  "lean_statement": "theorem exists_finite_ordinary_stage_codes_in\n    {F : TestFamily.{u}} (D : InsertionTreeFamily F)\n    (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (\u03b6 \u03b4 : InsertionChainIndex F) (h\u03b6\u03b4 : \u03b6 \u2264 \u03b4)\n    (H\u2080 : Set (Ordinal.{u})) (hH\u2080 : H\u2080 \u2286 D.priorTags \u03b6)\n    (A : CodeAlphabet.{v})\n    (c : CodeRepresentation.Assignment\n      (stationaryTaggedSum H\u2080 (hH\u2080.trans (D.priorTags_subset \u03b6))) A (C.stage \u03b6).dense)\n    (hc : CodeRepresentation.IsOrdinary c) (hfin : \u2200 a, (c a).IsFinite)\n    (H : Set (Ordinal.{u})) (hH : H \u2286 Set.Iio (Cardinals.lam.{u}).ord)\n    (hTags : D.codeTags C H\u2080 \u03b6 \u03b4 \u2286 H) :\n    \u2203 r : (C.stage \u03b4).dense \u2192 FiniteCode (stageCodeAlphabet A)\n        (stationaryTaggedSum H hH).Node,\n      CodeRepresentation.IsOrdinary (fun a \u21a6 Code.finite (r a))",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TreeStageCodeRepresentation",
+    "declaration": "Paper.exists_finite_ordinary_stage_codes_in",
+    "declarations": [
+      "Paper.exists_finite_ordinary_stage_codes_in"
+    ],
+    "statement": "theorem exists_finite_ordinary_stage_codes_in\n    {F : TestFamily.{u}} (D : InsertionTreeFamily F)\n    (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (\u03b6 \u03b4 : InsertionChainIndex F) (h\u03b6\u03b4 : \u03b6 \u2264 \u03b4)\n    (H\u2080 : Set (Ordinal.{u})) (hH\u2080 : H\u2080 \u2286 D.priorTags \u03b6)\n    (A : CodeAlphabet.{v})\n    (c : CodeRepresentation.Assignment\n      (stationaryTaggedSum H\u2080 (hH\u2080.trans (D.priorTags_subset \u03b6))) A (C.stage \u03b6).dense)\n    (hc : CodeRepresentation.IsOrdinary c) (hfin : \u2200 a, (c a).IsFinite)\n    (H : Set (Ordinal.{u})) (hH : H \u2286 Set.Iio (Cardinals.lam.{u}).ord)\n    (hTags : D.codeTags C H\u2080 \u03b6 \u03b4 \u2286 H) :\n    \u2203 r : (C.stage \u03b4).dense \u2192 FiniteCode (stageCodeAlphabet A)\n        (stationaryTaggedSum H hH).Node,\n      CodeRepresentation.IsOrdinary (fun a \u21a6 Code.finite (r a))",
+    "imports": [
+      "Targets.StageCodes",
+      "Paper.Codes.FiniteCodeTransport",
+      "Paper.Tree.StationarySumInclusionTypes"
+    ]
+  },
+  "formalization_notes": "No existing statement, definition, or target type is changed. This module has a complete Lean proof with no local sorry; inherited obligations remain visible in the recorded proof dependencies.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/preflight.py Paper.Codes.FiniteCodeTransport Paper.Tree.StationarySumInclusionTypes Paper.BooleanAlgebra.TreeStageCodeRepresentation Paper.BooleanAlgebra.ComplementaryIntervalRestart Paper.BooleanAlgebra.DenseCodeIsomorphism Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes Check",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "log": "lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/verification.log",
+    "local_sorry_count": 0
+  }
+}

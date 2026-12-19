@@ -1,0 +1,161 @@
+{
+  "id": "paper-4.19",
+  "kind": "target",
+  "target": true,
+  "status": "stated",
+  "label": "Lemma 4.19",
+  "statement": "Along the cuts of Theorem 4.12, sufficiently late tuple-type comparisons remain valid after adjoining any fixed finite list of external parameters.",
+  "precise_statement": "Fix gamma < lambda, b < lambda, f : I_gamma -> the tuples in J_gamma of ordinal length less than c, and any witnesses eta, (beta_n), (nu_n), delta satisfying Theorem 4.12. For every finite ordered tuple w = (w_i)_{i<k} of nodes of J_gamma there exists N in Nat such that, for every n >= N, every ordinal rho, and u,u' : rho -> J_gamma[delta], equality qftp(u/J_gamma[beta_n]) = qftp(u'/J_gamma[beta_n]) implies qftp(w concatenated with u) = qftp(w concatenated with u'). Concatenation retains the ordered k external slots followed by all rho tuple slots. The external nodes need not lie in J_gamma[delta], and rho has no cardinality bound.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.19 (Adjoining fixed external parameters)",
+    "pages": [
+      33,
+      34
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.12",
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.11",
+    "paper-4.14",
+    "paper-3.6",
+    "mathlib-directed-finite-subset-union",
+    "paper-3.6-type-name-pullback",
+    "paper-4.19-joint-type-from-singletons"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.19, pp. 33-34",
+    "note": "The finite-maximum argument and the final atomic-test case split are written out; these are the steps of the paper's proof."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Destructure the supplied full tree-family conjunction. The chain inequalities imply beta is monotone. Its support-cut definition therefore makes C_n=J_gamma[beta_n] monotone. The supremum identity implies beta_0<=delta, so the initial bound gives theta<=delta; the type of delta gives delta<=lambda.",
+      "uses": [
+        "paper-4.11"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply the first conclusion of omittedTree_finite_control to every external node w_i at delta and choose a finite list P_i of cut nodes controlling its joint types. This uses no cut membership or finite-node assumption on w_i.",
+      "uses": [
+        "paper-4.14"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Map each P_i into ambient nodes and take the Finset.biUnion over Fin k of their toFinsets. The result s is finite and lies in the delta cut. The supplied exhaustion identity puts it in the union of C_n. Monotonicity makes the cuts directed, with upper bound max(i,j). The directed-union finite-subset theorem gives one N with s subset C_N. Consequently every named control entry belongs to every C_n with n>=N.",
+      "uses": [
+        "paper-4.11",
+        "mathlib-directed-finite-subset-union"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Fix n>=N, an arbitrary ordinal rho and tuples a,a' from the delta cut with equal types over C_n. Name each ordered occurrence of P_i by its membership subtype in C_n. Pull back the parameter names and retain all tuple slots to obtain equal types over each P_i, with repetitions preserved. The empty parameter-name map similarly gives equality of the parameter-free types of a and a'.",
+      "uses": [
+        "paper-3.6",
+        "paper-3.6-type-name-pullback"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "For each external slot, the chosen finite-control property turns equality over P_i into equality of the joint types with that one external entry. Apply the joint-type-from-singletons theorem to combine these equalities with the parameter-free base equality. This proves equality of the full Sum.elim concatenations, uniformly for every rho and every n>=N.",
+      "uses": [
+        "paper-4.14",
+        "paper-4.19-joint-type-from-singletons"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the installed Mathlib source",
+      "query": "qftp|quantifier.?free.?type|finite.?control|Shelah|tagged sum",
+      "results": "No tree-cut or external-parameter theorem. The only Shelah occurrences concern Sauer-Shelah. ModelTheory/Types.lean defines complete types, not the quantifier-free types required here."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Finite control of quantifier free types over an ordinal support cut of a tree of increasing triples",
+      "results": "Returned generic IsQF recursors and unrelated ordinal/triple results; no match for Lemma 4.19."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and source inspection; Lean LSP diagnostics",
+      "query": "adjoin external parameters; qftp concatenation; Sum.elim; finite control; directed finite subset union",
+      "scope": [
+        "lean/Paper",
+        "lean/Targets",
+        "Mathlib/ModelTheory",
+        "Mathlib/Data/Set/Finite/Lattice.lean"
+      ],
+      "results": "No existing target or joint-external-parameter comparison theorem was found. Reused Paper.tree_family, omittedTreeCut, Tree.qftpOver, Tree.qftp, omittedTree_finite_control and the two atomic-type results. Verified the exact existing Mathlib Directed.exists_mem_subset_of_finset_subset_biUnion declaration, retaining its existing DAG node. The session already established that LSP local search lacks rg in its backend; shell rg and LSP file diagnostics work."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct source inspection",
+      "query": "qftp pullback joint singleton free-name realization congruence; Directed.exists_mem_subset_of_finset_subset_biUnion",
+      "results": "No existing equivalent of the three reusable helpers. Reused the already recorded directed finite-subset theorem and Mathlib first-order relabeling/semantics leaves. The new FiniteControlInside singleton-control theorem is a different specialization, not a duplicate of these helpers."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Empty external tuple: all control lists have empty union, take N = 0, and forget the cut parameters in the assumed type equality.",
+    "rho = 0: the compared joint tuples both equal the fixed external tuple.",
+    "Repeated external entries or repeated control nodes do not affect finiteness or equality; external slot positions are nevertheless retained.",
+    "An external entry may be an infinite branch outside K; Lemma 4.14 applies to every node of J_gamma.",
+    "rho is an arbitrary ordinal, including infinite ordinals of size at least c. Each formula is finite and each atomic test has at most two starting names; no bound rho < c is used.",
+    "The proof uses finiteness of the external tuple to obtain one N; it makes no claim that a countably infinite external tuple has such a threshold.",
+    "Compiled sandbox check proves the empty external tuple case with N = 0 directly by relabeling formulas from Fin 0 sum rho.ToType; no branch/cut witnesses or new sorry are used in that check.",
+    "Compiled sandbox check proves the rho = 0 conclusion by equality of the full joint assignments, with completely arbitrary external nodes.",
+    "Compiled sandbox check applies the statement at rho = continuum.ord, demonstrating that compared tuples need not have length less than c.",
+    "The same specialization uses a two-slot constant external tuple; repeated entries are allowed and their two named positions remain distinct.",
+    "Compiled sandbox integration check destructures Paper.tree_family and supplies its hfamily directly to this target; the tuple-length universe remains independently arbitrary."
+  ],
+  "lean": {
+    "module": "Targets.ExternalParameters",
+    "declaration": "Paper.adjoin_fixed_external_parameters",
+    "declarations": [
+      "Paper.adjoin_fixed_external_parameters"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\ntheorem adjoin_fixed_external_parameters\n    (γ b : (Cardinals.lam.{u}).ord.ToType)\n    (f : (stationaryTree γ).Node → ShortTuple.{u, u + 1} (omittedStationaryTree γ).Node)\n    (η : ℕ → Triple (Set.Iio (Cardinals.lam.{u}).ord))\n    (hη : RawNode.branch η ∈ stationaryTree γ)\n    (β ν : ℕ → Ordinal.{u}) (δ : (Cardinals.lam.{u}).ord.ToType)\n    (hfamily :\n      max (b : Ordinal.{u}) (Cardinals.theta.{u}).ord < β 0 ∧\n      (∀ n : ℕ, β n < ν n ∧ ν n < β (n + 1)) ∧\n      (δ : Ordinal.{u}) = sSup (Set.range β) ∧\n      δ ∈ stationaryFamily γ ∧\n      (∀ n : ℕ,\n        (∀ j : ℕ, j < n → ∀ m : Fin 3, ((η j) m).val < β n) ∧\n        (∀ m : Fin 3, β n < ((η n) m).val ∧ ((η n) m).val < ν n)) ∧\n      (∀ n : ℕ,\n        ∃ (ρ : Ordinal.{u}) (hρ : ρ < Cardinal.continuum.{u}.ord)\n          (t : Fin 3 → ρ.ToType → (omittedStationaryTree γ).Node),\n          (∀ m : Fin 3,\n            f (Tree.Node.restrict (I := stationaryTree γ) ⟨RawNode.branch η, hη⟩ n m) =\n              ⟨ρ, hρ, t m⟩) ∧\n          (∀ m : Fin 3,\n            Tree.qftpOver (t m) (omittedTreeCut γ (β n)) =\n              Tree.qftpOver (t 0) (omittedTreeCut γ (β n))) ∧\n          (∀ (m : Fin 3) (i : ρ.ToType), t m i ∈ omittedTreeCut γ (ν n))) ∧\n      omittedTreeCut γ (δ : Ordinal.{u}) = ⋃ n : ℕ, omittedTreeCut γ (β n))\n    (k : ℕ) (w : Fin k → (omittedStationaryTree γ).Node) :\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ (ρ : Ordinal.{v})\n      (a a' : ρ.ToType → omittedTreeCut γ (δ : Ordinal.{u})),\n      Tree.qftpOver (fun i ↦ (a i).val) (omittedTreeCut γ (β n)) =\n        Tree.qftpOver (fun i ↦ (a' i).val) (omittedTreeCut γ (β n)) →\n      Tree.qftp (Sum.elim w (fun i ↦ (a i).val)) =\n        Tree.qftp (Sum.elim w (fun i ↦ (a' i).val))\n\nend Paper",
+    "imports": [
+      "Targets.TreeFamily",
+      "Paper.Tree.FiniteControl",
+      "Paper.Tree.JointTypeFromSingletons",
+      "Mathlib.Data.Set.Finite.Lattice"
+    ]
+  },
+  "formalization_notes": "The frozen theorem statement and both original source docstrings are unchanged. The entire tree-family conclusion remains a hypothesis, including all geometric and matching clauses. The proof uses its initial bound, chain, supremum and exhaustion clauses, without invoking Paper.tree_family itself. Arbitrary Ordinal.{v} tuple length, independent universes, ordered external slots, repeated values and arbitrary external tree nodes are retained. There are no new definitions, weakened assumptions, local sorry terms or axioms. Three reusable fully proved lemmas have their own modules and DAG nodes. Direct proof edges to paper-4.12 and paper-3.7 are removed: the former remains a statement dependency, and the latter is used through the new joint-type lemma. TreeFamily remains imported to preserve the frozen public import environment; StationarySum, QuantifierFreeType and AtomicType remain transitively visible after removing their redundant direct imports. The target is not marked axiom-closed: its proof still inherits sorryAx from omittedTree_finite_control and that theorem's pending geometry dependencies.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w008/s3-paper-4.19/Combined.lean",
+    "method": "The exact source bodies of the three new modules and target are combined in import order, with their internal imports removed and all existing external imports retained. This checks new modules before their oleans enter the shared library. No shared Lean source or build configuration is written. Acceptance performs normal separate-module compilation.",
+    "result": "Passed in 1.5 seconds with zero errors and zero warnings",
+    "checks_command": "tools/lean_file.sh lean/.sandbox/w008/s3-paper-4.19/Verification.lean",
+    "checks_result": "Passed in 1.6 seconds. Checks include the actual tree_family output, independent tuple universes, empty external and varying tuples, repeated external entries, rho=continuum.ord and the helper with an infinite fixed index type.",
+    "lean_lsp": "Combined exact-source file diagnostics: success with no diagnostics",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inherited_sorry": [
+      "Paper.omittedTree_outside_finite_control",
+      "Paper.omittedTree_singleton_type_finite_code"
+    ],
+    "axiom_note": "All three new helpers use only permitted standard axioms. The target still inherits sorryAx through Paper.omittedTree_finite_control; it is not a completed comparator-certified target.",
+    "frozen_changes": [],
+    "import_pruning": "import_prune_check passed for all four files; removed direct imports remain transitively reachable"
+  },
+  "proof_status": "local_proof_complete_modulo_dependencies"
+}

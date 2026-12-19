@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-finite-list-cardinality-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Finite lists over any type have cardinality at most the maximum with aleph_0",
+  "statement": "For every type A, Cardinal.mk (List A) is at most max aleph_0 (Cardinal.mk A), without any infinitude or nonemptiness hypothesis.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.mk_list_le_max",
+    "line": 739,
+    "paper_use": "Counting finite lists of triples in Lemma 4.17, p. 32"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted; rg and direct inspection of pinned Mathlib sources and existing DAG",
+      "query": "IsClub.diag; mk_list_le_max; power_nat_le; iSup_lt_of_lt_cof; finite-prefix encodings",
+      "results": "LSP goal inspection and diagnostics work, but local-search backend lacks rg. Shell rg verified all exact Mathlib declarations and found no existing nodes for the three new leaves. Reused existing small-family supremum, successor-ordinal cardinality, injection, function-space, regular-order and binary club-intersection nodes."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.mk_list_le_max",
+    "match": "exact",
+    "statement": "(A : Type u) : Cardinal.mk (List A) ≤ max Cardinal.aleph0 (Cardinal.mk A)",
+    "specialization": "Use A = Fin 3 -> beta.ToType. This also handles small or empty beta without a separate infinite-type instance."
+  },
+  "edge_cases": [
+    "When A is empty, List A has just the empty list and the bound still holds.",
+    "When A is finite, the aleph_0 term controls the unbounded finite lengths."
+  ]
+}

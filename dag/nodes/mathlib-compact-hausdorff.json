@@ -1,0 +1,11 @@
+{
+  "id": "mathlib-compact-hausdorff",
+  "kind": "statement",
+  "status": "mathlib",
+  "statement": "Compact Hausdorff spaces and their closed-subspace, compact-image, and diagonal-separation facts are available in Mathlib through CompactSpace, IsCompact, and T2Space.",
+  "source": {"document": "Mathlib", "place": "Topology.Basic and Topology.Compactness"},
+  "mathlib_match": "Mathlib Topology.Basic: class T2Space; Mathlib Topology.Compactness: CompactSpace, IsCompact.image, compact sets are closed in T2 spaces",
+  "mathlib_searches": [
+    {"tool": "rg", "query": "CompactSpace|IsCompact|T2Space", "path": "lean/.lake/packages/mathlib/Mathlib/Topology", "result": "matches in Topology/Basic.lean and Topology/Compactness.lean", "date": "2026-11-15"}
+  ]
+}

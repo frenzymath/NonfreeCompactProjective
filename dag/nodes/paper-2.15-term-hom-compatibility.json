@@ -1,0 +1,102 @@
+{
+  "id": "paper-2.15-term-hom-compatibility",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Boolean homomorphisms commute with finite-term evaluation",
+  "statement": "If f:D -> E is a Boolean homomorphism and d:S -> D is an assignment, then for every finite Boolean term t, f(eval_D(t,d)) = eval_E(t,f composed with d).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Substitution preserves operations on terms in the concrete presentation construction",
+    "pages": [
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15-term-syntax",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.15-term-syntax",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The source invokes preservation of Boolean operations; the induction is made explicit here",
+    "pages": [
+      8
+    ]
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on t. For a variable, the claim is the definition of composition; for 0 and 1 it is preservation of the bounded-lattice constants by f.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For meet, join and complement, apply the induction hypotheses and the corresponding preservation laws of f. This proves the equality for every finite term.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection (local pinned Mathlib v4.35.0)",
+      "query": "Boolean hom map_term; homomorphism commutes with expression evaluation",
+      "results": "Mathlib has map laws for bounded lattice homomorphisms but no theorem for this paper-specific finite Boolean-term syntax. The structural induction is recorded here.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of project sources and pinned Mathlib; Lean LSP local search attempted",
+      "query": "BooleanTerm; eval_hom; BooleanTerm evaluation compatibility; BoundedLatticeHom and map_compl'",
+      "results": "Reused arbitrary-symbol Paper.BooleanTerm and eval from Presentation through TermSyntax. BoundedLatticeHom and map_compl' give the required operation-preservation laws. No compatibility theorem for this project-specific syntax was found in the library or pinned Mathlib. LSP local_search could not find rg on its server PATH; shell rg worked.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "shell rg and direct inspection of pinned Mathlib and project sources",
+      "query": "BooleanTerm.eval_hom; map_compl'; bounded lattice homomorphism operation preservation",
+      "results": "No other project theorem for this finite syntax exists. Mathlib.Order.Hom.BoundedLattice supplies map_compl' and the homomorphism instances used by map_bot, map_top, map_inf and map_sup. Structural induction and simplification close all six constructors.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.TermHomCompatibility",
+  "declaration": "Paper.BooleanTerm.eval_hom",
+  "declarations": [
+    "Paper.BooleanTerm.eval_hom"
+  ],
+  "lean_statement": "import Paper.BooleanAlgebra.TermSyntax\nimport Mathlib.Order.Hom.BoundedLattice\n\n/-!\n# Boolean homomorphisms commute with finite-term evaluation\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, the substitution argument after\nDefinition 2.15, p. 8.\n\nThe finite Boolean syntax and its evaluation are imported from\n`Paper.BooleanAlgebra.TermSyntax`. Mathlib's `BoundedLatticeHom` is the Boolean\nhomomorphism used here: it preserves bottom, top, meet and join by its fields, and\npreserves complement in a Boolean algebra by `map_compl'`.\n-/\n\nuniverse u v w\n\nnamespace Paper\n\n/-- A Boolean homomorphism commutes with evaluation of every finite Boolean term.\n\nSource: the concrete presentation construction following Definition 2.15, p. 8 of\n`literature/nonfree_tree_algebra_lecture.pdf`.\n\nProof: induct on the finite term. For a symbol, both sides are `f (d s)`. For the\nbottom and top terms, use the bottom and top preservation fields of `f`. For an\ninfimum or supremum, apply the induction hypotheses and the corresponding meet or\njoin preservation field. For a complement, apply the induction hypothesis and\n`map_compl'`, which supplies complement preservation for a bounded lattice\nhomomorphism between Boolean algebras. This covers every finite term, without any\nfiniteness or nontriviality assumption on the symbol or Boolean-algebra types.\n-/\ntheorem BooleanTerm.eval_hom {S : Type u} {D : Type v} {E : Type w}\n    [BooleanAlgebra D] [BooleanAlgebra E] (f : BoundedLatticeHom D E)\n    (d : S → D) (t : BooleanTerm S) :\n    f (t.eval d) = t.eval (fun s ↦ f (d s)) := by\n  induction t <;> simp_all [BooleanTerm.eval, map_compl']\n\nend Paper\n",
+  "formalization_notes": "Paper.BooleanTerm.eval_hom is proved by structural induction on the finite term, followed by simp_all using BooleanTerm.eval and Mathlib map_compl'. The simplifier also uses the bounded-lattice homomorphism preservation laws map_bot, map_top, map_inf and map_sup. No sorry, new declaration, extra assumption, or change to the frozen theorem statement, docstring, or imports is introduced. The independent universes and all previously recorded edge cases are retained. The explicit Mathlib.Order.Hom.BoundedLattice import is transitively supplied by TermSyntax via Presentation, but is retained because the frozen submit command rejects removal of existing imports. Lean LSP diagnostics accept the final module without diagnostics, and its axiom check reports only propext, Classical.choice and Quot.sound. The required tools/lean_file.sh attempt fails before elaboration: the w036 mirror lacks Paper/BooleanAlgebra/TermSyntax.olean although it exists in the shared build. No tool or build artifact was modified to work around this fault. The normal acceptance command compiles against the shared library. No other library module or existing DAG node was changed.",
+  "edge_cases": [
+    "The symbol type may be empty; constants and their compound terms still satisfy compatibility.",
+    "The symbol type may be infinite and symbols may repeat within a term; each individual term is finite.",
+    "A subsingleton codomain makes the equality automatic. The trivial-domain case is also included whenever a bounded lattice homomorphism exists; no homomorphism from a trivial domain into a nontrivial codomain can preserve both constants.",
+    "The identity homomorphism satisfies the formula definitionally for every term.",
+    "Injectivity is unnecessary: noninjective Boolean homomorphisms, including maps to a trivial algebra, preserve the same term evaluations."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_lsp_diagnostics": "success=true; partial=false; items=[]",
+    "lean_lsp_axiom_check": "Paper.BooleanTerm.eval_hom uses only the three permitted standard axioms",
+    "source_scan": "No sorry in final source; LSP source scan itself reports rg absent on the server PATH",
+    "command": "SHEAF_GROUP=w036 tools/lean_file.sh lean/.sandbox/w036/s3-paper-2.15-term-hom-compatibility/lean/Paper/BooleanAlgebra/TermHomCompatibility.lean",
+    "command_result": "Failed before elaboration: local/build/w036/Paper/BooleanAlgebra/TermSyntax.olean does not exist; shared lean/.lake/build/lib/lean/Paper/BooleanAlgebra/TermSyntax.olean exists",
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "imports_unchanged": true,
+    "frozen_interface_changes": []
+  }
+}

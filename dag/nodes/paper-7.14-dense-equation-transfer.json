@@ -1,0 +1,94 @@
+{
+  "id": "paper-7.14-dense-equation-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite equations under dense-stage embeddings",
+  "statement": "Every injective dense-stage map preserves and reflects equality of the evaluations of any two finite Boolean terms, on any slot type.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-7.6",
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin",
+    "mathlib-symmetric-difference-zero"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the term (t meet complement(tprime)) join (tprime meet complement(t)), whose value is the symmetric difference of the two term values.",
+      "uses": [
+        "mathlib-symmetric-difference-zero"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "The existing codeDenseMap_eval_eq_bot_iff preserves and reflects vanishing of that term under the dense-stage map. Simplify its vanishing on both sides with symmDiff_eq_bot to obtain equation equivalence.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "mathlib-symmetric-difference-zero"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, DAG, and pinned Mathlib sources",
+      "query": "codeDenseMap_eval_eq_iff; codeDenseMap_eval_eq_bot_iff; BooleanTerm.eval_hom; symmDiff_eq_bot",
+      "results": "Reused the accepted StageOrigin, BaseSimilarity and literal-inclusion infrastructure. No existing declaration proves this tuple-by-tuple initial-origin implication. Generic constructor injectivity and the Mathlib symmetric-difference criterion supply the elementary algebra and syntax steps."
+    }
+  ],
+  "module": "Paper.Codes.DenseEquationTransfer",
+  "declaration": "Paper.InsertionChain.codeDenseMap_eval_eq_iff",
+  "lean": {
+    "module": "Paper.Codes.DenseEquationTransfer",
+    "declaration": "Paper.InsertionChain.codeDenseMap_eval_eq_iff",
+    "declarations": [
+      "Paper.InsertionChain.codeDenseMap_eval_eq_iff"
+    ],
+    "statement": "theorem InsertionChain.codeDenseMap_eval_eq_iff {F : TestFamily.{u}} (C : InsertionChain F)\n    {α β : InsertionChainIndex F} (hαβ : α ≤ β) {ι : Type v}\n    (a : ι → (C.stage α).dense) (t t' : BooleanTerm ι) :\n    t.eval (fun i ↦ C.codeDenseMap hαβ (a i)) =\n        t'.eval (fun i ↦ C.codeDenseMap hαβ (a i)) ↔ t.eval a = t'.eval a",
+    "imports": [
+      "Paper.Codes.StageOrigin"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w014/s3-paper-7.14-tree-transfer/compile.py Verification",
+    "compiler_gate": "Every Lean CLI invocation runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2.",
+    "result": "Passed. All new declarations have only propext, Classical.choice and Quot.sound; no new sorry. Combined imports include the concurrently accepted BaseSimilarity, StageBaseOrdinary and StationarySumInclusionTypes modules.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0
+  },
+  "edge_cases": [
+    "Empty tuples and constant Boolean terms",
+    "Repeated elements, pieces, nodes and code addresses",
+    "An arbitrary restart and any later comparison stage, including top",
+    "The base-only interval, zero insertions, and trivial Boolean algebras"
+  ],
+  "formalization_notes": "Every declaration in this new module is proved. No sorry or custom axiom is introduced. No accepted declaration or definition is changed. The source target retains its unchanged statement and its positive-marker induction remains a named postponed proof in Paper.tree_stage_codes_ordinary."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "paper-6.5-annihilator-ideal",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Annihilators are order ideals",
+  "statement": "For any subset S of a Boolean algebra A, the set S-perp = {a : for every x in S, a meet x = 0} is an order ideal: it contains 0, is downward closed, and is closed under finite joins.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.4, annihilator paragraph and the sentence This is an ideal",
+    "pages": [
+      36
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-6.4-annihilator",
+    "mathlib-order-ideal"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-6.4-annihilator",
+    "mathlib-order-ideal"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The bottom element 0 meets every x in S in 0, so 0 belongs to S-perp.",
+      "uses": [
+        "paper-6.4-annihilator",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If a belongs to S-perp and b <= a, then b meet x <= a meet x = 0 for every x in S. Hence b belongs to S-perp by order antisymmetry and bottom minimality.",
+      "uses": [
+        "paper-6.4-annihilator",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "If a and b belong to S-perp, distributivity gives (a join b) meet x = (a meet x) join (b meet x) = 0 for each x in S. Thus a join b belongs to S-perp. These three properties are exactly the Boolean order-ideal conditions supplied by Order.Ideal.",
+      "uses": [
+        "paper-6.4-annihilator",
+        "mathlib-boolean-algebra",
+        "mathlib-order-ideal"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "annihilator ideal double annihilator regular ideal generated ideal complete Boolean algebra in Mathlib/Order",
+      "results": "No exact paper-specific theorem supplies the Boolean annihilator closure or the fixed-ideal completion. Mathlib provides Order.Ideal and complete lattice infrastructure; the disjointness and finite-join arguments below are required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0 and project library)",
+      "query": "annihil; upperPolar; polar ideal; Order.IsIdeal; Order.IsIdeal.toIdeal; Order.Ideal.isIdeal",
+      "results": "No existing Boolean annihilator ideal theorem was found. Order.IsIdeal exactly states downward closure, nonemptiness and directedness; in a Boolean algebra these are equivalent to bottom membership, downward closure and finite-join closure. Its toIdeal method packages the original set without choosing or changing its carrier. Reuse the existing upperPolar specialization without introducing another annihilator definition.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection of the pinned local Mathlib and project library",
+      "query": "annihilator ideal; IsIdeal upperPolar; Order.IsIdeal; inf_sup_right; inf_le_inf_right; bot_inf_eq",
+      "results": "No existing exact annihilator-ideality theorem or duplicate project result was found. Reused Order.IsIdeal with its three fields, bot_inf_eq for bottom, inf_le_inf_right and le_bot_iff for lowering, and inf_sup_right with sup_idem for join closure. This is the direct source proof and needs no subsidiary lemma.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.4, annihilator paragraph and the sentence This is an ideal",
+    "pages": [
+      36
+    ]
+  },
+  "edge_cases": [
+    "The assertion includes S empty, where S-perp = A.",
+    "In a trivial Boolean algebra the same verification gives the unique ideal."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.AnnihilatorIdeal",
+    "declaration": "Paper.BooleanAlgebra.annihilator_isIdeal",
+    "statement": "theorem Paper.BooleanAlgebra.annihilator_isIdeal {A : Type*} [BooleanAlgebra A] (S : Set A) :\n    Order.IsIdeal (upperPolar (fun x a : A ↦ a ⊓ x = ⊥) S)"
+  },
+  "formalization_notes": [
+    "The frozen theorem Paper.BooleanAlgebra.annihilator_isIdeal is fully proved. Its statement, module/source docstrings, universe generality and three original imports are unchanged.",
+    "The proof directly constructs Order.IsIdeal: bot_inf_eq witnesses nonemptiness; inf_le_inf_right followed by le_bot_iff proves downward closure; inf_sup_right and sup_idem show that the join of two annihilator elements is again in the annihilator, and le_sup_left/le_sup_right give directedness.",
+    "The actual dependencies are exactly mathlib-boolean-algebra for order, bottom and distributive-lattice laws, paper-6.4-annihilator for the existing upperPolar carrier, and mathlib-order-ideal for Order.IsIdeal. No project theorem, auxiliary declaration, new node, assumption or definition is needed. All three imports support these frozen statement/proof dependencies; there are no pruned nodes or imports.",
+    "The exact delivered module passed tools/lean_file.sh in 1.2 seconds without warnings. The same source followed only by #print axioms passed in 1.1 seconds and listed exactly propext, Classical.choice and Quot.sound; there is no sorryAx or remaining sorry.",
+    "leanindex.interface_changes reports no interface changes. The accepted stage-2 edge cases remain valid for the identical statement, including arbitrary subsets, the empty subset, the zero subset, the whole algebra and a subsingleton Boolean algebra. Only the task module and its own node are delivered; the shared library and other workers' files were not edited."
+  ],
+  "proof_lean_declarations": [
+    "Order.IsIdeal",
+    "upperPolar",
+    "bot_inf_eq",
+    "inf_le_inf_right",
+    "le_bot_iff",
+    "inf_sup_right",
+    "sup_idem",
+    "le_sup_left",
+    "le_sup_right"
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "tools/lean_file.sh: passed in 1.2 s, no warnings",
+    "axiom_check": "Exact delivered source with only #print axioms appended: passed in 1.1 s, no warnings",
+    "frozen_interface_changes": []
+  }
+}

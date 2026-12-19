@@ -1,0 +1,89 @@
+{
+  "id": "paper-6.12",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 6.12 (Extending a regular embedding to completions)",
+  "statement": "A regular Boolean embedding i : A -> B extends uniquely to a join-preserving Boolean embedding from any completion of A to any completion of B. The extensions of successive regular embeddings are compatible with composition.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.12 (Extending a regular embedding to completions)",
+    "pages": [
+      39,
+      40
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.1-completion",
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-6.11",
+    "paper-7.8",
+    "paper-8.1-order-density",
+    "paper-2.18-regular",
+    "paper-6.1-completion",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": "Use Sikorski on the image Boolean subalgebra of the completion embedding. The inverse on that range is built from injectivity, and the resulting homomorphism agrees with the specified old embeddings.",
+      "uses": [
+        "paper-6.11",
+        "paper-6.1-completion",
+        "paper-2.18-regular"
+      ]
+    },
+    {
+      "step": "Order density makes the extension positive on every positive completed element. The symmetric-difference argument then proves injectivity.",
+      "uses": [
+        "paper-8.1-order-density",
+        "paper-6.1-completion",
+        "paper-2.18-regular"
+      ]
+    },
+    {
+      "step": "Regularity transfers to the image subalgebra. The reduction theorem for a regular subalgebra, together with density in the target completion and Boolean distributivity of meet over arbitrary joins, shows that any failure of join preservation would produce a positive element simultaneously below a join and its symmetric difference, a contradiction.",
+      "uses": [
+        "paper-7.8",
+        "paper-8.1-order-density",
+        "mathlib-complete-boolean-algebra",
+        "paper-2.18-regular"
+      ]
+    },
+    {
+      "step": "Every completed element is the join of old elements below it by order density. Hence two join-preserving extensions agreeing on the old algebra are equal. The composite of two extensions is checked directly on joins and old values, and uniqueness identifies it with the required composite extension.",
+      "uses": [
+        "paper-6.1-completion",
+        "mathlib-complete-boolean-algebra"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "regular Boolean embedding extension to Boolean completions preserving joins",
+      "results": "Mathlib has complete Boolean algebras and bounded lattice homomorphisms but no Sikorski extension or regular-embedding extension theorem for Boolean completions.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.CompletionExtension",
+  "declarations": [
+    "Paper.BooleanAlgebra.IsJoinPreservingEmbedding",
+    "Paper.BooleanAlgebra.IsCompletionExtension",
+    "Paper.BooleanAlgebra.regularEmbedding_completionExtension"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionExtension",
+    "declaration": "Paper.BooleanAlgebra.regularEmbedding_completionExtension",
+    "supporting_declarations": [
+      "Paper.BooleanAlgebra.IsJoinPreservingEmbedding",
+      "Paper.BooleanAlgebra.IsCompletionExtension",
+      "Paper.BooleanAlgebra.IsRegularEmbedding",
+      "Paper.BooleanCompletionData"
+    ],
+    "statement": "def Paper.BooleanAlgebra.IsJoinPreservingEmbedding {C D : Type*} [CompleteBooleanAlgebra C]\n    [CompleteBooleanAlgebra D] (F : BoundedLatticeHom C D) : Prop :=\n  Paper.IsBooleanEmbedding F ∧ ∀ S : Set C, F (sSup S) = sSup (F '' S)\n\ndef Paper.BooleanAlgebra.IsCompletionExtension {A B : Type*} [BooleanAlgebra A] [BooleanAlgebra B]\n    (i : BoundedLatticeHom A B) (CA : Paper.BooleanCompletionData A)\n    (CB : Paper.BooleanCompletionData B)\n    (F : BoundedLatticeHom CA.Carrier CB.Carrier) : Prop :=\n  Paper.BooleanAlgebra.IsJoinPreservingEmbedding F ∧\n    ∀ a : A, F (CA.embedding a) = CB.embedding (i a)\n\ntheorem Paper.BooleanAlgebra.regularEmbedding_completionExtension\n    {A B : Type*} [BooleanAlgebra A] [BooleanAlgebra B]\n    (i : BoundedLatticeHom A B) (hi : Paper.BooleanAlgebra.IsRegularEmbedding i) :\n    (∀ (CA : Paper.BooleanCompletionData A) (CB : Paper.BooleanCompletionData B),\n      ∃! F : BoundedLatticeHom CA.Carrier CB.Carrier,\n        Paper.BooleanAlgebra.IsCompletionExtension i CA CB F) ∧\n      (∀ {C : Type*} [BooleanAlgebra C]\n        (j : BoundedLatticeHom B C) (hj : Paper.BooleanAlgebra.IsRegularEmbedding j)\n        (CA : Paper.BooleanCompletionData A) (CB : Paper.BooleanCompletionData B)\n        (CC : Paper.BooleanCompletionData C)\n        (F : BoundedLatticeHom CA.Carrier CB.Carrier)\n        (G : BoundedLatticeHom CB.Carrier CC.Carrier),\n        Paper.BooleanAlgebra.IsCompletionExtension i CA CB F →\n        Paper.BooleanAlgebra.IsCompletionExtension j CB CC G →\n        Paper.BooleanAlgebra.IsCompletionExtension (j.comp i) CA CC (G.comp F) ∧\n          ∀ H : BoundedLatticeHom CA.Carrier CC.Carrier,\n            Paper.BooleanAlgebra.IsCompletionExtension (j.comp i) CA CC H →\n              H = G.comp F)"
+  },
+  "formalization_notes": "The completed proof adds private range-inverse, density-supremum, extension, uniqueness and composition helpers. Sikorski supplies a bounded lattice homomorphism on the completion; regularity of the image subalgebra is proved from maximal-antichain preservation, and Paper.BooleanAlgebra.exists_reduction_of_regular supplies the local reduction used in the arbitrary-join argument. The extension is positive by order density, injective by symmetric difference, and join preserving by a direct Boolean-algebra contradiction. The public statement, universe parameters and definitions are unchanged. The module imports Reduction in addition to the statement imports. There are no sorry placeholders or hollow definitions in the delivered module; the axiom audit only inherits the separately postponed dependencies used by Sikorski's theorem."
+}

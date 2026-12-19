@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-finitely-presentable-factorization",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Factorization and eventual equality for finitely presentable objects",
+  "statement": "For a finitely presentable object P and a small filtered colimit cocone, every map from P to the colimit factors through a diagram object. Two maps with equal composites to the colimit become equal at a common later object. A filtered type-valued cocone with these representative and equality properties is a colimit.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.Presentable.Finite; Mathlib.CategoryTheory.Limits.Types.Filtered"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "date": "2026-11-15",
+      "query": "FullyFaithful.homEquiv; essImage.liftFunctor; createsColimitOfFullyFaithfulOfIso'; IsFinitelyPresentable.exists_hom_of_isColimit; exists_eq_of_isColimit; Types.FilteredColimit.isColimitOf",
+      "results": "Mathlib supplies the fully faithful lifting/reflection APIs and filtered hom-set factorization/equality criteria. It has no direct result for the paper-specific global category, and no single theorem assembling compactness for a cocone wholly contained in an arbitrary fully faithful image."
+    }
+  ],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Presentable.Finite",
+      "Mathlib.CategoryTheory.Limits.Types.Filtered"
+    ],
+    "declarations": [
+      "CategoryTheory.IsFinitelyPresentable.exists_hom_of_isColimit",
+      "CategoryTheory.IsFinitelyPresentable.exists_eq_of_isColimit",
+      "CategoryTheory.Limits.Types.FilteredColimit.isColimitOf"
+    ],
+    "specialization": "Use the universe-polymorphic APIs for an arbitrary fully faithful functor; filtered diagrams have their object and hom universe equal to the compactness indexing universe."
+  }
+}

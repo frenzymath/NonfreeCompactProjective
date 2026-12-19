@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-infinite-cardinal-finite-power-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Every finite cardinal power of an infinite cardinal is at most that cardinal",
+  "statement": "For every cardinal kappa with aleph_0 <= kappa and every natural number n, kappa raised to the finite cardinal n is at most kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.power_nat_le",
+    "line": 578,
+    "paper_use": "Counting triples below beta in Lemma 4.17, p. 32"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted; rg and direct inspection of pinned Mathlib sources and existing DAG",
+      "query": "IsClub.diag; mk_list_le_max; power_nat_le; iSup_lt_of_lt_cof; finite-prefix encodings",
+      "results": "LSP goal inspection and diagnostics work, but local-search backend lacks rg. Shell rg verified all exact Mathlib declarations and found no existing nodes for the three new leaves. Reused existing small-family supremum, successor-ordinal cardinality, injection, function-space, regular-order and binary club-intersection nodes."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.power_nat_le",
+    "match": "exact",
+    "statement": "{c : Cardinal} {n : Nat} (h : Cardinal.aleph0 ≤ c) : c ^ (n : Cardinal) ≤ c",
+    "specialization": "Take c = Paper.theta and n = 3 after bounding beta.card by theta and applying monotonicity in the base."
+  },
+  "edge_cases": [
+    "The exponent n = 0 gives 1 <= kappa.",
+    "The infinitude hypothesis is essential for a uniform bound over all n."
+  ]
+}

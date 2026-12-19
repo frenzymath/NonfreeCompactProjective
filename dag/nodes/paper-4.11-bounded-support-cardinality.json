@@ -1,0 +1,124 @@
+{
+  "id": "paper-4.11-bounded-support-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Counting raw nodes with bounded scalar support",
+  "statement": "For any label set L, positive ordinal beta and infinite cardinal kappa in the raw-node universe, if the ordinals below beta have cardinality at most kappa and kappa^aleph_0 = kappa, then the raw nodes over L whose scalar support lies below beta have cardinality at most kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Countable label-record argument following Definition 4.11",
+    "pages": [
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data",
+    "paper-4.11-support-data"
+  ],
+  "proof_deps": [
+    "paper-3.3-node-data",
+    "paper-4.11-support-data",
+    "mathlib-cardinal-function-space",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-infinite-cardinal-finite-power-bound",
+    "mathlib-infinite-cardinal-add-bound",
+    "mathlib-infinite-cardinal-product-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Put B = Iio(beta), T = Fin(3) -> B and S = Nat -> T. The assumption beta>0 supplies the zero scalar in B for padding only. No element of L is selected by default.",
+      "uses": [
+        "paper-3.3-node-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Encode root in the left constructor of Unit + ((Nat*S*B)+S). Encode a terminal with n triples as the right-left record (n, padded triple-label sequence, final scalar). Each scalar lies in B by the support hypothesis. Encode a branch in the right-right constructor by all its triple entries.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-4.11-support-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The sum constructors distinguish root, terminal and branch. Equal terminal records give equal lengths, equal final scalar values, and equal entries of each of the n triples. List.ext_getElem, order-embedding extensionality and subtype extensionality recover the terminal. Equal branch records recover every triple at every position by function and order-embedding extensionality. Thus the encoding is injective.",
+      "uses": [
+        "paper-3.3-node-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The function-space formula gives |T| = |B|^3 <= kappa^3 <= kappa and |S| = |T|^aleph_0 <= kappa^aleph_0 = kappa.",
+      "uses": [
+        "mathlib-cardinal-function-space",
+        "mathlib-infinite-cardinal-finite-power-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Nat and Unit also have cardinality at most kappa. The product and sum cardinal formulas and the infinite-cardinal product and sum bounds therefore bound the record type by kappa. Apply the injection bound to finish.",
+      "uses": [
+        "mathlib-cardinal-injection-bound",
+        "mathlib-infinite-cardinal-add-bound",
+        "mathlib-infinite-cardinal-product-bound"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Final count after Definition 4.11, page 27",
+    "note": "Extracts the source count for raw nodes before imposing tree or stationary membership. Retains the triple coordinate as Fin 3 rather than flattening it; finite products and countable powers give the identical count."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP goal inspection and verification; shell rg and pinned-source inspection",
+      "query": "boundedSupport cardinality; raw-node counts; Cardinal.mul_le_of_le, power_nat_le, mk_arrow, mk_sum, mk_prod, mk_option; existing DAG cardinal leaves",
+      "results": "No existing theorem counts these bounded RawNode values. Reused function-space, injection, finite-power and sum-bound leaves. Cardinal.mul_le_of_le is the exact product-bound lemma at Arithmetic.lean:106 and has no existing DAG match. The LSP local-search backend lacks rg, so declaration searches used shell rg; LSP goals, diagnostics and axiom checks work."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "L may be empty. Padding belongs to B, not to L, so an empty original alphabet causes no default-scalar assumption.",
+    "A terminal with no triples has length marker zero, constant padded triple data, and its separate final scalar.",
+    "Terminal and branch constructors remain distinct even if their padded sequences are equal.",
+    "Different finite lengths remain distinct even if all additional data are zero.",
+    "No ordering is required between labels at different positions. Triple increase is forgotten only in the upper-bound record, then recovered from the original triple extensionality.",
+    "The positivity of beta supplies only the padding scalar; the cut application proves it from theta.ord <= beta."
+  ],
+  "module": "Paper.Tree.BoundedSupportCardinality",
+  "declaration": "Paper.RawNode.cardinal_boundedSupport_le",
+  "lean": {
+    "module": "Paper.Tree.BoundedSupportCardinality",
+    "declaration": "Paper.RawNode.cardinal_boundedSupport_le",
+    "declarations": [
+      "Paper.RawNode.cardinal_boundedSupport_le"
+    ],
+    "statement": "theorem Paper.RawNode.cardinal_boundedSupport_le (L : Set (Ordinal.{u})) (β : Ordinal.{u})\n    (hβ : 0 < β) (κ : Cardinal.{u + 1})\n    (hB : Cardinal.mk (Set.Iio β) ≤ κ) (hκ : Cardinal.aleph0 ≤ κ)\n    (hpow : κ ^ Cardinal.aleph0 = κ) :\n    Cardinal.mk {v : RawNode L // v.scalarSupport ⊆ Set.Iio β} ≤ κ",
+    "imports": [
+      "Paper.Tree.TaggedSumSupport",
+      "Mathlib.SetTheory.Cardinal.Arithmetic"
+    ]
+  },
+  "formalization_notes": "A complete generic upper bound with explicit recoverable records. No sorry, axiom, hollow definition, stationary choice, tree-membership theorem or construction-validity proof is used. All auxiliary data and injectivity arguments are local to this theorem. The separate module and node make the reusable lemma available independently of the stationary cut.",
+  "verification": {
+    "single_file_compile": "tools/lean_file.sh on the sandbox BoundedSupportCardinality.lean passed in 2.5 seconds with no warnings.",
+    "lsp_diagnostics": "No errors or warnings in the helper or combined exact-source check.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "edge_checks": "Checks.lean verifies empty L and scalar-only support, including the empty list of triples.",
+    "static_checks": "Both import_prune_check.py invocations passed; read-only accept.check_nodes passed with all dependencies existing and no cycle. Frozen interface_changes is empty. Both delivered source files have zero sorry/axiom declarations and all lines are at most 100 characters."
+  }
+}

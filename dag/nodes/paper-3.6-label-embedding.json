@@ -1,0 +1,119 @@
+{
+  "id": "paper-3.6-label-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Coordinatewise label embeddings preserve tree quantifier-free types",
+  "statement": "For trees I over L and J over M and an order embedding f of their scalar label subtypes, any node map e with raw value obtained by applying f coordinatewise preserves the quantifier-free type of every tuple on any common slot type.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3, 3.5 and 3.6, explicit language-invariance verification",
+    "pages": [
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.5",
+    "paper-3.6",
+    "mathlib-first-order-structure-embedding",
+    "mathlib-first-order-qf-embedding"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define node transport by retaining all three constructors, composing each triple with f, and applying f to final scalars. Optional tagged-entry transport is Option.map of Sum.map. Injectivity of f gives triple injectivity by evaluation at the three indices, then entry and node injectivity by list/function extensionality. Constructor cases give length preservation and commutation with entries, prefixes and restrictions, including scalar and missing positions.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Transfer these identities to e using its raw-value hypothesis. Subtype extensionality gives injectivity, root preservation and restriction commutation. Lengths and injective entry transport preserve and reflect initial segments. Injective list transport reflects prefix equality. Cases on optional tagged entries reflect actual triples and ordered scalar pairs, since f reflects strict order. Successor is the conjunction of an actual-triple test and equality with a restriction. Thus all function and relation laws hold for a bundled first-order embedding.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5",
+        "mathlib-first-order-structure-embedding"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For every quantifier-free formula use IsQF.realize_embedding with this embedding, the combined tuple/empty-parameter assignment, and the empty bound assignment. Function extensionality and Empty elimination identify the transported assignment with e composed with the tuple. Set extensionality gives equality of truth records.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-qf-embedding"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit verification from Definitions 3.3, 3.5 and 3.6"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, Mathlib and DAG sources",
+      "query": "mapLabels; coordinate/order embedding; prefix/restriction transport; FirstOrder.Language.Embedding; IsQF.realize_embedding",
+      "results": "No coordinatewise raw-node transport or tagged-label inclusion theorem exists. Reused the existing structure-embedding and QF-realization Mathlib leaves; List.map_injective_iff, Option.map_injective, Sum.map_injective and order-embedding injectivity handle coordinate transport. The existing same-label subtree theorem does not apply to different scalar subtypes."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Empty label sets and root-only trees are permitted.",
+    "Total restrictions include scalar and missing positions.",
+    "The slot type may be empty or infinite and tuple entries may repeat.",
+    "Branches and scalar-only terminals are included."
+  ],
+  "module": "Paper.Tree.LabelEmbedding",
+  "declaration": "Paper.Tree.qftp_mapLabels",
+  "lean": {
+    "module": "Paper.Tree.LabelEmbedding",
+    "declaration": "Paper.Tree.qftp_mapLabels",
+    "statement": "theorem Tree.qftp_mapLabels {I : Tree L} {J : Tree M}\n    (f : Scalar L ↪o Scalar M) (e : I.Node → J.Node)\n    (he : ∀ x, (e x).val = x.val.mapLabels f) {ι : Type v} (a : ι → I.Node) :\n    Tree.qftp a = Tree.qftp (e ∘ a)",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType"
+    ],
+    "sha256": "f90b74e6001541b2250da51c2e9966f6e472f313fcd727bf8f48cd660568ac1e",
+    "declarations": [
+      "Paper.RawNode.mapLabels",
+      "Paper.RawEntry.mapLabels",
+      "Paper.Triple.mapLabels_injective",
+      "Paper.RawEntry.mapLabels_injective",
+      "Paper.RawNode.mapLabels_injective",
+      "Paper.RawNode.length_mapLabels",
+      "Paper.RawNode.entry_mapLabels",
+      "Paper.RawNode.restrict_mapLabels",
+      "Paper.RawNode.rawPrefix_mapLabels",
+      "Paper.RawNode.rawPrefix_mapLabels_eq_iff",
+      "Paper.RawEntry.mapLabels_hasTriple",
+      "Paper.RawEntry.mapLabels_scalarLess",
+      "Paper.Tree.qftp_mapLabels"
+    ]
+  },
+  "formalization_notes": "All transport data and proofs are explicit, with no sorry or added axiom. Supporting transport declarations are grouped in this dedicated reusable lemma module. No existing declaration is changed.",
+  "verification": {
+    "method": "Sandbox import-order compilation, axiom/edge-case checks, frozen-interface check",
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/preflight.py Paper.Tree.LabelEmbedding Paper.Tree.TaggedSumLabelInclusion Paper.Tree.StationarySumInclusionTypes",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/axioms-and-edge-cases.log",
+    "frozen_interface_changes": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "paper-7.14-positive-source-comparison",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Well-founded source comparison reduced to a paired successor comparison",
+  "statement": "Under the source-compatible stage-code hypotheses of Proposition 7.14, similar tuples at any two stages beta and gamma of the same restart interval have identical finite Boolean zero tests whenever the first tuple has a nonbase origin. Initial ordinariness is assumed. The two current stages may differ, allowing recursive comparisons after removing different corresponding last insertion stages.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the proof of Proposition 7.14",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-7.11",
+    "paper-3.20",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-7.14-common-last-origin",
+    "paper-7.14-paired-successor-comparison",
+    "paper-7.14-base-tuple-comparison",
+    "paper-7.14-stage-origin"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14",
+    "note": "Alternative source expansion: well-founded induction on the first current stage replaces finite internal-marker counting. Common last-origin selection is fully proved. The local algebraic successor expansion remains explicitly isolated."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use well-founded induction on the first current stage beta, simultaneously for all second current stages and tuples. The theorem body only needs the nonbase case; recursive base tuples use the existing base-preimage comparison.",
+      "uses": [
+        "paper-7.14-base-tuple-comparison"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The common-last-origin theorem gives corresponding origin indices alpha and kappa and representative tuples at their successors, preserving the old/new partition and supplying new positions. Retention proves that these new tuples still have the original codes.",
+      "uses": [
+        "paper-7.14-common-last-origin",
+        "paper-7.14-stage-origin"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "The predecessor alpha is strictly below beta because successor alpha <= beta. For any similar predecessor tuples, use the base theorem if all first-side entries have base preimages, and otherwise use the induction hypothesis at alpha and kappa. This provides precisely the local successor theorem's old-comparison hypothesis.",
+      "uses": [
+        "paper-7.14-base-tuple-comparison"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Apply the paired successor comparison and compose with zero-test reflection through the two dense maps to recover the original comparison.",
+      "uses": [
+        "paper-7.14-paired-successor-comparison",
+        "paper-7.14-stage-origin"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and pinned source inspection; Lean LSP local_search attempted",
+      "query": "source-compatible positive stage comparison; tree_stage_codes_ordinary; finite-marker induction",
+      "results": "Both public ordinariness theorems leave this source induction unresolved. No proved current declaration supplies the positive comparison. The unrestricted stage_codes_ordinary is disputed and is not used. The proved Base-tuple and marker-pattern modules now isolate the reusable completed portions."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg of project and pinned Mathlib sources; Lean LSP local_search attempted",
+      "query": "source tag order; new-origin preimage criterion; common maximal outside origin; paired source successor comparison; WellFoundedLT.induction",
+      "results": "No existing project declaration gives these reductions. Mathlib supplies order-isomorphism order reflection, finite maximum selection, and WellFoundedLT.induction. The LSP search service cannot find rg on its PATH; shell rg works. No disputed legacy comparison is used."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.SourceStageComparison",
+    "declaration": "Paper.StageCodeAssignment.zero_iff_of_nonbase_sourceCompatible",
+    "declarations": [
+      "Paper.StageCodeAssignment.zero_iff_of_nonbase_sourceCompatible"
+    ],
+    "statement": "{F : TestFamily.{u}} {C : InsertionChain F} {hlam : F.lam = Cardinals.lam.{u}} {H₀ H : Set (Ordinal.{u})} {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord} {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord} {A : CodeAlphabet.{x}} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A (stationaryTaggedSum H₀ hH₀).Node} {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node} {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node} (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode) (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P) (hinitial : CodeRepresentation.IsOrdinary (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a))) (β γ : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ) (hζγ : ζ ≤ γ) (hγδ : γ ≤ δ) {n : ℕ} (a : Fin n → (C.stage β).dense) (b : Fin n → (C.stage γ).dense) (hsim : CodeTupleSimilarFin (fun i ↦ Code.finite (assignment.code β hζβ hβδ (a i))) (fun i ↦ Code.finite (assignment.code γ hζγ hγδ (b i)))) (hnonbase : ¬ ∀ i, ∃ a₀ : (C.stage ζ).dense, C.codeDenseMap hζβ a₀ = a i) (t : FiniteBooleanTerm n) : t.eval a = ⊥ ↔ t.eval b = ⊥",
+    "imports": [
+      "Paper.Codes.SourceJointOrigin",
+      "Paper.Codes.SourceSuccessorComparison"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-positive-source-comparison/check.py Paper/Codes/SourceTagOrder.lean Paper/Codes/StageOriginPreimage.lean Paper/Codes/SourceOriginMarker.lean Paper/Codes/SourceJointOrigin.lean Paper/Codes/SourceSuccessorComparison.lean Paper/Codes/SourceStageComparison.lean Downstream.lean Verification.lean",
+    "scope": "Exact sandbox sources compiled into a private artifact mirror, then the current SourceStageOrdinary source and importing edge-case/axiom checks; every compiler goes through tools/compile_slot.py, two threads, timeout 60 seconds; no full build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "sorry": [],
+    "inherited_sorry": [
+      "Paper.StageCodeAssignment.zero_iff_at_paired_source_successors"
+    ],
+    "source_sha256": "41840572bdc3314262626ab4c9c4799fb167c7522fd86f353268817d5ff6411e"
+  },
+  "edge_cases": [
+    "empty tuples cannot satisfy the nonbase premise",
+    "a tuple at the restart cannot satisfy the nonbase premise",
+    "possibly different current and last insertion stages",
+    "zero insertions and limit stages",
+    "repeated pieces, copies and generator nodes"
+  ],
+  "formalization_notes": "The exact frozen statement and existing docstring are unchanged. The proof body is complete, but inherits sorryAx from the single remaining local successor-comparison obligation. Four new reusable helpers are fully proved with standard axioms only. The preceding claim that finite internal-marker induction is necessary is avoided by well-founded induction on the first current stage. No final axiom-clean comparison is claimed; no legacy disputed theorem is used.",
+  "change_record": "coord/changes/s3-paper-7.14-positive-source-comparison.md"
+}

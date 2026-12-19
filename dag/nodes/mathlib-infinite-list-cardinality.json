@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-infinite-list-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Finite lists over an infinite type have its cardinality",
+  "statement": "For every infinite type A, the cardinality of List A is the cardinality of A.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.mk_list_eq_mk",
+    "line": 713,
+    "paper_use": "Lemma 4.14, counting the records, p. 30"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "The cardinality of finite lists over an infinite type is equal to the cardinality of the type",
+      "results": "Exact match Cardinal.mk_list_eq_mk; also found Cardinal.mk_list_eq_max and its variants."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "mk_list_eq_mk in Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+      "results": "Verified the installed theorem statement at line 713. lean_local_search verification failed because its server could not find rg on PATH; the workspace rg and source read succeeded."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.mk_list_eq_mk",
+    "match": "exact",
+    "statement": "(A : Type u) [Infinite A] : Cardinal.mk (List A) = Cardinal.mk A",
+    "specialization": "Take A to be the subtype of nodes in K = J_gamma[beta], which is infinite by its cardinality theta."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "paper-4.14-first-exit-shape",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Before a first exit all positions are actual triples, and the exit level is at or before the final scalar. Every exit restriction therefore has length k+1.",
+  "statement": "Before a first exit all positions are actual triples, and the exit level is at or before the final scalar. Every exit restriction therefore has length k+1.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3-restriction-shape"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "if an earlier position were not a triple, restriction there would fix the outside node and contradict the hypothesis that earlier restrictions lie inside. The root is excluded by root membership. A terminal with fewer than k triples is fixed by restriction at its final scalar, again contradicting earlier membership; thus it has at least k triples and length at least k+1. A branch has length omega, which is greater than every finite k+1. The restriction length formula now gives length exactly k+1 for each of the three exit restrictions.",
+      "uses": [
+        "paper-3.3-restriction-shape"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitShape",
+  "declaration": "Paper.Tree.firstExit_shape",
+  "lean": {
+    "module": "Paper.Tree.FirstExitShape",
+    "declaration": "Paper.Tree.firstExit_shape",
+    "declarations": [
+      "Paper.Tree.firstExit_shape"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} (K : Set I.Node) (hroot : I.root ∈ K) (w : I.Node) (hw : w ∉ K) (k : ℕ) (hearlier : ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ K) : (∀ i < k, ∃ t : Triple L, w.entry i = some (Sum.inl t)) ∧ ((k + 1 : ℕ) : Ordinal.{u}) ≤ w.length ∧ ∀ m : Fin 3, (w.restrict k m).length = (k + 1 : ℕ)\n\nend",
+    "imports": [
+      "Paper.Tree.RestrictionShape"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "3bd6acd3a84672c0438dac00ce4cc622c26df26dd4ba1a62415321d87a4fab72"
+  }
+}

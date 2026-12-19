@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-small-stationary-union",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "A small stationary union has a stationary member",
+  "statement": "Let A be a well-ordered type whose order cofinality is different from aleph_0. For a family (U_i) indexed by a type I with |I| < cf(A), the union of the U_i is stationary if and only if some U_i is stationary. Consequently, at an uncountable regular initial ordinal kappa, a union of fewer than kappa nonstationary sets is nonstationary.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+    "label": "isStationary_iUnion_iff",
+    "line": 310,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [
+    "mathlib-stationary",
+    "mathlib-ordinal-cofinality"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "isStationary_iUnion_iff; isStationary_sUnion_iff; nonstationary union",
+      "results": "Verified isStationary_iUnion_iff at line 310 with precisely the cofinality and index-cardinality hypotheses stated here. Its negation is the small-nonstationary-union consequence of Lemma 4.8. This is a direct leaf, rather than a new proof of club-intersection completeness."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Club",
+    "declaration": "isStationary_iUnion_iff",
+    "match": "exact",
+    "specialization": "For Lemma 4.9 take A to have order type lambda.ord and I to have cardinality theta. Existing paper-4.5 makes cf(A)=lambda, so theta<lambda gives the required bound."
+  }
+}

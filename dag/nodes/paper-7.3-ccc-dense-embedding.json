@@ -1,0 +1,112 @@
+{
+  "id": "paper-7.3-ccc-dense-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A dense Boolean embedding transfers the ccc to its target",
+  "statement": "Let f : A -> B be an injective Boolean homomorphism with order-dense range. If A is ccc, then B is ccc. No completeness or nontriviality assumption is needed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10, first assertion, and Proposition 7.3, ccc paragraph: passage to a completion",
+    "pages": [
+      39,
+      45
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-8.1-order-density",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.18-ccc",
+    "paper-8.1-order-density",
+    "mathlib-boolean-hom",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For each x in a positive antichain s of B, density and choice give a domain element a(x) with 0 < f(a(x)) <= x. Preservation of zero makes a(x) positive.",
+      "uses": [
+        "paper-8.1-order-density",
+        "mathlib-boolean-hom",
+        "mathlib-choice"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For distinct x,y in s, f(a(x)) and f(a(y)) are disjoint because they lie below disjoint x,y. Meet and zero preservation give f(a(x) meet a(y))=f(0); injectivity gives a(x) meet a(y)=0.",
+      "uses": [
+        "paper-2.18-ccc",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The chosen map a is injective on s: equality for distinct indices would make the same positive chosen element disjoint from itself. Its range is therefore a positive antichain in A, so ccc of A makes that range countable.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Map the subtype s injectively to the subtype of the range of a. Countability transfers back along this injection, proving s countable and hence ccc of B.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.10, first assertion, and the completion step of Proposition 7.3",
+    "pages": [
+      39,
+      45
+    ],
+    "note": "The source dense-antichain proof is written for an algebra identified with its image through an injective Boolean homomorphism. This avoids constructing the image subalgebra just to use the existing subalgebra-specific transfer interface."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg in the pinned Mathlib and shared project library; attempted lean_local_search",
+      "query": "IsCCC embeddings; inf/bottom homomorphisms; orderIsoRange; dense Boolean embedding ccc; Set.countable_of_injective_of_countable_image",
+      "results": "No existing theorem accepts a bottom/meet-preserving injective map or a dense injective Boolean homomorphism for the project IsCCC predicate. Existing CCCTransfer is a dense-subalgebra formulation; it does not accept an external algebra and its embedding. Reused Mathlib disjoint_iff, Set.countable_of_injective_of_countable_image, Function.Injective.countable and subtype countability. The LSP local-search server could not find rg on its PATH, so searches used the working shell rg and direct source inspection.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No completeness or Nontrivial hypotheses are assumed.",
+    "Identity embeddings with arbitrary Boolean algebras are included.",
+    "Trivial algebras and empty antichains are included.",
+    "Strict positivity of the dense image witnesses and injectivity of f are essential."
+  ],
+  "module": "Paper.BooleanAlgebra.DenseEmbeddingCCC",
+  "declaration": "Paper.BooleanAlgebra.isCCC_of_dense_embedding",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "passed in 1.3 s through SHEAF_GROUP=w018 tools/lean_file.sh"
+  },
+  "lean_statement": "theorem Paper.BooleanAlgebra.isCCC_of_dense_embedding {A : Type u} {B : Type v}\n    [BooleanAlgebra A] [BooleanAlgebra B] (f : BoundedLatticeHom A B)\n    (hf : Function.Injective f) (hdense : Paper.IsOrderDense (Set.range f))\n    (hA : IsCCC A) : IsCCC B",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DenseEmbeddingCCC",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_dense_embedding",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_of_dense_embedding {A : Type u} {B : Type v}\n    [BooleanAlgebra A] [BooleanAlgebra B] (f : BoundedLatticeHom A B)\n    (hf : Function.Injective f) (hdense : Paper.IsOrderDense (Set.range f))\n    (hA : IsCCC A) : IsCCC B",
+    "imports": [
+      "Paper.BooleanAlgebra.CCC",
+      "Paper.BooleanAlgebra.OrderDensity",
+      "Mathlib.Order.Hom.BoundedLattice"
+    ]
+  },
+  "formalization_notes": "Fully proved without sorry in its own module; source and complete natural-language proof are in the theorem docstring. Imported types and predicates are unchanged. Independent single-file and combined proof verification use the prescribed compile-slot wrapper in the assigned sandbox."
+}

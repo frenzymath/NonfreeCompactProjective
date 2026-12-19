@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-cardinal-powerset",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Cardinality of a power set",
+  "statement": "For every type E in universe u, Cardinal.mk (Set E) = (2 : Cardinal) ^ Cardinal.mk E.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.mk_set"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Cardinal.mk_set",
+      "results": "Use Cardinal.mk_set, stated at Cardinal/Order.lean line 261. Apply it successively to Set E and E for the double-power-set cardinality.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declarations": [
+      "Cardinal.mk_set"
+    ],
+    "specialization": "Use Cardinal.mk_set, stated at Cardinal/Order.lean line 261. Apply it successively to Set E and E for the double-power-set cardinality."
+  }
+}

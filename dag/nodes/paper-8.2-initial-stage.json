@@ -1,0 +1,106 @@
+{
+  "id": "paper-8.2-initial-stage",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Initial stage with a killed countable cover",
+  "statement": "For any test family and nontrivial complete target, there exists an InsertionStage in the test-family universe with countable order-dense designated algebra, ccc carrier, a homomorphism to the target, and a countable family with join one whose every member has image zero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Initial stage with a killed countable cover",
+    "pages": [
+      61
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-8.3",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.2-initial-quotient",
+    "paper-7.3-ccc-pullback",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the already proved free-ultrafilter initial quotient on the powerset of the natural numbers and its countable dense Boolean subalgebra.",
+      "uses": [
+        "paper-8.2-initial-quotient"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For any positive disjoint subset of the powerset, choose a natural number in each member. Disjointness makes this selection injective, so the family is countable.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The natural-number singleton family has supremum the unit and every term is killed by the initial quotient.",
+      "uses": [
+        "paper-8.2-initial-quotient"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The equivalence from universe-lifted natural numbers to natural numbers induces a powerset order isomorphism. Transport the dense subalgebra, quotient and singleton family along its inverse. Countability follows by taking an image, order density by monotonicity in both directions, and ccc by pullback along the order isomorphism. Order isomorphisms preserve the countable supremum.",
+      "uses": [
+        "paper-7.3-ccc-pullback",
+        "mathlib-complete-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Initial stage with a killed countable cover",
+    "pages": [
+      61
+    ],
+    "note": "Expands the indicated source construction with explicit transport and compatibility arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, shared library, and DAG",
+      "query": "Initial stage with a killed countable cover; BooleanSubalgebra; BoundedLatticeHom; directed union; ccc; insertion parameters",
+      "results": "No duplicate paper-specific theorem was found. Reused the declarations listed in the proof dependencies and Mathlib BooleanSubalgebra.map/inclusion, bounded lattice homomorphisms, cardinal countability, and order isomorphism APIs.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The carrier is Set (ULift.{u} Nat), so the constructed stage has exactly universe u.",
+    "The quotient preserves finite Boolean operations only; the killed countable family still has supremum one."
+  ],
+  "module": "Paper.BooleanAlgebra.InitialScheduledStage",
+  "declaration": "Paper.exists_initial_scheduled_stage",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InitialScheduledStage",
+    "declaration": "Paper.exists_initial_scheduled_stage",
+    "declarations": [
+      "Paper.exists_initial_scheduled_stage"
+    ],
+    "statement": "theorem exists_initial_scheduled_stage (F : TestFamily.{u})\n    (T : TargetData.{u, u, u} F) [Nontrivial T.Q] :\n    ∃ (S : InsertionStage.{u}) (q : BoundedLatticeHom S.Carrier T.Q)\n      (a : ℕ → S.Carrier),\n      (S.dense : Set S.Carrier).Countable ∧ IsOrderDense (S.dense : Set S.Carrier) ∧\n        BooleanAlgebra.IsCCC S.Carrier ∧ (⨆ n, a n) = ⊤ ∧ ∀ n, q (a n) = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.InitialScheduledQuotient",
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Mathlib.Order.Hom.CompleteLattice"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py; actual import graph and downstream BooleanRetractionObstruction also compiled."
+  },
+  "formalization_notes": "Fully proved; no sorry, new axiom, or postponed data definition. This supplies the complete seed, including ccc and the killed cover, beyond the earlier quotient-only helper."
+}

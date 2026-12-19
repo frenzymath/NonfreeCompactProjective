@@ -1,0 +1,98 @@
+{
+  "id": "paper-4.14-first-exit-mixed-record",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "First-exit records for mixed primitive tests",
+  "statement": "Under the original bounds theta<=beta<=lambda and supplied least-exit function k, there are three case labels and a list of at most 3*k(w)+4 cut nodes for each outside node w. Equality of lengths, exit levels, labels and lists implies agreement of every primitive test between corresponding normalized values and any fixed cut node, in both orientations.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "First-exit records for mixed primitive tests",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-record-packing",
+    "paper-4.11-cut-closure"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply the generic first-exit mixed-record theorem to the support cut using its proved root membership and restriction closure. The generic construction chooses the three least-sibling records and lists earlier restrictions choice by choice, then three optional parameters padded with the cut root. Equal lengths, exit levels, labels and lists recover all mixed primitive tests in both orientations.",
+      "uses": [
+        "paper-4.14-first-exit-record-packing",
+        "paper-4.11-cut-closure"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "The generic construction has exactly 3*k+3 entries. Enlarge this proven bound by one to the original frozen 3*k+4 bound. No ordinal/cardinality bound is needed by the generic argument, so both frozen bound hypotheses remain available but unused.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "First-exit records for mixed primitive tests, pp. 29, 30",
+    "note": "Complete source-following Lean proof. For this equality-of-records statement the extra prefix witness q is redundant: all earlier restriction names recover every triple before k. Three absent optional sibling names are padded by the root, giving 3*k+3 parameters. The argument uses only root membership and restriction closure of the cut."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitMixedRecord",
+  "declaration": "Paper.omittedTree_first_exit_mixed_record",
+  "lean": {
+    "module": "Paper.Tree.FirstExitMixedRecord",
+    "declaration": "Paper.omittedTree_first_exit_mixed_record",
+    "declarations": [
+      "Paper.omittedTree_first_exit_mixed_record"
+    ],
+    "statement": "namespace Paper\n\ntheorem omittedTree_first_exit_mixed_record (γ : (Cardinals.lam.{u}).ord.ToType)\n    (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β)\n    (hβ : β ≤ (Cardinals.lam.{u}).ord)\n    (k : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} → ℕ)\n    (hk : ∀ w, (∃ m : Fin 3, w.val.restrict (k w) m ∉ omittedTreeCut γ β) ∧\n      ∀ i < k w, ∀ m : Fin 3, w.val.restrict i m ∈ omittedTreeCut γ β) :\n    ∃ cases : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} →\n        Fin 3 × Fin 3 × Fin 3,\n      ∃ params : {w : (omittedStationaryTree γ).Node // w ∉ omittedTreeCut γ β} →\n          List (omittedTreeCut γ β),\n        (∀ w, (params w).length ≤ 3 * k w + 4) ∧\n        ∀ w w', w.val.length = w'.val.length → k w = k w' →\n          cases w = cases w' → params w = params w' →\n          ∀ s : Tree.RestrictionIndex, ∀ y ∈ omittedTreeCut γ β,\n            ∀ test : Tree.PrimitiveTest,\n              (test.Holds (w.val.restrictionValue s) y ↔\n                test.Holds (w'.val.restrictionValue s) y) ∧\n              (test.Holds y (w.val.restrictionValue s) ↔\n                test.Holds y (w'.val.restrictionValue s))\n\nend Paper",
+    "imports": [
+      "Paper.Tree.RestrictionTestData",
+      "Paper.Tree.RestrictionShape",
+      "Paper.Tree.OmittedCutClosure",
+      "Paper.Tree.FirstExitRecordPacking"
+    ]
+  },
+  "edge_cases": [
+    "The outside domain may be empty, including at beta=lambda.",
+    "At k=0, q can be in a different retained block because the prefix is empty.",
+    "At a final scalar all three r_m coincide; repeated names retain separate slots.",
+    "The length bound retains all 3k earlier restrictions and at most four more entries.",
+    "No bound on the cut cardinality is used."
+  ],
+  "verification": {
+    "method": "33 independent modules through tools/compile_slot.py in assigned sandbox cache; exact-source combined compile and all-declaration axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "1657aebf32e5555ac5fe044bef1d2b4286b1fe3736d5397950b87adb5735163a",
+    "compile": "All final source modules compile. The only diagnostics are unused frozen hθ and hβ hypotheses: the generic theorem proves a stronger claim for arbitrary restriction-closed cuts.",
+    "static_checks": "Frozen declaration statement and docstring preserved. All new reusable declarations have individual nodes and source modules. Further static results are recorded in the delivery report and sandbox static-checks.json."
+  },
+  "scope_note": "The original theorem is fully proved without sorryAx. No existing statement or definition, target, or another worker’s node is changed. The only newly introduced data are explicit CutOrderRecord and SiblingCutRecord predicates and the raw triplePrefix list."
+}

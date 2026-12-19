@@ -1,0 +1,116 @@
+{
+  "id": "paper-7.21",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Proposition 7.21",
+  "statement": "For every insertion chain satisfying Definition 7.6's successor identifications, the tree algebra assigned to an insertion stage does not embed into the final complete algebra's interval complementary to that stage's insertion element.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21"
+  },
+  "stmt_deps": [
+    "paper-3.10",
+    "paper-4.10",
+    "paper-7.5",
+    "paper-7.6",
+    "paper-2.7",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7.21-finite-complementary-codes",
+    "paper-7.15-dense-extension",
+    "paper-7.3-ccc-pullback",
+    "paper-5.1",
+    "paper-7.5",
+    "paper-7-chain-source-normalization",
+    "mathlib-order-iso-iic"
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 7.6, Proposition 7.21, pp. 55–57"
+  },
+  "proof": [
+    {
+      "step": "If the final complement is zero, hTree identifies the source algebra with a nontrivial F.E gamma. An injective bounded lattice hom into the zero interval would identify top and bottom, contradicting nontriviality.",
+      "uses": [
+        "paper-7.5"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a positive final complement, apply complementary_interval_finite_code_representation with the unchanged hlam, hTree, hchain and countable-initial hypotheses. It supplies a dense interval subalgebra with ordinary finite codes over J_gamma.",
+      "uses": [
+        "paper-7.21-finite-complementary-codes"
+      ]
+    },
+    {
+      "step": "The composite inclusion from this subalgebra through the relative interval into the final stage is injective and preserves bottom and binary meets, so ccc of the final stage pulls back to it. Extend its finite ordinary codes to the complete interval with exists_extension_from_dense_subalgebra, retaining finiteness on the dense subalgebra. Apply no_embedding_of_ordinaryRepresentation to exclude an embedding of the omitted stationary tree algebra.",
+      "uses": [
+        "paper-7.3-ccc-pullback",
+        "paper-7.15-dense-extension",
+        "paper-5.1"
+      ]
+    },
+    {
+      "step": "For the retained frozen legacy declaration normalize the dense recursion. Initial countability is preserved by equality of initial pairs. Apply the source-compatible theorem to K. Commutation with the stage embeddings and preservation of insertion points show that the final order isomorphism carries the new complementary endpoint to the original one. Restrict it by OrderIso.Iic and compose an alleged embedding with its inverse to contradict normalized omission.",
+      "uses": [
+        "paper-7-chain-source-normalization",
+        "mathlib-order-iso-iic"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "embedding of a tree Boolean algebra into a complementary interval of an insertion chain",
+      "results": "No exact theorem found in Mathlib; this is the paper-specific omission argument assembled from the cited propositions and lemmas.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Targets.ComplementaryIntervalOmission",
+  "declaration": "Paper.treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible",
+  "formalization_notes": "The current target is the source-compatible Proposition 7.21 declaration with the explicit hchain conjunction carrying the two Definition 7.6 successor conventions. Its proof is the existing zero/positive argument using finite complementary codes, ccc pullback, completion-code extension and Proposition 5.1. Both frozen theorem signatures and all existing definitions and docstrings are preserved. The module now has no own sorry: the retained legacy declaration reduces to the source-compatible declaration using the separate chain-normalization interface and an isomorphism of complementary intervals. The source-compatible declaration is ordered first to permit this invocation. The one-step auxiliary-parameter comparison is fully proved in a reusable module; the transfinite normalization remains a named theorem with a complete source-derived proof in its docstring and matching DAG node. The target proof still has transitive sorryAx; status proved records the completed local proof bodies, not transitive axiom closure.",
+  "edge_cases": [
+    "If the transported insertion element is top, its complement is bottom and the target interval is the one-element Boolean algebra; the tree algebra is the nontrivial test algebra in the paper.",
+    "If the insertion element is bottom, its complement is top and the statement concerns the whole final algebra.",
+    "The initial dense algebra is only required to be countable; no chosen enumeration or nonemptiness assumption is added.",
+    "The stage index may be zero or any ordinal below lambda. The final transport uses the compatible embedding to the WithTop final stage.",
+    "Relative complements and the relative top in BooleanInterval are inherited from the endpoint, so the embedding type preserves the interval unit exactly.",
+    "The generator-image equality permits the specified generating set to be empty only when the corresponding tree-generator range is empty; the tree root ensures the latter is never empty."
+  ],
+  "lean_statement": "universe u\n\nnamespace Paper\n\ntheorem treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible\n    {F : TestFamily.{u}}\n    (hlam : F.lam = Cardinals.lam.{u})\n    (hTree : ∀ γ : F.Index,\n      ∃ e : Tree.Algebra (stationaryTree (cast\n          (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ)) ≃o F.E γ,\n        F.generators γ = e '' Set.range (Tree.generator\n          (stationaryTree (cast\n            (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ))))\n    (chain : InsertionChain F)\n    (hchain :\n      (∀ α : F.Index,\n        (chain.successor α).parameters.oldDense =\n          (chain.stage (α : InsertionChainIndex F)).dense) ∧\n      (∀ α : F.Index,\n        (chain.successor α).parameters.generators = F.GGenerators α))\n    (hA0 : Set.Countable (chain.initial.dense : Set chain.initial.Carrier))\n    (γ : F.Index) :\n    let uγ : (chain.stage (γ : InsertionChainIndex F)).Carrier :=\n      (chain.successor γ).parameters.element\n    let uγFinal : (chain.stage (⊤ : InsertionChainIndex F)).Carrier :=\n      chain.embedding (α := (γ : InsertionChainIndex F)) (β := ⊤) le_top uγ\n    ¬ ∃ f : BoundedLatticeHom\n        (Tree.Algebra (stationaryTree (cast\n          (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ)))\n        (BooleanInterval (uγFinal)ᶜ),\n      Function.Injective f\n\nend Paper",
+  "lean": {
+    "module": "Targets.ComplementaryIntervalOmission",
+    "declaration": "Paper.treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible",
+    "declarations": [
+      "Paper.treeAlgebra_not_embeddable_complementary_interval",
+      "Paper.treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible\n    {F : TestFamily.{u}}\n    (hlam : F.lam = Cardinals.lam.{u})\n    (hTree : ∀ γ : F.Index,\n      ∃ e : Tree.Algebra (stationaryTree (cast\n          (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ)) ≃o F.E γ,\n        F.generators γ = e '' Set.range (Tree.generator\n          (stationaryTree (cast\n            (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ))))\n    (chain : InsertionChain F)\n    (hchain :\n      (∀ α : F.Index,\n        (chain.successor α).parameters.oldDense =\n          (chain.stage (α : InsertionChainIndex F)).dense) ∧\n      (∀ α : F.Index,\n        (chain.successor α).parameters.generators = F.GGenerators α))\n    (hA0 : Set.Countable (chain.initial.dense : Set chain.initial.Carrier))\n    (γ : F.Index) :\n    let uγ : (chain.stage (γ : InsertionChainIndex F)).Carrier :=\n      (chain.successor γ).parameters.element\n    let uγFinal : (chain.stage (⊤ : InsertionChainIndex F)).Carrier :=\n      chain.embedding (α := (γ : InsertionChainIndex F)) (β := ⊤) le_top uγ\n    ¬ ∃ f : BoundedLatticeHom\n        (Tree.Algebra (stationaryTree (cast\n          (congrArg (fun κ : Cardinal.{u} ↦ κ.ord.ToType) hlam) γ)))\n        (BooleanInterval (uγFinal)ᶜ),\n      Function.Injective f\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes",
+      "Paper.BooleanAlgebra.DenseCodeExtension",
+      "Paper.BooleanAlgebra.InsertionChainNormalization",
+      "Targets.TreeAlgebraExclusion"
+    ]
+  },
+  "statement_notes": [
+    "The source statement is Proposition 7.21 on printed pages 56--57.",
+    "The explicit hchain conjunction records the two conventions omitted by InsertionChain: parameters.oldDense equals the preceding stage's dense subalgebra, and parameters.generators equals F.GGenerators at every successor stage.",
+    "All original hypotheses and the conclusion remain unchanged. The old frozen declaration is preserved; the corrected declaration is the target binding."
+  ],
+  "remaining_sorries": [
+    {
+      "declaration": "Paper.complementary_interval_finite_code_representation",
+      "module": "Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes",
+      "note": "New source-backed transfinite interval-code construction subgoal."
+    },
+    {
+      "declaration": "Paper.InsertionChain.exists_sourceCompatible_normalization",
+      "module": "Paper.BooleanAlgebra.InsertionChainNormalization",
+      "note": "Source-derived normalization construction; the named sorry has a complete natural-language proof and the node paper-7-chain-source-normalization."
+    }
+  ]
+}

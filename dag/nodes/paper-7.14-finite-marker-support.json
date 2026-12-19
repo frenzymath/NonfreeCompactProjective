@@ -1,0 +1,105 @@
+{
+  "id": "paper-7.14-finite-marker-support",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite marker addresses and bounds on their actual insertion origins",
+  "statement": "The shape defines a finite set of marker paths outside Base and a finite joint marker slot set. Empty marker paths characterize initial dense preimages. Every marked address in an actual assigned code reads a parameter marker of a nonzero insertion whose predecessor is at least the restart and whose successor is at most the current stage.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and proof of Proposition 7.14; Definitions 3.19–3.20, Lemma 3.8 and Definition 4.11 as indicated in source docstrings",
+    "pages": [
+      14,
+      18,
+      26,
+      27,
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.19"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin",
+    "paper-7.11-stage-birth",
+    "paper-7.14-marker-stage-pattern"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Recursively traverse finite shapes, stopping at Base. An insertion contributes [0] and prefixes of the marked paths of its children. Form tuple slots as a finite union retaining the code-block index.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.11-stage-birth",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Use the origin dichotomy. A Base code has no marker path, and any new-origin insertion has [0]. This proves the empty-support equivalence in both directions.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.11-stage-birth",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Induct on the well-founded current stage, generalizing the marked path. For a new origin its own marker is immediate and newness implies positivity. Every other marked path lies in an old-input or piece child at the predecessor; apply induction there and compose the stage bounds. Node children have empty support.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.11-stage-birth",
+        "paper-7.14-marker-stage-pattern"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Explicit expansion of the marker/subcode/copied-factor arguments in the proof of Proposition 7.14, p.52"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local project and pinned Mathlib source inspection",
+      "query": "marker support and marker order; stage insertion subcode selection; literal shift qftp embedding; signed-product zero transfer; Finset.inf_attach; quantifier-free embedding realization",
+      "results": "Reused accepted StageMarkerOrder, StageOrigin, StageBirth, LabelEmbedding, PrefixEntryExt, ShiftRestriction and CellTypeTransfer. No existing theorem had these new marker-support, literal-shift, application-selection or actual-factor transfer statements. The LSP search tool lacked rg in its own PATH; shell rg and source inspection were used."
+    }
+  ],
+  "module": "Paper.Codes.StageMarkerSupport",
+  "declaration": "Paper.StageCodeAssignment.stageMarker_origin",
+  "lean": {
+    "module": "Paper.Codes.StageMarkerSupport",
+    "declaration": "Paper.StageCodeAssignment.stageMarker_origin",
+    "declarations": [
+      "Paper.FiniteCodeShape.stageMarkerPaths",
+      "Paper.stageCodeTupleMarkerSlots",
+      "Paper.mem_stageCodeTupleMarkerSlots",
+      "Paper.stageCodeTupleMarkerSlots_eq_of_shape_eq",
+      "Paper.StageCodeAssignment.stageMarkerPaths_eq_empty_iff",
+      "Paper.StageCodeAssignment.stageMarker_origin"
+    ],
+    "statement": "theorem stageMarker_origin {F : TestFamily.{u}} {C : InsertionChain F} {J : Type v} {P : StageCodeParameters.{u, v, w} C J} {A : CodeAlphabet.{x}} {J₀ : Type y} {includeNode : J₀ → J} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ} {initialCode : (C.stage ζ).dense → FiniteCode A J₀} (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode) (β : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ) (a : (C.stage β).dense) (path : List ℕ) (hpath : path ∈ (assignment.code β hζβ hβδ a).shape.stageMarkerPaths) : ∃ (α : F.Index), ζ ≤ (α : InsertionChainIndex F) ∧ InsertionChainIndex.succ F α ≤ β ∧ (C.successor α).parameters.element ≠ ⊥ ∧ (assignment.code β hζβ hβδ a).shape.parameterAt (assignment.code β hζβ hβδ a).parameterList path = some (P.marker α)",
+    "imports": [
+      "Paper.Codes.StageBirth",
+      "Paper.Codes.StageMarkerOrder"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w003/s3-paper-7.14-tree-transfer/compile.py Paper.Tree.ShiftTypes Paper.Codes.ApplicationSimilarity Paper.Codes.InsertionSimilarity Paper.Codes.TreeStageTypeTransfer Paper.Codes.StageMarkerSupport Paper.Codes.TreeStageMarkerPattern Paper.Codes.TreeStageOrdinary Verification",
+    "compiler_gate": "Each compiler runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2; all candidate artifacts stay in the sandbox.",
+    "result": "All seven delivery modules and combined imports compile. The nineteen new theorems have only propext, Classical.choice and Quot.sound. The unchanged target statement still has one local sorry and sorryAx.",
+    "frozen_interface_changes": [],
+    "local_sorry_count": 0
+  },
+  "edge_cases": [
+    "Root nodes and invalid address padding",
+    "Empty old, piece and new blocks",
+    "Repeated parents, code slots and nodes",
+    "Opposite signs on repeated nodes",
+    "Zero insertions, restarts, limit and final comparison stages as applicable"
+  ],
+  "formalization_notes": "All declarations in this module are proved and all data are explicit. No sorry, custom axiom, existing-statement change or frozen-definition change. This is partial progress toward the still-postponed maximal-stage expansion in Paper.tree_stage_codes_ordinary."
+}

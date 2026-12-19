@@ -1,0 +1,111 @@
+{
+  "id": "paper-7.21-finite-code-transport",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite ordinary codes under a type-reflecting tree map",
+  "statement": "If a map between parameter-tree nodes fixes the root and reflects equality of quantifier-free tuple types on arbitrary small slot types, relabeling the variables of a finite ordinary code assignment gives an ordinary assignment over the new tree.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite ordinary codes under a type-reflecting tree map",
+    "pages": [
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.22"
+  ],
+  "proof_deps": [
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.22"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Relabel each finite first-order term by the given node map. Induction on the term proves that its shape is unchanged. Induction on a parameter path proves that parameterAt is mapped by Option.map.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "At valid addresses the mapped code has the image parameter. At invalid addresses both codes are padded by the root, and the root-preservation assumption gives the same identity there. Thus the whole padded joint parameter tuple is mapped pointwise.",
+      "uses": [
+        "paper-3.20"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Similarity of mapped tuples gives equality of old shapes and, by type reflection, equality of the old joint parameter types. Apply the original ordinary property to the same Boolean terms and algebra tuples.",
+      "uses": [
+        "paper-3.22"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "For an assignment known to be finite, eliminate the countable constructor at every element and use choice to obtain a finite-term function equal to the assignment.",
+      "uses": [
+        "paper-3.18"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Finite ordinary codes under a type-reflecting tree map",
+    "pages": [
+      56
+    ],
+    "note": "General interface implementing the source argument; the proof steps spell out the generalization."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib and Paper",
+      "query": "Term.relabel; finite code shape and parameterAt relabeling; ordinary code transport",
+      "results": "No theorem with this full statement exists. Reuses the accepted project definitions and the Mathlib primitives named in the query; no duplicate definition of ordinary representation, tagged sums, or insertion chains is introduced."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Nullary symbols and empty algebra tuples are included.",
+    "Root padding and repeated parameter occurrences are preserved.",
+    "The two tree label universes and algebra universe may differ."
+  ],
+  "module": "Paper.Codes.FiniteCodeTransport",
+  "declaration": "Paper.CodeRepresentation.ordinary_relabel_finite",
+  "lean_statement": "theorem ordinary_relabel_finite\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {L' : Set (Ordinal.{u'})} {J : Tree L'} {A : CodeAlphabet.{v}}\n    {B : Type w} [BooleanAlgebra B]\n    (f : I.Node \u2192 J.Node) (hf : f I.root = J.root)\n    (htype : \u2200 {\u03b9 : Type} (x y : \u03b9 \u2192 I.Node),\n      Tree.qftp (f \u2218 x) = Tree.qftp (f \u2218 y) \u2192 Tree.qftp x = Tree.qftp y)\n    (r : B \u2192 FiniteCode A I.Node)\n    (hr : IsOrdinary (fun b \u21a6 Code.finite (r b))) :\n    IsOrdinary (fun b \u21a6 Code.finite ((r b).relabel f))",
+  "lean": {
+    "module": "Paper.Codes.FiniteCodeTransport",
+    "declaration": "Paper.CodeRepresentation.ordinary_relabel_finite",
+    "declarations": [
+      "Paper.FiniteCode.relabel_shape",
+      "Paper.FiniteCode.relabel_parameterAt",
+      "Paper.FiniteCode.relabel_code_parameterAt",
+      "Paper.CodeRepresentation.exists_finite_form",
+      "Paper.CodeRepresentation.ordinary_relabel_finite"
+    ],
+    "statement": "theorem ordinary_relabel_finite\n    {L : Set (Ordinal.{u})} {I : Tree L}\n    {L' : Set (Ordinal.{u'})} {J : Tree L'} {A : CodeAlphabet.{v}}\n    {B : Type w} [BooleanAlgebra B]\n    (f : I.Node \u2192 J.Node) (hf : f I.root = J.root)\n    (htype : \u2200 {\u03b9 : Type} (x y : \u03b9 \u2192 I.Node),\n      Tree.qftp (f \u2218 x) = Tree.qftp (f \u2218 y) \u2192 Tree.qftp x = Tree.qftp y)\n    (r : B \u2192 FiniteCode A I.Node)\n    (hr : IsOrdinary (fun b \u21a6 Code.finite (r b))) :\n    IsOrdinary (fun b \u21a6 Code.finite ((r b).relabel f))",
+    "imports": [
+      "Paper.BooleanAlgebra.CodeRepresentation"
+    ]
+  },
+  "formalization_notes": "No existing statement, definition, or target type is changed. This module has a complete Lean proof with no local sorry; inherited obligations remain visible in the recorded proof dependencies.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/preflight.py Paper.Codes.FiniteCodeTransport Paper.Tree.StationarySumInclusionTypes Paper.BooleanAlgebra.TreeStageCodeRepresentation Paper.BooleanAlgebra.ComplementaryIntervalRestart Paper.BooleanAlgebra.DenseCodeIsomorphism Paper.BooleanAlgebra.ComplementaryIntervalFiniteCodes Check",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "log": "lean/.sandbox/w010/s3-paper-7.21-finite-complementary-codes/verification.log",
+    "local_sorry_count": 0
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "paper-8.4-countable-free-factor",
+  "kind": "statement",
+  "status": "proved",
+  "label": "An unused factor below a positive element of a countable coproduct",
+  "statement": "For a coproduct indexed by the natural numbers of nontrivial Boolean algebras, every nonzero h has some index m such that h meets the image of every nonzero element of factor m nontrivially.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.17",
+    "paper-8.4-rectangle-refinement"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose a nonzero rectangle below h.",
+      "uses": [
+        "paper-2.17"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose m outside its finite support, using infinitude of the natural numbers.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "For each nonzero a in factor m, refine the rectangle by a at m. Compatibility with an old entry is vacuous. The resulting positive meet lies below h meet inclusion(m,a), which is therefore nonzero.",
+      "uses": [
+        "paper-8.4-rectangle-refinement"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ],
+    "note": "The finite-support and two-coordinate arguments are written out from the source proof."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0, the shared library, and the DAG",
+      "query": "Boolean coproduct rectangle meets one factor; countable coproduct unused factor; injective Boolean hom into a larger principal interval",
+      "results": "No matching theorem or duplicate project declaration. Reused rectangleTest, interval_split, twoValuedPoints, Finset.inf_le/le_inf, Infinite.exists_notMem_finset, and bounded lattice homomorphism preservation laws. The Lean LSP name search was unavailable because its process could not find rg; shell rg searches succeeded.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.CountableCoproductFreeFactor",
+  "declaration": "Paper.countableCoproduct_exists_free_factor",
+  "declarations": [
+    "Paper.countableCoproduct_exists_free_factor"
+  ],
+  "lean_statement": "theorem countableCoproduct_exists_free_factor {B : ℕ → Type v}\n    [∀ i, BooleanAlgebra (B i)] [∀ i, Nontrivial (B i)]\n    {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hc : IsBooleanCoproduct B inclusion) (h : H) (hh : h ≠ ⊥) :\n    ∃ m : ℕ, ∀ a : B m, a ≠ ⊥ → h ⊓ inclusion m a ≠ ⊥",
+  "edge_cases": [
+    "For an empty rectangle, any index can be chosen.",
+    "The factors may vary with m, and their universes are independent of the coproduct carrier.",
+    "Nonzero h rules out the zero endpoint."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "command": "tools/lean_file.sh lean/.sandbox/w020/s3-paper-8.4/lean/Paper/BooleanAlgebra/Combined.lean",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "No sorry in this declaration. The axiom check still contains sorryAx from upstream rectangleTest; the dependency remains explicitly recorded."
+  }
+}

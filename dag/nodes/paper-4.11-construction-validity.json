@@ -1,0 +1,127 @@
+{
+  "id": "paper-4.11-construction-validity",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Validity of the ordinal-block tagged-sum construction",
+  "statement": "Let lambda>0 be an ordinal, H a set of ordinals below lambda, and for each xi in H let K_xi be a tree of Definition 3.3 whose labels are below lambda. Define s_xi(o)=o. On a nonroot node let s_xi replace each ordinal a in position 0 by lambda*xi+a, applying this to all three entries if that position is a triple, and leave every later position unchanged. Then s_xi(v) is a valid node of the same length; each nonroot shifted node has a unique pair (xi,v) with xi in H and v a nonroot member of K_xi; for every i in Nat and m<3, Res_i^m(s_xi(v))=s_xi(Res_i^m(v)); and T={o} union {s_xi(v) : xi in H, v in K_xi, v not equal to o} is a tree. Here uniqueness is among the displayed representations of elements of T other than o. No uniqueness of a tag is asserted for the common root.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 and its following verification",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data",
+    "paper-4.11-shifted-node-validity",
+    "paper-4.11-ordinal-block-separation",
+    "paper-4.11-restriction-commutation",
+    "paper-4.11-tagged-tree-closure"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 4.11, p. 26, and the first two paragraphs after the displayed cut definition, p. 27",
+    "note": "The verification is decomposed into node-shape preservation, block separation and tag recovery, the level-zero/later-level restriction cases, and restriction closure of the common-root union."
+  },
+  "proof": [
+    {
+      "step": "The shifted-node-validity theorem supplies equal lengths for every source node, including all raw-node constructors.",
+      "uses": [
+        "paper-4.11-shifted-node-validity"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For two equal shifted nonroot nodes, case analysis on terminal and branch constructors exposes either the first scalar or the first triple. Ordinal-block separation forces the two tags to agree, and injectivity of the block and inclusion embeddings recovers the source scalar, triples, tails, or branch function. This gives injectivity of the displayed pair without using the legacy tag-recovery interface.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data",
+        "paper-4.11-ordinal-block-separation"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Existence is the displayed carrier comprehension; the common root is excluded by the hypothesis. The direct shift-pair injectivity lemma gives the unique pair for every displayed nonroot member.",
+      "uses": [
+        "paper-4.11-tagged-sum-data",
+        "paper-4.11-ordinal-block-separation"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "Restriction commutation is supplied by restrict_shift, and tagged_tree_closure supplies root membership and restriction closure of the carrier.",
+      "uses": [
+        "paper-4.11-restriction-commutation",
+        "paper-4.11-tagged-tree-closure"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Shifting only the first ordinal coordinate into disjoint ordinal blocks commutes with triple-to-scalar restrictions and makes the union of rooted trees a tree",
+      "results": "Returned ordinal addition and RootedTree.subtrees_disjoint, SubRootedTree.root, and SubRootedTree.coeTree. Those rooted trees do not have the paper's node shapes and restrictions. No exact result or one-line specialization was found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "shift|tagged|restriction|branch in Mathlib/SetTheory/Descriptive/Tree.lean, Mathlib/Data/Tree/Basic.lean and Mathlib/Order/SuccPred/Tree.lean; ordinal multiplication/addition monotonicity",
+      "results": "The tree modules contain no block-shift/restriction construction. Ordinal arithmetic provides the elementary block inequalities used by the child node, but no complete construction theorem."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "H empty: T contains exactly the common root and is a tree.",
+    "lambda=1 and singleton ordinal blocks are allowed; lambda=0 is excluded.",
+    "At level zero a first triple is replaced by one of its shifted scalar entries; a first scalar, missing position, and root are fixed.",
+    "At positive levels a restriction keeps the shifted first coordinate and changes only later data.",
+    "Uniqueness excludes the deliberately shared root.",
+    "The construction uses only generic Definition 3.3 tree closure; stationary branch conditions specific to I_xi are unnecessary."
+  ],
+  "scope_note": "This node is the immediate construction obligation named by Definition 4.11. Its proof is now decomposed into independently checkable shape, arithmetic, recovery, restriction, and closure statements; no support or cut claims are included.",
+  "module": "Paper.Tree.TaggedSumValidity",
+  "declaration": "Paper.TaggedSum.construction_validity",
+  "lean": {
+    "module": "Paper.Tree.TaggedSumValidity",
+    "declaration": "Paper.TaggedSum.construction_validity",
+    "declarations": [
+      "Paper.TaggedSum.construction_validity"
+    ],
+    "statement": "theorem Paper.TaggedSum.construction_validity (lam : Ordinal.{u}) (hlam : 0 < lam)\n    (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio lam) (K : H → Tree (Set.Iio lam)) :\n    (∀ (xi : H) (v : RawNode (Set.Iio lam)), v ∈ K xi →\n      (shift lam H xi v).length = v.length) ∧\n    (∀ w ∈ carrier lam H K, w ≠ .root →\n      ∃! p : H × RawNode (Set.Iio lam),\n        p.2 ∈ K p.1 ∧ p.2 ≠ .root ∧ shift lam H p.1 p.2 = w) ∧\n    (∀ (xi : H) (v : RawNode (Set.Iio lam)), v ∈ K xi →\n      ∀ (i : ℕ) (m : Fin 3),\n        (shift lam H xi v).restrict i m = shift lam H xi (v.restrict i m)) ∧\n    ((RawNode.root : RawNode (labels lam H)) ∈ carrier lam H K ∧\n      ∀ ⦃w : RawNode (labels lam H)⦄, w ∈ carrier lam H K →\n        ∀ (i : ℕ) (m : Fin 3), w.restrict i m ∈ carrier lam H K)",
+    "imports": [
+      "Paper.Tree.TaggedSumData",
+      "Paper.Tree.ShiftedNodeValidity",
+      "Paper.Tree.ShiftRestriction",
+      "Paper.Tree.TaggedTreeClosure",
+      "Paper.Ordinal.BlockSeparation"
+    ]
+  },
+  "formalization_notes": "Stage 3 complete. The frozen theorem signature and existing docstring are unchanged. The proof establishes all four conjuncts: length preservation is delegated to Paper.TaggedSum.shifted_node_validity; restriction commutation and carrier closure are delegated to Paper.TaggedSum.restrict_shift and Paper.TaggedSum.tagged_tree_closure. Nonroot uniqueness is proved directly for the canonical Paper.TaggedSum.shift by private injectivity lemmas for ordinal blocks, triples, and the translated raw-node constructors. The private proof compares first entries using Paper.ordinal_block_separation and then cancels the relevant order embeddings. It does not use the incompatible legacy Paper.tag_recovery declaration, whose Set.univ shift interface differs from the canonical tagged-sum data. No public auxiliary node or new sorry was introduced.",
+  "verification": {
+    "file": "Paper/Tree/TaggedSumValidity.lean",
+    "sha256": "aba16d2a817b40dd6dda36d165b9000e539c765c0df81ec65524cdfefd372eba",
+    "method": "SHEAF_GROUP=w009 tools/lean_file.sh and sandbox CheckAxioms.lean",
+    "errors": [],
+    "warnings": [],
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx (through Paper.TaggedSum.shifted_node_validity)",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "shell_compile": "Compiled successfully in the w009 sandbox.",
+    "source_scan": "No sorry, axiom or unsafe declaration remains in the delivered module. The sorryAx dependency is inherited from the stated shifted_node_validity prerequisite and will disappear when that prerequisite is proved."
+  }
+}

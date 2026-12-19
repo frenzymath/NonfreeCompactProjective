@@ -1,0 +1,78 @@
+{
+  "id": "paper-6.6",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 6.6 (Regularity of factor embeddings)",
+  "statement": "If A and G are nontrivial Boolean algebras, then the canonical factor embedding A -> A * G into their Boolean coproduct is regular.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.6 (Regularity of factor embeddings)",
+    "pages": [
+      37,
+      38
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "paper-2.17",
+    "paper-2.18-regular"
+  ],
+  "proof_deps": [
+    "paper-6.6-general-factor"
+  ],
+  "proof": [
+    {
+      "step": "Give the Bool-indexed family its pointwise nontriviality instances, and apply regular_coproduct_factor to K.inclusion, K.isCoproduct, and the false factor. This is the original binary theorem with its statement unchanged.",
+      "uses": [
+        "paper-6.6-general-factor"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Lemma 6.6 (Regularity of factor embeddings)",
+        "pages": [
+          37,
+          38
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "Boolean coproduct factor embedding regular maximal antichain",
+      "results": "No exact Mathlib theorem for Boolean coproducts or regular factor embeddings; generic Boolean homomorphism and antichain APIs are insufficient.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.FactorRegularity",
+  "declaration": "Paper.BooleanAlgebra.regular_factor_embedding",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FactorRegularity",
+    "declaration": "Paper.BooleanAlgebra.regular_factor_embedding",
+    "declarations": [
+      "Paper.BooleanAlgebra.regular_factor_embedding"
+    ],
+    "statement": "theorem Paper.BooleanAlgebra.regular_factor_embedding {A G : Type u}\n    [BooleanAlgebra A] [BooleanAlgebra G]\n    [Nontrivial A] [Nontrivial G] :\n    let B : Bool → Type u := fun i ↦ match i with\n      | false => A\n      | true => G\n    letI : ∀ i, BooleanAlgebra (B i) := by\n      intro i\n      cases i <;> infer_instance\n    ∀ K : Paper.BooleanCoproductData.{0, u, w} B,\n      Paper.BooleanAlgebra.IsRegularEmbedding (K.inclusion false)",
+    "imports": [
+      "Paper.BooleanAlgebra.CoproductFactorRegularity"
+    ]
+  },
+  "formalization_notes": "The frozen theorem statement is unchanged. The proof specializes regular_coproduct_factor to the Bool-indexed family B false=A and B true=G. The helper generalizes the same rectangle proof to every family of nontrivial Boolean algebras, and is recorded in its own module and DAG node. All old direct imports remain publicly reachable through CoproductFactorRegularity. No definition or existing theorem statement changes.",
+  "verification": {
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "The complete helper module compiled with tools/lean_file.sh. The exact binary theorem and helper compiled together in CombinedCheck.lean; #print axioms for both has only the allowed axioms. Exact staged import checking and downstream import-pruning validation are performed by submit_frozen.py on delivery.",
+    "edge_cases_checked": [
+      "Empty rectangle support: choose top in the selected factor and insert that factor.",
+      "Selected factor absent from a nonempty support: the same top-entry argument applies.",
+      "Selected factor already supported: replace only its old entry by its meet with an antichain member.",
+      "Nontrivial A and G and an arbitrary presentation K are exactly the existing hypotheses."
+    ]
+  }
+}

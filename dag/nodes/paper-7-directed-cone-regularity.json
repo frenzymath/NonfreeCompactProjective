@@ -1,0 +1,95 @@
+{
+  "id": "paper-7-directed-cone-regularity",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Regular transition maps give regular maps into a directed union",
+  "statement": "For a nonempty directed system of Boolean algebras, a compatible injective cone covered by its stage images has regular cone maps whenever its transition maps are regular.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Regular transition maps give regular maps into a directed union",
+    "pages": [
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Injectivity and preservation of bottom and meets carry each maximal stage antichain to a positive pairwise-disjoint family at the vertex.",
+      "uses": [
+        "paper-2.18-regular",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Represent a positive vertex element in a stage and move it and the antichain to a common upper stage. Regularity of the transition from the antichain stage supplies a member meeting that representative positively.",
+      "uses": [
+        "paper-2.18-regular"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The upper cone map is injective, so it preserves the nonzero meet. Cone compatibility identifies both images with the original vertex elements, proving maximality.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Regular transition maps give regular maps into a directed union",
+    "pages": [
+      48
+    ],
+    "note": "Expands the explicit directed-union/limit argument with dependent carriers and bundled Boolean maps."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Regular transition maps give regular maps into a directed union; DirectLimit; AsBoolRing; regular cone; directed quotient",
+      "results": "No theorem with this Boolean diagram interface exists in Mathlib or the project. Reused the exact dependencies listed above.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Continuity and ccc are not required for regularity.",
+    "The vertex may be any Boolean algebra.",
+    "Repeated cone images and trivial stages are allowed."
+  ],
+  "module": "Paper.BooleanAlgebra.DirectedRegularCone",
+  "declaration": "Paper.BooleanAlgebra.regularEmbedding_of_directed_cone",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DirectedRegularCone",
+    "declaration": "Paper.BooleanAlgebra.regularEmbedding_of_directed_cone",
+    "declarations": [
+      "Paper.BooleanAlgebra.regularEmbedding_of_directed_cone"
+    ],
+    "statement": "theorem regularEmbedding_of_directed_cone {ι : Type u} [Preorder ι] [Nonempty ι]\n    [IsDirectedOrder ι] (A : ι → Type v) [∀ i, BooleanAlgebra (A i)]\n    {B : Type w} [BooleanAlgebra B]\n    (f : ∀ i k, i ≤ k → BoundedLatticeHom (A i) (A k))\n    (hf : ∀ i k h, IsRegularEmbedding (f i k h))\n    (j : ∀ i, BoundedLatticeHom (A i) B)\n    (hinj : ∀ i, Function.Injective (j i))\n    (hj : ∀ i k h, (j k).comp (f i k h) = j i)\n    (hcover : ∀ b : B, ∃ i a, j i a = b) (i : ι) : IsRegularEmbedding (j i)",
+    "imports": [
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "single_file_compile": "Passed through tools/lean_file.sh in the assigned sandbox; combined import and axiom audit uses tools/compile_slot.py.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

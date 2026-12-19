@@ -1,0 +1,110 @@
+{
+  "id": "paper-10.11-generator-restriction",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Restriction of a free generator to a point",
+  "statement": "If f : U → Y is continuous and x : ∗ → U is the point corresponding to x ∈ U, then restricting the generator [f] ∈ Z[Y](U) along x gives [f ∘ x] = [f(x)] ∈ Z[Y](∗).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 10.11(ii)",
+    "place": "Proof of Lemma 10.11(ii), printed p. 70"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-point-maps"
+  ],
+  "proof_deps": [
+    "paper-10.4",
+    "paper-10.11-point-maps"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.4"
+      ],
+      "text": "Install hasSheafifyAddCommGrp hκ as the local sheafification instance. Apply Mathlib NatTrans.naturality_apply to the sheafification unit of freePresheaf Y, the restriction x.op and the free generator of ULift.up f. The reverse equality is definitionally the first conjunct: the raw restriction sends the generator f to the generator x ≫ f."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11-point-maps"
+      ],
+      "text": "The composite x ≫ f and testSpacePointMap hκ Y (f.hom (x.hom PUnit.unit)) have definitionally equal evaluations at PUnit.unit. Injectivity from pointMap_bijective identifies the maps. Apply congrArg to freeCondensedBracket to obtain the second conjunct."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proof of Lemma 10.11(ii), printed p. 70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "Continuous.comp precomposition generator",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "Continuous.comp is the Mathlib match for the composition step; the generator notation is paper-specific",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection; gated sandbox Lean compilation",
+      "query": "freeCondensedBracket; generator restriction; toSheafify.naturality_apply; uliftYoneda; FreeAbelianGroup.map_of_apply; pointMap_bijective",
+      "path": "lean/Paper; dag/nodes; lean/.lake/packages/mathlib/Mathlib/CategoryTheory/{Sites/Sheafification,Yoneda,ConcreteCategory/Basic}.lean; lean/.lake/packages/mathlib/Mathlib/GroupTheory/FreeAbelianGroup.lean",
+      "result": "No duplicate project restriction declaration was found. Mathlib supplies naturality of the sheafification unit and the representable/free-group construction. The existing PointMaps module supplies the singleton and its constant point maps. A sandbox proof of the exact statement uses unit naturality and direct singleton-map extensionality and passes its axiom audit.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection; gated sandbox Lean compilation",
+      "query": "freeCondensedBracket_restrict_point; NatTrans.naturality_apply; freeCondensedBracket; pointMap_bijective; existing stage-2 ProofCheck.lean",
+      "path": "lean/Paper; dag/nodes; lean/.lake/packages/mathlib/Mathlib/CategoryTheory/ConcreteCategory/Basic.lean; lean/.sandbox/w024/s2-paper-10.11-generator-restriction/ProofCheck.lean",
+      "result": "Reused the verified stage-2 naturality argument, eliminating its auxiliary equality variables. The existing pointMap_bijective injectivity proves equality of singleton maps directly. No new helper result or duplicate declaration is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.GeneratorRestriction",
+  "declaration": "Paper.freeCondensedBracket_restrict_point",
+  "lean": {
+    "module": "Paper.CategoryTheory.GeneratorRestriction",
+    "declaration": "Paper.freeCondensedBracket_restrict_point",
+    "declarations": [
+      "Paper.freeCondensedBracket_restrict_point"
+    ],
+    "statement": "universe u\n\nopen CategoryTheory Opposite\n\nnamespace Paper\n\ntheorem freeCondensedBracket_restrict_point {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y U : TestSpaceCategory κ)\n    (f : U ⟶ Y) (x : pointTestSpace hκ ⟶ U) :\n    (freeCondensedAbelian hκ Y).obj.map x.op\n        (freeCondensedBracket hκ Y U f) =\n      freeCondensedBracket hκ Y (pointTestSpace hκ) (x ≫ f) ∧\n    freeCondensedBracket hκ Y (pointTestSpace hκ) (x ≫ f) =\n      freeCondensedBracket hκ Y (pointTestSpace hκ)\n        (testSpacePointMap hκ Y (f.hom (x.hom PUnit.unit)))\n\nend Paper",
+    "imports": [
+      "Paper.Topology.PointMaps"
+    ]
+  },
+  "formalization_notes": [
+    "The exact existing theorem statement is unchanged. Both conjuncts are proved, with no sorry, new declaration, definition change or additional hypothesis.",
+    "The first conjunct is the reverse of Mathlib naturality_apply for the sheafification unit evaluated on the raw generator; reduction of freePresheaf restriction and freeCondensedBracket identifies it with the goal.",
+    "The second conjunct uses pointMap_bijective injectivity on a reflexive equality of evaluations, then congruence of the existing bracket function.",
+    "Proof dependencies remain paper-10.4 and paper-10.11-point-maps. The redundant direct FreeCondensed import is removed because PointMaps imports FreeCondensed and exposes all its dependencies transitively. The static import-pruning check passes.",
+    "The fixed cardinal bound, auxiliary coefficient universe, empty-space edge cases and absence of nonemptiness or extremal-disconnectedness assumptions are preserved.",
+    "The existing source docstrings are unchanged. The earlier stage-2 sandbox proof is reused and simplified in this stage-3 delivery. The axiom audit of the completed theorem contains only propext, Classical.choice and Quot.sound."
+  ],
+  "edge_cases": [
+    "For U equal to the singleton and x its identity, the restriction homomorphism fixes every bracket by the functor identity law. This is checked independently of the postponed theorem.",
+    "For an actual point x of U, the theorem specializes along testSpacePointMap hκ U x and its two conjuncts compose to the direct formula with [f(x)]. The constant map evaluates definitionally to x.",
+    "The composite x ≫ f evaluates definitionally to f.hom (x.hom PUnit.unit), verifying the composition orientation.",
+    "The empty compact Hausdorff space belongs to the same bounded site. There is no point map from the singleton to an empty source, and a map to an empty target cannot coexist with a source point. Both claims are compiled with no use of the postponed theorem.",
+    "The formula involves no claim that generators are distinct at an arbitrary test space and does not assume faithfulness of point evaluation."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w024 tools/lean_file.sh lean/.sandbox/w024/s3-paper-10.11-generator-restriction/lean/Paper/CategoryTheory/GeneratorRestriction.lean",
+    "result": "passed without errors or warnings",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axiom_check_command": "SHEAF_GROUP=w024 tools/lean_file.sh lean/.sandbox/w024/s3-paper-10.11-generator-restriction/ProofCheck.lean",
+    "axiom_check_result": "passed in 1.8 seconds; the checked file is exactly the delivered module followed by #print axioms Paper.freeCondensedBracket_restrict_point",
+    "axioms": {
+      "Paper.freeCondensedBracket_restrict_point": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "import_prune_check": "python3 tools/import_prune_check.py Paper.CategoryTheory.GeneratorRestriction lean/Paper/CategoryTheory/GeneratorRestriction.lean lean/.sandbox/w024/s3-paper-10.11-generator-restriction/lean/Paper/CategoryTheory/GeneratorRestriction.lean: passed with exit code 0",
+    "maximum_line_width": 84,
+    "compile_gate": "Every Lean CLI invocation used tools/lean_file.sh, hence tools/compile_slot.py.",
+    "edge_checks": "No new statement is introduced; the unchanged signature preserves all previously recorded edge cases. The complete quantified theorem is kernel checked without any additional hypotheses."
+  }
+}

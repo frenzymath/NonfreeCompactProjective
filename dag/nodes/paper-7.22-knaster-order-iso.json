@@ -1,0 +1,110 @@
+{
+  "id": "paper-7.22-knaster-order-iso",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Knaster descends through an order isomorphism to a smaller universe",
+  "statement": "Let B : Type(max u v) and C : Type u be Boolean algebras. If B is Knaster and e : B ≃o C, then C is Knaster, with the indexed definition in each carrier universe.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinal and carrier arguments in Proposition 7.22",
+    "pages": [
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.14",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-6.14",
+    "mathlib-boolean-hom",
+    "mathlib-countable-injection"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For an uncountable type ι : Type u and a nonzero family b : ι→C, use ULift.{v} ι in the source universe. It is uncountable: otherwise injectivity of ULift.up would make ι countable.",
+      "uses": [
+        "mathlib-countable-injection"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Pull b back through e.symm after ULift.down. Since e preserves bottom, this is a family of nonzero source elements. Apply the Knaster hypothesis to get an uncountable compatible source index set s.",
+      "uses": [
+        "paper-6.14",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Take ULift.down image of s. Since down is injective, countability of that image would imply countability of s. Hence the image is uncountable.",
+      "uses": [
+        "mathlib-countable-injection"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Two distinct image indices have distinct lifted preimages in s. If their target meet were zero, applying e.symm, which preserves meet and bottom, would contradict compatibility of those preimages. This is the required compatible set.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "paper-6.14"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      57
+    ],
+    "note": "Extracted as a reusable helper for Proposition 7.22. The docstring supplies the complete argument, including edge cases and universe bookkeeping; the theorem is fully proved."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "IsKnaster OrderIso transfer; Knaster equivalence; ULift uncountable countable image",
+      "results": "No matching project or Mathlib Knaster transfer theorem exists. Mathlib Knaster matches concern fixed points. Used OrderIso bounded-lattice preservation, Function.Injective.countable, and the subtype image-countability specialization."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Index types can be smaller than the source algebra universe; lifting explicitly handles this case.",
+    "Repeated family values are permitted, since only distinct indices are compared.",
+    "A singleton Boolean algebra satisfies the implication vacuously; no Nontrivial instance is used."
+  ],
+  "module": "Paper.BooleanAlgebra.KnasterOrderIso",
+  "declaration": "Paper.IsKnaster.of_orderIso",
+  "declarations": [
+    "Paper.IsKnaster.of_orderIso"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.KnasterOrderIso",
+    "declaration": "Paper.IsKnaster.of_orderIso",
+    "declarations": [
+      "Paper.IsKnaster.of_orderIso"
+    ],
+    "statement": "theorem IsKnaster.of_orderIso {B : Type (max u v)} {C : Type u}\n    [BooleanAlgebra B] [BooleanAlgebra C] (hB : IsKnaster B) (e : B ≃o C) :\n    IsKnaster C",
+    "imports": [
+      "Paper.BooleanAlgebra.Knaster",
+      "Mathlib.Order.Hom.BoundedLattice"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w019/s3-paper-7.22/lean/Paper/BooleanAlgebra/KnasterOrderIso.lean",
+    "note": "Standalone module compiled without warnings; exact-source combined Check.lean also compiled, and #print axioms returned exactly the three permitted axioms.",
+    "static_checks": "accept.check_nodes returned []; all four import_prune_check.py invocations exited 0; leanindex.interface_changes for the frozen main module returned []; all delivered Lean lines are at most 100 characters."
+  }
+}

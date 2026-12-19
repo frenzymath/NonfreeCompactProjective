@@ -1,0 +1,112 @@
+{
+  "id": "paper-10.11-finite-branch",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Finite branch representation (Definition 10.10)",
+  "statement": "For a map φ : Z[X] → Z[Y], a finite branch representation consists of a finite clopen partition of X and, on each piece U, a finite integral sum ∑_a n_a [f_a] whose branches f_a : U → Y represent the section corresponding to φ. Each n_a is an integer and each f_a is continuous.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.10",
+    "place": "p. 69"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-map-section",
+    "mathlib-clopen-subset",
+    "mathlib-clopen-algebra",
+    "paper-10.11-clopen-test-space"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "finite branch representation condensed abelian",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "no matching notion; finite branch representations are introduced in the paper",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of project, source text, and pinned Mathlib",
+      "query": "FiniteBranchRepresentation; clopenTestSpace; Clopens; finite clopen partition; freeCondensedMapSection",
+      "path": "lean/Paper, dag/nodes, Mathlib/Topology/Sets/Closeds.lean, literature/nonfree_tree_algebra_lecture.txt",
+      "result": "No existing finite-branch data type or bounded clopen-subspace object was found. Reused Mathlib Clopens and the newly accepted Paper.freeCondensedMapSection. The source definition is on printed p. 69; its partition convention on p. 68 permits empty pieces.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FiniteBranch",
+  "declaration": "Paper.FiniteBranchRepresentation",
+  "lean": {
+    "module": "Paper.CategoryTheory.FiniteBranch",
+    "declaration": "Paper.FiniteBranchRepresentation",
+    "declarations": [
+      "Paper.FiniteBranchRepresentation"
+    ],
+    "statement": "structure FiniteBranchRepresentation {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) {X Y : TestSpaceCategory κ}\n    (φ : freeCondensedAbelian hκ X ⟶ freeCondensedAbelian hκ Y) where\n  /-- Number of pieces in the clopen partition. -/\n  pieceCount : ℕ\n  /-- The clopen subsets forming the partition. -/\n  piece : Fin pieceCount → Clopens X.obj\n  /-- Distinct pieces are disjoint; empty pieces may be retained. -/\n  disjoint : Pairwise (fun i j =>\n    Disjoint (piece i : Set X.obj) (piece j : Set X.obj))\n  /-- The pieces cover the entire domain. -/\n  covers : (⋃ i, (piece i : Set X.obj)) = Set.univ\n  /-- Number of branch occurrences on each piece. -/\n  branchCount : Fin pieceCount → ℕ\n  /-- Integral coefficients, with no nonzero requirement. -/\n  coeff : ∀ i, Fin (branchCount i) → ℤ\n  /-- Continuous branches from a partition piece to the target test space. -/\n  branch : ∀ i, Fin (branchCount i) → (clopenTestSpace X (piece i) ⟶ Y)\n  /-- The branch sum equals the restriction of the section corresponding to `φ`. -/\n  represents : ∀ i,\n    (freeCondensedAbelian hκ Y).obj.map (clopenTestSpaceι X (piece i)).op\n      (freeCondensedMapSection hκ X Y φ) =\n        ∑ a, coeff i a •\n          freeCondensedBracket hκ Y (clopenTestSpace X (piece i)) (branch i a)"
+  },
+  "definition_components": [
+    {
+      "name": "finite clopen partition",
+      "uses": [
+        "mathlib-clopen-subset",
+        "mathlib-clopen-algebra"
+      ],
+      "text": "A natural-number pieceCount indexes Clopens X.obj by Fin pieceCount, with pairwise disjoint underlying subsets and union equal to the whole source. Empty pieces are allowed by the source convention before Lemma 10.8."
+    },
+    {
+      "name": "bounded branch domains",
+      "uses": [
+        "paper-10.11-clopen-test-space"
+      ],
+      "text": "Each piece is the actual induced clopen subtype, regarded as a compact Hausdorff test object at the same strict cardinal bound. The restriction arrow is its subtype inclusion."
+    },
+    {
+      "name": "finite integral branch sums",
+      "uses": [
+        "paper-10.4"
+      ],
+      "text": "Each piece has a natural-number branchCount, one integer coefficient per Fin branchCount, and a morphism from its clopen test object to Y per occurrence. The expression is the sum of integer multiples of the existing freeCondensedBracket sections. Maps may repeat and coefficients may be zero; empty lists give the zero section."
+    },
+    {
+      "name": "representation equality",
+      "uses": [
+        "paper-10.11-map-section",
+        "paper-10.4"
+      ],
+      "text": "Restrict freeCondensedMapSection hκ X Y φ along the clopen subtype inclusion and require equality to the branch sum in Z[Y] evaluated on the whole piece. The forward section map is explicitly φ_X([id_X]), so no abstract choice or unproved inverse is used."
+    }
+  ],
+  "edge_cases": [
+    "For an empty X the empty Fin 0 partition and empty families form a representation of any φ; this construction was typechecked in the sandbox.",
+    "A whole-space partition with zero branches represents any morphism whose associated section is zero; the sandbox check constructs it without requiring X or Y to be nonempty.",
+    "Empty partition pieces, repeated branch occurrences, zero coefficients, and cancellation are retained. No branch map is required to be injective, surjective, or distinct from another branch.",
+    "X and Y are arbitrary compact Hausdorff test spaces at the same fixed κ. Extremal disconnectedness belongs to the separate existence theorem, not this definition.",
+    "The equality is in the sheafified section group on each piece, not in the raw free presheaf or just at individual points. All cardinal and coefficient-universe conventions are inherited unchanged from paper-10.4."
+  ],
+  "formalization_notes": [
+    "FiniteBranchRepresentation hκ φ is a data structure, not an existence assertion or a proposition with a hidden witness. Every required branch, coefficient, partition, and correctness proof is explicit.",
+    "Finite index types are concretely represented by Fin n. This loses no finite presentation, and the dependent branchCount allows different numbers of branch occurrences on different partition pieces.",
+    "The section associated to φ reuses Paper.freeCondensedMapSection, which was accepted during this task. The definition uses only its explicit forward map and does not depend on its postponed bijectivity proof.",
+    "Reusable bounded clopen subspaces and their literal subtype inclusions are in the separate helper module and new node paper-10.11-clopen-test-space. No existing shared definition or theorem is changed.",
+    "There are no proof placeholders or custom axioms in either delivered module."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s2-paper-10.11-finite-branch/preflight.py",
+    "result": "passed",
+    "compiler_gate": "tools/compile_slot.py timeout 60 for every Lean CLI process",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_checked_declarations": [
+      "Paper.clopenTestSpace",
+      "Paper.clopenTestSpaceι",
+      "Paper.FiniteBranchRepresentation",
+      "Paper.FiniteBranchRepresentation.mk"
+    ],
+    "edge_checks": "Typechecked exact subtype and inclusion identities, an empty-partition representation for an empty source, and a one-piece representation with zero branches for a zero associated section. All artifacts and experiments stayed in the assigned sandbox."
+  }
+}

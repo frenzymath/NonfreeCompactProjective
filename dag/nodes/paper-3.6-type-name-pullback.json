@@ -1,0 +1,87 @@
+{
+  "id": "paper-3.6-type-name-pullback",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Pullback of tuple and parameter names in quantifier-free types",
+  "statement": "For arbitrary assignments a,a' and params,params' into one tree, equality qftpWith params a = qftpWith params' a' is preserved by precomposing both tuple assignments by any common slot map and both parameter assignments by any common parameter-name map. All four name types may be empty or infinite and may inhabit independent universes; neither map must be injective.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Pullback of tuple and parameter names in quantifier-free types",
+    "pages": [
+      13,
+      33,
+      34
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "mathlib-first-order-qf-relabel",
+    "mathlib-first-order-relabel-realization"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.6 and Proposition 3.7, pp. 13-14; proof of Lemma 4.19, pp. 33-34",
+    "note": "The source argument is expanded into the explicit relabeling and support cases recorded below."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Given a QF formula on the selected names, relabel its free names by Sum.map slots names. IsQF.relabel proves the result is still QF.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-qf-relabel"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Membership of this relabeled formula agrees in the original records by the assumed equality.",
+      "uses": [
+        "paper-3.6"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Formula.realize_relabel changes its evaluations to the original formula evaluated under the composed assignments. Sum.elim_comp_map identifies these with the selected tuple and parameter assignments. Set extensionality gives equality of the selected records.",
+      "uses": [
+        "mathlib-first-order-relabel-realization"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct inspection of installed Mathlib, library and DAG",
+      "query": "qftp relabel pullback slots parameters; Formula.realize_relabel; IsQF.relabel",
+      "results": "No existing declaration states this result for the project qftp or custom freeNameSupport. Reused the existing Mathlib syntax, realization and quantifier-free relabeling leaves. The existing qftpOverList_singleton_controls handles only a singleton named parameter, and is not this general result."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.TypeNamePullback",
+  "declaration": "Paper.Tree.qftpWith_pullback_names",
+  "lean": {
+    "module": "Paper.Tree.TypeNamePullback",
+    "declaration": "Paper.Tree.qftpWith_pullback_names",
+    "declarations": [
+      "Paper.Tree.qftpWith_pullback_names"
+    ],
+    "statement": "universe u v w v' w'\n\nnamespace Paper.Tree\n\ntheorem qftpWith_pullback_names\n    {L : Set (Ordinal.{u})} {I : Paper.Tree L}\n    {ι : Type v} {π : Type w} {κ : Type v'} {σ : Type w'}\n    (params params' : π → I.Node) (a a' : ι → I.Node)\n    (slots : κ → ι) (names : σ → π)\n    (h : qftpWith params a = qftpWith params' a') :\n    qftpWith (params ∘ names) (a ∘ slots) =\n      qftpWith (params' ∘ names) (a' ∘ slots)\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source combined sandbox single-file compile with tools/lean_file.sh; #print axioms; boundary specializations",
+    "compile_result": "Passed without errors or warnings",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

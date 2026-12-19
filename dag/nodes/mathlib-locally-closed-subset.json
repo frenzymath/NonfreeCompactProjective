@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-locally-closed-subset",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Locally closed subset",
+  "statement": "For a topological space X, a subset A is locally closed if there exist an open subset O and a closed subset F of X with A = O ∩ F.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [67, 68],
+    "label": "Definition 10.6"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [{
+    "tool": "rg and direct source inspection (Lean LSP local search failed because its server could not find rg)",
+    "query": "def IsLocallyClosed; IsLocallyClosed.inter; IsLocallyClosed.preimage",
+    "scope": "lean/.lake/packages/mathlib/Mathlib/Topology",
+    "results": "Topology/Defs/Basic.lean defines IsLocallyClosed with exactly this open-intersect-closed formula. Its API is in Topology/LocallyClosed.lean.",
+    "date": "2026-11-15"
+  }],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Defs.Basic",
+    "declarations": ["IsLocallyClosed"],
+    "specialization": "Use IsLocallyClosed for the ambient topological space, rather than closedness in an unspecified subspace."
+  },
+  "edge_cases": ["The empty set and the whole space are locally closed. No separation axiom is required."]
+}

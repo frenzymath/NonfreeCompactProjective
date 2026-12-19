@@ -1,0 +1,87 @@
+{
+  "id": "paper-2.16-congr",
+  "kind": "statement",
+  "status": "proved",
+  "target": false,
+  "label": "Coproduct comparison over isomorphic factors",
+  "statement": "For Boolean algebra families B and D indexed by the same type, factor order isomorphisms e_i induce an order isomorphism between any chosen coproducts K and L, taking K.inclusion_i(b) to L.inclusion_i(e_i(b)). The factor carriers and coproduct carriers lie in Type u, while the index universe is independent.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.16 and its universal-property paragraph, p. 8"
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-2.16",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.16 and its universal-property paragraph, p. 8",
+    "note": "Explicit elementary consequence of the cited definition or universal property."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Compose each factor isomorphism e_i with the corresponding inclusion into L. The universal property of K extends these maps to a bounded lattice homomorphism f:K→L with f(K_i(b))=L_i(e_i(b)).",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Compose each inverse factor isomorphism with the inclusion into K. The universal property of L gives g:L→K satisfying g(L_i(d))=K_i(e_i⁻¹(d)).",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The composite g∘f fixes each inclusion of K because e_i⁻¹(e_i(b))=b. The identity map has the same composites, so uniqueness of extension gives g∘f=id. The identical argument with f∘g gives id on L.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The homomorphisms f and g are monotone and mutually inverse. Bundle their equivalence with these monotonicity proofs as an order isomorphism. Its factor equation is the defining equation for f.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg over pinned Mathlib v4.35.0 and the current project; direct source inspection",
+      "query": "Boolean coproduct uniqueness comparison isomorphic factor families OrderIso BoundedLatticeHom universal",
+      "results": "No comparison theorem for the project-specific BooleanCoproductData exists in Mathlib or the library. Reuse its universal property, BoundedLatticeHom composition/extensionality, and Equiv.toOrderIso.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The index type may be empty: the same universal-property proof applies.",
+    "No nontriviality is assumed; trivial factors and trivial coproducts satisfy the same conclusion.",
+    "The identity family gives an isomorphism over the identical factor inclusions."
+  ],
+  "module": "Paper.BooleanAlgebra.CoproductCongr",
+  "declaration": "Paper.booleanCoproduct_congr",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CoproductCongr",
+    "declaration": "Paper.booleanCoproduct_congr",
+    "statement": "universe u v w x\n\nnamespace Paper\n\ntheorem booleanCoproduct_congr {ι : Type v} {B D : ι → Type u}\n    [∀ i, BooleanAlgebra (B i)] [∀ i, BooleanAlgebra (D i)]\n    (K : BooleanCoproductData.{v, u, u} B) (L : BooleanCoproductData.{v, u, u} D)\n    (e : ∀ i, B i ≃o D i) :\n    ∃ f : K.Carrier ≃o L.Carrier,\n      ∀ i (b : B i), f (K.inclusion i b) = L.inclusion i (e i b)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.Coproduct"
+    ]
+  },
+  "formalization_notes": "No comparison theorem for the project-specific BooleanCoproductData exists in Mathlib or the library. Reuse its universal property, BoundedLatticeHom composition/extensionality, and Equiv.toOrderIso. The declaration compiles without sorry. Its data and inverse maps are explicit."
+}

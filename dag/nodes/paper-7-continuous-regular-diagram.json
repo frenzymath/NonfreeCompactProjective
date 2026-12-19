@@ -1,0 +1,109 @@
+{
+  "id": "paper-7-continuous-regular-diagram",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Continuous regular ccc diagrams with varying carriers",
+  "statement": "A compatible injective covering cone on a continuous nonempty well-ordered diagram of regular ccc Boolean embeddings has a ccc vertex, even when stages have different carriers.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Continuous regular ccc diagrams with varying carriers",
+    "pages": [
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7-wellordered-regular-union",
+    "paper-7-directed-cone-regularity",
+    "paper-2.18-regular-compose",
+    "paper-2.18-regular-bijective",
+    "paper-7.3-ccc-pullback"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Replace every stage by its range subalgebra in the vertex. Choose the inverse on the range; injectivity verifies all Boolean homomorphism laws and bijectivity. Pull ccc back from the source stage using this inverse.",
+      "uses": [
+        "paper-7.3-ccc-pullback"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The directed-cone theorem gives regularity of each original cone map. Its composite with the bijective inverse from the range is exactly the range subtype inclusion, so that inclusion is regular.",
+      "uses": [
+        "paper-7-directed-cone-regularity",
+        "paper-2.18-regular-compose",
+        "paper-2.18-regular-bijective"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Compatibility makes the range subalgebras increasing. The diagram continuity factorization places each limit-stage range element in an earlier range; cone coverage gives coverage by these subalgebras.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Apply the continuous well-ordered regular union theorem.",
+      "uses": [
+        "paper-7-wellordered-regular-union"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Continuous regular ccc diagrams with varying carriers",
+    "pages": [
+      48,
+      49
+    ],
+    "note": "Expands the source identification of stages with their images and the limit-stage construction, retaining all dependent carriers and commuting maps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.ContinuousRegularDiagram",
+  "declaration": "Paper.BooleanAlgebra.isCCC_of_continuous_regular_diagram",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ContinuousRegularDiagram",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_continuous_regular_diagram",
+    "declarations": [
+      "Paper.BooleanAlgebra.isCCC_of_continuous_regular_diagram"
+    ],
+    "statement": "theorem isCCC_of_continuous_regular_diagram {I : Type u}\n    [LinearOrder I] [WellFoundedLT I] [Nonempty I]\n    (A : I \u2192 Type v) [\u2200 i, BooleanAlgebra (A i)]\n    {B : Type w} [BooleanAlgebra B]\n    (f : \u2200 i k, i \u2264 k \u2192 BoundedLatticeHom (A i) (A k))\n    (hf : \u2200 i k h, IsRegularEmbedding (f i k h))\n    (j : \u2200 i, BoundedLatticeHom (A i) B)\n    (hinj : \u2200 i, Function.Injective (j i))\n    (hj : \u2200 i k h, (j k).comp (f i k h) = j i)\n    (hccc : \u2200 i, IsCCC (A i))\n    (hcontinuous : \u2200 i, Order.IsSuccLimit i \u2192\n      \u2200 a : A i, \u2203 k, \u2203 h : k < i, \u2203 b, f k i h.le b = a)\n    (hcover : \u2200 b : B, \u2203 i a, j i a = b) : IsCCC B",
+    "imports": [
+      "Paper.BooleanAlgebra.WellOrderedRegularUnion",
+      "Paper.BooleanAlgebra.DirectedRegularCone",
+      "Paper.BooleanAlgebra.CCCEmbedding"
+    ]
+  },
+  "edge_cases": [
+    "No completeness or cardinal bound is required.",
+    "Repeated stage images, last indices, trivial stages and different carrier universes are allowed."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using sandbox/preflight.py, every compiler through tools/compile_slot.py, with sandbox-only artifacts, two Lean threads and a 60-second limit. Combined-import #print axioms audit passed with exactly the allowed axioms."
+  }
+}

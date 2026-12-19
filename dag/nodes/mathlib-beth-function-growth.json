@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-beth-function-growth",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Beth hierarchy and its growth",
+  "statement": "The beth hierarchy on ordinals is strictly increasing, and every cardinal c is at most beth(c.ord).",
+  "source": {
+    "document": "Mathlib",
+    "label": "SetTheory/Cardinal/Aleph.lean, beth_strictMono and le_beth_ord"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "beth_strictMono; le_beth_ord",
+      "results": "Exact growth and domination statements found in Cardinal.Aleph."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Aleph",
+    "declarations": [
+      "Cardinal.beth",
+      "Cardinal.beth_strictMono",
+      "Cardinal.le_beth_ord"
+    ],
+    "specialization": "For c = max κ aleph0 and o = c.ord + omega0, combine le_beth_ord c with beth_strictMono (c.ord < o)."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-cardinal-initial-ordinal",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "A cardinal represented by its initial ordinal",
+  "statement": "For every cardinal kappa, kappa.ord is the least ordinal of cardinality kappa. The ordinals below kappa.ord form a well-ordered set of cardinality kappa. Cardinal comparisons and ordinal comparisons are distinguished: for an ordinal beta, beta < (kappa^+).ord is equivalent to |beta| <= kappa; and kappa.ord <= beta is equivalent to kappa <= |beta|.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean",
+    "label": "Cardinal.ord",
+    "line": 1013,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "Cardinal.ord; card_ord; lt_ord; ord_le; card_le_iff; Ordinal.card_le_card",
+      "results": "Verified Cardinal.ord at line 1013, card_ord at 1041, ord_le at 1060, lt_ord at 1063 and card_le_iff at 1078. These are precisely the initial-ordinal semantics and successor-cardinality comparisons used in Lemma 4.9. No existing DAG node defines this operation."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Cardinal.ord",
+    "match": "exact",
+    "specialization": "Use Cardinal.ord for label and index bounds. The comparison identities are Cardinal.ord_le and Cardinal.card_le_iff in this same module. A universe-local implementation may use the order type kappa.ord.ToType, transporting its elements to ordinal labels."
+  }
+}

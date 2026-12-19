@@ -1,0 +1,66 @@
+{
+  "id": "paper-8.3",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 8.3 (The target)",
+  "statement": "For a test family (lambda,E_gamma,G_gamma) of Definition 7.5, choose the Boolean coproduct H = *_(gamma < lambda) G_gamma and a completion Q of H. This pair, with its canonical factor maps and dense embedding H -> Q, is the target construction. Thus Q is complete by its completion data. Nontriviality follows separately from the rectangle test and the injectivity of the completion embedding; no ccc of Q is assumed here.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 8.3 (The target)",
+    "pages": [
+      59
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-2.16",
+    "paper-6.1-completion",
+    "paper-6.5"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "Boolean algebra completion free product coproduct",
+      "results": "LeanSearch returned CompleteBooleanAlgebra and R-algebra free products, not this Boolean target construction.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct inspection of pinned Mathlib and current library",
+      "query": "Boolean algebra completion of an indexed coproduct with canonical factor maps and an order dense embedding; target construction; chosen Boolean completion",
+      "results": "No existing target construction found. LeanSearch returned generic CompleteBooleanAlgebra declarations rather than a construction. Reused Paper.TestFamily, BooleanCoproductData, booleanCoproduct, BooleanCompletionData and booleanCompletion_exists_unique; no duplicate Boolean coproduct or completion notion introduced.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.Target",
+  "declaration": "Paper.TargetData",
+  "declarations": [
+    "Paper.TargetData",
+    "Paper.TargetData.H",
+    "Paper.TargetData.H.booleanAlgebra",
+    "Paper.TargetData.Q",
+    "Paper.TargetData.Q.completeBooleanAlgebra",
+    "Paper.TargetData.factorToH",
+    "Paper.TargetData.embedding",
+    "Paper.TargetData.factorToQ",
+    "Paper.TargetData.copyToQ",
+    "Paper.TestFamily.target"
+  ],
+  "lean_statement": "universe u v w\n\nnamespace Paper\n\nstructure TargetData (F : TestFamily.{u}) where\n  \n  coproduct : BooleanCoproductData.{u, u, v} F.G\n  \n  completion : BooleanCompletionData.{v, w} coproduct.Carrier\n\nnamespace TargetData\n\nabbrev H {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) : Type v :=\n  T.coproduct.Carrier\n\ninstance H.booleanAlgebra {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) :\n    BooleanAlgebra T.H :=\n  T.coproduct.booleanAlgebra\n\nabbrev Q {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) : Type w :=\n  T.completion.Carrier\n\ninstance Q.completeBooleanAlgebra {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) :\n    CompleteBooleanAlgebra T.Q :=\n  T.completion.completeBooleanAlgebra\n\ndef factorToH {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) (γ : F.Index) :\n    BoundedLatticeHom (F.G γ) T.H :=\n  T.coproduct.inclusion γ\n\ndef embedding {F : TestFamily.{u}} (T : TargetData.{u, v, w} F) :\n    BoundedLatticeHom T.H T.Q :=\n  T.completion.embedding\n\nnoncomputable def factorToQ {F : TestFamily.{u}} (T : TargetData.{u, v, w} F)\n    (γ : F.Index) :\n    BoundedLatticeHom (F.G γ) T.Q :=\n  T.embedding.comp (T.factorToH γ)\n\nnoncomputable def copyToQ {F : TestFamily.{u}} (T : TargetData.{u, v, w} F)\n    (γ : F.Index) (m : ℕ) : BoundedLatticeHom (F.E γ) T.Q :=\n  (T.factorToQ γ).comp (F.copyInclusion γ m)\n\nend TargetData\n\nnoncomputable def TestFamily.target (F : TestFamily.{u}) : TargetData.{u, u, u} F where\n  coproduct := booleanCoproduct F.G\n  completion := Classical.choice\n    (booleanCompletion_exists_unique.{u, u, u} (booleanCoproduct F.G).Carrier).1\n\nend Paper",
+  "edge_cases": [
+    "The data permit any selected coproduct and any selected completion, with carrier universes v and w independent of the test-algebra universe u. The chosen target uses u for all three universes.",
+    "All stages gamma below the initial ordinal of lambda are included, because the coproduct is indexed by the existing F.Index rather than by a subset or by a finite set.",
+    "No Nontrivial or countable chain condition hypothesis on H or Q is added to the construction. Nontriviality is a consequence proved with the rectangle test and completion embedding; Q need not be ccc for its intended use.",
+    "Density only asks for a positive source witness when the target endpoint is positive. No witness is required for zero. The endpoint top is allowed, and all factor maps preserve top.",
+    "The default target requires only the Definition 7.5 test family. In Theorem 8.2 it is instantiated with Proposition 7.22, as prescribed by the source; the omission property is not needed to form the coproduct or its completion.",
+    "No identification of elements across arbitrary chosen carriers is assumed: factor maps and the completion embedding are retained explicitly, and the map of each copied E-generator is their actual composite."
+  ],
+  "formalization_notes": [
+    "Definition 8.3 and its following explanatory paragraph were checked in the local page-59 paper transcription. TargetData F bundles exactly BooleanCoproductData F.G and BooleanCompletionData of its carrier.",
+    "H and Q abbreviate the two carrier types and register the BooleanAlgebra and CompleteBooleanAlgebra structures supplied by the shared data. factorToH projects the canonical coproduct maps; embedding projects the specified dense injective Boolean homomorphism; factorToQ and copyToQ compose those maps through the two levels of coproducts.",
+    "TestFamily.target directly selects the existing booleanCoproduct F.G and uses Classical.choice on the existence conjunct of booleanCompletion_exists_unique for its completion. No new existence theorem, axiom, hollow data, or sorry is introduced. The only postponed existence proofs used are the existing named theorems Paper.booleanCoproduct_nonempty (also used by F.G) and Paper.booleanCompletion_exists_unique in their own nodes.",
+    "The four existing statement dependencies are all reused and directly imported: Paper.BooleanAlgebra.TestFamily, Paper.BooleanAlgebra.Coproduct, Paper.BooleanAlgebra.CompletionData and Paper.BooleanAlgebra.CompletionTheorem. No node, dependency or import was removed.",
+    "The final definition module compiled through tools/lean_file.sh in 2.2 seconds with no diagnostics. Sandbox-only examples check the full coproduct universal property, completion injectivity and density, positive source witnesses below positive target endpoints, the zero endpoint, complete-Boolean-algebra synthesis, the two-level copy-map formula, preservation of top, and the existence of the chosen target. No library or target statement was edited."
+  ]
+}

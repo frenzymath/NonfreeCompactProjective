@@ -1,0 +1,128 @@
+{
+  "id": "paper-7.21-relative-interval-sequence",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The concrete transfinite relative-stage sequence and all chain invariants",
+  "statement": "The well-founded sequence of relative comparison states starts with the given seed at every index at or before zeta, uses source-compatible literal insertion successors thereafter, and uses the actual interval with the generated earlier dense union at later limits. Every adjacent pair has an appropriate recorded insertion step, all direct conjugated maps preserve designated dense membership, and every designated nonzero-limit element is the image of an earlier dense element.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.21-relative-interval-stages",
+    "paper-7.11-source-tree-parameters"
+  ],
+  "proof_deps": [
+    "paper-7.21-relative-interval-stages",
+    "paper-7.21-idle-insertion-step",
+    "paper-7.6-insertion-step-dense",
+    "paper-7-chain-index-facts",
+    "mathlib-succ-order-limit-induction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define the data by SuccOrder.limitRecOn. A minimal index lies below the seed and receives its seed comparison state. At a successor, return the seed if the successor is still before it; otherwise the predecessor is at or after the seed, so choose the literal successor supplied by exists_successor. At a nonzero limit, return the seed before it and the concrete limit comparison state afterwards.",
+      "uses": [
+        "paper-7.21-relative-interval-stages",
+        "paper-7-chain-index-facts",
+        "mathlib-succ-order-limit-induction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The recursion equations show directly that every state before and at the seed is the seed comparison state. At each successor before the seed use the idle step and identity seed maps; afterwards choose_spec supplies the recorded literal successor and its source-compatible oldDense and generator equations.",
+      "uses": [
+        "paper-7.21-relative-interval-stages",
+        "paper-7.21-idle-insertion-step"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Induct on the target index to prove dense inclusion. Identity handles equal indices. At a proper successor factor through its predecessor and apply the old dense inclusion. At a later limit the image is a closure generator; at or before the seed it is the identity.",
+      "uses": [
+        "paper-7.6-insertion-step-dense",
+        "paper-7.21-relative-interval-stages",
+        "mathlib-succ-order-limit-induction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "At a later limit apply the comparison-state union theorem using the established dense inclusion. At or before the seed choose a proper predecessor, which exists because the limit is not minimal, and use the same seed element under the identity map.",
+      "uses": [
+        "paper-7.21-relative-interval-stages"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero bounds are permitted.",
+    "The seed can be the final top index.",
+    "The terminal limit is handled by the same recursor."
+  ],
+  "module": "Paper.BooleanAlgebra.RelativeIntervalSequence",
+  "declaration": "Paper.RelativeStageData.sequence_limit_union",
+  "lean_statement": "theorem sequence_limit_union (δ : InsertionChainIndex F) (hδ : Order.IsSuccLimit δ)\n    (a : (D δ).stage.Carrier) (ha : a ∈ (D δ).stage.dense) :\n    ∃ (α : InsertionChainIndex F) (hα : α < δ) (x : (D α).stage.Carrier),\n      x ∈ (D α).stage.dense ∧ (D α).map (D δ) hα.le x = a",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelativeIntervalSequence",
+    "declaration": "Paper.RelativeStageData.sequence_limit_union",
+    "declarations": [
+      "Paper.RelativeStageData.atMin",
+      "Paper.RelativeStageData.atSucc",
+      "Paper.RelativeStageData.atLimit",
+      "Paper.RelativeStageData.sequence",
+      "Paper.RelativeStageData.sequence_succ",
+      "Paper.RelativeStageData.sequence_limit",
+      "Paper.RelativeStageData.sequence_seed",
+      "Paper.RelativeStageData.sequence_successor",
+      "Paper.RelativeStageData.sequence_map_dense",
+      "Paper.RelativeStageData.sequence_limit_union"
+    ],
+    "statement": "theorem sequence_limit_union (δ : InsertionChainIndex F) (hδ : Order.IsSuccLimit δ)\n    (a : (D δ).stage.Carrier) (ha : a ∈ (D δ).stage.dense) :\n    ∃ (α : InsertionChainIndex F) (hα : α < δ) (x : (D α).stage.Carrier),\n      x ∈ (D α).stage.dense ∧ (D α).map (D δ) hα.le x = a",
+    "imports": [
+      "Paper.BooleanAlgebra.RelativeIntervalStages",
+      "Paper.BooleanAlgebra.IdleInsertionStep",
+      "Paper.BooleanAlgebra.InsertionStepDense",
+      "Paper.BooleanAlgebra.InsertionChainIndexFacts"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "a4e940b0aad6f194356e740e25bc7c36b8f2148e6386b8dd4837896e05a7eb13"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

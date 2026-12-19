@@ -1,0 +1,118 @@
+{
+  "id": "paper-10-global-free-empty",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The global free object on every empty compact Hausdorff space is zero",
+  "statement": "For every compact Hausdorff space X whose underlying type is empty, the explicit global free object globalFreeObject X is a categorical zero object. This requires neither a selected global zero object nor a global additive-category structure.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Empty-cover condition, finite-disjoint-union formula, and Section 10.5 assembly",
+    "pages": [
+      66,
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-free-data"
+  ],
+  "proof_deps": [
+    "paper-10.4-free-empty",
+    "paper-10-global-category",
+    "paper-10-global-category-larger-bound",
+    "paper-10-global-category-presentation",
+    "paper-10-global-free-data"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.4-free-empty"
+      ],
+      "text": "At each admissible bound, the bounded free object on any empty test space is zero by freeCondensedAbelian_isZero_of_isEmpty. This reusable lemma transports the existing empty-family finite coproduct zero object along the homeomorphism of empty spaces."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-category-presentation",
+        "paper-10-global-free-data"
+      ],
+      "text": "Let A be the chosen bounded representative of globalFreeObject X. At any strong-limit bound μ above A.bound, the specified extension/free comparison identifies the extension of A.obj with the bounded free object on the included X. Inclusion preserves emptiness, so the extension of A.obj is zero by Step 1."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10-global-category",
+        "paper-10-global-category-larger-bound"
+      ],
+      "text": "For any global object Y, choose its bounded representative B using the localization object equivalence and choose the strong-limit common bound μ above A.bound and B.bound. The common-bound Hom equivalences identify global maps A.toGlobal → Y and Y → A.toGlobal with bounded maps out of and into the zero extension from Step 2. Transfer the unique structures from IsZero.unique_to and IsZero.unique_from along these equivalences and the representative equality to obtain both IsZero fields."
+    }
+  ],
+  "complete_natural_language_proof": "At each admissible bound, the bounded free object on any empty test space is zero by freeCondensedAbelian_isZero_of_isEmpty. This reusable lemma transports the existing empty-family finite coproduct zero object along the homeomorphism of empty spaces. Let A be the chosen bounded representative of globalFreeObject X. At any strong-limit bound μ above A.bound, the specified extension/free comparison identifies the extension of A.obj with the bounded free object on the included X. Inclusion preserves emptiness, so the extension of A.obj is zero by Step 1. For any global object Y, choose its bounded representative B using the localization object equivalence and choose the strong-limit common bound μ above A.bound and B.bound. The common-bound Hom equivalences identify global maps A.toGlobal → Y and Y → A.toGlobal with bounded maps out of and into the zero extension from Step 2. Transfer the unique structures from IsZero.unique_to and IsZero.unique_from along these equivalences and the representative equality to obtain both IsZero fields.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Empty-cover condition, finite-disjoint-union formula, and Section 10.5 assembly",
+    "pages": [
+      66,
+      67,
+      73
+    ],
+    "expansion": "Uses the empty-family finite-coproduct result via its arbitrary-empty-space transport, the specified larger-bound free-object isomorphism, and common-bound Hom equivalences. The delivered sources contain no sorry."
+  },
+  "module": "Paper.CategoryTheory.GlobalFreeEmpty",
+  "declaration": "Paper.globalFreeObject_isZero_of_isEmpty",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeEmpty",
+    "declaration": "Paper.globalFreeObject_isZero_of_isEmpty",
+    "statement": "theorem globalFreeObject_isZero_of_isEmpty (X : CompHaus.{u}) [IsEmpty X] :\n    IsZero (globalFreeObject X)"
+  },
+  "declarations": [
+    "Paper.globalFreeObject_isZero_of_isEmpty"
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and the existing DAG",
+      "date": "2026-11-15",
+      "query": "Sheaf.isTerminalOfBotCover; IsZero.iff_id_eq_zero; Equiv.unique; Localization.Construction.objEquiv; globalCondensedHomEquiv",
+      "results": "Mathlib supplies bottom-sieve sheaf terminality, zero-object transport, and localization object equivalences. The paper-specific free evaluation, larger-bound free comparison, and common-bound Hom equivalence are reused directly."
+    }
+  ],
+  "edge_cases": [
+    "The empty-cover argument applies to every bounded empty test space, including the empty compact Hausdorff space at every admissible bound.",
+    "Both maps into and out of the global free object are handled; no global HasZeroMorphisms or additive structure is assumed.",
+    "The localization object equivalence handles arbitrary global objects without treating them as definitionally bounded representatives.",
+    "Common bounds are supplied above both representative bounds by globalFreeCommonBound; no greatest bound is chosen."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-10-global-free-empty/compile.py",
+    "result": "passed without warnings",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compiler_gate": "Every Lean CLI invocation, including axiom and edge checks, uses tools/compile_slot.py or tools/lean_file.sh with the 60-second limit. No whole-library build was run.",
+    "frozen_interface_changes": [],
+    "import_pruning": "Both original imports are retained. The finite-coproduct import is transitively needed by the new bounded empty lemma. The only import change is adding FreeCondensedEmpty.",
+    "axiom_note": "The local proof is complete. The imported Paper.globalCondensedCommonBoundMap_bijective, used by globalCondensedHomEquiv, still contributes inherited sorryAx. The bounded lemma, globalBoundedExtensionFreeIso, globalFreeCommonBound and globalFreeObject have only the three permitted axioms.",
+    "edge_case": "Checks.lean instantiates the theorem on CompHaus.of PEmpty.{u+1}.",
+    "dag_validation": "accept.check_nodes passed for both delivered nodes.",
+    "frozen_interface": "submit_frozen.frozen_changes returned [] for the existing module."
+  },
+  "formalization_notes": [
+    "The frozen theorem statement, universes, original imports and docstring are unchanged.",
+    "The earlier rejected attempt removed an original import. This delivery retains it and uses the original finite-coproduct proof route documented by the frozen docstring.",
+    "The reusable arbitrary-bounded-empty-space lemma has its own module and DAG node.",
+    "At a common larger bound, globalBoundedExtensionFreeIso transports the bounded free zero object to the extension of the chosen representative.",
+    "The localization object equivalence supplies a representative for every global object. globalCondensedHomEquiv transfers both unique Hom structures.",
+    "Direct empty-cover and free-evaluation dependencies are no longer used by the global proof; they remain transitively needed for the finite-coproduct theorem.",
+    "No global zero morphisms, chosen zero object or additive-category instance is assumed.",
+    "There are no local sorries. The global theorem currently inherits sorryAx from the separately owned common-bound bijectivity theorem."
+  ],
+  "proof_status": "proved"
+}

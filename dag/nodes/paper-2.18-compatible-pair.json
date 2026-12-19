@@ -1,0 +1,96 @@
+{
+  "id": "paper-2.18-compatible-pair",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A ccc algebra gives a compatible pair in every uncountable positive family",
+  "statement": "Let L be a ccc Boolean algebra and f : J → L a family of nonzero elements indexed by an uncountable type J in any universe. There exist distinct i,j in J with f(i) ∧ f(j) nonzero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.18, p. 9; the ccc family argument in the proof of Lemma 7.2, p. 44",
+    "pages": [
+      9,
+      44
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc"
+  ],
+  "proof_deps": [
+    "paper-2.18-ccc",
+    "mathlib-countable-injection"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Suppose no compatible pair of distinct indices exists. The range R of f consists of positive elements, and any two distinct range elements have distinct preimages with zero meet. Thus R is a positive antichain.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply ccc of L to conclude that R is countable.",
+      "uses": [
+        "paper-2.18-ccc"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The map f is injective: equality f(i)=f(j) for distinct indices would force the positive element f(i) to have zero self-meet. Hence J injects into the countable subtype R, contradicting the assumed uncountability of J.",
+      "uses": [
+        "mathlib-countable-injection"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.18, p. 9; the ccc family argument in the proof of Lemma 7.2, p. 44",
+    "pages": [
+      9,
+      44
+    ],
+    "note": "Elementary indexed-family argument extracted from the proof of Lemma 7.2; the complete argument is recorded here and in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the accepted library/DAG and pinned Mathlib v4.35.0",
+      "query": "Knaster; ccc; countable chain condition; uncountable positive indexed family; exists compatible pair; Set.countable_iUnion; countable image",
+      "results": "No theorem about the project Knaster or ccc predicates matches this indexed-family statement. Knaster matches in Mathlib concern fixed points. Reuse Set.countable_iUnion, Set.Countable.image, Set.countable_of_injective_of_countable_image and Function.Injective.countable."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Repeated values at distinct indices already give a compatible pair; the proof does not require injectivity.",
+    "No nontriviality, completeness or index-carrier universe equality is assumed.",
+    "In a trivial algebra, no positive family exists on a nonempty, hence on an uncountable, index type."
+  ],
+  "module": "Paper.BooleanAlgebra.CCCCompatiblePair",
+  "declaration": "Paper.BooleanAlgebra.IsCCC.exists_compatible_pair",
+  "declarations": [
+    "Paper.BooleanAlgebra.IsCCC.exists_compatible_pair"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CCCCompatiblePair",
+    "declaration": "Paper.BooleanAlgebra.IsCCC.exists_compatible_pair",
+    "statement": "theorem BooleanAlgebra.IsCCC.exists_compatible_pair {L : Type v} [BooleanAlgebra L]\n    (hc : BooleanAlgebra.IsCCC L) {J : Type w} (f : J → L)\n    (hpos : ∀ j, f j ≠ ⊥) (hJ : ¬ Countable J) :\n    ∃ i j : J, i ≠ j ∧ f i ⊓ f j ≠ ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.CCC"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile": "Passed without warnings in the isolated sandbox cache, through tools/compile_slot.py, with the 60-second single-file limit.",
+    "axiom_check": "ImportedCheck.lean: exactly the three permitted axioms."
+  }
+}

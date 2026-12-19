@@ -1,0 +1,70 @@
+{
+  "id": "paper-7.1-parameter-iso",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Complete insertion independent of auxiliary dense parameters",
+  "statement": "For two BooleanInsertionParameters on the same complete old Boolean algebra and factor, equality of their insertion points gives an order isomorphism of their complete insertion carriers commuting with the old maps and the inserted-factor maps. No equality of their dense algebras, generating sets, labels, or chosen pieces is needed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, formula (2)",
+    "pages": [
+      43
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1"
+  ],
+  "proof_deps": [
+    "paper-7.1"
+  ],
+  "proof": [
+    {
+      "step": "If the common insertion point is zero, both complete carriers are C, both old maps are identity, and both inserted maps are constant bottom. Use the identity order isomorphism.",
+      "uses": [
+        "paper-7.1"
+      ]
+    },
+    {
+      "step": "If the common insertion point is positive, both complete carriers use the same product of the complementary interval and the chosen completion of the same coproduct. Both old maps and inserted maps have identical coordinate formulas. After identifying the equal endpoints, use the identity order isomorphism.",
+      "uses": [
+        "paper-7.1"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and project sources",
+      "query": "Boolean insertion parameter iso; positiveInsertionCarrier; booleanInsertion; auxiliary dense algebra independence",
+      "results": "No insertion-specific comparison or normalization theorem exists. Reused the existing insertion definition, chain API, and Mathlib order isomorphisms.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero insertion: the inserted maps are bottom rather than unital maps.",
+    "Top insertion: the complementary product factor is trivial.",
+    "The old complete algebra may itself be trivial.",
+    "The auxiliary generating sets and label subsets can differ completely."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionParameterIso",
+  "declaration": "Paper.booleanInsertion_parameter_iso",
+  "lean_statement": "universe u\n\nnamespace Paper\n\ntheorem booleanInsertion_parameter_iso\n    {C G : Type u} [CompleteBooleanAlgebra C] [BooleanAlgebra G] (p q : BooleanInsertionParameters C G) (h : p.element = q.element) : ∃ e : (booleanInsertion p).Carrier ≃o (booleanInsertion q).Carrier, (∀ c, e ((booleanInsertion p).old c) = (booleanInsertion q).old c) ∧ ∀ g, e ((booleanInsertion p).inserted g) = (booleanInsertion q).inserted g\n\nend Paper",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionParameterIso",
+    "declaration": "Paper.booleanInsertion_parameter_iso",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem booleanInsertion_parameter_iso\n    {C G : Type u} [CompleteBooleanAlgebra C] [BooleanAlgebra G] (p q : BooleanInsertionParameters C G) (h : p.element = q.element) : ∃ e : (booleanInsertion p).Carrier ≃o (booleanInsertion q).Carrier, (∀ c, e ((booleanInsertion p).old c) = (booleanInsertion q).old c) ∧ ∀ g, e ((booleanInsertion p).inserted g) = (booleanInsertion q).inserted g\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion"
+    ]
+  },
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, formula (2)",
+    "pages": [
+      43
+    ],
+    "kind": "follows_source"
+  },
+  "formalization_notes": "No postponed proof. Explicitly rewriting the BooleanInsertion records transports the dependent complete-algebra instances together. The axiom check is exactly propext, Classical.choice, Quot.sound."
+}

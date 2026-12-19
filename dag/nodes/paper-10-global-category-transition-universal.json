@@ -1,0 +1,102 @@
+{
+  "id": "paper-10-global-category-transition-universal",
+  "kind": "statement",
+  "status": "proved",
+  "label": "The extension unit has forward and backward universal properties",
+  "statement": "For a representative A and strict enlargement to κ, precomposition by its unit induces a bijection Hom(A.extend κ,C) → Hom(A,C) for every C with κ ≤ C.bound. Postcomposition by the same unit induces a bijection Hom(C,A) → Hom(C,A.extend κ) for every C with C.bound ≤ A.bound. The fixed-bound inclusion is fully faithful.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 and Section 10.5 assembly paragraph",
+    "pages": [
+      72,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category-presentation"
+  ],
+  "proof_deps": [
+    "paper-10-bounded-comparison-witness"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-global-category-presentation",
+        "paper-10-bounded-comparison-witness"
+      ],
+      "text": "The literal restriction of C to any smaller strong-limit bound is a sheaf: at equal bounds this is C, and at a strict bound its presheaf is isomorphic to the chosen right-adjoint sheaf via globalBoundedRestrictionIso. Raw arrows into C are exactly sheaf arrows into this restriction."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-bounded-comparison-witness"
+      ],
+      "text": "For C above κ, apply the extension adjunction to C restricted to κ. Its Hom equivalence followed by the specified restriction isomorphism identifies Hom(A.extend κ,C) with Hom(A,C). Literal restrictions compose on test spaces. The unit formula for the Hom equivalence and naturality of the restriction isomorphism identify this bijection componentwise with precomposition by A.transition."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10-bounded-comparison-witness"
+      ],
+      "text": "Full faithfulness of the extension makes its adjunction unit invertible. Whiskering and composing with the restriction comparison makes globalBoundedExtensionUnit invertible as a presheaf map. For C below A.bound, postcomposition by A.transition has an explicit inverse: compose a map C→A.extend κ with the inverse presheaf unit restricted to C.bound. The inverse equations hold at each test space."
+    },
+    {
+      "step": 4,
+      "elementary": true,
+      "uses": [],
+      "text": "At a fixed bound, the raw inclusion and its inverse both retain every component of the same natural transformation. Their two composites are the identity, giving a FullyFaithful structure."
+    }
+  ],
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 10.16, pp. 72--73",
+    "expansion": "Expands the unit and adjunction statements for the explicit category of bounded representatives."
+  },
+  "module": "Paper.CategoryTheory.GlobalCondensedTransitionUniversal",
+  "declaration": "Paper.BoundedCondensedRepresentative.transition_precomp_bijective",
+  "declarations": [
+    "Paper.BoundedCondensedRepresentative.siteInclusion_id",
+    "Paper.BoundedCondensedRepresentative.restriction_isSheaf",
+    "Paper.BoundedCondensedRepresentative.restrict",
+    "Paper.BoundedCondensedRepresentative.homRestrictEquiv",
+    "Paper.BoundedCondensedRepresentative.transition_precomp_bijective",
+    "Paper.BoundedCondensedRepresentative.transition_unit_isIso",
+    "Paper.BoundedCondensedRepresentative.transition_postcomp_bijective",
+    "Paper.BoundedCondensedRepresentative.inclusionFullyFaithful"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedTransitionUniversal",
+    "declaration": "Paper.BoundedCondensedRepresentative.transition_precomp_bijective",
+    "statement": "lemma transition_precomp_bijective (A C : BoundedCondensedRepresentative.{u}) {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ) (hA : A.bound < κ) (hC : κ ≤ C.bound) : Function.Bijective (fun f : A.extend hκ hA ⟶ C ↦ A.transition hκ hA ≫ f)"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "edge_cases": [
+    "The target may have exactly bound κ; the incoming source may have exactly A.bound.",
+    "All zero sheaves and empty test spaces are allowed.",
+    "Restriction changes only the site bound and retains the auxiliary coefficient universe."
+  ],
+  "sorry_declarations": [],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s3-paper-10-global-category-homs/preflight.py",
+    "compiler_gate": "Every Lean invocation uses tools/compile_slot.py, timeout 60 seconds and two Lean threads.",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "formalization_notes": [
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "paper-2.10-cell-restriction",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction of a Boolean term to a signed cell",
+  "statement": "For an arbitrary Boolean algebra B, a finite tuple b indexed by Fin r, a sign list epsilon : Fin r -> Bool and a Boolean term t in r slots, the meet of t evaluated at b with the signed cell c_epsilon equals c_epsilon if t evaluated at epsilon in Bool is true, and zero otherwise. No cell is required to be nonzero, and r may be zero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "The cell restriction argument in the proof of Lemma 2.10",
+    "pages": [
+      6
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "paper-2.8"
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 2.10",
+    "pages": [
+      6
+    ],
+    "note": "The source restriction argument is carried out in the ambient algebra by structural induction; no interval structure is constructed."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "elementary": true,
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "The cell is below every signed factor by the finite-infimum bound. At a true sign it is below b_i, so b_i meet c equals c. At a false sign it is below complement(b_i), so b_i meet c equals zero. This proves the variable case of structural induction."
+    },
+    {
+      "step": 2,
+      "elementary": true,
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "The zero and unit cases follow from zero meet c = zero and unit meet c = c. For meet, (x meet y) meet c = (x meet c) meet (y meet c). For join, (x join y) meet c = (x meet c) join (y meet c). Apply the two induction hypotheses and check the four combinations of true and false; the two-valued operations have precisely these truth tables."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "uses": [
+        "paper-2.8",
+        "mathlib-boolean-algebra"
+      ],
+      "text": "For complement use complement(x) meet c = complement(x meet c) meet c, obtained by De Morgan and distribution, since complement(c) meet c = zero. If the inductively known restriction is c, its relative complement is zero; if it is zero, its relative complement is c. Bool complement reverses the corresponding bit. No inference from equality of interval values to equality of bits is needed, so zero cells are covered."
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the pinned Mathlib and shared library/DAG",
+      "query": "signedCell|BooleanTerm|eval_inf_signedCell; finite cell restriction; Finset.inf_sup, Finset.inf_attach, Finset.sup_ite and Finset.sup_eq_bot_iff",
+      "results": "No existing project helper or Mathlib theorem states evaluation of this paper-specific BooleanTerm syntax on a signed cell. Mathlib.Data.Finset.Lattice.Pi provides Finset.inf_sup, the exact general finite distribution theorem. Fold.lean provides the finite-fold bounds, attachment, meet distribution, conditional join and zero test. Mathlib.Order.BooleanAlgebra.Basic supplies inf_compl_eq_bot, compl_inf, inf_sup_right and the other elementary Boolean identities used in structural induction.",
+      "date": "2026-11-15"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct pinned-source inspection; lean_local_search attempted",
+      "query": "BooleanTerm; BooleanEquation; signedCell; expansionIntoCells; SameBooleanEquations; current library consumers",
+      "results": "The LSP search backend could not locate rg, so shell rg and source reads were used. Presentation already has arbitrary-symbol finite inductive syntax and evaluation; reuse at Fin n. The finite branch has no other Lean consumers beyond CellRestriction, Expansion and ThreePair. paper-6.17 had explicitly deferred importing Expansion and is redirected too; paper-2.17 has no accepted declaration and its retained candidate is checked after its required import is updated."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteCellRestriction",
+    "declaration": "Paper.BooleanTerm.eval_inf_finiteSignedCell",
+    "statement": "theorem Paper.BooleanTerm.eval_inf_finiteSignedCell {B : Type*} [BooleanAlgebra B] {r : ℕ}\n    (t : Paper.FiniteBooleanTerm r) (b : Fin r → B) (ε : Fin r → Bool) :\n    t.eval b ⊓ Paper.finiteSignedCell b ε = if t.eval ε then Paper.finiteSignedCell b ε else ⊥",
+    "imports": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Paper.BooleanAlgebra.FiniteTerms"
+    ]
+  },
+  "edge_cases": [
+    "The cell may be zero, and B may be trivial.",
+    "For r = 0 the cell is top and all zero-variable terms are covered by the same structural induction.",
+    "Repeated tuple inputs and inconsistent signs impose no extra hypothesis."
+  ],
+  "formalization_notes": "The complete existing proof is preserved, using FiniteBooleanTerm = BooleanTerm (Fin r), finiteSignedCell and the compatible replacement modules. The variable induction case is the existing presentation constructor symbol. No hypothesis or conclusion has changed except the definitionally specialized syntax and replacement names; no sorry remains. Frozen legacy modules are intact. See coord/changes/compatible-boolean-syntax.md for all bindings and verification.",
+  "verification": {
+    "sorry_count": 0,
+    "command": "python3 lean/.sandbox/w006/repair-compatible-boolean-syntax/preflight.py",
+    "note": "Single-file sandbox module compilation, actual combined imports, consumer and edge-case checks. No full build or shared-library mutation.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

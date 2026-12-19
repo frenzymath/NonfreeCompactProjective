@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-ordinal-fundamental-sequence",
+  "kind": "statement",
+  "status": "mathlib",
+  "target": false,
+  "statement": "Every ordinal delta admits a strictly increasing cofinal fundamental sequence indexed by the ordinals below delta.cof.ord.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/FundamentalSequence.lean",
+    "label": "Ordinal.exists_isFundamentalSeq",
+    "line": 113,
+    "paper_use": "Continuous regular union proof, Lemma 7.10, p. 48"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.FundamentalSequence",
+    "declaration": "Ordinal.exists_isFundamentalSeq",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib sources",
+      "query": "Ordinal.exists_isFundamentalSeq",
+      "results": "The declaration above is present with the needed hypothesis and conclusion.",
+      "date": "2026-11-15"
+    }
+  ]
+}

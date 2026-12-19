@@ -1,0 +1,100 @@
+{
+  "id": "paper-10.17",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Proposition 10.17",
+  "statement": "There exist nonempty extremally disconnected compact Hausdorff spaces with a retraction satisfying both density and clopen obstruction conditions.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.17",
+    "pages": [
+      74
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.13"
+  ],
+  "proof_deps": [
+    "paper-8.2",
+    "paper-9.2",
+    "paper-9.4",
+    "paper-10.13"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Instantiate Theorem 8.2 to obtain nontrivial complete ccc Boolean algebras B and D, a Boolean retraction p : B → D, an order-dense kernel, and the interval non-embedding obstruction.",
+      "uses": [
+        "paper-8.2"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 10.17"
+      }
+    },
+    {
+      "step": 2,
+      "text": "Use Stone duality for B and D. Equip D with the complete Boolean algebra structure reconstructed from its stated internal least-upper-bound property, and use Stone completeness to obtain extremal disconnectedness. Define r from D.subtype and i from p. The map correspondence gives continuity and the retraction equation follows from p fixing D.",
+      "uses": [
+        "paper-8.2",
+        "paper-9.2",
+        "paper-9.4"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 10.17"
+      }
+    },
+    {
+      "step": 3,
+      "text": "Nontriviality gives nonempty Stone spaces by identifying basic clopens with the clopen representation. For any positive basic clopen [a] in Stone(B), order density supplies a positive b ≤ a in ker p. The inverse-image formula for i sends [b] to [p(b)] = ∅, so [b] lies in the given neighborhood and misses range i. The clopen basis criterion proves density of the complement.",
+      "uses": [
+        "paper-8.2",
+        "paper-9.2",
+        "paper-10.13"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 10.17"
+      }
+    },
+    {
+      "step": 4,
+      "text": "For nonempty clopens C and V disjoint from range i, represent them as [b] and [d]. Disjointness and the inverse-image formula imply p(b) = 0. Transport a continuous surjection C → V along the interval Stone homeomorphisms to a surjection between Stone spaces of the relative Boolean intervals. Stone duality turns it into an injective bounded lattice homomorphism D ↾ d → B ↾ b, contradicting the interval obstruction from Theorem 8.2.",
+      "uses": [
+        "paper-8.2",
+        "paper-9.2",
+        "paper-10.13"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 10.17"
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n -i \"Stone dual|Boolean retraction|interval.*clopen|ExtremallyDisconnected\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Targets.RetractionOfSpaces",
+    "declaration": "Paper.exists_retractClopenObstruction",
+    "statement": "theorem exists_retractClopenObstruction :\n    ∃ (S T : Stonean.{u}) (i : C(T, S)) (r : C(S, T)),\n      RetractClopenObstruction i r"
+  },
+  "formalization_notes": "The frozen target statement and theorem docstring are unchanged. The proof instantiates Paper.exists_booleanRetractionObstruction, reconstructs a CompleteBooleanAlgebra instance on D from its stated internal completeness, applies Paper.stoneDuality and Paper.stoneCompleteness to Stone(B) and Stone(D), and builds the continuous maps from the Stone map correspondence. It proves nonemptiness, the section identity, and density by the order-dense kernel. For the clopen obstruction it represents C and V by basic clopens, uses the interval Stone homeomorphisms, and applies the Boolean interval obstruction to the dual of the transported surjection. The delivered module has no local sorry; its theorem's transitive axiom report still includes sorryAx because Theorem 8.2 and Proposition 9.4 remain postponed. The proof uses all four recorded paper dependencies and introduces no new declarations or DAG nodes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/submit_frozen.py w001 lean/.sandbox/w001/s3-paper-10.17/lean Targets/RetractionOfSpaces.lean"
+  }
+}

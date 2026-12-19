@@ -1,0 +1,100 @@
+{
+  "id": "paper-10.2-finite-cover-type-sheaf",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Finite-cover gluing characterizes type-valued sheaves on the bounded site",
+  "statement": "For a type-valued presheaf P on the bounded test-space category, being a sheaf for generatedTopology is equivalent to unique gluing of every family of sections matching on pairwise overlaps of each finite jointly-surjective family. The finite index universe and the coefficient type universe are arbitrary and independent of the test-space universe.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, finite-cover gluing; Mathlib coverage comparison and universe reindexing written by agent"
+  },
+  "proof_author": "agent",
+  "stmt_deps": [
+    "paper-10.1-generated-topology",
+    "paper-10.1-covering-family",
+    "paper-10.1-overlap-closure",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_deps": [
+    "paper-10.1-generated-topology",
+    "paper-10.1-covering-coverage",
+    "paper-10.2-overlap-compatibility",
+    "mathlib-coverage-sheaf-criterion",
+    "mathlib-explicit-arrow-sheaf-criterion"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.1-generated-topology",
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Unfold generatedTopology and apply Presieve.isSheaf_coverage. It is enough to check every presieve in coveringCoverage."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-explicit-arrow-sheaf-criterion",
+        "paper-10.1-covering-coverage"
+      ],
+      "text": "For a finite covering family indexed by any universe, choose e : J ≃ Fin(card J). Reindex sources and arrows along e.symm. Joint surjectivity is unchanged, as any original index has an inverse image under e.symm. Mathlib ofArrows_comp_eq_of_surjective shows that the presieve is unchanged. Thus it belongs to the coverage, whose indices lie in Type 0."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-explicit-arrow-sheaf-criterion",
+        "paper-10.2-overlap-compatibility"
+      ],
+      "text": "Use isSheafFor_arrows_iff on this presieve and overlapCompatibility_iff to obtain unique gluing for the original explicit family."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.1-covering-coverage",
+        "mathlib-explicit-arrow-sheaf-criterion",
+        "paper-10.2-overlap-compatibility"
+      ],
+      "text": "Conversely, unpack a covering presieve into its Type-0 finite family. Lift its index type to the theorem’s index universe using ULift. Lift joint surjectivity and the matching equations pointwise. Unique gluing for this lifted family yields unique gluing for the original family by evaluating at ULift.up indices. Apply isSheafFor_arrows_iff to recover the coverage sheaf condition."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "Presieve.isSheaf_coverage; isSheafFor_arrows_iff; ofArrows_comp_eq_of_surjective; Fintype.equivFin",
+      "scope": "Mathlib/CategoryTheory/Sites/{Coverage,IsSheafFor,Sieves/Presieve}.lean; Mathlib/Data/Fintype/EquivFin.lean",
+      "results": "The general Mathlib criteria reduce this paper-specific bounded overlap condition to a short bridge. Fin reindexing and ULift handle both universe directions without additional assumptions.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The empty index has cardinal zero, so Fin reindexing and ULift both include it.",
+    "Singleton identity covers and repeated family members are permitted.",
+    "The value universe is independent of the universe of test spaces and indices."
+  ],
+  "module": "Paper.CategoryTheory.FiniteCoverTypeSheaf",
+  "declaration": "Paper.finiteCoverTypeSheafCriterion",
+  "lean": {
+    "module": "Paper.CategoryTheory.FiniteCoverTypeSheaf",
+    "declaration": "Paper.finiteCoverTypeSheafCriterion",
+    "statement": "theorem finiteCoverTypeSheafCriterion {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)\n    (P : (TestSpaceCategory κ)ᵒᵖ ⥤ Type w) :\n    Presieve.IsSheaf (generatedTopology κ hκ) P ↔\n      ∀ {J : Type v} [Fintype J]\n        (U : TestSpaceCategory κ) (Uj : J → TestSpaceCategory κ)\n        (q : ∀ j, Uj j ⟶ U), IsCoveringFamily U Uj q →\n        ∀ (m : ∀ j, P.obj (op (Uj j))),\n          (∀ j k,\n            P.map (testSpaceOverlapFst hκ (q j) (q k)).op (m j) =\n              P.map (testSpaceOverlapSnd hκ (q j) (q k)).op (m k)) →\n          ∃! s : P.obj (op U), ∀ j, P.map (q j).op s = m j"
+  },
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/preflight.py",
+    "seconds": 1.8,
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile_result": "passed",
+    "module_compile_gate": "tools/compile_slot.py timeout 60",
+    "axiom_log": "lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/axioms.log",
+    "sorries": []
+  }
+}

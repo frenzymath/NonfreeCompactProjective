@@ -1,0 +1,130 @@
+{
+  "id": "interval-finite-coding",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Selecting children from similar fresh-symbol wrappers of finite codes preserves code-tuple similarity",
+  "statement": "Selecting children from similar fresh-symbol wrappers of finite codes preserves code-tuple similarity. The alphabet is extended by exactly three symbols with arities one, one and two; shapes recover the wrapper symbol, and child selection may repeat or reorder positions.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.17, proof",
+    "pages": [
+      54,
+      55
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.18",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.18",
+    "paper-3.19",
+    "paper-3.20",
+    "paper-3.8"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 7.17, pp. 54–55"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the disjoint sum of the old alphabet and Fin 3. Give the fresh symbols arities 1, 1 and 2. Countability follows from countability of the two summands. Include a finite code recursively, leaving node variables unchanged and sending every old symbol to the left summand.",
+      "uses": [
+        "paper-3.18"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Include shapes by the identical recursion. Induction on the finite term shows that shape commutes with inclusion. For injectivity of the shape map, distinguish slot and application. Equality of applications gives equality of arities and of left-summand symbols, and the induction hypotheses give equality of every corresponding child shape.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Induct on an old finite code to prove that inclusion preserves the Option-valued parameter at each path. A node is immediate. An application returns none for the empty path; for a nonempty path it checks the same child bound on both sides and then uses the induction hypothesis for that child.",
+      "uses": [
+        "paper-3.19",
+        "paper-3.20"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Wrap a finite ordered tuple in one fresh symbol. Equality of wrapper shapes gives equality of the fresh symbol by application and sum-constructor injectivity. For a chosen child, prefix its numeric index to the finite application path. This recovers its parameter value. The other components of the address are retained, so invalid finite-block and side addresses remain root padding on both sides.",
+      "uses": [
+        "paper-3.18",
+        "paper-3.19",
+        "paper-3.20"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "For an arbitrary selection of wrapper positions and children, equality of wrapper shapes gives equality of included child shapes; shape-map injectivity gives equality of original child shapes. Define a selector on the joint address tuple by choosing the wrapper position and prefixing the child index. Lemma 3.8 restricts the equal qftp records along this selector. The preceding parameter identity identifies those records with the selected original finite-code tuples, proving similarity.",
+      "uses": [
+        "paper-3.8",
+        "paper-3.20"
+      ],
+      "elementary": false
+    }
+  ],
+  "edge_cases": [
+    "Empty selected or source tuples are allowed whenever a selector exists.",
+    "Selectors can repeat and reorder children.",
+    "Nullary old symbols have no slots; all invalid paths still return root padding.",
+    "The old alphabet may be empty. No additional tree node or tree assumption is introduced."
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and direct source inspection; Lean local search attempted",
+      "query": "FirstOrder.Language.Term, finite-code shape/parameterAt extraction; BooleanSubalgebra, sdiff_sup, sdiff_inf, sdiff_sdiff_eq_self, sup_sdiff_cancel_right",
+      "results": "Mathlib supplies the first-order term syntax, Boolean subalgebras and all required Boolean identities. No theorem for these paper-specific wrapped codes or the retained interval-term normal form exists. The existing Tree.qftp_restrictions supplies arbitrary subtuple selection. Lean local search failed because its backend PATH lacks rg; shell rg worked."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Codes.IntervalFiniteCoding",
+  "declaration": "Paper.IntervalFiniteCoding.similar_extract",
+  "lean": {
+    "module": "Paper.Codes.IntervalFiniteCoding",
+    "declaration": "Paper.IntervalFiniteCoding.similar_extract",
+    "declarations": [
+      "Paper.IntervalFiniteCoding.freshArity",
+      "Paper.IntervalFiniteCoding.alphabet",
+      "Paper.IntervalFiniteCoding.mapFinite",
+      "Paper.IntervalFiniteCoding.mapShape",
+      "Paper.IntervalFiniteCoding.mapFinite_shape",
+      "Paper.IntervalFiniteCoding.mapShape_inj",
+      "Paper.IntervalFiniteCoding.mapFinite_parameterAt",
+      "Paper.IntervalFiniteCoding.wrap",
+      "Paper.IntervalFiniteCoding.wrap_symbol",
+      "Paper.IntervalFiniteCoding.wrap_parameterAt",
+      "Paper.IntervalFiniteCoding.similar_extract"
+    ],
+    "statement": "theorem similar_extract {L : Set (Ordinal.{u})} {I : Tree L}\n    {X : CodeAlphabet.{v}} {n m : Nat} (s : Fin n → Fin 3)\n    (a b : (i : Fin n) → Fin (freshArity (s i)) → FiniteCode X I.Node)\n    (h : CodeTupleSimilarFin (fun i ↦ wrap (s i) (a i))\n      (fun i ↦ wrap (s i) (b i)))\n    (pick : Fin m → Fin n) (child : (j : Fin m) → Fin (freshArity (s (pick j)))) :\n    CodeTupleSimilarFin (fun j ↦ Code.finite (a (pick j) (child j)))\n      (fun j ↦ Code.finite (b (pick j) (child j)))",
+    "imports": [
+      "Paper.Codes.Similarity",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "formalization_notes": "All declarations are proved or defined without holes. The helper is used by the retained frozen theorem Paper.finite_interval_representation. Existing active paper nodes and the compatible replacement are unchanged. This module is a coherent reusable interface; supporting declarations are listed explicitly.",
+  "verification": {
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "8e6218fa3a678dc684b9788f4686a373e7ac34b340fc95bc754c149cfc1cc021",
+    "command": "python3 lean/.sandbox/w002/prove-retained-finite-interval/check.py",
+    "scope": "Every Lean subprocess uses tools/compile_slot.py with timeout 60; imports compile from private sandbox artifacts under their eventual module names."
+  }
+}

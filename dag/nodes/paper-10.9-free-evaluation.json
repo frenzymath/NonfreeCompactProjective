@@ -1,0 +1,132 @@
+{
+  "id": "paper-10.9-free-evaluation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Universal property of the free condensed abelian group",
+  "statement": "At the fixed strong-limit bound κ of Definition 10.4, for every test space Y and every abelian-group-valued sheaf M, there is a natural bijection Hom(Z[Y], M) ≅ M(Y). Under this bijection a section m ∈ M(Y) sends a formal generator [f] for f : U → Y to the restriction f* m ∈ M(U).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      67
+    ],
+    "label": "Definition 10.4, paragraph after the sheafification construction"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "mathlib-abelian-sheafification",
+    "mathlib-free-abelian-group",
+    "mathlib-yoneda-presheaf",
+    "paper-10.4-abelian-sheafification"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-abelian-sheafification",
+        "paper-10.4-abelian-sheafification",
+        "mathlib-free-abelian-group",
+        "mathlib-yoneda-presheaf"
+      ],
+      "elementary": true,
+      "text": "Use hasSheafifyAddCommGrp at the unchanged bounded site. Compose the sheafification adjunction hom-equivalence, the free/forgetful adjunction hom-equivalence whiskered over the opposite test-space category, and uliftYonedaEquiv. The resulting forward function is definitionally the displayed freeCondensedEvaluation: apply the sheafification unit, take the free generator, and evaluate at the lifted identity. Equiv.bijective proves the asserted bijectivity without constructing additional inverse data or assuming the unit injective."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-abelian-sheafification",
+        "paper-10.4-abelian-sheafification",
+        "mathlib-free-abelian-group",
+        "mathlib-yoneda-presheaf"
+      ],
+      "elementary": true,
+      "text": "Compose the sheafification unit for the free presheaf with the underlying natural transformation of g. Evaluate its naturality at f.op on the lifted identity generator. Raw presheaf restriction maps this generator to the generator indexed by f, by FreeAbelianGroup.map_of_apply and the category right identity law. This is exactly freeCondensedEvaluation_app."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-abelian-sheafification",
+        "paper-10.4-abelian-sheafification",
+        "mathlib-free-abelian-group",
+        "mathlib-yoneda-presheaf"
+      ],
+      "elementary": true,
+      "text": "Evaluate toSheafify_naturality for the raw map induced by f at the lifted identity generator. The free abelian map on generators and the category left identity law show that freeCondensedMap f sends the identity bracket to the bracket of f. Evaluate its composite with g and apply Step 2, proving naturality in the test space. Naturality in the receiving sheaf is already definitional. The inverse-generator formula follows from Step 2 and the inverse law of the existing Equiv.ofBijective."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Condensed.free; sheafification adjunction; free presheaf represented by Y",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites and lean/.lake/packages/mathlib/Mathlib/Condensed",
+      "results": "Mathlib has general sheafification adjunctions and a Condensed.free construction, but its Condensed category uses universe levels rather than the paper’s arbitrary fixed κ-bound. No exact bounded-site theorem was found, so this node records the source proof rather than a Mathlib leaf.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Adjunction.whiskerRight; AddCommGrpCat.adj; uliftYonedaEquiv; toSheafify_naturality; FreeAbelianGroup.map_of_apply",
+      "scope": "Pinned Mathlib CategoryTheory/Adjunction/Whiskering.lean, CategoryTheory/Yoneda.lean, CategoryTheory/Sites/Sheafification.lean, Algebra/Category/Grp/Adjunctions.lean and GroupTheory/FreeAbelianGroup.lean; current DAG",
+      "results": "These existing generic constructions prove the bounded-site universal property by composition of equivalences. The forward map is definitionally the specified identity-bracket evaluation. The existing mathlib-free-abelian-group node already records the free/forgetful adjunction and generator map law; it is added as a direct proof dependency. Explicit ULift generator types avoid expensive metavariable inference. The whiskering import is needed in addition to FreeCondensed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_constraint": "The fixed cardinal bound and the paper’s site are retained; the universal property must not be replaced by the universe-indexed Mathlib Condensed construction without a comparison theorem.",
+  "edge_cases": [
+    "For Y empty, the same bijection identifies maps from the zero free sheaf with the unique zero section M(empty).",
+    "The formula uses restriction along f and is valid for all test-space maps, not only constant maps."
+  ],
+  "module": "Paper.CategoryTheory.FreeEvaluation",
+  "declaration": "Paper.freeCondensedEvaluation_bijective",
+  "lean": {
+    "module": "Paper.CategoryTheory.FreeEvaluation",
+    "declaration": "Paper.freeCondensedEvaluation_bijective",
+    "declarations": [
+      "Paper.freeCondensedEvaluation",
+      "Paper.freeCondensedEvaluation_bijective",
+      "Paper.freeCondensedEvaluation_app",
+      "Paper.freeCondensedHomEquiv",
+      "Paper.freeCondensedHomEquiv_apply",
+      "Paper.freeCondensedHomEquiv_symm_app",
+      "Paper.freeCondensedHomEquiv_naturality_right",
+      "Paper.freeCondensedHomEquiv_naturality_left"
+    ],
+    "statement": "import Paper.CategoryTheory.FreeCondensed\nimport Mathlib.CategoryTheory.Adjunction.Whiskering\n\n/-!\n# The free condensed abelian group represents evaluation\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, the calculation with `F_Y`\non p. 66 and the universal-property paragraph after Definition 10.4 on p. 67.\n\nThe canonical map evaluates a sheaf morphism at the sheafified generator of the\nidentity of `Y`. Its inverse sends the generator `[f : U ⟶ Y]` to restriction\nalong `f`. The equivalence is natural both in the sheaf and in the test space.\nAll objects use the same fixed cardinal bound and the auxiliary coefficient\nuniverse of `freeCondensedAbelian`. No nonemptiness, extremal disconnectedness,\nor injectivity of the sheafification unit is assumed.\n-/\n\nuniverse u\n\nopen CategoryTheory Opposite\n\nnamespace Paper\n\n/-- Evaluation of a morphism `Z[Y] ⟶ M` on the identity generator over `Y`.\n\nSource: the calculation with `F_Y` on p. 66 and the universal property after\nDefinition 10.4 on p. 67 of `literature/nonfree_tree_algebra_lecture.pdf`.\nThis uses the actual sheafified bracket, including at an empty test space.\n-/\nnoncomputable def freeCondensedEvaluation {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (g : freeCondensedAbelian hκ Y ⟶ M) : M.obj.obj (op Y) :=\n  g.hom.app (op Y) (freeCondensedBracket hκ Y Y (𝟙 Y))\n\n/-- The canonical evaluation map `Hom(Z[Y], M) → M(Y)` is bijective.\n\nSource: the calculation with `F_Y` on p. 66 and the paragraph after Definition\n10.4 on p. 67 of `literature/nonfree_tree_algebra_lecture.pdf`.\n\nProof: Given a section `m ∈ M(Y)`, send the generator for each map `f : U ⟶ Y`\nin the raw free presheaf to `M.map f.op m`. The ordinary free abelian group\nuniversal property extends this assignment uniquely to a homomorphism on each\nvalue. For `a : V ⟶ U`, functoriality identifies restriction of that image\nwith `M.map (a ≫ f).op m`; equality on generators therefore proves naturality.\nThe universal property of sheafification extends this presheaf morphism\nuniquely to `Z[Y] ⟶ M`. Its value at the identity bracket is `m`, proving\nsurjectivity. Conversely, the naturality of any sheaf morphism and of the\nsheafification unit forces the image of `[f]` to be restriction along `f` of\nits identity-generator value. Two morphisms with the same such value agree\non every raw free generator, hence on the free presheaf. Uniqueness of the\nsheafification extension makes them equal, proving injectivity. The `ULift`\nof the generators is removed by its canonical bijection with continuous maps.\nThe argument applies to empty spaces as well: the empty-cover sheaf condition\nforces `M(∅)` to be the zero group, and no injectivity of the unit is used.\n-/\ntheorem freeCondensedEvaluation_bijective {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}) :\n    Function.Bijective (freeCondensedEvaluation hκ Y M) := by\n  let : HasSheafify (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} :=\n    hasSheafifyAddCommGrp hκ\n  let e := ((sheafificationAdjunction (generatedTopology κ hκ.1.le)\n    AddCommGrpCat).homEquiv (freePresheaf Y) M).trans\n      (((AddCommGrpCat.adj.whiskerRight (TestSpaceCategory κ)ᵒᵖ).homEquiv\n        (uliftYoneda.{u+1}.obj Y) M.obj).trans uliftYonedaEquiv)\n  change Function.Bijective (fun g ↦ e g)\n  exact e.bijective\n\n/-- A morphism sends each bracket to restriction of its identity-generator value.\n\nSource: the generator calculation with `F_Y` on p. 66 and Definition 10.4 on\np. 67 of `literature/nonfree_tree_algebra_lecture.pdf`.\n\nProof: Restriction of the raw generator of `id_Y` along `f : U ⟶ Y` is the\ngenerator of `f`, since restriction in the representable presheaf is\nprecomposition. Naturality of the sheafification unit gives the same identity\nfor their brackets in `Z[Y]`. Apply naturality of `g` to this restriction\nidentity. Its left side is the displayed value of `g` on `[f]`, and its right\nside is restriction of `g` on `[id_Y]`, as required. This only uses naturality\nof the unit, so no injectivity of the unit or nonemptiness of `U` is needed.\n-/\ntheorem freeCondensedEvaluation_app {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (g : freeCondensedAbelian hκ Y ⟶ M) (U : TestSpaceCategory κ) (f : U ⟶ Y) :\n    g.hom.app (op U) (freeCondensedBracket hκ Y U f) =\n      M.obj.map f.op (freeCondensedEvaluation hκ Y M g) := by\n  let : HasSheafify (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} :=\n    hasSheafifyAddCommGrp hκ\n  let η := toSheafify (generatedTopology κ hκ.1.le) (freePresheaf Y) ≫ g.hom\n  have hn := ConcreteCategory.congr_hom (η.naturality f.op)\n    (FreeAbelianGroup.of (ULift.up (𝟙 Y)))\n  change η.app (op U)\n      ((freePresheaf Y).map f.op (FreeAbelianGroup.of (ULift.up (𝟙 Y)))) =\n    M.obj.map f.op (η.app (op Y) (FreeAbelianGroup.of (ULift.up (𝟙 Y)))) at hn\n  have hf : (freePresheaf Y).map f.op (FreeAbelianGroup.of (ULift.up (𝟙 Y))) =\n      FreeAbelianGroup.of (ULift.up f) := by\n    change FreeAbelianGroup.map\n      (fun x : ULift.{u+1} (Y ⟶ Y) ↦ ULift.up (f ≫ x.down))\n      (FreeAbelianGroup.of (ULift.up (𝟙 Y))) = FreeAbelianGroup.of (ULift.up f)\n    simp only [FreeAbelianGroup.map_of_apply, Category.comp_id]\n  rw [hf] at hn\n  exact hn\n\n/-- The free-object universal property packaged as an equivalence.\n\nSource: the paragraph after Definition 10.4, p. 67 of\n`literature/nonfree_tree_algebra_lecture.pdf`. The forward map is explicit;\nthe inverse is obtained from the named bijectivity proof.\n-/\nnoncomputable def freeCondensedHomEquiv {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}) :\n    (freeCondensedAbelian hκ Y ⟶ M) ≃ M.obj.obj (op Y) :=\n  Equiv.ofBijective (freeCondensedEvaluation hκ Y M)\n    (freeCondensedEvaluation_bijective hκ Y M)\n\n/-- The equivalence is evaluation on `[id_Y]`, as in the calculation with\n`F_Y`, pp. 66--67 of `literature/nonfree_tree_algebra_lecture.pdf`.\nProof: this is the defining forward map of `Equiv.ofBijective`.\n-/\n@[simp] theorem freeCondensedHomEquiv_apply {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (g : freeCondensedAbelian hκ Y ⟶ M) :\n    freeCondensedHomEquiv hκ Y M g =\n      g.hom.app (op Y) (freeCondensedBracket hκ Y Y (𝟙 Y)) := rfl\n\n/-- A section corresponds to the morphism sending `[f]` to `f* m`.\n\nSource: the calculation with `F_Y`, pp. 66--67 of\n`literature/nonfree_tree_algebra_lecture.pdf`.\nProof: apply `freeCondensedEvaluation_app` to the inverse image of `m` and\nuse the inverse law of the representing equivalence.\n-/\n@[simp] theorem freeCondensedHomEquiv_symm_app {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (m : M.obj.obj (op Y)) (U : TestSpaceCategory κ) (f : U ⟶ Y) :\n    ((freeCondensedHomEquiv hκ Y M).symm m).hom.app (op U)\n        (freeCondensedBracket hκ Y U f) = M.obj.map f.op m := by\n  exact (freeCondensedEvaluation_app hκ Y M\n    ((freeCondensedHomEquiv hκ Y M).symm m) U f).trans\n      (congrArg (M.obj.map f.op) ((freeCondensedHomEquiv hκ Y M).apply_symm_apply m))\n\n/-- The representing equivalence is natural in the receiving sheaf.\n\nSource: the universal property after Definition 10.4, p. 67 of\n`literature/nonfree_tree_algebra_lecture.pdf`.\nProof: evaluation of the composite at `[id_Y]` is the component of the\nsecond morphism applied to evaluation of the first at `[id_Y]`.\n-/\n@[simp] theorem freeCondensedHomEquiv_naturality_right {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (Y : TestSpaceCategory κ)\n    {M N : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}}\n    (g : freeCondensedAbelian hκ Y ⟶ M) (φ : M ⟶ N) :\n    freeCondensedHomEquiv hκ Y N (g ≫ φ) =\n      φ.hom.app (op Y) (freeCondensedHomEquiv hκ Y M g) := rfl\n\n/-- The representing equivalence is contravariantly natural in the test space.\n\nSource: the functoriality and universal property in Definition 10.4 and the\nfollowing paragraph, p. 67 of `literature/nonfree_tree_algebra_lecture.pdf`.\n\nProof: The raw presheaf map induced by `f : Y ⟶ Y'` sends the generator of\n`id_Y` to the generator of `f`. Naturality of the sheafification unit with\nrespect to this raw map therefore gives `Z[f]([id_Y]) = [f]`. Evaluate the\ncomposite `Z[f] ≫ g` on `[id_Y]` and use this identity. Its value is `g([f])`.\nThe formula `freeCondensedEvaluation_app` identifies the latter with\nrestriction along `f` of the value of `g` on `[id_Y']`. The forward map of\n`freeCondensedHomEquiv` is exactly identity-generator evaluation, giving the\nclaimed equality, for every test-space map including maps with empty domain.\n-/\n@[simp] theorem freeCondensedHomEquiv_naturality_left {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) {Y Y' : TestSpaceCategory κ}\n    (f : Y ⟶ Y')\n    (M : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n    (g : freeCondensedAbelian hκ Y' ⟶ M) :\n    freeCondensedHomEquiv hκ Y M (freeCondensedMap hκ f ≫ g) =\n      M.obj.map f.op (freeCondensedHomEquiv hκ Y' M g) := by\n  let : HasSheafify (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} :=\n    hasSheafifyAddCommGrp hκ\n  have hb : (freeCondensedMap hκ f).hom.app (op Y)\n      (freeCondensedBracket hκ Y Y (𝟙 Y)) = freeCondensedBracket hκ Y' Y f := by\n    have hn := congrArg\n      (fun η ↦ η.app (op Y) (FreeAbelianGroup.of (ULift.up (𝟙 Y))))\n      (toSheafify_naturality (generatedTopology κ hκ.1.le)\n        ((freePresheafFunctor (κ := κ)).map f))\n    change (toSheafify (generatedTopology κ hκ.1.le) (freePresheaf Y')).app (op Y)\n        (((freePresheafFunctor (κ := κ)).map f).app (op Y)\n          (FreeAbelianGroup.of (ULift.up (𝟙 Y)))) = _ at hn\n    have hf : ((freePresheafFunctor (κ := κ)).map f).app (op Y)\n        (FreeAbelianGroup.of (ULift.up (𝟙 Y))) = FreeAbelianGroup.of (ULift.up f) := by\n      change FreeAbelianGroup.map\n        (fun x : ULift.{u+1} (Y ⟶ Y) ↦ ULift.up (x.down ≫ f))\n        (FreeAbelianGroup.of (ULift.up (𝟙 Y))) = FreeAbelianGroup.of (ULift.up f)\n      simp only [FreeAbelianGroup.map_of_apply, Category.id_comp]\n    rw [hf] at hn\n    exact hn.symm\n  change g.hom.app (op Y)\n    ((freeCondensedMap hκ f).hom.app (op Y) (freeCondensedBracket hκ Y Y (𝟙 Y))) = _\n  rw [hb]\n  exact freeCondensedEvaluation_app hκ Y' M g Y f\n\nend Paper\n"
+  },
+  "formalization_notes": [
+    "All three original postponed proofs are complete: freeCondensedEvaluation_bijective, freeCondensedEvaluation_app, and freeCondensedHomEquiv_naturality_left. No sorry remains in the module.",
+    "Every original theorem header, definition body, and existing docstring is unchanged. leanindex.interface_changes returns []. The original import is retained, and Mathlib.CategoryTheory.Adjunction.Whiskering supplies the additional adjunction construction actually used.",
+    "The equivalence is still defined from the named bijectivity theorem by Equiv.ofBijective. Bijectivity is now obtained from three Mathlib equivalences, with exactly the original explicit evaluation as forward map.",
+    "The fixed strong-limit cardinal bound, test spaces, and auxiliary coefficient universe are preserved. Naturality proofs use only raw generator maps and naturality of the sheafification unit, so they include empty spaces and require neither unit injectivity nor nonemptiness.",
+    "The prior proof dependency list omitted the existing mathlib-free-abelian-group node and the concrete paper-10.4-abelian-sheafification theorem directly used to obtain the local instance. Both are now recorded. No dependency or original import is removed, and no new helper declaration or module is needed.",
+    "All Lean CLI checks ran through tools/lean_file.sh with SHEAF_GROUP=w029, hence tools/compile_slot.py, a 60-second limit, and two Lean threads. Only assigned sandbox files were edited; no shared source was copied into the library."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w029 tools/lean_file.sh lean/.sandbox/w029/s3-paper-10.9-free-evaluation/lean/Paper/CategoryTheory/FreeEvaluation.lean",
+    "result": "passed",
+    "compile_seconds": 2.0,
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axiom_command": "SHEAF_GROUP=w029 tools/lean_file.sh lean/.sandbox/w029/s3-paper-10.9-free-evaluation/AxiomCheck.lean",
+    "axiom_declarations": [
+      "Paper.freeCondensedEvaluation",
+      "Paper.freeCondensedEvaluation_bijective",
+      "Paper.freeCondensedEvaluation_app",
+      "Paper.freeCondensedHomEquiv",
+      "Paper.freeCondensedHomEquiv_apply",
+      "Paper.freeCondensedHomEquiv_symm_app",
+      "Paper.freeCondensedHomEquiv_naturality_right",
+      "Paper.freeCondensedHomEquiv_naturality_left"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true,
+    "edge_checks": "The general proofs contain no nonemptiness or extremal-disconnectedness assumptions, so the original equivalence and all generator formulas apply to empty test spaces. The unit is used only by its adjunction and naturality, never by injectivity."
+  }
+}

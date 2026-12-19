@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-projective-retract",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A retract of a projective object is projective",
+  "statement": "For objects P and M in a category, if j : P → M and π : M → P satisfy π ∘ j = id_P and M is projective, then P is projective.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Proof of Theorem 10.14, first paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.5"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Retract.projective; projective_of_retract; Projective retract",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Found CategoryTheory.Retract.projective in CategoryTheory/Preadditive/Projective/Basic.lean, line 268. Its category is general; no preadditive hypothesis is required.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Preadditive.Projective.Basic",
+    "declaration": "CategoryTheory.Retract.projective",
+    "specialization": "Apply to the retract with inclusion j and projection π."
+  }
+}

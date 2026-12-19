@@ -1,0 +1,13 @@
+{
+  "id": "mathlib-cardinal-indexed-union-bound",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Cardinality bound for an indexed union",
+  "statement": "For types X and I in the same universe and a family F : I -> Set X, the cardinality of the union of the F_i is at most |I| times the supremum over i of |F_i|.",
+  "source": {"document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean", "label": "Cardinal.mk_iUnion_le", "line": 755, "paper_use": "Proof of Lemma 8.6, the dense algebra at a limit stage, p. 60"},
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [{"tool": "rg and installed-source inspection (pinned Mathlib v4.35.0)", "query": "mk_iUnion_le|mk_iUnion_le_sum_mk in Mathlib/SetTheory/Cardinal/Basic.lean", "results": "Verified Cardinal.mk_iUnion_le at line 755; mk_iUnion_le_lift handles different universes. No existing DAG node has this indexed-union cardinal bound.", "date": "2026-11-15"}],
+  "mathlib_match": {"module": "Mathlib.SetTheory.Cardinal.Basic", "declaration": "Cardinal.mk_iUnion_le", "match": "exact", "statement": "{X I : Type u} (F : I -> Set X) : Cardinal.mk (Union_i F i) <= Cardinal.mk I * iSup (fun i => Cardinal.mk (F i))", "specialization": "At a limit delta, take X = C_delta and F_alpha the image of A_alpha for alpha < delta. Compatible embeddings identify their union with A_delta. The same formula counts countably many sets of copied factor generators."}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "mathlib-well-founded-minimum",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Minimum of a nonempty subset in a well-founded order",
+  "statement": "A nonempty subset of a type with well-founded relation has a member with no strictly smaller member. In a well-founded linear order this member is at most every member of the subset.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/WellFounded.lean",
+    "label": "WellFounded.min, WellFounded.min_mem, WellFoundedLT.min_le",
+    "line": 113
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.WellFounded",
+    "declaration": "WellFounded.min",
+    "declarations": [
+      "WellFounded.min",
+      "WellFounded.min_mem",
+      "WellFoundedLT.min_le"
+    ],
+    "match": "exact"
+  }
+}

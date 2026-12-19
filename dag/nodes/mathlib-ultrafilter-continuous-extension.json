@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-ultrafilter-continuous-extension",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Continuous extension from principal ultrafilters",
+  "statement": "For every type E, compact Hausdorff space Y, and function s : E -> Y, the function Ultrafilter.extend s : Ultrafilter E -> Y is continuous.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactification/StoneCech.lean",
+    "label": "continuous_ultrafilter_extend"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "continuous_ultrafilter_extend",
+      "results": "Apply continuous_ultrafilter_extend s, stated at StoneCech.lean line 190. No topology on E, continuity of s, or nonemptiness assumption is required.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactification.StoneCech",
+    "declarations": [
+      "continuous_ultrafilter_extend"
+    ],
+    "specialization": "Apply continuous_ultrafilter_extend s, stated at StoneCech.lean line 190. No topology on E, continuity of s, or nonemptiness assumption is required."
+  }
+}

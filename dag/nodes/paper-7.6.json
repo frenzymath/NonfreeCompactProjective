@@ -1,0 +1,71 @@
+{
+  "id": "paper-7.6",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 7.6 (Insertion chain)",
+  "statement": "Fix a test family (lambda,E_gamma,G_gamma) and an initial order-dense A_0 in a complete ccc C_0. An insertion chain through lambda consists of pairs (A_alpha,C_alpha) for alpha <= lambda and compatible Boolean embeddings of earlier stages. At successor alpha+1 insert G_alpha below a chosen u_alpha in C_alpha using Definition 7.1. At each nonzero limit delta set A_delta to the directed union of the earlier dense algebras and let C_delta be its completion. Compatibility means the identity on a stage and equality of the direct embedding with each two-step composite. Earlier algebras may be identified with their images only through these embeddings.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.6 (Insertion chain)",
+    "pages": [
+      46,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.1",
+    "paper-6.1-completion",
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom",
+    "paper-8.1-order-density",
+    "paper-2.18-ccc"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean insertion chain; compatible transfinite family of complete Boolean algebras and dense subalgebras",
+      "results": "No complete insertion-chain structure matching Definition 7.6 was found. The project-specific stage and compatibility data are recorded explicitly using the existing BooleanInsertion, BooleanSubalgebra, BoundedLatticeHom, and ordinal-index APIs.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChain",
+  "declaration": "Paper.InsertionChain",
+  "declarations": [
+    "Paper.InsertionChainIndex",
+    "Paper.InsertionStage",
+    "Paper.BooleanInsertion.toStage",
+    "Paper.InsertionChainIndex.zero",
+    "Paper.InsertionChainIndex.succ",
+    "Paper.InsertionChainStep",
+    "Paper.InsertionChain"
+  ],
+  "lean_statement": "universe u\n\nnamespace Paper\n\nabbrev InsertionChainIndex (F : TestFamily.{u}) : Type u := WithTop F.Index\n\nstructure InsertionStage where\n  Carrier : Type u\n  [completeBooleanAlgebra : CompleteBooleanAlgebra Carrier]\n  dense : BooleanSubalgebra Carrier\n\nattribute [instance] InsertionStage.completeBooleanAlgebra\n\ndef BooleanInsertion.toStage {C G : Type u} [BooleanAlgebra C]\n    (I : BooleanInsertion C G) : InsertionStage where\n  Carrier := I.Carrier\n  completeBooleanAlgebra := I.completeBooleanAlgebra\n  dense := I.dense\n\nnoncomputable def InsertionChainIndex.zero (F : TestFamily.{u}) : F.Index :=\n  Ordinal.ToType.mk ⟨0, by\n    apply (Cardinal.ord_pos).2\n    exact Cardinal.aleph0_pos.trans F.uncountable⟩\n\nnoncomputable def InsertionChainIndex.succ (F : TestFamily.{u}) (γ : F.Index) :\n    InsertionChainIndex F := Order.succ (γ : InsertionChainIndex F)\n\nstructure InsertionChainStep {F : TestFamily.{u}}\n    (S T : InsertionStage) (γ : F.Index)\n    (oldMap : BoundedLatticeHom S.Carrier T.Carrier) where\n  parameters : BooleanInsertionParameters S.Carrier (F.G γ)\n  stage_eq : T = (booleanInsertion parameters).toStage\n  old_eq : oldMap = stage_eq ▸ (booleanInsertion parameters).old\n\nstructure InsertionChain (F : TestFamily.{u}) where\n  initial : InsertionStage\n  stage : InsertionChainIndex F → InsertionStage\n  stage_zero : stage (↑(InsertionChainIndex.zero F)) = initial\n  stage_ccc : ∀ α, BooleanAlgebra.IsCCC (stage α).Carrier\n  stage_dense : ∀ α, IsOrderDense (stage α).dense.carrier\n  embedding : ∀ {α β : InsertionChainIndex F}, α ≤ β →\n    BoundedLatticeHom (stage α).Carrier (stage β).Carrier\n  embedding_injective : ∀ {α β} (h : α ≤ β), Function.Injective (embedding h)\n  embedding_id : ∀ α, embedding (le_refl α) = BoundedLatticeHom.id (stage α).Carrier\n  embedding_comp : ∀ {α β γ} (hab : α ≤ β) (hbc : β ≤ γ),\n    embedding (hab.trans hbc) = (embedding hbc).comp (embedding hab)\n  embedding_dense : ∀ {α β} (h : α ≤ β) (a : (stage α).Carrier),\n    a ∈ (stage α).dense.carrier → embedding h a ∈ (stage β).dense.carrier\n  successor : ∀ γ : F.Index,\n    InsertionChainStep (stage (γ : InsertionChainIndex F))\n      (stage (InsertionChainIndex.succ F γ)) γ\n      (embedding (show (γ : InsertionChainIndex F) ≤ InsertionChainIndex.succ F γ by\n        exact Order.le_succ (γ : InsertionChainIndex F)))\n  limit_union : ∀ δ : InsertionChainIndex F, Order.IsSuccLimit δ →\n    ∀ a : (stage δ).Carrier, a ∈ (stage δ).dense.carrier →\n      ∃ α, ∃ hα : α < δ, ∃ x : (stage α).Carrier,\n        x ∈ (stage α).dense.carrier ∧ embedding (le_of_lt hα) x = a\n\nend Paper",
+  "formalization_notes": [
+    "Definition 7.6 is represented by InsertionChain. InsertionStage packages a complete Boolean algebra and its designated Boolean subalgebra; stage_ccc and stage_dense record the ccc and density invariants produced by the construction.",
+    "InsertionChainIndex F is WithTop F.Index. The proper indices are F.Index = F.lam.ord.ToType and the added top is the final stage lambda. zero is the actual ordinal zero, justified by F.uncountable; succ uses the SuccOrder on the WithTop index.",
+    "InsertionChainStep packages the Definition 7.1 parameters at each successor and identifies the next stage with BooleanInsertion.toStage. Its old_eq field identifies the adjacent compatible embedding with the old map of the insertion.",
+    "The embedding family is indexed by all alpha <= beta, is injective, is the identity at equal indices, and satisfies direct = two-step composition. embedding_dense ensures that stage subalgebras are compared through their images and never by silently identifying distinct carriers.",
+    "At a nonzero limit, Order.IsSuccLimit excludes zero and successor indices. limit_union gives every dense-stage element as an earlier dense element image; embedding_dense supplies the reverse inclusion, so this is exactly the directed-union clause. Because the target stage is complete and the union is order dense, it is the completion specified in the source.",
+    "The construction introduces no proof holes or new axioms. The only noncomputable choice is the ordinal zero representative; #print axioms reports only propext, Classical.choice, and Quot.sound. No existing statement or definition was changed."
+  ],
+  "edge_cases": [
+    "The uncountability hypothesis ensures the initial ordinal is nonzero, so stage zero exists.",
+    "The top of WithTop F.Index is the final stage lambda and can satisfy the nonzero-limit union clause.",
+    "A successor insertion may use any u_alpha, including bottom; this is handled by BooleanInsertionParameters and the zero branch of booleanInsertion.",
+    "The dense generating subalgebra may have a trivial carrier only when permitted by the already stated insertion data; no extra nontriviality assumption is added to the chain record.",
+    "Stage carriers are kept dependent and are connected only by the recorded embeddings, preserving the source warning against silently identifying earlier algebras with their images."
+  ],
+  "imports": [
+    "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "Mathlib.Order.BooleanSubalgebra",
+    "Mathlib.Order.Hom.BoundedLattice",
+    "Paper.BooleanAlgebra.TestFamily",
+    "Paper.BooleanAlgebra.Insertion",
+    "Paper.BooleanAlgebra.CCC",
+    "Paper.BooleanAlgebra.CompletionData",
+    "Paper.BooleanAlgebra.OrderDensity"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "mathlib-zero-dimensional-clopen-between",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A clopen neighborhood between a closed set and an open set",
+  "statement": "In a zero-dimensional compact space, whenever Z is closed, U is open and Z ⊆ U, there is a clopen C satisfying Z ⊆ C ⊆ U.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/InductiveDimension/Classes.lean",
+    "label": "exists_clopen_of_closed_subset_open"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "exists_clopen_of_closed_subset_open",
+      "results": "This is the exact clopen extension step in Proposition 9.2. For a closed embedding g of Stone spaces, take Z = g([b]) and U the complement of g([b] complement). Compact Hausdorff totally disconnected spaces have the required ZeroDimensionalSpace instance.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.InductiveDimension.Classes",
+    "declaration": "exists_clopen_of_closed_subset_open",
+    "adaptation": "This is the exact clopen extension step in Proposition 9.2. For a closed embedding g of Stone spaces, take Z = g([b]) and U the complement of g([b] complement). Compact Hausdorff totally disconnected spaces have the required ZeroDimensionalSpace instance."
+  }
+}

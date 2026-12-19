@@ -1,0 +1,48 @@
+{
+  "id": "mathlib-abelian-sheafification",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Abelian sheafification functor and its unit",
+  "statement": "Let C be a category with a Grothendieck topology J, and choose the universe of the abelian groups at least as large as the object and morphism universes of C. The abelian sheafification functor a_J from abelian-group-valued presheaves to abelian-group-valued sheaves is left adjoint to the full inclusion of sheaves. Its unit η_F : F → a_J(F) is characterized by this property: for every abelian sheaf M and every presheaf morphism t : F → M, there is a unique sheaf morphism t_bar : a_J(F) → M with t_bar ∘ η_F = t. Sheafification sends presheaf morphisms to sheaf morphisms functorially, and the unit is natural in F.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [67],
+    "label": "Definition 10.3, universal-property part, and the induced maps in Definition 10.4"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "presheafToSheaf; sheafificationAdjunction; toSheafify; sheafifyMap_id; sheafifyMap_comp; toSheafify_naturality; HasSheafify in Sites/LeftExact; AddCommGrpCat limits and filtered colimits",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/{Sheafification,LeftExact,ConcreteSheafification}.lean and Algebra/Category/Grp/{Limits,FilteredColimits}.lean; existing dag/nodes",
+      "results": "Sites/Sheafification.lean defines presheafToSheaf, sheafificationAdjunction, its unit toSheafify, and functorial maps with the displayed identity, composition, and naturality lemmas. Sites/LeftExact.lean constructs the HasSheafify instance for suitable concrete coefficient categories from the plus-plus adjunction. AddCommGrpCat has the required limits, reflects isomorphisms, and its forgetful functor preserves limits and filtered colimits. The specified coefficient universe accommodates the covers and their matching diagrams. The generic adjunction specializes directly to any constructed bounded test site. No existing DAG node states this sheafification construction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.HasSheafify",
+      "CategoryTheory.presheafToSheaf",
+      "CategoryTheory.sheafificationAdjunction",
+      "CategoryTheory.toSheafify",
+      "CategoryTheory.sheafifyMap",
+      "CategoryTheory.sheafifyMap_id",
+      "CategoryTheory.sheafifyMap_comp",
+      "CategoryTheory.toSheafify_naturality"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.Sheafification",
+      "Mathlib.CategoryTheory.Sites.LeftExact",
+      "Mathlib.Algebra.Category.Grp.Limits",
+      "Mathlib.Algebra.Category.Grp.FilteredColimits"
+    ],
+    "specialization": "Use presheafToSheaf J AddCommGrpCat and sheafificationAdjunction J AddCommGrpCat for the topology J on the fixed κ site. Its unit supplies the notation for images of generators. Enlarge only the auxiliary coefficient universe when necessary, keeping the same κ and the same test spaces."
+  },
+  "scope_note": "This node records the functor and its universal property. The local representation and local equality assertions in the second paragraph of Definition 10.3 are separate statements, not implicit additional conclusions of this node.",
+  "edge_cases": [
+    "The unit F → a_J(F) need not be injective on sections.",
+    "If the empty family covers an object, every sheaf has zero sections there, even when the original presheaf does not."
+  ]
+}

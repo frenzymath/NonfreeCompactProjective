@@ -1,0 +1,80 @@
+{
+  "id": "paper-7.10-countable-disjoint-cover",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A countable disjoint compatibility cover in a ccc algebra",
+  "statement": "Every set s of positive elements in a ccc Boolean algebra has a countable pairwise disjoint subset t such that every member of s has positive meet with a member of t.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10; for maximal families also Lemma 7.8",
+    "pages": [
+      47,
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "mathlib-zorn-subset",
+    "paper-2.18-ccc",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply zorn_subset to the pairwise disjoint subsets of s. The union of an inclusion chain is still a subset of s and pairwise disjoint, because each pair lies in one common member of the chain.",
+      "uses": [
+        "mathlib-zorn-subset",
+        "paper-2.18-ccc",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Every element of the resulting maximal t is positive because t is a subset of s. The ccc hypothesis makes t countable.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "If b in s had zero meet with every element of t, inserting b would preserve disjointness. Maximality would then force b into t; its zero meet with itself contradicts positivity.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48
+    ],
+    "note": "The elementary set/order arguments of the source are expanded; this node has a complete Lean proof."
+  },
+  "mathlib_match": null,
+  "mathlib_searches": [
+    {
+      "tool": "rg and pinned source inspection",
+      "query": "A countable disjoint compatibility cover in a ccc algebra; Paper.BooleanAlgebra.exists_countable_disjoint_compatible_cover",
+      "results": "No exact ready-made Boolean-chain lemma found. Reuse the recorded Mathlib primitives and the existing IsCCC definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "For s empty take t empty. Finite sets and subsingleton Boolean algebras are allowed.",
+    "The set t is maximal only among disjoint subsets of s; the conclusion does not assert that t is a maximal antichain of the whole algebra."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CountableDisjointCover",
+    "declaration": "Paper.BooleanAlgebra.exists_countable_disjoint_compatible_cover",
+    "statement": "theorem Paper.BooleanAlgebra.exists_countable_disjoint_compatible_cover {B : Type*} [BooleanAlgebra B]\n    (hB : Paper.BooleanAlgebra.IsCCC B) (s : Set B) (hpos : ∀ b ∈ s, b ≠ ⊥) :\n    ∃ t : Set B, t ⊆ s ∧ t.Countable ∧ t.PairwiseDisjoint id ∧\n      ∀ b ∈ s, ∃ a ∈ t, b ⊓ a ≠ ⊥"
+  },
+  "formalization_notes": [
+    "Fully proved with no sorry. Single-file compilation passed.",
+    "A combined sandbox-only axiom check for all four proved helper modules passed in 1.8 s and listed only propext, Classical.choice and Quot.sound for this declaration."
+  ]
+}

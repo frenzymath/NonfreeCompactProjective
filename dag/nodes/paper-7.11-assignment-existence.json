@@ -1,0 +1,107 @@
+{
+  "id": "paper-7.11-assignment-existence",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Existence of the recursive stage-code assignment",
+  "statement": "Given an insertion chain, generic stage-code parameters with the source dense/generator agreements, any initial finite-code assignment, and any interval zeta <= delta, there exists a StageCodeAssignment satisfying all the exact base, retention, successor-description, value and code equations. No ordinariness is asserted for arbitrary interpretation maps.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the finite-code recursion",
+    "pages": [
+      49,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.11-stage-birth",
+    "paper-7.11-successor-description",
+    "paper-7.14-stage-origin",
+    "paper-7.11"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose one exact description for each successor dense element using StageCodeDescription.exists_value. Only new elements will use these descriptions in their code equations.",
+      "uses": [
+        "paper-7.11-successor-description"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Identify the final dense algebra with the type of its unique base or new-successor births. An old input or selected piece at a successor has birth stage at most the predecessor, strictly below the successor birth.",
+      "uses": [
+        "paper-7.11-stage-birth"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Use well-founded recursion on birth stages. A base birth gets the wrapped initial code. A successor birth gets the code of its chosen finite description, with recursively assigned codes on its old inputs and selected pieces. The strict decrease from step 2 justifies every recursive call. Each result has the existing finite-code type.",
+      "uses": [
+        "paper-7.11-stage-birth",
+        "paper-7.11"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For every intermediate dense element, transport to the final stage and use the code of its unique birth. Compatibility of dense maps proves retention under every direct map. The birth equivalence identifies transported base and new-successor elements with their constructor, so the well-founded fix equation gives exactly base_code and successor_code. The chosen descriptions already supply description_value.",
+      "uses": [
+        "paper-7.11-stage-birth",
+        "paper-7.14-stage-origin",
+        "paper-7.11-successor-description",
+        "paper-7.11"
+      ]
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the recursion explanation",
+    "pages": [
+      49,
+      50
+    ]
+  },
+  "lean": {
+    "module": "Paper.Codes.StageAssignmentExistence",
+    "declaration": "Paper.exists_stageCodeAssignment",
+    "declarations": [
+      "Paper.exists_stageCodeAssignment"
+    ],
+    "statement": "theorem exists_stageCodeAssignment {F : TestFamily.{u}} (C : InsertionChain F)\n    {J : Type v} (P : StageCodeParameters.{u, v, w} C J) (A : CodeAlphabet.{x})\n    {J₀ : Type y} (includeNode : J₀ → J)\n    (ζ δ : InsertionChainIndex F) (hζδ : ζ ≤ δ)\n    (initialCode : (C.stage ζ).dense → FiniteCode A J₀) :\n    Nonempty (StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)",
+    "imports": [
+      "Paper.Codes.StageBirth",
+      "Paper.Codes.SuccessorDescription"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct local source inspection",
+      "query": "StageCodeAssignment existence; literal stage markers and tagged generator maps; tree-algebra factor identification; stationary tagged-sum inclusion",
+      "results": "The existing Stage module provides the generic syntax and chosen-data record, and StageTreeParameters provides literal shifted nodes and markers. No canonical source-parameter package, nested-sum inclusion, or assignment-existence theorem exists. Reuse those definitions, Tree.Algebra/generator, stationaryTaggedSum, TaggedSum.shift, OrderIso, and the accepted CodeRepresentation.IsOrdinary.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of project sources and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm relabel finite support finite separated slots; insertion dense closure representation; codeDenseMap identity/composition/injectivity; dense_origin; successor order induction and well-founded fix",
+      "results": "Reused existing BooleanTerm.relabel, relabel_relabel, eval_relabel, mem_closure_range_iff_exists_booleanTerm, Fin.append, and the concurrently accepted StageOrigin module. Mathlib has no theorem in the project-specific term syntax or insertion/stage-code structures. SuccOrder successor comparison and InvImage.wf/WellFounded.fix provide the ordinary well-founded recursion machinery. No second syntax, chain, or assignment API is introduced.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_notes": "Paper.exists_stageCodeAssignment is fully proved with its exact frozen statement and original docstring. The proof uses unique birth stages as an implementation of the source transfinite recursion: all codes are read through the final embedding, so the composition law proves direct retention. The concurrently accepted Paper.Codes.StageOrigin is reused for dense origins and dense-map identity/composition, avoiding duplicate declarations. Four reusable helper modules/nodes are delivered. No target, existing definition, hypothesis, or other module is changed. No sorry remains, directly or in the axiom dependency closure of this theorem. The previous direct generated-term/insertion/chain proof edges become transitive through the new helper nodes; the original direct Stage import remains publicly available through the new imports.",
+  "verification": {
+    "command": "SHEAF_GROUP=w008 tools/lean_file.sh lean/.sandbox/w008/s3-paper-7.11-assignment-existence/AxiomCheck.lean",
+    "scope": "Exact delivered bodies in dependency order, with all external imports and no imported old copy of the theorem. Independent file checks for FiniteSumTerms, InsertionDenseTerm, and StageBirth; dependency-only combined check for SuccessorDescription.",
+    "result": "Passed in 2.0 seconds; no warnings or proof holes.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

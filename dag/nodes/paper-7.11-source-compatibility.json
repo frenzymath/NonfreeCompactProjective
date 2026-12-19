@@ -1,0 +1,85 @@
+{
+  "id": "paper-7.11-source-compatibility",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "The source tree interpretation of Definition 7.11",
+  "statement": "Stage-code parameters use the fixed family of tree algebras and the literal old-sum inclusion, ordered stage markers, and tagged generator maps from section 7.4.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 7.4 and Definition 7.11",
+    "place": "printed pp.49-50, using Definitions 3.10 and 4.11"
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.10",
+    "paper-3.6",
+    "paper-4.11",
+    "paper-4.4-cardinals"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "module": "Paper.Codes.SourceStage",
+  "declaration": "Paper.StageCodeSourceCompatibility",
+  "lean": {
+    "module": "Paper.Codes.SourceStage",
+    "declaration": "Paper.StageCodeSourceCompatibility",
+    "declarations": [
+      "Paper.stageCodeSourceTag",
+      "Paper.stageCodeSourceTree",
+      "Paper.stageCodeSourceBound",
+      "Paper.StageCodeSourceCompatibility"
+    ],
+    "statement": "structure StageCodeSourceCompatibility {F : TestFamily.{u}} (C : InsertionChain F)\n    (hlam : F.lam = Cardinals.lam.{u}) (ζ δ : InsertionChainIndex F)\n    (H₀ H : Set (Ordinal.{u}))\n    (hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord)\n    (includeNode : (stationaryTaggedSum H₀ hH₀).Node →\n      (stationaryTaggedSum H hH).Node)\n    (P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node) where\n  /-- The enlarged tagged sum retains the whole base support. -/\n  oldTags_subset : H₀ ⊆ H\n  /-- The base sum uses only tags strictly below the restart stage. -/\n  oldTags_lt : ∀ ξ ∈ H₀, ξ < stageCodeSourceBound hlam ζ\n  /-- The literal inclusion fixes the common root. -/\n  include_root : includeNode (stationaryTaggedSum H₀ hH₀).root =\n    (stationaryTaggedSum H hH).root\n  /-- On each old summand the inclusion is the same literal ordinal shift. -/\n  include_tagged : ∀ (ξ : H₀) (η : (stationarySummands H₀ hH₀ ξ).Node),\n    includeNode (stageCodeTaggedNode H₀ hH₀ ξ η) =\n      stageCodeTaggedNode H hH ⟨ξ.val, oldTags_subset ξ.property⟩ η\n  /-- The old inclusion preserves and reflects equality of finite tuple types. -/\n  include_types : ∀ {n : ℕ} (a b : Fin n → (stationaryTaggedSum H₀ hH₀).Node),\n    Tree.qftp a = Tree.qftp b ↔\n      Tree.qftp (fun i ↦ includeNode (a i)) = Tree.qftp (fun i ↦ includeNode (b i))\n  /-- The chosen generator names are exactly the nodes of the source tree. -/\n  nodeEquiv : ∀ α, P.Node α ≃ (stageCodeSourceTree hlam α).Node\n  /-- Each test factor is the corresponding source tree algebra. -/\n  algebraEquiv : ∀ α, (stageCodeSourceTree hlam α).Algebra ≃o F.E α\n  /-- The equivalences identify the specified node generators themselves. -/\n  generator_eq : ∀ α η, P.generator α η =\n    algebraEquiv α ((stageCodeSourceTree hlam α).generator (nodeEquiv α η))\n  /-- Include every summand actually inserted in this interval. -/\n  activeTag_mem : ∀ α : F.Index, ζ ≤ (α : InsertionChainIndex F) →\n    InsertionChainIndex.succ F α ≤ δ → (C.successor α).parameters.element ≠ ⊥ →\n      (stageCodeSourceTag hlam α).val ∈ H\n  /-- A positive insertion uses precisely the marker `(lambda * alpha)`. -/\n  marker_eq : ∀ (α : F.Index) (hζ : ζ ≤ (α : InsertionChainIndex F))\n    (hδ : InsertionChainIndex.succ F α ≤ δ)\n    (hu : (C.successor α).parameters.element ≠ ⊥),\n    P.marker α = stageCodeMarker H hH\n      ⟨(stageCodeSourceTag hlam α).val, activeTag_mem α hζ hδ hu⟩\n  /-- A positive insertion uses precisely the tagged image of its tree node. -/\n  taggedNode_eq : ∀ (α : F.Index) (hζ : ζ ≤ (α : InsertionChainIndex F))\n    (hδ : InsertionChainIndex.succ F α ≤ δ)\n    (hu : (C.successor α).parameters.element ≠ ⊥) (η : P.Node α),\n    P.taggedNode α η = stageCodeTaggedNode H hH\n      ⟨(stageCodeSourceTag hlam α).val, activeTag_mem α hζ hδ hu⟩ (nodeEquiv α η)",
+    "imports": [
+      "Paper.Codes.Stage",
+      "Paper.Tree.Algebra",
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "definition_components": [
+    {
+      "name": "source factors",
+      "uses": [
+        "paper-3.10",
+        "paper-4.11"
+      ],
+      "text": "Node and order isomorphisms identify all chosen names, algebras and generators with their source stationary tree data, allowing universe-small TestFamily carriers."
+    },
+    {
+      "name": "old support and inclusion",
+      "uses": [
+        "paper-4.11",
+        "paper-3.6"
+      ],
+      "text": "Retain H0 inside H with tags below the restart. Fix the root and literal shifts and require their source type-preservation/reflection property."
+    },
+    {
+      "name": "active insertion tags",
+      "uses": [
+        "paper-7.11",
+        "paper-4.11"
+      ],
+      "text": "Every positive insertion in the chosen interval has its actual tag in H, and its marker and tagged nodes equal the literal source maps. Zero insertions retain old codes."
+    }
+  ],
+  "formalization_notes": [
+    "This supplements the frozen generic StageCodeParameters without changing it. No ordinary-representation conclusion or generator-equation transfer conclusion is assumed as a field.",
+    "The structure uses only concrete tree-algebra identifications and literal ordinal-block maps, exactly the context fixed at the start of source section 7.4.",
+    "All definitions contain actual data. This module has no sorry."
+  ],
+  "edge_cases": [
+    "H0 may be empty, as at stage zero; the tagged sum still contains the root.",
+    "The source bound at the top stage is lambda.",
+    "Only positive insertions in [zeta,delta] require their tag in H, so zero insertion at an omitted stage is allowed.",
+    "The source generator at a marker node is still a generator slot; repeated nodes are permitted."
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "stage-code source compatibility, ordinal bounded ToType, literal tagged node interpretation",
+      "results": "Reuse Ordinal.ToType.mk, existing stationarySummands/stationaryTaggedSum, stageCodeMarker/stageCodeTaggedNode, Tree.Algebra and order isomorphisms; no equivalent compatibility structure exists.",
+      "date": "2026-11-15"
+    }
+  ]
+}

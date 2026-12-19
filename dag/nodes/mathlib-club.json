@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-club",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Closed unbounded subsets of an uncountable initial ordinal",
+  "statement": "Let kappa be an uncountable regular cardinal, viewed as its initial ordinal. A subset C of kappa is closed if the supremum of every nonempty subset of C belongs to C whenever that supremum is below kappa. It is a club if it is closed and unbounded: for every b < kappa some c in C satisfies b < c.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Cofinality/Club.lean",
+    "label": "IsClub",
+    "line": 38,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-initial-ordinal"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "IsClub; DirSupClosed; IsClub.isLUB_mem; cofinal versus unbounded on a well-order without a maximum",
+      "results": "IsClub consists of DirSupClosed and IsCofinal. On a linear order every nonempty subset is directed; on the ordinals below an infinite initial ordinal there is no maximum, so cofinality and unboundedness agree. Thus its fields give exactly Definition 4.6, rather than a topological approximation. IsClub.isLUB_mem at line 65 spells out the closure condition. No existing DAG node defines clubs."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Cofinality.Club",
+    "declaration": "IsClub",
+    "match": "exact",
+    "specialization": "Use IsClub on the well-ordered type of ordinals below kappa.ord (or the order-isomorphic kappa.ord.ToType). The equivalence with the paper is definitional after the two elementary order observations above."
+  }
+}

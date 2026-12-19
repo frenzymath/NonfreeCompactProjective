@@ -1,0 +1,40 @@
+{
+  "id": "mathlib-ordinal-enumeration",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Enumerate a well-order by ordinals below its order type",
+  "statement": "Every well-ordered relation r on a type is relation-isomorphic to the strict ordinal order below Ordinal.type r. Ordinal.enum and Ordinal.typein are inverse, and the typein principal segment preserves and reflects nonzero successor limits.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Basic.lean",
+    "label": "Ordinal.enum",
+    "line": 405
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Ordinal.enum",
+    "match": "exact",
+    "statement": "(r : alpha -> alpha -> Prop) [IsWellOrder alpha r] : (LT.lt : Set.Iio (Ordinal.type r) -> Set.Iio (Ordinal.type r) -> Prop) \u2243r r",
+    "supporting_declarations": [
+      "Ordinal.typein",
+      "Ordinal.typein_enum",
+      "Ordinal.enum_lt_enum",
+      "Ordinal.typein_lt_type",
+      "PrincipalSeg.isSuccLimit_apply_iff"
+    ],
+    "supporting_modules": [
+      "Mathlib.Order.SuccPred.InitialSeg"
+    ]
+  }
+}

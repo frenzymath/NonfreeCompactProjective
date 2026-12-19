@@ -1,0 +1,35 @@
+{
+  "id": "paper-3.2-ordinals",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 3.2 (Ordinals)",
+  "statement": "An ordinal is the order type of a well-ordered set, with its usual order, ordinal addition and multiplication, successors and suprema. Cardinal bounds are read as their initial ordinals.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.2 (Ordinals)",
+    "pages": [
+      10,
+      11
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Basic",
+    "declaration": "Ordinal",
+    "relationship": "Exact ordinal object and arithmetic primitives."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "ordinal arithmetic, initial ordinals and suprema",
+      "scope": [
+        "Mathlib/SetTheory/Ordinal/Basic.lean",
+        "Mathlib/SetTheory/Ordinal/Arithmetic.lean"
+      ],
+      "results": "Exact Mathlib support for Ordinal, ordinal addition/multiplication, successor and suprema; no paper-specific tree construction."
+    }
+  ]
+}

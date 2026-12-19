@@ -1,0 +1,125 @@
+{
+  "id": "paper-4.10-tree-validity",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Restriction closure of the supremum-selected tree",
+  "statement": "Let lambda be any ordinal and S any set of ordinals. Among the nodes of Definition 3.3 with scalar labels below lambda, let T consist of the root, all finite nodes, and the infinite nodes eta(n)=(a_{n,0},a_{n,1},a_{n,2}) satisfying a_{n,0}<a_{n,1}<a_{n,2}<a_{n+1,0} for every n and sup_{n in Nat,m<3} a_{n,m} in S. Then T contains the root and is closed under every Res_i^m, for i in Nat and m<3, and so is a tree of Definition 3.3. No stationarity, disjointness or cofinality hypothesis on S is needed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Restriction-closure verification immediately after Definition 4.10",
+    "pages": [
+      26
+    ],
+    "context": "The total restriction conventions are in Definition 3.3 on p. 11."
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "The first paragraph after Definition 4.10, p. 26",
+    "note": "Expands the source's finite-node and infinite-node cases using the total-restriction convention. The same proof applies to any allowed set S and any label bound."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The root belongs to T by its definition. For every i and m the root has no entry at position i, so Res_i^m fixes the root by the total-restriction convention. Its image is therefore in T.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Let v=(T_0,...,T_{k-1},a) be any finite node in T. If i<k, write T_i=(a_0,a_1,a_2). Then Res_i^m(v)=(T_0,...,T_{i-1},a_m). Each retained triple is internally strictly increasing, and the appended scalar a_m is below lambda because it is an entry of T_i. Thus this is a valid finite node and belongs to T. No comparison with earlier positions is required for finite nodes. If i=k the position is scalar, and if i>k it is missing; in either case the total restriction fixes v, so again its image is in T. This includes k=0, where every restriction fixes v.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Let eta be an infinite member of T and fix i and m. Position i contains a triple, so Res_i^m(eta)=(eta(0),...,eta(i-1),a_{i,m}). It consists of finitely many internally increasing triples below lambda and a final scalar below lambda. It is therefore a finite node, and every such node is included in T. Its own labels need not have supremum in S, since that condition is imposed only on infinite members. In particular this case uses neither stationarity nor any other property of S.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "The root, finite nodes and infinite nodes exhaust the possible members of T by Definition 3.3. The preceding cases show closure under every restriction, and step 1 gives root membership. These are exactly the two requirements in the definition of a tree.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "triple|Triple|restriction|branch|def tree|structure RootedTree in Mathlib/SetTheory/Descriptive/Tree.lean, Mathlib/Data/Tree/Basic.lean and Mathlib/Order/SuccPred/Tree.lean",
+      "results": "No result for closure under the paper's Res_i^m. The installed tree notions have different carriers and closure operations. The present closure proof is a case split on the custom node shape, not a one-line specialization of a generic prefix-tree theorem."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Tree of finite sequences of increasing ordinal triples ending in a scalar together with infinite triple sequences, closed under restrictions replacing a triple by one of its entries",
+      "results": "Only ordinal induction and fundamental-sequence results were returned; no closure theorem for this node/restriction structure."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and pinned source inspection; Lean LSP local search attempted",
+      "query": "supremumSelectedCarrier; RawNode.restrict; restriction-closed trees in the existing library and Mathlib.SetTheory.Descriptive.Tree",
+      "results": "The custom Tree structure and RawNode.restrict definition suffice. Mathlib descriptive trees are prefix-closed collections of finite lists and do not represent these scalar-terminated nodes or branches. No helper lemma is required. The LSP local-search backend could not find rg on its PATH; shell rg source searches succeeded."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "S empty gives the root and all finite nodes; the same closure proof works.",
+    "lambda=0 gives only the root. For small positive lambda there can be scalar nodes even when there are no increasing triples.",
+    "At a finite node's final scalar position, a restriction fixes the node rather than shortening it.",
+    "At level zero an infinite node restricts to a length-one scalar node.",
+    "No closure under a raw prefix ending in a triple is asserted, and no global increase condition is added to finite nodes."
+  ],
+  "scope_note": "Stages 1, 2 and 3 are complete. The carrier is packaged directly as a Tree using its root and restriction-closure fields, independently of paper-4.10. The proof covers arbitrary lambda and S with exactly the frozen statement. No auxiliary declaration or new node is needed.",
+  "module": "Paper.Tree.SupremumSelected",
+  "declaration": "Paper.supremumSelectedCarrier, Paper.supremumSelectedCarrier_isTree, Paper.supremumSelectedTree, Paper.mem_supremumSelectedTree_iff",
+  "lean": {
+    "module": "Paper.Tree.SupremumSelected",
+    "declaration": "Paper.supremumSelectedCarrier_isTree",
+    "statement": "def Paper.branchSup (f : ℕ → Paper.Triple (Set.Iio (lambda : Ordinal.{u}))) : Ordinal.{u} :=\n  sSup (Set.range fun p : ℕ × Fin 3 => ((f p.1) p.2).val)\n\ndef Paper.supremumSelectedCarrier (lambda : Ordinal.{u}) (S : Set (Ordinal.{u})) :\n    Set (Paper.RawNode (Set.Iio lambda)) :=\n  {v | match v with\n    | .root => True\n    | .terminal _ _ => True\n    | .branch f =>\n        (∀ n : ℕ, ((f n) 2).val < ((f (n + 1)) 0).val) ∧\n          Paper.branchSup f ∈ S}\n\ntheorem Paper.supremumSelectedCarrier_isTree (lambda : Ordinal.{u})\n    (S : Set (Ordinal.{u})) :\n    ∃ I : Paper.Tree (Set.Iio lambda),\n      ∀ v, v ∈ (I : Set (Paper.RawNode (Set.Iio lambda))) ↔\n        v ∈ Paper.supremumSelectedCarrier lambda S",
+    "supporting_statements": {
+      "Paper.supremumSelectedTree": "noncomputable def Paper.supremumSelectedTree (lambda : Ordinal.{u})\n    (S : Set (Ordinal.{u})) : Paper.Tree (Set.Iio lambda) :=\n  Classical.choose (Paper.supremumSelectedCarrier_isTree lambda S)",
+      "Paper.mem_supremumSelectedTree_iff": "theorem Paper.mem_supremumSelectedTree_iff (lambda : Ordinal.{u})\n    (S : Set (Ordinal.{u})) (v : Paper.RawNode (Set.Iio lambda)) :\n    v ∈ (Paper.supremumSelectedTree lambda S : Set (Paper.RawNode (Set.Iio lambda))) ↔\n      v ∈ Paper.supremumSelectedCarrier lambda S"
+    },
+    "imports": [
+      "Paper.Tree.Basic"
+    ]
+  },
+  "formalization_notes": "The sole sorry, Paper.supremumSelectedCarrier_isTree, is replaced by a direct Tree construction with carrier supremumSelectedCarrier lambda S. Root membership is True. Restriction closure follows by cases on the raw node: root is fixed, a finite terminal either restricts to another terminal when i is below its triple-list length or stays unchanged, and a branch always restricts to a terminal. Both finite subcases have membership True. The witness membership equivalence is Iff.rfl. The selected-tree definition and its membership theorem are unchanged and now depend on the completed proof. No stationarity assumption, statement change, new definition, new theorem or new axiom is introduced. The sole import Paper.Tree.Basic is needed for Tree and transitively supplies all raw-node definitions; no import or proof dependency can be pruned. The actual proof dependency remains paper-3.3. Exact sandbox-file LSP diagnostics reported no errors or warnings. lean_verify reports only propext, Classical.choice and Quot.sound for the existence theorem, chosen-tree definition and membership theorem. The verification backend source scan lacks rg; an independent shell source scan and frozen-interface check passed. tools/lean_file.sh failed before elaboration because the w034 mirror lacks Paper/Tree/Basic.olean, although the shared compiled Basic.olean exists. The mirror stamp is newer than the shared build root directory, so the existing refresh guard misses nested newly accepted modules. The same process defect is already documented in paper-3.6-restriction-composition. No process tool, cache or library file was modified; the ordinary submit command performs independent compilation using a fresh mirror of the shared library.",
+  "verification": {
+    "file": "Paper/Tree/SupremumSelected.lean",
+    "sha256": "c7ced1197fe82ddfa6aa2015ca39fd5d45f754dfddd0b4b94d022be8f93502b4",
+    "method": "Lean LSP single-file diagnostics and lean_verify",
+    "diagnostics": [],
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked_declarations": [
+      "Paper.supremumSelectedCarrier_isTree",
+      "Paper.supremumSelectedTree",
+      "Paper.mem_supremumSelectedTree_iff"
+    ],
+    "frozen_interface_changes": [],
+    "shell_compile": "Blocked before elaboration by existing w034 private-mirror cache defect; see report."
+  }
+}

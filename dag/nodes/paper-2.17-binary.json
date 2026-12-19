@@ -1,0 +1,88 @@
+{
+  "id": "paper-2.17-binary",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Binary form of the Boolean coproduct rectangle test",
+  "statement": "For a coproduct of two nontrivial Boolean factors, the meet of the two factor images is nonzero exactly when both entries are nonzero. Every nonzero coproduct element bounds such a meet with both entries nonzero.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.17 and its binary application in Proposition 7.3",
+    "pages": [
+      8,
+      9,
+      45
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.17"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Identify the full-support rectangle on Bool with the meet of its false and true entries. The rectangle criterion gives the nonzero equivalence.",
+      "uses": [
+        "paper-2.17"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose a nonzero finite-support rectangle below the given positive element. Extend its entries by top on every missing factor. Each extended entry is nonzero because both factors are nontrivial.",
+      "uses": [
+        "paper-2.17"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The meet of the two extended images lies below each supported factor image of the original rectangle. Thus it lies below that rectangle and hence the given element.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.17 and its binary application in Proposition 7.3",
+    "pages": [
+      8,
+      9,
+      45
+    ],
+    "kind": "document",
+    "note": "Specializes Lemma 2.17 by extending missing entries by top."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project library and DAG; lean_leansearch",
+      "query": "Binary form of the Boolean coproduct rectangle test",
+      "results": "No binary Boolean coproduct rectangle theorem exists in Mathlib or the project. Reuse Paper.rectangleTest; Mathlib Finset.inf_attach, Fintype.univ_bool, Finset.le_inf and the ordinary meet bounds implement the two-factor specialization."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.BinaryRectangle",
+    "declaration": "Paper.binaryRectangleTest",
+    "statement": "theorem binaryRectangleTest {B : Bool → Type u} [∀ i, BooleanAlgebra (B i)]\n    [∀ i, Nontrivial (B i)] {H : Type v} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : IsBooleanCoproduct B inclusion) :\n    (∀ (a : B false) (b : B true),\n      inclusion false a ⊓ inclusion true b ≠ ⊥ ↔ a ≠ ⊥ ∧ b ≠ ⊥) ∧\n    (∀ x : H, x ≠ ⊥ → ∃ (a : B false) (b : B true),\n      a ≠ ⊥ ∧ b ≠ ⊥ ∧ inclusion false a ⊓ inclusion true b ≤ x)"
+  },
+  "edge_cases": [
+    "The original rectangle support can be empty, a singleton, or both Bool indices; absent entries are top.",
+    "Bottom in either factor makes the binary rectangle zero.",
+    "Each factor is required to be nontrivial, including a factor missing from the original support.",
+    "No independent Nontrivial H, completeness, or chain condition is assumed."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "Passed as an independent module in the assigned sandbox, using final imports and the normal compile slot with a 60-second limit."
+  }
+}

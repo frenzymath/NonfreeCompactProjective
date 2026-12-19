@@ -1,0 +1,133 @@
+{
+  "id": "paper-4.20",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Lemma 4.20",
+  "statement": "For every gamma < lambda and every assignment g of codes over the tagged sum J_gamma of the other trees to nodes of I_gamma, with g(v) finite whenever v is an infinite branch, there are an infinite branch eta in I_gamma and n < omega such that the three pairs (g(eta), g(Res_n^m(eta))) for m = 0, 1, 2 are similar.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20",
+    "place": "p. 34, section 4.6"
+  },
+  "stmt_deps": [
+    "paper-4.12",
+    "paper-4.20-shape-padding",
+    "paper-4.20-similarity-recovery"
+  ],
+  "proof_deps": [
+    "paper-4.12",
+    "paper-4.19",
+    "paper-4.20-padding-lift",
+    "paper-4.20-padding-parameters",
+    "paper-4.20-padding-transport",
+    "paper-4.20-similarity-recovery"
+  ],
+  "proof": [
+    {
+      "step": "Use the independent-universe padding theorem to associate to every code g(v) a short tuple with an injective shape-dependent ordinal length. Put f(v)=pack(g(v)).",
+      "uses": [
+        "paper-4.20-padding-lift"
+      ]
+    },
+    {
+      "step": "Apply tree_family at the allowed initial bound b=gamma. Obtain an infinite branch eta, endpoint delta, interleaved beta and nu bounds, equal-length padded restriction tuples v_(n,m), equal types over the beta_n cut, and membership in the nu_n cut.",
+      "uses": [
+        "paper-4.12"
+      ]
+    },
+    {
+      "step": "The branch code g(eta) is finite by hypothesis. Its canonical slot type is finite. Enumerate its actual parameter slots by Fin q, and take the fixed external tuple consisting of those q parameters and one additional root. The root will supply every invalid canonical address. This works when q=0 and when actual parameter values repeat or equal the root.",
+      "uses": [
+        "paper-4.20-padding-parameters"
+      ]
+    },
+    {
+      "step": "Apply adjoin_fixed_external_parameters to that finite external tuple and the tree_family witnesses. Choose n=N at its threshold. Since nu_n<beta_(n+1)<=delta, all padded tuple entries lie in the endpoint cut. Equal beta_n-cut types therefore give equal parameter-free types after adjoining the fixed external tuple.",
+      "uses": [
+        "paper-4.12",
+        "paper-4.19"
+      ]
+    },
+    {
+      "step": "Project equality of short tuples to recover their common ordinal length and heterogeneous equality of their entry functions. Injectivity of ell yields the same shape for the three restriction codes. Cast each slot index to the common ordinal; shape equality makes these cast indices agree and preserves their underlying canonical addresses.",
+      "uses": [
+        "paper-4.20-padding-lift",
+        "paper-4.20-padding-transport"
+      ]
+    },
+    {
+      "step": "Define one selector for both compared two-code tuples: a valid branch-code address selects its fixed external slot; a valid restriction-code address selects the common padded slot; every invalid address selects the added root. Parameter recovery, the cast coherence, and the root-default lemma prove both selector equations.",
+      "uses": [
+        "paper-4.20-padding-lift",
+        "paper-4.20-padding-parameters",
+        "paper-4.20-padding-transport"
+      ]
+    },
+    {
+      "step": "Apply recover_code_tuple_similarity using the common selector and the joint padded qftp equality. This gives each comparison with the zero-th restriction. Return eta, its omega length, and n.",
+      "uses": [
+        "paper-4.20-similarity-recovery"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "qftp|quantifier-free type|code shape|similar tuple",
+      "results": "No Mathlib declaration matches the paper's code, shape, or similarity notions.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg",
+      "query": "Ordinal.omega|Cardinal.continuum|two_power_aleph0",
+      "results": "Mathlib contains general ordinal/cardinal infrastructure only; no direct match for Lemma 4.20.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "ShapePadding universe parameters; finite_padding_slots; ShortTuple entries HEq; code_parameterAt root",
+      "results": "Reused the existing tree-family, fixed-external-parameter, shape-count, initial-slot-index and similarity-recovery results. New helper declarations address independent universes, finiteness, root defaults and dependent casts. No exact paper-specific theorem exists in Mathlib.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Targets.ThreeSimilarSuccessors",
+    "declaration": "Paper.three_similar_successors",
+    "declarations": [
+      "Paper.three_similar_successors"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\ntheorem three_similar_successors\n    (γ : (Cardinals.lam.{u}).ord.ToType)\n    (A : CodeAlphabet.{v})\n    (g : (stationaryTree γ).Node → Code A (omittedStationaryTree γ).Node)\n    (hfinite : ∀ v : (stationaryTree γ).Node,\n      v.length = Ordinal.omega0 → (g v).IsFinite) :\n    ∃ (η : (stationaryTree γ).Node) (_ : η.length = Ordinal.omega0) (n : ℕ),\n      ∀ m : Fin 3,\n        CodeTupleSimilarFin\n          (fun i : Fin 2 ↦\n            if i = 0 then g η else g (Tree.Node.restrict η n 0))\n          (fun i : Fin 2 ↦\n            if i = 0 then g η else g (Tree.Node.restrict η n m))\n\nend Paper",
+    "imports": [
+      "Targets.ExternalParameters",
+      "Paper.Codes.CrossUniversePadding",
+      "Paper.Codes.PaddingParameters",
+      "Paper.Codes.PaddingTransport",
+      "Paper.Codes.SimilarityRecovery"
+    ]
+  },
+  "formalization_notes": "The original target theorem header and namespace/universe commands are preserved. The module now has a complete proof and no local sorry. The frozen same-universe shape-padding interface cannot be applied to the independent alphabet universe of this target; a new public padding theorem supplies that generalization. Actual finite parameter slots are enumerated and one fixed root is added to recover invalid canonical addresses. The allowed bound b=gamma is used rather than constructing a zero ordinal index. All new helpers have their own public modules and DAG nodes. This is local proof completion: existing tree_family and adjoin_fixed_external_parameters still have transitive sorryAx, so the target is not yet axiom-closed.",
+  "verification": {
+    "method": "Actual-module sandbox preflight using tools/compile_slot.py for every Lean CLI, plus combined tools/lean_file.sh check",
+    "command": "python3 lean/.sandbox/w004/s3-paper-4.20/preflight.py",
+    "result": "Passed without errors or warnings; module imports checked against sandbox-compiled delivery artifacts",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "6e8b4a67e43eabf03bbd26decf938f23414e2a871512865ba01cbbd36947cc54",
+    "frozen_interface_changes": [],
+    "axiom_closed": false,
+    "transitive_sorry_dependencies": [
+      "Paper.tree_family",
+      "Paper.adjoin_fixed_external_parameters"
+    ],
+    "known_existing_geometry_hole": "Paper.omittedTree_first_exit_prefix_sibling_definitions",
+    "scope": "Four actual delivery modules and scratch AxiomCheck compiled in the assigned sandbox; every Lean CLI acquired a global slot. No shared library source, artifact, or existing non-item node was written."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "paper-3.7-restriction-tests",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Singleton types from pure and mixed primitive restriction tests",
+  "statement": "For a tree I and a set K containing the root and closed under all restrictions, two nodes of equal lengths have equal singleton qftp over K if all pure tests between corresponding normalized values agree, and all mixed tests between a normalized value and a fixed member of K agree in both orientations.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Singleton types from pure and mixed primitive restriction tests",
+    "pages": [
+      13,
+      14,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-3.7",
+    "paper-3.6-restriction-composition",
+    "paper-3.3-restriction-shape",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Relate each cut node to itself and the value of each normalized index at w to its value at w-prime. Restriction closure handles cut nodes. For normalized values, composition chooses the smaller index, retaining the inner choice at equality, so this relation is closed under every restriction.",
+      "uses": [
+        "paper-3.6-restriction-composition",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Related nodes have equal lengths: cut nodes are identical and normalized values have lengths determined by their index and the common starting length. Split each pair into cut/cut, cut/normalized, normalized/cut, and normalized/normalized cases to preserve the four primitive tests using the hypotheses.",
+      "uses": [
+        "paper-3.3-restriction-shape",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Induct on language terms. Variables are corresponding starting nodes or identical cut parameters; the root relates to itself; the unary case uses closure of the relation. There are no bound variables in an atomic formula of a QF truth record.",
+      "uses": [
+        "paper-3.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Level predicates follow from equal lengths. Initial-segment, prefix and sibling tests follow from primitive preservation. Successor is equality with a restriction and inequality with the input; use closure under restrictions and preservation of equality for both factors. Equality atoms are preserved directly.",
+      "uses": [
+        "paper-3.3-restriction-shape",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Apply qftpOver_eq_iff_atomic to obtain equality of the full singleton types.",
+      "uses": [
+        "paper-3.7"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Singleton types from pure and mixed primitive restriction tests, pp. 13, 14, 29, 30",
+    "note": "The source argument is expanded in the declaration docstrings. Only the named pending theorem, when present, uses sorry."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.AtomicRestrictionTests",
+  "declaration": "Paper.Tree.qftpOver_singleton_eq_of_restriction_tests",
+  "lean": {
+    "module": "Paper.Tree.AtomicRestrictionTests",
+    "declaration": "Paper.Tree.qftpOver_singleton_eq_of_restriction_tests",
+    "declarations": [
+      "Paper.Tree.qftpOver_singleton_eq_of_restriction_tests"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem qftpOver_singleton_eq_of_restriction_tests\n    {L : Set (Ordinal.{u})} {I : Tree L} (K : Set I.Node)\n    (hroot : I.root ∈ K)\n    (hclosed : ∀ y ∈ K, ∀ (i : ℕ) (m : Fin 3), y.restrict i m ∈ K)\n    (w w' : I.Node) (hlen : w.length = w'.length)\n    (hpure : ∀ s t : RestrictionIndex, ∀ test : PrimitiveTest,\n      test.Holds (w.restrictionValue s) (w.restrictionValue t) ↔\n        test.Holds (w'.restrictionValue s) (w'.restrictionValue t))\n    (hmixed : ∀ s : RestrictionIndex, ∀ y ∈ K, ∀ test : PrimitiveTest,\n      (test.Holds (w.restrictionValue s) y ↔\n        test.Holds (w'.restrictionValue s) y) ∧\n      (test.Holds y (w.restrictionValue s) ↔\n        test.Holds y (w'.restrictionValue s))) :\n    qftpOver (fun _ : Unit ↦ w) K = qftpOver (fun _ : Unit ↦ w') K\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.AtomicType",
+      "Paper.Tree.RestrictionTestData",
+      "Paper.Tree.RestrictionComposition",
+      "Paper.Tree.RestrictionShape"
+    ]
+  },
+  "edge_cases": [
+    "No nonroot, nonempty label, finite cut or bound on the parameter set is required.",
+    "A root-only tree over empty labels was elaborated as an application.",
+    "The relation can match cut nodes also represented as normalized values; uniqueness is not required.",
+    "Repeated restrictions and restrictions fixing the input are handled by composition."
+  ],
+  "verification": {
+    "method": "Exact-source concatenation in assigned sandbox; tools/lean_file.sh; #print axioms",
+    "sha256": "babd7ef0ea6a19984fa3119805719d1eec7e244bb15f27ebdfb780ca355cda41",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Exact seven-source CheckAxioms.lean passed tools/lean_file.sh in 1.6 seconds; only the two named pending-theorem warnings. Root-only/empty-label specialization and cut-closure specializations at beta=0 also passed.",
+    "static_checks": "accept.check_nodes passed read-only; no missing dependency, DAG cycle, import cycle, declaration collision or duplicate library statement. All Lean lines are at most 100 characters. Original theorem signature and docstring are byte-for-byte unchanged. Pruned direct imports remain publicly reachable."
+  }
+}

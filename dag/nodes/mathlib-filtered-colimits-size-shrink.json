@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-filtered-colimits-size-shrink",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Preservation of filtered colimits restricts to a smaller indexing universe",
+  "statement": "A functor preserving filtered colimits indexed by categories with objects and morphisms in universe u+1 also preserves those indexed by categories with objects and morphisms in universe u.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Preserves/Filtered.lean",
+    "label": "CategoryTheory.Limits.preservesFilteredColimitsOfSize_shrink",
+    "line": 89
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Limits.Preserves.Filtered",
+    "declaration": "CategoryTheory.Limits.preservesFilteredColimitsOfSize_shrink",
+    "match": "specialization",
+    "statement": "(F : C ⥤ D) [PreservesFilteredColimitsOfSize.{u+1, u+1} F] : PreservesFilteredColimitsOfSize.{u, u} F",
+    "specialization": "Use the explicit instantiation preservesFilteredColimitsOfSize_shrink.{u, u+1, u, u+1}."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and gated Lean signature check",
+      "date": "2026-11-15",
+      "query": "preservesFilteredColimitsOfSize_of_univLE; preservesFilteredColimitsOfSize_shrink",
+      "results": "The pinned Mathlib theorem directly lowers both diagram universes. Combined with the finite-presentability characterization already in paper-10.5, it supplies the coefficient-universe adapter."
+    }
+  ]
+}

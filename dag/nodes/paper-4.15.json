@@ -1,0 +1,164 @@
+{
+  "id": "paper-4.15",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 4.15 (Counting tuple types)",
+  "statement": "Fix gamma < lambda and theta <= beta < lambda. There are at most theta pairs (rho,qftp(u/J_gamma[beta])) with rho<c and u a tuple of ordinal length rho in J_gamma.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.15 (Counting tuple types)",
+    "pages": [
+      30,
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.14",
+    "paper-3.6",
+    "paper-3.7",
+    "paper-4.4"
+  ],
+  "proof_deps": [
+    "paper-4.14",
+    "paper-3.6",
+    "paper-4.4",
+    "paper-4.5",
+    "paper-3.6-type-name-pullback",
+    "paper-4.15-qf-type-cardinality",
+    "paper-4.15-types-from-singletons"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Embed each short tuple length rho into the fixed slot type C=continuum.ord.ToType, and extend its entries by the root outside the image. Record its original length as an element of C, its singleton types over K at all slots of C, and the parameter-free type of the extended tuple. No entries are required to belong to K.",
+      "uses": [
+        "paper-4.4",
+        "paper-3.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Lemma 4.14 bounds the realized singleton-type set S by lift theta. Hence the family C->S has at most theta^continuum=theta possibilities, transporting cardinal lifts as needed. The type of the padded tuple has at most theta possibilities by the QF syntax bound. The length has continuum choices, so their product has at most theta choices.",
+      "uses": [
+        "paper-4.14",
+        "paper-4.5",
+        "paper-4.15-qf-type-cardinality"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Choose a realizing tuple for every realized dependent length/type pair and map that pair to its chosen record. Equal records give equal lengths. Pull back the parameter-free padded types along the original slot embedding. Singleton records restrict to the original entries. The type-determination lemma then gives equal types over K, so the selected-record map is injective.",
+      "uses": [
+        "paper-3.6-type-name-pullback",
+        "paper-4.15-types-from-singletons"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Apply the cardinal bound from the injective record map. The construction handles zero length, arbitrary repeated entries, and all ordinal lengths below the initial ordinal of the continuum without any regularity hypothesis.",
+      "uses": [
+        "paper-4.4"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proof of Lemma 4.15, pp. 30-31"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "qftp quantifier-free type IsQF CompleteType",
+      "scope": [
+        "Mathlib/ModelTheory/Complexity.lean",
+        "Mathlib/ModelTheory/Types.lean",
+        "Mathlib/ModelTheory/Syntax.lean"
+      ],
+      "results": "Generic FirstOrder syntax and IsQF/CompleteType APIs exist, but no interpreted quantifier-free type for this tree language."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "cardinal cardinality initial ordinal successor and powers",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Defs.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean"
+      ],
+      "results": "Exact Mathlib support for Cardinal, Cardinal.mk, Cardinal.ord, Cardinal.succ and cardinal exponentiation; the paper-specific package c, theta, lambda is not one declaration."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, shell rg and direct inspection of accepted project modules and pinned Mathlib",
+      "query": "Cardinality of realized quantifier-free types of short tuples over a cut from bounds on singleton types in a countable language with unary functions and at most binary relations; ShortTuple and dependent length/type pairs",
+      "results": "No exact tuple-type bound for the paper trees. The semantic search returned FirstOrder.Language.Theory.realizedTypes (complete types, rather than quantifier-free records), and generic Term.card_le and BoundedFormula.card_le in Mathlib.ModelTheory.Encoding. Those syntax cardinality bounds may help the later proof, but do not assert the required singleton/mixed-atom argument or the range of dependent short-tuple type pairs. Reused ShortTuple, Tree.QFType, Tree.qftpOver, omittedStationaryTree, omittedTreeCut, omittedTree_finite_control and cardinal_bounds; no new tuple or type notion was defined."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted DAG, project modules, and pinned Mathlib sources",
+      "query": "Countable tree language symbols; BoundedFormula.card_le; quantifier-free types over parameters determined by singleton and parameter-free types",
+      "results": "No existing project or Mathlib declaration gives these paper-specific countability, QF record, or type-determination results. Mathlib.ModelTheory.Encoding supplies the generic finite-syntax cardinal bound, now recorded as a Mathlib leaf. Reused qftpWith_pullback_names, atomicTest_usesAtMostTwo, and realize_iff_of_freeNameSupport_eqOn; qftp_sum_of_singletons adjoins fixed entries to a varying tuple and is a different assertion."
+    }
+  ],
+  "target": false,
+  "module": "Paper.Tree.TupleTypeCount",
+  "declaration": "Paper.omittedTree_shortTuple_type_count",
+  "lean": {
+    "module": "Paper.Tree.TupleTypeCount",
+    "declaration": "Paper.omittedTree_shortTuple_type_count",
+    "declarations": [
+      "Paper.omittedTree_shortTuple_type_count"
+    ],
+    "statement": "theorem omittedTree_shortTuple_type_count (γ : (Cardinals.lam.{u}).ord.ToType)\n    (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β)\n    (hβ : β < (Cardinals.lam.{u}).ord) :\n    let J := omittedStationaryTree γ\n    let K : Set J.Node := omittedTreeCut γ β\n    Cardinal.mk (Set.range (fun a : ShortTuple.{u, u + 1} J.Node ↦\n      (⟨a.length, Tree.qftpOver a.entries K⟩ :\n        Σ ρ : Ordinal.{u}, Tree.QFType ρ.ToType K))) ≤\n      Cardinal.lift.{u + 1} (Cardinals.theta.{u})",
+    "imports": [
+      "Paper.Cardinal.Bounds",
+      "Paper.SetTheory.CardinalParameters",
+      "Paper.Tree.FiniteControl",
+      "Paper.Tree.QFTypeCardinality",
+      "Paper.Tree.TypeFromSingletonsOver"
+    ]
+  },
+  "mathlib_match": null,
+  "source_correction": {
+    "previous_statement": "If theta<=beta<lambda, then there are at most theta pairs (rho,qftp(u/J_gamma[beta])) with rho<c and u a tuple of length rho in J_gamma[beta].",
+    "source_location": "Lemma 4.15, printed pp. 30–31 of literature/nonfree_tree_algebra_lecture.pdf; checked in the supplied local text",
+    "correction": "The source has u in J^rho, not in J[beta]^rho. The cut supplies the named parameters only. The original DAG summary imposed an extra restriction on the tuples and was too weak for Lemma 4.16. This owned, previously unstated node now states the source-strength bound for arbitrary short tuples in the full J_gamma. No frozen Lean statement or target was changed.",
+    "related_report": "The same issue was already reported in paper-4.16.reported_dependency_issue; it is resolved here without modifying that other node."
+  },
+  "formalization_notes": [
+    "The frozen declaration statement and its original docstring are unchanged. The proof now has no local sorry.",
+    "Three reusable results are extracted into their own modules and new nodes: tree-language countability, the QF truth-record cardinal bound, and determination of tuple types from singleton and parameter-free types.",
+    "To handle the dependent ordinal index without identifying distinct lengths, the implementation pads tuples by the root on the fixed continuum-sized slot type, records the original ordinal length, and pulls types back along the slot embedding.",
+    "The bound from omittedTree_finite_control is instantiated explicitly at tuple universe u; its unused finite-control conjunct otherwise leaves a universe metavariable.",
+    "Direct QuantifierFreeType and AtomicType imports are pruned; both remain transitively available through the new helper modules. The old paper-3.7 proof edge is replaced by the helper edges, and atomic support still appears transitively.",
+    "Exact-source combined sandbox compilation passed in about three seconds. The new helper declarations use only propext, Classical.choice, and Quot.sound. The target axiom print additionally contains sorryAx inherited from the existing imported omittedTree_finite_control; there are no sorries in any delivered Lean file."
+  ],
+  "edge_cases": [
+    "The empty ordinal length is allowed. Its entry family is empty, and every parameter-only formula has its fixed interpretation; the count includes its unique realized type.",
+    "The lower endpoint beta = theta.ord is admitted; the upper endpoint remains strictly below lambda.ord.",
+    "No bound gamma < beta is imposed: gamma is any omitted tag below lambda.",
+    "Tuple entries may lie outside J_gamma[beta]. The named parameter set is exactly J_gamma[beta], and this full-tree domain is needed by Lemma 4.16.",
+    "Tuple entries can repeat, agree with named cut parameters or equal the root; no injectivity or distinctness is assumed.",
+    "Finite and infinite rho < c are both allowed. Distinct ordinal lengths with equal cardinalities remain distinct first components of the dependent pair.",
+    "The continuum is not assumed regular, and no continuum hypothesis is used. All fixed-length bounds use |rho| <= c and theta^c = theta.",
+    "Types retain all named cut parameters and the full quantifier-free formula record. Only realized types are counted."
+  ],
+  "scope_note": "Stage 3 fills the owned frozen theorem proof, extracts three reusable lemmas into proved modules/nodes, and records the generic Mathlib syntax estimate as an exact leaf. Only this owned node and the new nodes/modules are delivered; no shared source, other existing node, statement, definition, target, or existing docstring is edited.",
+  "verification": {
+    "method": "Exact-source combined sandbox compilation; standalone helper compilation; frozen interface comparison; #print axioms",
+    "compile_result": "Passed",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "inherited_sorry": "The accepted imported declaration Paper.omittedTree_finite_control already has sorryAx in its transitive axiom set. This delivery proves its own module and introduces no new proof hole."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-boolean-hom-symmetric-difference",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Boolean homomorphisms preserve symmetric differences",
+  "statement": "For Boolean algebras A and B, a bounded lattice homomorphism f:A -> B preserves symmetric differences: f((a minus b) join (b minus a)) = (f(a) minus f(b)) join (f(b) minus f(a)).",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/Hom/BoundedLattice.lean",
+    "label": "map_symmDiff'",
+    "paper_use": "Separation paragraph after Lemma 2.13, p. 7"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-symmetric-difference-zero"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "map_symmDiff'; map_sdiff'; map_compl'",
+      "results": "Mathlib.Order.Hom.BoundedLattice proves map_symmDiff' for every BoundedLatticeHomClass between Boolean algebras. It specializes directly to BoundedLatticeHom A B. No existing DAG leaf records this statement.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Hom.BoundedLattice",
+    "declaration": "map_symmDiff'",
+    "match": "generalization",
+    "specialization": "Instantiate f with the given BoundedLatticeHom A B."
+  }
+}

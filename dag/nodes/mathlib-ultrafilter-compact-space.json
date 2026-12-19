@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-ultrafilter-compact-space",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "The space of ultrafilters is compact",
+  "statement": "For every type E, the canonical topology on Ultrafilter E is compact.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Compactification/StoneCech.lean",
+    "label": "ultrafilter_compact"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "ultrafilter_compact",
+      "results": "Use the global instance ultrafilter_compact with alpha := E. The instance is stated at StoneCech.lean line 94 and includes empty E.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Compactification.StoneCech",
+    "declarations": [
+      "ultrafilter_compact"
+    ],
+    "specialization": "Use the global instance ultrafilter_compact with alpha := E. The instance is stated at StoneCech.lean line 94 and includes empty E."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "paper-3.18",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 3.18 (Finite and countable codes)",
+  "statement": "Fix a countable alphabet of finite-arity symbols. Nodes of a tree are finite codes; applying symbols to finitely many finite subcodes gives finite codes; a countable code is a pair of ω-lists of finite codes written Sup((τ_n,τ'_n)_{n<ω}).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.18",
+    "place": "p. 18"
+  },
+  "stmt_deps": [
+    "mathlib-sets-and-functions",
+    "mathlib-first-order-terms"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "ordinary representation, finite/countable codes, similar tuples, quantifier-free code shapes in lean/.lake/packages/mathlib/Mathlib",
+      "results": "No matching paper-specific code or similarity representation found.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    },
+    {
+      "tool": "rg and source inspection",
+      "query": "inductive Term; FirstOrder.Language.Term; finite/countable code syntax",
+      "results": "Mathlib.ModelTheory.Syntax defines FirstOrder.Language.Term with var and func (Fin n-indexed ordered inputs). This exactly supplies finite codes for the purely functional arity-indexed alphabet language, so FiniteCode is an abbreviation. The separate Sup wrapper for sequences of ordered pairs is paper-specific. The earlier negative search for finite-code syntax was too broad.",
+      "date": "2026-11-15",
+      "mathlib_match": "FirstOrder.Language.Term"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.Basic",
+    "declaration": "Paper.Code",
+    "declarations": [
+      "Paper.CodeAlphabet",
+      "Paper.CodeAlphabet.language",
+      "Paper.FiniteCode",
+      "Paper.FiniteCode.node",
+      "Paper.FiniteCode.app",
+      "Paper.CountableCode",
+      "Paper.CountableCode.sup",
+      "Paper.CountableCode.pairs",
+      "Paper.Code",
+      "Paper.Code.finite",
+      "Paper.Code.countable",
+      "Paper.Code.IsFinite"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\n/-- The countable alphabet with a specified finite arity for each symbol fixed\nin Definition 3.18, §3.6, p. 18. Empty alphabets and nullary symbols are allowed. -/\nstructure CodeAlphabet where\n  /-- The symbols of the alphabet. -/\n  Symbol : Type u\n  /-- The alphabet is at most countable. -/\n  countable_symbol : Countable Symbol\n  /-- The number of ordered inputs of each symbol. -/\n  arity : Symbol → ℕ\n\nattribute [instance] CodeAlphabet.countable_symbol\n\n/-- View the alphabet of Definition 3.18, p. 18, as a first-order language with\nfunction symbols of their prescribed arities and no relation symbols. -/\nabbrev CodeAlphabet.language (A : CodeAlphabet.{u}) : FirstOrder.Language.{u, 0} where\n  Functions n := {s : A.Symbol // A.arity s = n}\n  Relations _ := Empty\n\n/-- A finite code over the nodes `J`, as in Definition 3.18, p. 18: a node or a\nfinite symbol application to ordered finite subcodes. This is Mathlib's term\ntype, so only finitely many applications occur and no algebraic identifications\nare imposed. -/\nabbrev FiniteCode (A : CodeAlphabet.{u}) (J : Type v) : Type (max u v) :=\n  A.language.Term J\n\n/-- A node is a finite code (Definition 3.18, p. 18). -/\ndef FiniteCode.node {A : CodeAlphabet.{u}} {J : Type v} (j : J) : FiniteCode A J :=\n  FirstOrder.Language.Term.var j\n\n/-- Apply a symbol to its ordered inputs (Definition 3.18, p. 18). For a symbol\nof arity zero the input function has empty domain, producing a constant code. -/\ndef FiniteCode.app {A : CodeAlphabet.{u}} {J : Type v} (s : A.Symbol)\n    (inputs : Fin (A.arity s) → FiniteCode A J) : FiniteCode A J :=\n  FirstOrder.Language.Term.func ⟨s, rfl⟩ inputs\n\n/-- A countable code `Sup((τₙ, τ'ₙ)ₙ<ω)` from Definition 3.18, p. 18. The two\nfinite codes at each index and the order of the indices are part of the syntax.\nOnly finite codes may occur in these pairs; `Sup` cannot be nested here. -/\nstructure CountableCode (A : CodeAlphabet.{u}) (J : Type v) where\n  sup ::\n  /-- The ordered pairs of finite codes, in their original sequence order. -/\n  pairs : ℕ → FiniteCode A J × FiniteCode A J\n\n/-- A code is either finite or countable, the two forms of Definition 3.18,\np. 18. The countable form is tagged separately, even for a constant sequence. -/\ninductive Code (A : CodeAlphabet.{u}) (J : Type v) : Type (max u v)\n  /-- Include a finite code without adding a symbol to its syntax. -/\n  | finite (code : FiniteCode A J)\n  /-- Include a countable code, whose constructor is the separate symbol `Sup`. -/\n  | countable (code : CountableCode A J)\n\n/-- A code has the finite form of Definition 3.18, p. 18. In particular a `Sup`\ncode is not finite, regardless of how many different subcodes its pairs use. -/\ndef Code.IsFinite {A : CodeAlphabet.{u}} {J : Type v} : Code A J → Prop\n  | .finite _ => True\n  | .countable _ => False\n\nend Paper\n"
+  },
+  "formalization_notes": "The tree structure is absent from syntax: J is its underlying node type. Countability is an explicit CodeAlphabet field. FiniteCode reuses Mathlib terms; its app constructor has exactly Fin (arity s) ordered inputs, including the nullary case. CountableCode.sup stores Nat-indexed ordered pairs of finite codes and cannot nest Sup. Code is the disjoint sum of the finite and countable forms. Code.IsFinite tests the outer form. No quotients, evaluation rules, chosen codes, axioms, or sorry proofs are introduced."
+}

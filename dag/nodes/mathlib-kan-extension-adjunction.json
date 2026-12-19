@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-kan-extension-adjunction",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Left Kan extension is left adjoint to precomposition",
+  "statement": "For a functor L : C ⥤ D such that every H-valued functor on C admits a left Kan extension along L, the functor L.lan is left adjoint to precomposition by L. Its unit is L.lanUnit.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Functor.KanExtension.Adjunction"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "lanAdjunction; lanAdjunction_unit",
+      "scope": "Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean",
+      "results": "Exact general theorem and unit identification found.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.Functor.lanAdjunction"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Functor/KanExtension/Adjunction.lean",
+    "declarations": [
+      "CategoryTheory.Functor.lanAdjunction",
+      "CategoryTheory.Functor.lanAdjunction_unit"
+    ]
+  }
+}

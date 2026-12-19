@@ -1,0 +1,39 @@
+{
+  "id": "mathlib-order-ideal",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 6.4 (Boolean order ideals)",
+  "statement": "For a Boolean algebra A, an ideal is a subset containing 0, downward closed, and closed under finite joins. Ideals are ordered by inclusion. The principal ideal of a is the set of x with x <= a. This is the order-ideal notion, not a ring ideal.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.4 (Ideals and annihilators)",
+    "pages": [
+      36
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection (local pinned Mathlib v4.35.0)",
+      "query": "structure Ideal; bot_mem; sup_mem; principal; principal_le_iff; CompleteLattice in Mathlib/Order/Ideal.lean",
+      "results": "Order.Ideal is a nonempty directed lower set; on a Boolean algebra this is exactly an ideal of Definition 6.4. Order.Ideal.bot_mem and sup_mem prove closure under bottom and joins. principal, mem_principal and principal_le_iff give principal ideals. The same file supplies the inclusion order and complete lattice of ideals.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Ideal",
+    "declaration": "Order.Ideal",
+    "supporting_declarations": [
+      "Order.Ideal.bot_mem",
+      "Order.Ideal.sup_mem",
+      "Order.Ideal.principal",
+      "Order.Ideal.mem_principal",
+      "Order.Ideal.principal_le_iff"
+    ],
+    "adaptation": "Specialize Order.Ideal to BooleanAlgebra A. Downward closure and nonemptiness give 0; directedness and downward closure give finite joins. Conversely, 0 witnesses nonemptiness and the join witnesses directedness. Use Order.Ideal.principal for the set of elements below a."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "paper-2.18-regular",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.18 (Regular embedding)",
+  "statement": "Two positive elements of a Boolean algebra are compatible when their meet is positive. An antichain is a set of pairwise disjoint positive elements, and it is maximal when every positive element is compatible with one of its members. An embedding f : A -> B is regular when the image of every maximal antichain of A is a maximal antichain of B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.18 (Antichains, regular embeddings, and ccc)",
+    "pages": [9]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "paper-2.5"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and lean_leansearch",
+      "query": "regular embedding Boolean algebra maximal antichain",
+      "results": "No Mathlib predicate packages regular Boolean-algebra embeddings with preservation of maximal antichains; generic order embeddings and antichain APIs do not state this definition.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection",
+      "query": "Set.PairwiseDisjoint and Boolean-algebra positive elements",
+      "results": "Mathlib provides Set.PairwiseDisjoint for pairwise disjoint members and BooleanAlgebra supplies bottom and meet; no paper-specific antichain or maximal-antichain predicate exists.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.Regular",
+  "declarations": [
+    "Paper.BooleanAlgebra.IsCompatible",
+    "Paper.BooleanAlgebra.IsAntichain",
+    "Paper.BooleanAlgebra.IsMaximalAntichain",
+    "Paper.BooleanAlgebra.IsRegularEmbedding"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.Regular",
+    "declaration": "Paper.BooleanAlgebra.IsRegularEmbedding",
+    "supporting_declarations": [
+      "Paper.BooleanAlgebra.IsCompatible",
+      "Paper.BooleanAlgebra.IsAntichain",
+      "Paper.BooleanAlgebra.IsMaximalAntichain",
+      "Paper.IsBooleanEmbedding"
+    ],
+    "statement": "def Paper.BooleanAlgebra.IsCompatible {B : Type*} [BooleanAlgebra B] (a b : B) : Prop :=\n  a ⊓ b ≠ ⊥\n\ndef Paper.BooleanAlgebra.IsAntichain {B : Type*} [BooleanAlgebra B] (M : Set B) : Prop :=\n  (∀ a ∈ M, a ≠ ⊥) ∧ M.PairwiseDisjoint id\n\ndef Paper.BooleanAlgebra.IsMaximalAntichain {B : Type*} [BooleanAlgebra B] (M : Set B) : Prop :=\n  IsAntichain M ∧ ∀ b : B, b ≠ ⊥ → ∃ a ∈ M, IsCompatible b a\n\ndef Paper.BooleanAlgebra.IsRegularEmbedding {A B : Type*} [BooleanAlgebra A] [BooleanAlgebra B]\n    (f : BoundedLatticeHom A B) : Prop :=\n  Paper.IsBooleanEmbedding f ∧\n    ∀ M : Set A, IsMaximalAntichain M → IsMaximalAntichain (f '' M)"
+  },
+  "formalization_notes": "The positive condition is represented by a ≠ ⊥, equivalent to ⊥ < a in a Boolean algebra. IsAntichain combines positivity with Set.PairwiseDisjoint id, so disjointness compares distinct set members and is meet-zero disjointness rather than order incomparability. IsMaximalAntichain packages the antichain condition together with compatibility of every positive ambient element. IsRegularEmbedding packages the existing Paper.IsBooleanEmbedding predicate with preservation of maximal antichains under the image set f '' M. The trivial Boolean algebra is allowed: its empty set is maximal because there are no positive elements, while every antichain member must still be positive. No completeness, nontriviality, or infinite-join preservation is assumed. The module imports Mathlib.Order.BooleanAlgebra.Defs, Mathlib.Data.Set.Pairwise.Basic and the already-stated Paper.BooleanAlgebra.Hom. No sorry, theorem, hollow definition or new axiom is introduced. Sandbox edge checks cover the singleton top antichain in a nontrivial algebra, the empty maximal antichain in a subsingleton algebra, and the exact compatibility and maximality projections."
+}

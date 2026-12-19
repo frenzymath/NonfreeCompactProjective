@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-uncountable-fiber-countable-codomain",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An uncountable domain mapped to a countable type has an uncountable fiber",
+  "statement": "Let alpha and beta be types in a common universe, assume beta is uncountable and alpha is countable, and let f:beta->alpha. There is a in alpha such that the set {b : f(b)=a} is uncountable. In particular this applies when alpha is Nat or a finite type. Restriction to a chosen uncountable set is handled by taking its subtype as beta.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+    "label": "Cardinal.exists_uncountable_fiber",
+    "line": 97,
+    "paper_use": "Proof of Lemma 6.17, p.42: thin to a common k and then to a common sign pattern on the finite delta-system root"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection in local pinned Mathlib v4.35.0",
+      "query": "uncountable|Countable.*fiber|countable.*fiber|exists.*uncountable in Mathlib/SetTheory/Cardinal/Pigeonhole.lean, Mathlib/Data/Set/Countable.lean and Mathlib/Basic/Countable/Basic.lean; mk_le_aleph0|aleph0_lt_mk in Mathlib/SetTheory/Cardinal",
+      "results": "Cardinal.exists_uncountable_fiber, Pigeonhole.lean:97, states the uncountable-fiber conclusion for f:beta->alpha when #alpha<#beta and beta is uncountable. Cardinal.mk_le_aleph0 and Cardinal.aleph0_lt_mk in Cardinal/Basic.lean give that inequality immediately for a countable alpha. This is a one-line specialization, including finite codomains.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Pigeonhole",
+    "declaration": "Cardinal.exists_uncountable_fiber",
+    "match": "one-line specialization",
+    "statement": "{beta alpha : Type u} (f : beta -> alpha) (h : Cardinal.mk alpha < Cardinal.mk beta) [Uncountable beta] : exists a : alpha, Uncountable (f preimage {a})",
+    "specialization": "With [Countable alpha] [Uncountable beta], apply Cardinal.exists_uncountable_fiber f (Cardinal.mk_le_aleph0.trans_lt Cardinal.aleph0_lt_mk). For a finite sign-root R, the function type R -> Bool is finite and hence countable. For different input universes, use universe lifting before applying the common-universe statement."
+  },
+  "edge_cases": [
+    "The function need not be injective or surjective.",
+    "A singleton codomain gives the whole uncountable domain as its fiber, including the empty-root sign-pattern case.",
+    "An empty codomain admits no function from an uncountable, hence nonempty, domain; the statement is vacuous in that case.",
+    "No regularity assumption is made on the cardinality of beta: only uncountability of some fiber is asserted."
+  ]
+}

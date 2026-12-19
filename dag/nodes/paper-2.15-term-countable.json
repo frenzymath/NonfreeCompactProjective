@@ -1,0 +1,46 @@
+{
+  "id": "paper-2.15-term-countable",
+  "kind": "lemma",
+  "target": false,
+  "status": "proved",
+  "label": "Countability of finite Boolean syntax",
+  "statement": "If the type S of Boolean-term variable names is countable, the existing finite BooleanTerm S syntax is countable.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 (Stage codes), §7.4",
+    "pages": [
+      49,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "Encode the six existing term constructors by distinct natural-number tags, recursively pair the finitely many encoded children and encode variable names using the assumed injection into Nat. Constructor distinction and recursive injectivity prove the encoding injective. Mathlib DeriveCountable produces precisely this encoding and proof.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.TermCountable",
+  "declaration": "Paper.booleanTerm_countable",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TermCountable",
+    "declaration": "Paper.booleanTerm_countable",
+    "declarations": [
+      "Paper.booleanTerm_countable"
+    ],
+    "statement": "theorem Paper.booleanTerm_countable (S : Type*) [Countable S] : Countable (Paper.BooleanTerm S) := inferInstance"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of project and pinned Mathlib sources",
+      "date": "2026-11-15",
+      "query": "stage codes, Base, insertion symbols; BooleanTerm countability; Fin.append; Finset.sort; tagged stationary shift",
+      "results": "No existing stage-code assignment or alphabet. Reuse Paper.FiniteCode (Mathlib first-order terms), canonical Paper.BooleanTerm from Presentation, Mathlib DeriveCountable, Fin.append and Finset.sort, and the canonical TaggedSum.shift/stationaryTaggedSum APIs. Do not import the independently named conflicting finite-slot Terms module."
+    }
+  ],
+  "formalization_notes": "Reuse the canonical arbitrary-symbol BooleanTerm from Presentation; Mathlib DeriveCountable supplies a fully proved Countable instance for this existing inductive syntax. No duplicate syntax, sorry or extra axiom."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-symmetric-difference-zero",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Symmetric difference is zero exactly for equal elements",
+  "statement": "In a generalized co-Heyting algebra, the symmetric difference (a minus b) join (b minus a) is bottom if and only if a=b. In particular, the symmetric difference of an element with itself is bottom. This applies to every Boolean algebra, where a minus b = a meet complement(b).",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/SymmDiff.lean",
+    "label": "symmDiff_eq_bot and symmDiff_self",
+    "paper_use": "Separation paragraph after Lemma 2.13, p. 7"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "symmDiff_eq_bot; symmDiff_self; symmDiff_def; sdiff_eq",
+      "results": "Mathlib.Order.SymmDiff provides the exact zero test and self-difference simplification for generalized co-Heyting algebras, specializing to Boolean algebras. No existing DAG leaf records these statements.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.SymmDiff",
+    "declaration": "symmDiff_eq_bot",
+    "supporting_declarations": [
+      "symmDiff",
+      "symmDiff_def",
+      "symmDiff_self"
+    ],
+    "match": "generalization",
+    "specialization": "Instantiate the generalized co-Heyting algebra as the given Boolean algebra."
+  }
+}

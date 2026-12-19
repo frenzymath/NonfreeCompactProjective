@@ -1,0 +1,167 @@
+{
+  "id": "interval-code-term-normal-form",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Two-form interval normal forms for the common presentation and finite-slot Boolean syntax",
+  "statement": "For the common finite Boolean syntax FiniteBooleanTerm n = BooleanTerm (Fin n), an interval term evaluated at old elements below c or their relative complements normalizes to an old term below c plus a relative-complement flag. This gives an explicit Boolean subalgebra of the interval. Any interval subalgebra containing the old elements below c is dense if the old algebra is dense. If c belongs to the old algebra, membership in the two-form algebra is exactly old membership and interval terms translate to old terms with one additional variable. For any join-closed subset of a generalized Boolean algebra omitting c, the two forms have unique flags and coefficients below c.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.17, proof",
+    "pages": [
+      54,
+      55
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-generalized-boolean-algebra",
+    "paper-2.5",
+    "paper-2.7",
+    "paper-2.8",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-generalized-boolean-algebra",
+    "paper-2.5",
+    "paper-2.7",
+    "paper-2.8",
+    "paper-3.28",
+    "paper-2.15-term-hom-compatibility"
+  ],
+  "proof_source": {
+    "kind": "agent_written_source_based",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Lemma 7.17, pp. 54–55. The displayed two-form operation identities are expanded into a structural-induction normal form, giving equation transfer directly."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define form(c,false,a)=a and form(c,true,a)=c\\a, using relative difference, which is already available in every generalized Boolean algebra. For a Boolean algebra and coefficients below c, normalize each variable to its prescribed flag and its old variable term, zero to (false,zero), and the interval unit to (true,zero). Relative complement toggles the flag because c\\(c\\a)=a for a<=c.",
+      "uses": [
+        "mathlib-generalized-boolean-algebra",
+        "mathlib-boolean-algebra",
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For meet, the coefficient/flag table for flags FF, FT, TF and TT is respectively (a meet b,false), (a meet not b,false), (b meet not a,false), (a join b,true). For join the table is (a join b,false), (b meet not a,true), (a meet not b,true), (a meet b,true). Distributivity and relative-difference identities verify each case. The resulting coefficient is below c: use inf_le_left for every meet coefficient and sup_le for a join coefficient. Induction on all six term constructors proves normal_eval for arbitrary finite tuples, including no variables.",
+      "uses": [
+        "mathlib-boolean-algebra",
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the existing BooleanTerm.eval_hom to the old subalgebra inclusion. It identifies the ambient coefficient evaluation with the same term evaluated in the subalgebra, so normal_eval provides a coefficient in the old subalgebra still below c. Thus every evaluated term has one of the displayed two forms.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.15-term-hom-compatibility"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Let U be any join-closed subset of a generalized Boolean algebra and c outside U. If e=c\\f with e,f in U and f<=c, then c=f join e belongs to U, a contradiction. This excludes opposite forms. Same old forms agree precisely when their coefficients do. Equality of relative forms implies equality of coefficients by applying c\\(-) and using the relative-difference involution below c. Subtype extensionality gives form_eq_iff with equality of the coefficient elements of U.",
+      "uses": [
+        "mathlib-generalized-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Define the interval subalgebra to consist of elements admitting a flag and an old coefficient below c. Zero has coefficient zero and flag false. Complement toggles the flag, using the involution identity for the relative form. For a meet or join, apply exists_form_eval to the corresponding binary Boolean term and the two witnesses. This explicitly supplies all structure fields and closure proofs.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "More generally, suppose an interval subalgebra D contains every a in the old algebra A below c. For positive interval x, density of A gives positive a in A with a<=x. Then a<=c, so the hypothesis puts its interval version in D, proving density. If c belongs to A, every two-form element is old since A is closed under relative difference; conversely any old interval element has the old form. This proves the exact membership equivalence.",
+      "uses": [
+        "paper-2.5",
+        "paper-2.7",
+        "paper-3.28"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "Translate interval terms to n+1 old variables by sending old slot i to slot i+1, the unit to slot zero, complement t to slot zero meet complement of the translated t, and retaining zero, meet and join. Induction on the six constructors shows that evaluation on c followed by the ambient input tuple equals the ambient value of the original interval term.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.8"
+      ],
+      "elementary": true
+    }
+  ],
+  "edge_cases": [
+    "The normalization and translation cover n=0, so constants and empty comparison tuples are included.",
+    "c=0, c=top and trivial ambient algebras are permitted by the helpers; no positivity is used.",
+    "Repeated inputs, zero coefficients and every pair of flags are covered by the structural induction.",
+    "Uniqueness requires only join-closure of U and c outside U, and works in generalized Boolean algebras without a top.",
+    "Density applies to any interval subalgebra containing all old elements below c, not only the constructed one."
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct reads in the pinned Mathlib, project library and DAG",
+      "query": "normal_eval|relative_eval|form_eq_iff|eval_coe; GeneralizedBooleanAlgebra; sdiff_sdiff_eq_self; sdiff_sdiff_eq_sdiff_sup; sup_sdiff_cancel_right; BooleanTerm.eval_hom; BooleanSubalgebra.subtype",
+      "results": "Mathlib supplies the generalized and ordinary Boolean algebra structures, relative-difference identities, subalgebras and inclusion homomorphisms. The project supplies BooleanTerm.eval_hom, which is reused instead of adding another evaluation theorem. LegacyIntervalTerms supplies an analogous normal-form API over the frozen incompatible BooleanTerm n syntax and cannot be imported with the active BooleanTerm (Fin n) syntax. The new normalization uses the common existing syntax; the independent uniqueness, density and membership results are generalized beyond the legacy signatures. No Mathlib theorem supplies normalization for the paper BooleanTerm syntax."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.IntervalCodeTerms",
+  "declaration": "Paper.IntervalCodeTerms.normal_eval",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalCodeTerms",
+    "declaration": "Paper.IntervalCodeTerms.normal_eval",
+    "declarations": [
+      "Paper.IntervalCodeTerms.dense_of_contains",
+      "Paper.IntervalCodeTerms.exists_form_eval",
+      "Paper.IntervalCodeTerms.form",
+      "Paper.IntervalCodeTerms.form_eq_iff",
+      "Paper.IntervalCodeTerms.joinNF",
+      "Paper.IntervalCodeTerms.meetNF",
+      "Paper.IntervalCodeTerms.mem_subalgebra_iff_of_mem",
+      "Paper.IntervalCodeTerms.normal",
+      "Paper.IntervalCodeTerms.normal_eval",
+      "Paper.IntervalCodeTerms.relative",
+      "Paper.IntervalCodeTerms.relative_eval",
+      "Paper.IntervalCodeTerms.subalgebra"
+    ],
+    "statement": "{C : Type*} [BooleanAlgebra C] {n : Nat} (c : C) (flags : Fin n → Bool) (x : Fin n → C) (hx : ∀ i, x i ≤ c) (d : Fin n → BooleanInterval c) (hd : ∀ i, (d i : C) = form c (flags i) (x i)) (t : FiniteBooleanTerm n) : (normal flags t).2.eval x ≤ c ∧ ((t.eval d : BooleanInterval c) : C) = form c (normal flags t).1 ((normal flags t).2.eval x)",
+    "imports": [
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Tactic.FinCases",
+      "Paper.BooleanAlgebra.DenseSubalgebra",
+      "Paper.BooleanAlgebra.FiniteTerms",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.TermHomCompatibility"
+    ]
+  },
+  "formalization_notes": "All data and proof fields are explicit, with no holes. This supplies the current shared Boolean syntax rather than importing the incompatible retained Terms API. The proof and operation tables adapt the completed source-based legacy normal-form argument. The generic evaluation wrapper was removed in favor of BooleanTerm.eval_hom. Form uniqueness is generalized to a join-closed subset of a generalized Boolean algebra, density to every containing interval subalgebra, and the old-bound membership implication to a full equivalence. No frozen declaration, definition or docstring is changed. The duplicate-statement/import check accepts the final module.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.17/preflight.py",
+    "axiom_command": "python3 lean/.sandbox/w019/s3-paper-7.17/preflight.py Verify",
+    "scope": "Single-file compilation under the actual module names using private sandbox artifacts. Every Lean CLI subprocess is gated by tools/compile_slot.py and timeout 60. No shared sources or artifacts are installed, and no whole-library or Mathlib build is run.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "sha256": "00b3c257e4a7094102ac6cf8eebc17af934e12e7f34f3069760884819b3c9802"
+  }
+}

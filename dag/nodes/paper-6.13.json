@@ -1,0 +1,95 @@
+{
+  "id": "paper-6.13",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 6.13 (Fixing a dense subalgebra)",
+  "statement": "Let C be a Boolean algebra, A an order-dense Boolean subalgebra of C, and h : C -> C a Boolean homomorphism fixing each element of A. Then h is the identity on C. No preservation of infinite joins and no completeness of h is assumed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.13 (Fixing a dense subalgebra)",
+    "pages": [
+      40
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [
+    "paper-8.1-order-density",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For any x in C, suppose x meet complement(h(x)) is positive. By density choose a in A with 0 < a <= x meet complement(h(x)).",
+      "uses": [
+        "paper-8.1-order-density"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Since a <= x and h is order preserving, a = h(a) <= h(x). But also a <= complement(h(x)), so a = 0, a contradiction. Thus x meet complement(h(x)) = 0, and hence x <= h(x), for every x.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Apply the inequality to complement(x) and use h(complement(x)) = complement(h(x)). Taking complements gives h(x) <= x. Antisymmetry now gives h(x) = x for all x.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "Boolean algebra homomorphism endomorphism fixes order dense subalgebra identity",
+      "results": "LeanSearch returned generic BoolAlg morphism and inclusion identities, not this dense-subalgebra rigidity theorem.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch; rg (local pinned Mathlib and library sources)",
+      "query": "A Boolean algebra endomorphism that fixes every element of an order dense Boolean subalgebra is the identity; OrderDense|order_dense|order dense|order-dense in Mathlib/Order and lean/Paper",
+      "results": "LeanSearch returned BoolAlg identity formulas and BooleanSubalgebra inclusion identities, with no dense-subalgebra rigidity theorem. Local search found only the existing Paper.IsOrderDense predicate; use that predicate with BooleanSubalgebra and BoundedLatticeHom. BoundedLatticeHom.ext and BoundedLatticeHom.id express the conclusion.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing library/DAG",
+      "query": "disjoint_compl_right_iff; disjoint_iff; bot_lt_iff_ne_bot; OrderHomClass.mono; BooleanAlgebra.inf_compl_le_bot; compl_le_compl_iff_le; map_compl'",
+      "results": "Reused Mathlib Boolean order/complement and homomorphism lemmas directly; no new auxiliary theorem or module is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.13 (Fixing a dense subalgebra)",
+    "pages": [
+      40
+    ],
+    "note": "Follows the supplied paper; implicit elementary steps are written out."
+  },
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FixingDenseSubalgebra",
+    "declaration": "Paper.eq_id_of_fixes_order_dense_subalgebra",
+    "statement": "theorem Paper.eq_id_of_fixes_order_dense_subalgebra {C : Type*} [BooleanAlgebra C]\n    (A : BooleanSubalgebra C) (hA : Paper.IsOrderDense (A : Set C))\n    (h : BoundedLatticeHom C C) (hfix : ∀ a ∈ A, h a = a) :\n    h = BoundedLatticeHom.id C"
+  },
+  "formalization_notes": "The source Lemma 6.13 and its use in Theorem 8.2 are checked against the local page-numbered paper text. The ambient C is an arbitrary Boolean algebra with no Nontrivial or completeness assumption. A is Mathlib BooleanSubalgebra C; Paper.IsOrderDense (A : Set C) is precisely positive-element order density. The ordinary Boolean endomorphism is BoundedLatticeHom C C, which preserves complement by map_compl' and need not preserve any infinite joins. Pointwise fixation is ∀ a ∈ A, h a = a; the conclusion is equality of bundled homomorphisms with BoundedLatticeHom.id C, equivalently equality at every element. Sandbox-only Lean checks verify that in a subsingleton Boolean algebra density is vacuous and every endomorphism is the identity; the top subalgebra is dense and fixing it implies equality with the identity; and bounded lattice homomorphisms fix bottom/top and preserve complement. Mathematically, the minimal subalgebra {bottom, top} can only be dense when every positive element is top, so it introduces no counterexample. Density is essential: the automorphism of the power-set algebra of a two-element set induced by swapping its points fixes {empty, full} but is not the identity; that subalgebra is not dense. Paper.eq_id_of_fixes_order_dense_subalgebra is proved without sorry, following the complete source proof in its docstring. The proof first shows x <= h x using positive-element density and OrderHomClass.mono, then obtains h x <= x by map_compl' and compl_le_compl_iff_le. All existing imports and the frozen declaration signature are preserved.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w001/s3-paper-6.13/Verify.lean",
+    "note": "Verify.lean contains an exact copy of the delivered module followed by #print axioms Paper.eq_id_of_fixes_order_dense_subalgebra; it compiled successfully in 1.2 seconds."
+  }
+}

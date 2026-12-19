@@ -1,0 +1,110 @@
+{
+  "id": "paper-6.6-general-factor",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Regularity of arbitrary Boolean coproduct factors",
+  "statement": "For a family of nontrivial Boolean algebras B_i and any Boolean coproduct presentation with canonical maps inclusion_i:B_i -> H, every canonical factor map inclusion_i is a regular Boolean embedding. The family and carrier may lie in independent universes, and the factor index type is arbitrary.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Generalization of the rectangle argument of Lemma 6.6",
+    "pages": [
+      37,
+      38
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "paper-2.18-regular"
+  ],
+  "proof_deps": [
+    "paper-2.17",
+    "paper-2.18-regular",
+    "mathlib-boolean-hom",
+    "mathlib-finite-meet-fold"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 6.6, with the same rectangle proof generalized to an arbitrary family",
+    "pages": [
+      37,
+      38
+    ],
+    "note": "The worker wrote out the arbitrary-family generalization. Its binary specialization is exactly the source lemma."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Fix a factor i and a maximal antichain M in B_i. The rectangle test makes inclusion_i injective. Consequently the image of each positive member stays positive. Distinct image members come from distinct members of M; preservation of meet and bottom carries their disjointness to H. Thus inclusion_i(M) is an antichain.",
+      "uses": [
+        "paper-2.17",
+        "paper-2.18-regular",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Given a nonzero x in H, the rectangle test supplies a nonzero rectangle r with finite support F below x. Each supported entry b_j is positive. Let a=b_i when i is in F, and a=top otherwise. Nontriviality of B_i makes a positive also in the second case. Maximality of M supplies p in M with a meet p nonzero.",
+      "uses": [
+        "paper-2.17",
+        "paper-2.18-regular"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "On the support insert i F define c_i=a meet p and c_j=b_j for j different from i. For these other indices membership in insert i F implies membership in F. Every c_j is positive, so the rectangle test makes the new rectangle r_prime nonzero. Its finite-meet bound at i and preservation of meet give r_prime <= inclusion_i(p). For each old supported j different from i the entry is unchanged; at i the new entry is below a=b_i. The finite-meet bounds therefore give r_prime <= r <= x.",
+      "uses": [
+        "paper-2.17",
+        "mathlib-boolean-hom",
+        "mathlib-finite-meet-fold"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "If x meet inclusion_i(p) were zero, the positive rectangle r_prime below both would be zero, a contradiction. Thus x is compatible with an image member. This proves maximality of the image antichain and, together with injectivity, regularity. Empty supports are covered by a=top, and the empty index family has no factor i to which the assertion must apply.",
+      "uses": [
+        "paper-2.18-regular"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "Lean LSP local search (server PATH lacks rg), shell rg, and direct inspection of the pinned Mathlib and project DAG",
+      "query": "regular embedding; maximal antichain; Boolean coproduct; Finset.inf_le; Finset.le_inf; Set.PairwiseDisjoint; factor regularity",
+      "results": "Mathlib Order/Antichain.lean supplies general relation antichains but no regular Boolean coproduct-factor theorem. Mathlib supplies the finite-meet order bounds and homomorphism preservation identities. The project already contains the rectangle test (paper-2.17), regularity predicates (paper-2.18-regular), and the binary statement paper-6.6. No existing arbitrary-family regularity lemma was found.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.CoproductFactorRegularity",
+  "declaration": "Paper.BooleanAlgebra.regular_coproduct_factor",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CoproductFactorRegularity",
+    "declaration": "Paper.BooleanAlgebra.regular_coproduct_factor",
+    "statement": "theorem Paper.BooleanAlgebra.regular_coproduct_factor {ι : Type u} {B : ι → Type v} [∀ i, BooleanAlgebra (B i)]\n    [∀ i, Nontrivial (B i)] {H : Type w} [BooleanAlgebra H]\n    (inclusion : ∀ i, BoundedLatticeHom (B i) H)\n    (hcoproduct : Paper.IsBooleanCoproduct B inclusion) (i : ι) :\n    Paper.BooleanAlgebra.IsRegularEmbedding (inclusion i)",
+    "imports": [
+      "Paper.BooleanAlgebra.RectangleTest",
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  },
+  "edge_cases": [
+    "Empty rectangle support: choose top in the selected factor and insert that factor.",
+    "Selected factor absent from a nonempty support: the same top-entry argument applies.",
+    "Selected factor already supported: replace only its old entry by its meet with an antichain member.",
+    "Empty index family: no selected factor exists, so the assertion is vacuous.",
+    "No completeness, cardinality, or decidability hypothesis is introduced. Classical decidability is confined to the proof."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "direct_compile": "Passed tools/lean_file.sh on the complete helper module. A combined sandbox file containing this helper and the exact binary theorem also compiled, and #print axioms for both contains only the three allowed axioms."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "paper-8.2-directed-quotient-extension",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Compatible maps on a directed union extend to a complete target",
+  "statement": "For a nonempty directed family of Boolean subalgebras of C, compatible bounded lattice homomorphisms from the members into a complete Boolean algebra Q admit a simultaneous extension from C into Q.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Compatible maps on a directed union extend to a complete target",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-6.11",
+    "mathlib-boolean-subalgebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Form the literal union as a Boolean subalgebra. Nonemptiness supplies bottom; complements remain in the same member; any two elements lie in a common larger member, where their meet and join are computed.",
+      "uses": [
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose one containing subalgebra for each union element. Two choices have a common larger subalgebra; the compatibility equations show that their quotient values agree there.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Compute the two operands of a binary operation in a common member, using the previous agreement to identify their values. Compute bottom and top in one fixed member. The resulting union map is a bounded lattice homomorphism.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Apply Sikorski to the union subalgebra. Its extension agrees with the union map and therefore with each original map.",
+      "uses": [
+        "paper-6.11"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Compatible maps on a directed union extend to a complete target",
+    "pages": [
+      62
+    ],
+    "note": "Expands the indicated source construction with explicit transport and compatibility arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, shared library, and DAG",
+      "query": "Compatible maps on a directed union extend to a complete target; BooleanSubalgebra; BoundedLatticeHom; directed union; ccc; insertion parameters",
+      "results": "No duplicate paper-specific theorem was found. Reused the declarations listed in the proof dependencies and Mathlib BooleanSubalgebra.map/inclusion, bounded lattice homomorphisms, cardinal countability, and order isomorphism APIs.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The index family may have a single member or repeated subalgebras.",
+    "No ccc, density, nontriviality or completeness assumption is needed on C.",
+    "Only Q is complete; the extension is not asserted to preserve infinite joins."
+  ],
+  "module": "Paper.BooleanAlgebra.DirectedQuotientExtension",
+  "declaration": "Paper.BooleanAlgebra.exists_extension_of_directed_subalgebras",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DirectedQuotientExtension",
+    "declaration": "Paper.BooleanAlgebra.exists_extension_of_directed_subalgebras",
+    "declarations": [
+      "Paper.BooleanAlgebra.exists_extension_of_directed_subalgebras"
+    ],
+    "statement": "theorem to this subalgebra.\n-/\ntheorem exists_extension_of_directed_subalgebras {ι : Type u} [Nonempty ι]\n    {C : Type v} [BooleanAlgebra C] {Q : Type w} [CompleteBooleanAlgebra Q]\n    (A : ι → BooleanSubalgebra C) (hdir : Directed (· ≤ ·) A)\n    (q : ∀ i, BoundedLatticeHom (A i) Q)\n    (hq : ∀ i j (h : A i ≤ A j), (q j).comp (BooleanSubalgebra.inclusion h) = q i) :\n    ∃ f : BoundedLatticeHom C Q, ∀ i (x : A i), f x = q i x",
+    "imports": [
+      "Paper.BooleanAlgebra.Sikorski"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py; actual import graph and downstream BooleanRetractionObstruction also compiled."
+  },
+  "formalization_notes": "Fully proved and checked with only standard axioms. It handles the map-gluing and extension part of the limit construction once the earlier stage images are available."
+}

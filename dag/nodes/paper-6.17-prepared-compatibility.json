@@ -1,0 +1,141 @@
+{
+  "id": "paper-6.17-prepared-compatibility",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Compatibility of prepared cells with agreeing common signs",
+  "statement": "Two nonzero tree-algebra cells prepared at the same natural cutoff have nonzero meet if, for every node in both supports, membership in their positive sets agrees.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Compatibility of two prepared cells in the proof of Lemma 6.17",
+    "pages": [
+      41,
+      42
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.13",
+    "paper-6.15"
+  ],
+  "proof_deps": [
+    "paper-3.14",
+    "paper-3.3-branch-restriction-data",
+    "paper-3.13",
+    "paper-6.15",
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The forced set of the union of two positive sets is the union of their forced sets, by distributing the branch witness over membership in the finite union. In a prepared positive cell, a forced node of length at most k is already positive: an added zeroth restriction at such a length has level below k, is in the support by preparation, and cannot be negative by the first cell test. A forced branch is already positive because all added restrictions have finite length.",
+      "uses": [
+        "paper-3.13",
+        "paper-6.15",
+        "paper-3.14",
+        "paper-3.3-branch-restriction-data"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Agreement on the common support implies the unions P and N of the positive and negative sets are disjoint. Every negative node has length at most k or is a branch. If it belonged to either forced set, the preceding observation would make it positive in the union, contradicting this disjointness. Thus the first cell test holds for the union.",
+      "uses": [
+        "paper-6.15",
+        "paper-3.13",
+        "paper-3.14"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Fix a positive branch η from one of the cells. At i<k, both forbidden restrictions are in its support. A restriction forced by the other cell has length i+1≤k, hence is positive there; common-sign agreement makes it positive in the original cell as well. Thus both restrictions forced by the union would already be forced by the original cell, violating its second cell test.",
+      "uses": [
+        "paper-3.3-branch-restriction-data",
+        "paper-6.15",
+        "paper-3.14"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "At k≤i, each forbidden restriction has length i+1>k and is in neither support. Its forced-set membership must come from a positive branch ζ whose zeroth restriction at some level j equals it. Prefix rigidity forces j=i and equality of the length-k prefixes. A supplier in the original support would equal η by preparation, contradicting distinct restriction choices, so it must come from the other support. If both forbidden restrictions were forced, prefix separation in that other support would identify their supplier branches; then the first and second restrictions of η would be equal, again impossible.",
+      "uses": [
+        "paper-3.3-branch-restriction-data",
+        "paper-6.15",
+        "paper-3.14"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Apply the branch argument to positive branches from either side, reversing sign agreement for the second side. The cell test makes the union cell nonzero. Finite infimum union identities, associativity, and commutativity identify it with the meet of the original cells.",
+      "uses": [
+        "paper-3.14",
+        "paper-3.13",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Compatibility of two prepared cells in the proof of Lemma 6.17",
+    "pages": [
+      41,
+      42
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, then shell rg and direct installed-source inspection",
+      "query": "preparedCells compatibility; prepared signs support; forcedSet union; cell_nonzero_iff; branch restriction data",
+      "results": "No exact compatibility theorem was found in Mathlib or the project. The proof uses the exact existing Tree.cell_nonzero_iff and the new branch prefix-rigidity observations. It follows both low-level and high-level cases of the source; no combinatorial assumption is added to preparedness."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The source cells may be identical, so repeated finite supports and repeated family values remain allowed.",
+    "The cutoff boundary i=k is in the large-level case.",
+    "Common positive or negative branches are permitted.",
+    "Empty supports and empty intersections are permitted.",
+    "An explicit sandbox example checks identical cells and one checks two empty supports."
+  ],
+  "module": "Paper.Tree.PreparedCellCompatibility",
+  "declaration": "Paper.Tree.preparedCells_inf_ne_bot",
+  "declarations": [
+    "Paper.Tree.preparedCells_inf_ne_bot"
+  ],
+  "lean_statement": "theorem Tree.preparedCells_inf_ne_bot {L : Set (Ordinal.{u})} (I : Tree L)\n    {P₀ N₀ P₁ N₁ : Finset I.Node} {k : ℕ}\n    (h₀ : I.IsPrepared P₀ N₀ k) (h₁ : I.IsPrepared P₁ N₁ k)\n    (hc₀ : I.signedCell P₀ N₀ ≠ ⊥) (hc₁ : I.signedCell P₁ N₁ ≠ ⊥)\n    (hagree : ∀ z, z ∈ I.cellSupport P₀ N₀ → z ∈ I.cellSupport P₁ N₁ →\n      (z ∈ P₀ ↔ z ∈ P₁)) :\n    I.signedCell P₀ N₀ ⊓ I.signedCell P₁ N₁ ≠ ⊥",
+  "lean": {
+    "module": "Paper.Tree.PreparedCellCompatibility",
+    "declaration": "Paper.Tree.preparedCells_inf_ne_bot",
+    "declarations": [
+      "Paper.Tree.preparedCells_inf_ne_bot"
+    ],
+    "statement": "namespace Paper\n\ntheorem Tree.preparedCells_inf_ne_bot {L : Set (Ordinal.{u})} (I : Tree L)\n    {P₀ N₀ P₁ N₁ : Finset I.Node} {k : ℕ}\n    (h₀ : I.IsPrepared P₀ N₀ k) (h₁ : I.IsPrepared P₁ N₁ k)\n    (hc₀ : I.signedCell P₀ N₀ ≠ ⊥) (hc₁ : I.signedCell P₁ N₁ ≠ ⊥)\n    (hagree : ∀ z, z ∈ I.cellSupport P₀ N₀ → z ∈ I.cellSupport P₁ N₁ →\n      (z ∈ P₀ ↔ z ∈ P₁)) :\n    I.signedCell P₀ N₀ ⊓ I.signedCell P₁ N₁ ≠ ⊥\n\nend Paper",
+    "imports": [
+      "Paper.Tree.PreparedCells",
+      "Paper.Tree.CellTest",
+      "Paper.Tree.BranchRestrictionData"
+    ]
+  },
+  "formalization_notes": "The complete proof is delivered without sorry, axioms, new definitions, or changes to frozen statements. Every reusable helper is recorded in the DAG and has its own module. The LSP search backend lacked rg; shell rg and direct pinned-source inspection supplied the searches.",
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-6.17/CompatibilityCheck.lean",
+    "exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "upstream_sorry": [
+      "Paper.Tree.cell_nonzero_iff"
+    ]
+  }
+}

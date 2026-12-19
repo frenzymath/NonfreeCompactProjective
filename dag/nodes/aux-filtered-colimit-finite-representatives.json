@@ -1,0 +1,84 @@
+{
+  "id": "aux-filtered-colimit-finite-representatives",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Common-stage representatives for finitely many filtered-colimit elements",
+  "statement": "Given a finite family of type-valued diagrams over one small filtered category and a colimit cocone for each, every finite family of elements of the colimits has representatives at one common diagram object.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9, finite-stage argument"
+  },
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "The finite-stage argument, generalized to type-valued diagrams"
+  },
+  "stmt_deps": [
+    "mathlib-filtered-colimit-elements"
+  ],
+  "proof_deps": [
+    "mathlib-filtered-colimit-elements"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-filtered-colimit-elements"
+      ],
+      "text": "Choose a representative j(i), y(i) of each given element by joint surjectivity of its colimit cocone."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-filtered-colimit-elements"
+      ],
+      "text": "Apply IsFiltered.sup_objs_exists to the finite image of i ↦ j(i), obtaining k and arrows j(i) → k."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "text": "Transport each representative along its arrow. The colimit cocone equation shows that its image remains the given element."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg, direct Mathlib source inspection, and gated Lean #check",
+      "date": "2026-11-15",
+      "query": "finite common representatives; finite common transition for equality in colimits",
+      "scope": "Mathlib/CategoryTheory/Limits/Types/Filtered.lean; CategoryTheory/Filtered/Basic.lean",
+      "results": "No theorem with this exact finite-family interface was found. The proof combines the matched element/equality and finite-cocone lemmas."
+    }
+  ],
+  "module": "Paper.CategoryTheory.FilteredColimitFiniteRepresentatives",
+  "declaration": "Paper.filteredColimit_finite_representatives",
+  "lean": {
+    "module": "Paper.CategoryTheory.FilteredColimitFiniteRepresentatives",
+    "declaration": "Paper.filteredColimit_finite_representatives",
+    "statement": "theorem filteredColimit_finite_representatives\n    {J : Type v} [SmallCategory J] [IsFiltered J]\n    {I : Type w} [Finite I] (D : I → J ⥤ Type v)\n    (c : ∀ i, Cocone (D i)) (hc : ∀ i, IsColimit (c i))\n    (x : ∀ i, (c i).pt) :\n    ∃ (j : J) (y : ∀ i, (D i).obj j), ∀ i, (c i).ι.app j (y i) = x i"
+  },
+  "edge_cases": [
+    "The finite family may be empty.",
+    "The finite-family universe is independent of the common diagram/value universe.",
+    "No assumption of a directed preorder or thin indexing category is made."
+  ],
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/preflight.py",
+    "compile_gate": "Each Lean CLI invocation runs through tools/compile_slot.py timeout 60 with two Lean threads.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/FilteredColimitFiniteRepresentatives.log",
+    "axiom_log": "lean/.sandbox/w025/s3-paper-10.9-filtered-evaluation/Axioms.log"
+  }
+}

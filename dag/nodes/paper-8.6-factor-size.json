@@ -1,0 +1,96 @@
+{
+  "id": "paper-8.6-factor-size",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Size of the countable coproduct factors (Definition 7.5)",
+  "statement": "For every test family F and gamma < F.lam, the factor G_gamma, the countable coproduct of copies of E_gamma, has cardinality at most F.lam.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Size of the countable coproduct factors (Definition 7.5)",
+    "pages": [
+      46
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5"
+  ],
+  "proof_deps": [
+    "paper-7.5",
+    "paper-2.16",
+    "paper-8.6-generated-size",
+    "mathlib-cardinal-range-le",
+    "mathlib-infinite-cardinal-square"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use all the copied elements, indexed by Nat times E_gamma, as a generating family. This index set has cardinality aleph_0 times |E_gamma| <= lambda times lambda = lambda.",
+      "uses": [
+        "paper-7.5",
+        "mathlib-infinite-cardinal-square"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The range is no larger than its index set. The coproduct generation property says the Boolean closure of this range is the whole coproduct; apply it to that closure, which is closed under all Boolean operations.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-cardinal-range-le"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply the finite-expression bound with F.power_aleph0.",
+      "uses": [
+        "paper-8.6-generated-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Size of the countable coproduct factors (Definition 7.5)",
+    "pages": [
+      46
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TestFamilyFactorSize",
+    "declaration": "Paper.TestFamily.cardinal_mk_G_le",
+    "declarations": [
+      "Paper.TestFamily.cardinal_mk_G_le"
+    ],
+    "statement": "theorem cardinal_mk_G_le (F : TestFamily.{u}) (γ : F.Index) :\n    Cardinal.mk (F.G γ) ≤ F.lam",
+    "imports": [
+      "Paper.BooleanAlgebra.TestFamily",
+      "Paper.BooleanAlgebra.GeneratedSize"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "New supporting theorem, fully proved; no existing declaration, definition or hypothesis changes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

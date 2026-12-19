@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-successor-cardinal-regular",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "The successor of an infinite cardinal is regular",
+  "statement": "For every infinite cardinal kappa, its successor cardinal kappa^+ is regular.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "First paragraph of the proof of Lemma 4.5",
+    "pages": [
+      24
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-regular"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "For an infinite cardinal kappa the successor cardinal is regular; isRegular_succ",
+      "results": "LeanSearch returned Cardinal.isRegular_succ, verified at Regular.lean line 76 with exactly the infinitude hypothesis. No existing DAG node states this theorem."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Regular",
+    "declaration": "Cardinal.isRegular_succ",
+    "match": "exact",
+    "statement": "{kappa : Cardinal} (h : aleph_0 <= kappa) : Cardinal.IsRegular (Order.succ kappa)",
+    "specialization": "Take kappa = theta = 2^c, using aleph_0 < c < theta."
+  },
+  "edge_cases": [
+    "The predecessor cardinal must be infinite; this theorem is not a statement about finite successor cardinals."
+  ]
+}

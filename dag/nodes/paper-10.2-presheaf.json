@@ -1,0 +1,74 @@
+{
+  "id": "paper-10.2-presheaf",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Abelian-group-valued presheaf on the bounded test site",
+  "statement": "A presheaf of abelian groups on Cκ is a contravariant functor M:Cκᵒᵖ→AddCommGrpCat. For U it has a group M(U), and a map f:V→U induces the restriction homomorphism f*:M(U)→M(V); functoriality gives id*=id and (f∘g)*=g*∘f*. Elements of M(U) are sections over U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, first paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Functor Cᵒᵖ ⥤ AddCommGrpCat; Presheaf; AddCommGrpCat",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory and Algebra/Category/Grp",
+      "results": "Mathlib represents presheaves with values in a category A as functors Cᵒᵖ⥤A. AddCommGrpCat is the category of abelian groups with homomorphisms. The bounded Cκ and this specialization are paper-specific.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "definition_components": [
+    {
+      "name": "contravariant functor",
+      "uses": [
+        "paper-10.1-test-space-category"
+      ],
+      "text": "Take a functor on the opposite of Cκ."
+    },
+    {
+      "name": "abelian values",
+      "uses": [
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Use AddCommGrpCat as coefficient category, with no cardinality restriction on each value group."
+    },
+    {
+      "name": "restriction notation",
+      "uses": [],
+      "elementary": true,
+      "text": "Write M.map(f.op) as f* and read it as pullback/restriction of sections."
+    }
+  ],
+  "edge_cases": [
+    "The empty space is an object and its value M(∅) is initially an arbitrary abelian group before imposing the sheaf condition.",
+    "The presheaf definition alone does not imply injectivity, surjectivity, or a sheaf condition for restriction maps."
+  ],
+  "module": "Paper.CategoryTheory.Presheaf",
+  "declaration": "Paper.AbelianPresheaf",
+  "lean": {
+    "module": "Paper.CategoryTheory.Presheaf",
+    "declaration": "Paper.AbelianPresheaf",
+    "statement": "universe u\n\nabbrev Paper.AbelianPresheaf (κ : Cardinal.{u}) :=\n  (Paper.TestSpaceCategory κ)ᵒᵖ ⥤ AddCommGrpCat.{u}"
+  },
+  "formalization_notes": [
+    "The paper-specific presheaf is represented by the transparent abbreviation `Paper.AbelianPresheaf κ` for the Mathlib functor type `(Paper.TestSpaceCategory κ)ᵒᵖ ⥤ AddCommGrpCat`. The opposite source category gives contravariant restriction maps exactly as in Definition 10.2.",
+    "For `f : V ⟶ U`, `M.map f.op` has type `M.obj (op U) ⟶ M.obj (op V)`, so it is the restriction homomorphism from sections over U to sections over V. The functor laws `M.map_id` and `M.map_comp` are the identity and composition laws in the source.",
+    "The coefficient category is `AddCommGrpCat.{u}` at the same auxiliary universe as the bounded test site. This is only a universe choice for the bundled category and imposes no cardinality bound on any value group; in particular M(∅) is arbitrary until the later sheaf condition is imposed.",
+    "The module imports the already stated bounded test-space category and Mathlib’s additive-group category. No sheaf condition, coverage, morphism object, or additional data is introduced at this node; those are separate Definition 10.2 nodes."
+  ],
+  "validation": {
+    "command": "SHEAF_GROUP=w020 tools/lean_file.sh lean/.sandbox/w020/s2-paper-10.2-presheaf/lean/Paper/CategoryTheory/Presheaf.lean",
+    "result": "compiled",
+    "edge_check": "A sandbox-only check elaborates M.obj (op U), M.map f.op, M.map_id, and M.map_comp for arbitrary bounded test objects and composable maps."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-continuum-countable-arithmetic",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Countable sequences and countable addition at the continuum",
+  "statement": "The cardinal of all natural-number sequences is aleph0^aleph0 = continuum; aleph0 + continuum = continuum, and aleph0 < continuum.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Continuum.lean",
+    "label": "Cardinal.aleph0_power_aleph0; Cardinal.aleph0_add_continuum; Cardinal.aleph0_lt_continuum"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "aleph0_power_aleph0|aleph0_add_continuum|aleph0_lt_continuum",
+      "results": "Exact declarations occur in Cardinal/Continuum.lean, including the sequence identity at line 169 and addition identity at line 103. Existing DAG nodes mention the sequence identity only in search reports, and none records these matches.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Continuum",
+    "declaration": "Cardinal.aleph0_power_aleph0; Cardinal.aleph0_add_continuum; Cardinal.aleph0_lt_continuum",
+    "match": "exact"
+  }
+}

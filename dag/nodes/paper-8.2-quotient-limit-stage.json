@@ -1,0 +1,147 @@
+{
+  "id": "paper-8.2-quotient-limit-stage",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Complete limit stage with compatible quotients and cardinal bound",
+  "statement": "A continuous nonempty well-ordered diagram of complete ccc stages with designated order-dense algebras, regular compatible dense transitions and complete compatible ambient transitions has a same-universe complete ccc cone stage. Its designated dense algebra is the union of the old dense images, all cone maps and quotients commute, the dense cone maps are regular, and the carrier is at most kappa whenever the index and dense stages are at most infinite kappa with kappa^aleph0=kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Complete limit stage with compatible quotients and cardinal bound",
+    "pages": [
+      49,
+      60,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-2.18-regular",
+    "paper-6.12",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7-algebraic-boolean-limit",
+    "paper-7-continuous-regular-diagram",
+    "paper-7-directed-cone-regularity",
+    "paper-7-regular-diagram-completion",
+    "paper-8.2-directed-diagram-quotient",
+    "paper-7.3-ccc-pullback",
+    "paper-7.3-ccc-dense-embedding",
+    "paper-7.3-dense-regular-restriction",
+    "paper-8.6-dense-completion-size",
+    "mathlib-cardinal-sum-bound",
+    "mathlib-cardinal-range-le",
+    "mathlib-infinite-cardinal-product-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Build the algebraic direct limit of the designated dense algebras using their identity, composition and injectivity laws. Its canonical maps are compatible and cover its carrier. Pull ccc back to the dense stages, apply the continuous regular diagram theorem to the limit, and obtain regularity of its canonical maps.",
+      "uses": [
+        "paper-7-algebraic-boolean-limit",
+        "paper-7.3-ccc-pullback",
+        "paper-7-continuous-regular-diagram",
+        "paper-7-directed-cone-regularity"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The direct-limit cardinal is bounded by the sum of dense-stage cardinals. Bound this sum by the index cardinal times the supremum of the dense-stage cardinals, hence by kappa using the infinite product bound.",
+      "uses": [
+        "mathlib-cardinal-sum-bound",
+        "mathlib-infinite-cardinal-product-bound"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Regard each old complete stage as the completion of its dense subalgebra. The commuting dense/complete square makes every old transition a completion extension. Complete the regular cone in the original universe, obtaining compatible complete cone maps.",
+      "uses": [
+        "paper-7-regular-diagram-completion"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Designate the range of the completion embedding as the new dense algebra. It is dense by the completion data, its carrier is at most the algebraic limit cardinal, and density transfers ccc to the completion. The dense-completion bound gives size at most kappa.",
+      "uses": [
+        "mathlib-cardinal-range-le",
+        "paper-7.3-ccc-dense-embedding",
+        "paper-8.6-dense-completion-size"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Compose each algebraic cone map with the completion embedding and restrict to the designated range. These dense maps commute with every old dense transition and with the complete cone maps. Coverage of the algebraic limit makes them cover the designated range. The dense restriction theorem applied to the complete cone maps proves their regularity.",
+      "uses": [
+        "paper-7.3-dense-regular-restriction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "Apply the directed-diagram quotient extension theorem to the old complete stages and their compatible injective cone. It gives one quotient on the new complete stage with all required commuting equations.",
+      "uses": [
+        "paper-8.2-directed-diagram-quotient"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Complete limit stage with compatible quotients and cardinal bound",
+    "pages": [
+      49,
+      60,
+      62
+    ],
+    "note": "Expands the source identification of stages with their images and the limit-stage construction, retaining all dependent carriers and commuting maps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and the DAG; attempted lean_local_search",
+      "query": "regular Boolean embedding composition/cancellation/isomorphism; continuous varying-carrier regular ccc diagram; Ordinal.enum/typein; complete quotient limit stage with dense-union and cardinal bounds",
+      "results": "No duplicate project theorem or Mathlib theorem with these Boolean interfaces was found. Reused the existing regular-cone, completion-cone, directed-quotient, cardinal and ccc lemmas. Mathlib Ordinal.enum and typein supply well-order reindexing. The LSP local-search backend could not find rg on its PATH; shell rg and installed sources supplied the searches."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientLimitStage",
+  "declaration": "Paper.exists_quotientLimitStage",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientLimitStage",
+    "declaration": "Paper.exists_quotientLimitStage",
+    "declarations": [
+      "Paper.exists_quotientLimitStage"
+    ],
+    "statement": "theorem exists_quotientLimitStage {I : Type u}\n    [LinearOrder I] [WellFoundedLT I] [Nonempty I]\n    {Q : Type v} [CompleteBooleanAlgebra Q]\n    (S : I \u2192 InsertionStage.{u})\n    (hSdense : \u2200 i, IsOrderDense ((S i).dense : Set (S i).Carrier))\n    (hSccc : \u2200 i, BooleanAlgebra.IsCCC (S i).Carrier)\n    (e : \u2200 i k, i \u2264 k \u2192 BoundedLatticeHom (S i).Carrier (S k).Carrier)\n    (he : \u2200 i k h, BooleanAlgebra.IsJoinPreservingEmbedding (e i k h))\n    (d : \u2200 i k, i \u2264 k \u2192 BoundedLatticeHom (S i).dense (S k).dense)\n    (hd : \u2200 i k h, (S k).dense.subtype.comp (d i k h) =\n      (e i k h).comp (S i).dense.subtype)\n    (hdregular : \u2200 i k h, BooleanAlgebra.IsRegularEmbedding (d i k h))\n    (hdid : \u2200 i, d i i le_rfl = BoundedLatticeHom.id (S i).dense)\n    (hdcomp : \u2200 i k l (hik : i \u2264 k) (hkl : k \u2264 l),\n      (d k l hkl).comp (d i k hik) = d i l (hik.trans hkl))\n    (hcontinuous : \u2200 i, Order.IsSuccLimit i \u2192\n      \u2200 a : (S i).dense, \u2203 k, \u2203 h : k < i, \u2203 b, d k i h.le b = a)\n    (q : \u2200 i, BoundedLatticeHom (S i).Carrier Q)\n    (hq : \u2200 i k h, (q k).comp (e i k h) = q i)\n    {\u03ba : Cardinal.{u}} (h\u03ba : Cardinal.aleph0 \u2264 \u03ba)\n    (hpow : \u03ba ^ Cardinal.aleph0 = \u03ba) (hI : Cardinal.mk I \u2264 \u03ba)\n    (hsize : \u2200 i, Cardinal.mk (S i).dense \u2264 \u03ba) :\n    \u2203 (T : InsertionStage.{u})\n      (E : \u2200 i, BoundedLatticeHom (S i).Carrier T.Carrier)\n      (r : BoundedLatticeHom T.Carrier Q),\n      BooleanAlgebra.IsCCC T.Carrier \u2227 IsOrderDense (T.dense : Set T.Carrier) \u2227\n      Cardinal.mk T.Carrier \u2264 \u03ba \u2227\n      (\u2200 i, BooleanAlgebra.IsJoinPreservingEmbedding (E i)) \u2227\n      (\u2200 i k h, (E k).comp (e i k h) = E i) \u2227\n      (\u2200 i, r.comp (E i) = q i) \u2227\n      \u2203 J : \u2200 i, BoundedLatticeHom (S i).dense T.dense,\n        (\u2200 i, T.dense.subtype.comp (J i) = (E i).comp (S i).dense.subtype) \u2227\n        (\u2200 i, BooleanAlgebra.IsRegularEmbedding (J i)) \u2227\n        (\u2200 i k h, (J k).comp (d i k h) = J i) \u2227\n        \u2200 a : T.dense, \u2203 i b, J i b = a",
+    "imports": [
+      "Paper.BooleanAlgebra.DirectedBooleanLimit",
+      "Paper.BooleanAlgebra.ContinuousRegularDiagram",
+      "Paper.BooleanAlgebra.RegularDiagramCompletion",
+      "Paper.BooleanAlgebra.DirectedDiagramQuotient",
+      "Paper.BooleanAlgebra.DenseEmbeddingCCC",
+      "Paper.BooleanAlgebra.DenseCompletionSize",
+      "Paper.BooleanAlgebra.DenseRegularRestriction",
+      "Paper.BooleanAlgebra.InsertionChain"
+    ]
+  },
+  "edge_cases": [
+    "The index need not have limit order type; singleton and last-stage diagrams are allowed.",
+    "The quotient target is complete, may inhabit an arbitrary universe, and is not assumed nontrivial, ccc or cardinal-bounded.",
+    "No carrier resizing is required: both the algebraic limit and its chosen completion inhabit the original universe."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed using sandbox/preflight.py, every compiler through tools/compile_slot.py, with sandbox-only artifacts, two Lean threads and a 60-second limit. Combined-import #print axioms audit passed with exactly the allowed axioms."
+  }
+}

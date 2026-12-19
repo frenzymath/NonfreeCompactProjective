@@ -1,0 +1,107 @@
+{
+  "id": "paper-10.9-local-lift",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Local lifts of sections along epimorphisms of sheaves",
+  "statement": "In the abelian sheaf category of Definition 10.4, if q : M → N is a categorical epimorphism, X is a test space, and n ∈ N(X), then there is a finite covering family (U_j → X)_j and sections m_j ∈ M(U_j) whose images in N(U_j) equal the restrictions of n.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      69
+    ],
+    "label": "Proof of Proposition 10.9, projectivity paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.4"
+  ],
+  "proof_deps": [
+    "mathlib-sheaf-epi-locally-surjective",
+    "paper-10.1-finite-cover-basis"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-sheaf-epi-locally-surjective"
+      ],
+      "text": "Apply Sheaf.isLocallySurjective_iff_epi' to q in the bounded sheaf category with coefficient universe u+1. Its hypotheses follow from the ordinary abelian group abelian-category, limits, colimits, and epi/mono preservation instances, and generic sheafification and abelian-sheaf instances. The generic proof factors q into a locally surjective map followed by a locally injective map. The second map is mono and, since q is epi, also epi; balancedness makes it an isomorphism. Thus q is locally surjective."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-sheaf-epi-locally-surjective",
+        "paper-10.1-finite-cover-basis"
+      ],
+      "text": "Presheaf.imageSieve_mem says that the sieve of maps along which n lies in the image of q is covering. Apply exists_finiteCover_of_mem_generatedTopology to obtain a jointly surjective Fin k-indexed family contained in this image sieve."
+    },
+    {
+      "step": 3,
+      "elementary": true,
+      "text": "Membership of every family arrow in the image sieve is definitionally an existential preimage of the restriction of n. Use classical choice on these witnesses to obtain the dependent family m. Pair the covering certificate with the witness equations to obtain the original frozen conclusion."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "cokernel sheaf sheafification of presheaf cokernel; local equality criterion for sheafification",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites",
+      "results": "Mathlib contains generic sheafification and cokernel infrastructure, but no theorem stated for the paper’s fixed κ-small abelian sheaf category and its finite-cover site. The three steps are therefore recorded from the paper’s sheafification argument.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib sources and current project DAG",
+      "query": "IsLocallySurjective; imageSieve; Sheaf.isLocallySurjective_iff_epi'; localSheafification; finite-cover topology basis",
+      "scope": "Mathlib/CategoryTheory/Sites/{LocallySurjective,EpiMono,Coverage}.lean; Paper/CategoryTheory/LocalSheafification.lean; Paper/Topology/{CoveringCoverage,GeneratedTopology}.lean",
+      "results": "The current library already proves local equality in paper-10.11-local-sheafification. Mathlib Sites.EpiMono also supplies the generic epi/local-surjectivity characterization under sheafification and balancedness assumptions. Neither is a finite-family local-lift theorem for this fixed bounded site. The delivered theorem records exactly that specialization, keeping a single sorry for stage 3.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_constraint": "The epimorphism is categorical; objectwise surjectivity is not assumed. Local lifting is obtained only after passing to a covering family.",
+  "edge_cases": [
+    "The covering family may be empty when X is empty; the unique section on the empty object is handled by the same cokernel argument.",
+    "No choice of a global lift is made before the extremally disconnected splitting argument in Proposition 10.9.",
+    "Sandbox Lean check: for q = identity, the family indexed by Fin 1 with identity arrow and the original section satisfies every clause of the conclusion.",
+    "Sandbox Lean check: on an empty test space, Fin 0 with empty local sections satisfies every clause for any morphism q; no epimorphism or nonempty-group choice is needed.",
+    "For a nonempty target, IsCoveringFamily excludes Fin 0. General covers need not have a surjective individual member; only their union of images is required to cover."
+  ],
+  "module": "Paper.CategoryTheory.LocalLift",
+  "declaration": "Paper.epi_hasFiniteCoverLifts",
+  "lean": {
+    "module": "Paper.CategoryTheory.LocalLift",
+    "declaration": "Paper.epi_hasFiniteCoverLifts",
+    "declarations": [
+      "Paper.epi_hasFiniteCoverLifts"
+    ],
+    "statement": "theorem Paper.epi_hasFiniteCoverLifts {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    {M N : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}}\n    (q : M ⟶ N) [Epi q] (X : TestSpaceCategory κ) (n : N.obj.obj (op X)) :\n    ∃ (k : ℕ) (U : Fin k → TestSpaceCategory κ) (p : ∀ j, U j ⟶ X)\n      (m : ∀ j, M.obj.obj (op (U j))),\n      IsCoveringFamily X U p ∧\n        ∀ j, q.hom.app (op (U j)) (m j) = N.obj.map (p j).op n"
+  },
+  "formalization_notes": [
+    "Paper.epi_hasFiniteCoverLifts is proved with its original frozen theorem header and existing module and theorem docstrings unchanged. There are no remaining sorry terms.",
+    "The proof uses generic Mathlib epi/local-surjectivity and the new completely proved finite-cover-basis lemma, then chooses the local preimages recorded by the image sieve. It preserves the same fixed cardinal bound and auxiliary coefficient universe, with no extra hypotheses.",
+    "The prior cokernel/local-equality route is pruned from proof dependencies: mathlib-abelian-sheafification and paper-10.11-local-sheafification are not directly called by this proof. The new Mathlib leaf explicitly records all generic theorem hypotheses and the imports providing their abelian-group specialization.",
+    "Both original imports are retained to respect the frozen exported interface. In particular, Paper.CategoryTheory.LocalSheafification is no longer directly used by the proof, but removing its import would remove existing public declarations for importers. No import-pruning rebuild or shared-library mutation was attempted.",
+    "The new general site lemma has its own module and DAG node, as required by stage 3. It uses only the weaker lower bound aleph0 ≤ κ and includes empty covers.",
+    "All compilation, including production of sandbox-only artifacts for the new dependency, runs through tools/compile_slot.py with a 60-second limit and two Lean threads. Shared accepted artifacts are mirrored by symlinks in the assigned sandbox, using the same arrangement as submit_frozen.py; all newly compiled artifacts remain in that sandbox.",
+    "The frozen-interface comparison returns []; both delivered Lean files contain no sorry. A sandbox combined-import check prints exactly propext, Classical.choice and Quot.sound for both delivered theorems."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w016/s3-paper-10.9-local-lift/compile.py Paper/Topology/FiniteCoverBasis.lean Paper/CategoryTheory/LocalLift.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_command": "python3 lean/.sandbox/w016/s3-paper-10.9-local-lift/compile.py Validation.lean",
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true,
+    "compilation_gate": "Every compiler subprocess is tools/compile_slot.py timeout 60 lean with LEAN_NUM_THREADS=2."
+  },
+  "proof_origin": {
+    "kind": "source",
+    "document": "Mathlib",
+    "label": "CategoryTheory/Sites/EpiMono.lean, Sheaf.isLocallySurjective_iff_epi'; finite-cover extraction expands the site argument used in Proposition 10.9."
+  }
+}

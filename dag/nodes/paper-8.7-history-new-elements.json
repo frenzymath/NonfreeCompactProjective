@@ -1,0 +1,82 @@
+{
+  "id": "paper-8.7-history-new-elements",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "New elements agree after restriction to a local history",
+  "statement": "For beta<=gamma, the new elements at beta in K.quotientHistory q hsize gamma are exactly K.newElements beta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "New elements agree after restriction to a local history",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-8.2-local-quotient-history",
+    "paper-8.7-stage-indexing"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Any full index alpha<beta lies in the local history, since alpha<beta<=gamma. Its restricted embedding is the original embedding, so its entire image is excluded on both sides.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Conversely an earlier restricted index has an earlier underlying full index, with the same carrier and embedding. Thus the excluded unions, and their complements, agree.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "New elements agree after restriction to a local history",
+    "pages": [
+      60
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+  "declaration": "Paper.InsertionChain.quotientHistory_newElements",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.QuotientInsertionHistory",
+    "declaration": "Paper.InsertionChain.quotientHistory_newElements",
+    "declarations": [
+      "Paper.InsertionChain.quotientHistory_newElements"
+    ],
+    "statement": "theorem Paper.InsertionChain.quotientHistory_newElements {F : TestFamily.{u}} (K : InsertionChain F) {Q : Type v} [CompleteBooleanAlgebra Q] (q : ∀ α, BoundedLatticeHom (K.stage α).Carrier Q) (hsize : ∀ β : F.Index, Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam) {β γ : F.Index} (hβ : β ≤ γ) : (K.quotientHistory q hsize γ).newElements ⟨β, WithTop.coe_le_coe.mpr hβ⟩ = K.newElements β",
+    "imports": [
+      "Paper.BooleanAlgebra.StageIndexing"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "",
+  "edge_cases": [
+    "At zero the earlier-image union is empty, so all initial-stage elements are new.",
+    "Unused turns and an empty candidate type select bottom.",
+    "A reserved turn may equal the birth stage: only beta<=gamma is used.",
+    "No infinite-join preservation by any quotient is assumed."
+  ]
+}

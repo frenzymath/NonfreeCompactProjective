@@ -1,0 +1,128 @@
+{
+  "id": "paper-10.16-large-adjunction",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Fully faithful comparison adjunction in the free-object coefficient universe",
+  "statement": "For uncountable strong-limit cardinals κ < κ′, the categories of abelian sheaves with coefficients in AddCommGrpCat.{u+1}, the universe of the existing free objects, admit functors L and R and an adjunction L ⊣ R with L full and faithful. A natural isomorphism identifies R followed by the sheaf-to-presheaf inclusion with precomposition by the opposite bounded-site inclusion, coherently on objects, sheaf morphisms and test-space restriction maps.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16, comparison construction and unit argument",
+    "location": "printed pp.72–73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.2-finite-cover-type-sheaf",
+    "aux-addcommgrp-sheaf-forget",
+    "mathlib-pointwise-left-kan",
+    "mathlib-kan-extension-adjunction",
+    "mathlib-abelian-sheafification",
+    "mathlib-adjunction-restrict-fully-faithful",
+    "mathlib-fully-faithful-left-kan-unit",
+    "paper-10.16-inclusion-cocontinuous",
+    "mathlib-sheafification-local-properties",
+    "mathlib-cocontinuous-local-bijections",
+    "mathlib-sheaf-locally-bijective-iso",
+    "mathlib-adjunction-unit-fully-faithful"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.16-site-pair",
+        "paper-10.2-finite-cover-type-sheaf",
+        "aux-addcommgrp-sheaf-forget"
+      ],
+      "text": "For a larger sheaf F, use the underlying-set criterion for abelian sheaves and the finite-cover gluing criterion in arbitrary coefficient universes. Every smaller cover is a larger cover and the included overlaps and maps are unchanged. The larger unique gluing witness therefore proves sheafhood of j.op ⋙ F.obj. Lift precomposition to a sheaf-valued functor R, without replacing any object or morphism data."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-pointwise-left-kan",
+        "mathlib-kan-extension-adjunction",
+        "mathlib-abelian-sheafification",
+        "mathlib-adjunction-restrict-fully-faithful"
+      ],
+      "text": "In coefficient universe u+1 all pointwise Kan colimits exist because the indexing categories have object and hom universes at most u+1, and abelian groups have all such colimits. Let L be the smaller sheaf inclusion followed by j.op.lan and larger sheafification. Compose the Kan and sheafification adjunctions and restrict along the fully faithful smaller sheaf inclusion. The commuting isomorphisms are identities, yielding L ⊣ R and the identity natural isomorphism specifying restriction."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-site-pair",
+        "mathlib-fully-faithful-left-kan-unit"
+      ],
+      "text": "The site inclusion is full and faithful. The pointwise Kan unit is consequently an isomorphism, naturally in the smaller presheaf. Each component α is locally injective and locally surjective."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.16-inclusion-cocontinuous",
+        "mathlib-sheafification-local-properties",
+        "mathlib-cocontinuous-local-bijections"
+      ],
+      "text": "The larger sheafification unit η is locally injective and locally surjective. Small-cover refinement makes the site inclusion cocontinuous. Therefore whiskering η by j.op retains both local properties on the smaller site."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "mathlib-sheaf-locally-bijective-iso",
+        "mathlib-adjunction-unit-fully-faithful"
+      ],
+      "text": "The underlying adjunction unit is definitionally α followed by j.op-whiskered η. Composition preserves the two local properties, so it is locally bijective. A locally bijective morphism between sheaves is an isomorphism. Thus the unit is a natural isomorphism, and the invertible-unit criterion gives L.Full and L.Faithful."
+    }
+  ],
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proposition 10.16, pp.72–73"
+  },
+  "mathlib_search": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the pinned local Mathlib and existing DAG",
+      "query": "lanAdjunction; restrictFullyFaithful; lanUnit; fullyFaithfulLOfIsIsoUnit; isLocallyInjective_whisker; isLocallyBijective_iff_isIso; finiteCoverTypeSheafCriterion",
+      "results": "Mathlib supplies the generic adjunction, unit, and local-isomorphism APIs, already represented by the reused leaves. No existing paper node states this coherent fully faithful adjunction at coefficient universe u+1: the older explicit boundedSiteExtension/Restriction interfaces fix coefficients at u. The new theorem constructs the required witnesses explicitly and does not assume their existence."
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedSiteLargeAdjunction",
+  "declaration": "Paper.boundedSite_largeComparisonAdjunction",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteLargeAdjunction",
+    "declaration": "Paper.boundedSite_largeComparisonAdjunction",
+    "statement": "theorem Paper.boundedSite_largeComparisonAdjunction\n    {κ κ' : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ') (hκκ' : κ < κ') :\n    ∃ (L : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n      (R : Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n      (_adj : L ⊣ R)\n      (_hR : R ⋙ sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat ≅\n        sheafToPresheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat ⋙\n          (Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n            (boundedSiteInclusion hκκ'.le).op),\n      L.Full ∧ L.Faithful"
+  },
+  "formalization_notes": [
+    "The coefficient universe uniformly equals the one in freeCondensedAbelian. The sites, cardinal bounds, covering families, and underlying maps are unchanged.",
+    "All witness data are constructed within the proof. There is no hollow definition, custom axiom, or sorry.",
+    "The right-adjoint identification is one natural isomorphism of presheaf-valued functors; it is coherent in both the sheaf and smaller-space variables.",
+    "This theorem reuses the proved cocontinuity result and the universe-independent finite-cover criterion rather than changing any frozen fixed-coefficient declaration."
+  ],
+  "edge_cases": [
+    "Empty covers and empty test spaces are included in the finite-cover criterion.",
+    "No regularity, nonemptiness, extremal disconnectedness, or bound on group cardinalities is assumed."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w011/fix-paper-10.16/compile.py Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean Targets/PassageToLargerSite.lean Verify.lean",
+    "result": "passed",
+    "compiler_gate": "Every Lean invocation runs through tools/compile_slot.py, with timeout 60 and LEAN_NUM_THREADS=2; all compilation artifacts are private to the assigned sandbox.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checks": [
+      "Both delivered Lean modules compile against the current library and the sandbox overlay.",
+      "The repaired target, its new comparison-adjunction helper, and the retained legacy theorem each have only the three permitted axioms.",
+      "Verify.lean extracts the free-object conclusion for every empty smaller test space from the repaired target.",
+      "The same extracted L preserves the kernel diagram of each identity split epimorphism.",
+      "The extracted hR identifies the entire restricted presheaf and satisfies naturality in each smaller-space morphism."
+    ],
+    "warnings": [
+      "Only the frozen legacy statement produces unused-binder warnings for adj, adj′ and hR′; no proof-hole warnings."
+    ]
+  }
+}

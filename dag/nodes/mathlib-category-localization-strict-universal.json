@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-category-localization-strict-universal",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Strict universal property characterizes localization",
+  "statement": "The explicit localization satisfies the strict universal property for every target category. A functor satisfying that property for its own codomain and for the explicit localization is a localization functor.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib/CategoryTheory/Localization/Predicate.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Localization.Predicate",
+    "declarations": [
+      "CategoryTheory.Localization.StrictUniversalPropertyFixedTarget",
+      "CategoryTheory.Localization.strictUniversalPropertyFixedTargetQ",
+      "CategoryTheory.Functor.IsLocalization.mk'"
+    ]
+  }
+}

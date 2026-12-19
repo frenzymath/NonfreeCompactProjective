@@ -1,0 +1,81 @@
+{
+  "id": "paper-7.5-factor-knaster",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Knaster property of each countable coproduct factor",
+  "statement": "For every test-family index gamma, G_gamma is Knaster.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Knaster property of each countable coproduct factor",
+    "pages": [
+      44,
+      46
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-6.14"
+  ],
+  "proof_deps": [
+    "paper-7.2"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply isKnaster_of_countable_coproduct to the natural-number-indexed copies of E_gamma, using F.knaster gamma for every factor.",
+      "uses": [
+        "paper-7.2"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Knaster property of each countable coproduct factor",
+    "pages": [
+      44,
+      46
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+  "declaration": "Paper.TestFamily.G_isKnaster",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+    "declaration": "Paper.TestFamily.G_isKnaster",
+    "declarations": [
+      "Paper.TestFamily.G_isKnaster"
+    ],
+    "statement": "theorem Paper.TestFamily.G_isKnaster (F : TestFamily.{u}) (γ : F.Index) : IsKnaster (F.G γ) := isKnaster_of_countable_coproduct (F.factor γ).inclusion (F.factor γ).isCoproduct (fun _ ↦ F.knaster γ)",
+    "imports": [
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.TestFamily"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "",
+  "edge_cases": [
+    "Each E_gamma is nontrivial; the natural-number copy index is nonempty.",
+    "The specified generating sets may be empty or redundant; no freeness assumption is added."
+  ]
+}

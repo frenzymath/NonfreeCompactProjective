@@ -1,0 +1,121 @@
+{
+  "id": "paper-10.11-part-ii",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Lemma 10.11(ii)",
+  "statement": "If X is extremally disconnected, every morphism \u03c6 : Z[X] \u2192 Z[Y] has a finite branch representation. On a clopen piece U with branches f_a and coefficients n_a, its value at x \u2208 U is \u03c6[x] = \u2211_a n_a [f_a(x)] in the ordinary free abelian group Z[Y](\u2217).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 10.11(ii)",
+    "place": "pp. 69\u201370"
+  },
+  "stmt_deps": [
+    "paper-10.4",
+    "paper-10.11-finite-branch",
+    "paper-9.3",
+    "paper-10.11-part-i"
+  ],
+  "proof_deps": [
+    "paper-10.11-map-section",
+    "paper-10.9-free-evaluation",
+    "paper-10.11-local-sheafification",
+    "paper-10.1-finite-cover-basis",
+    "paper-10.11-finite-cover-partition",
+    "paper-10.11-finite-branch",
+    "paper-10.11-generator-restriction",
+    "paper-10.11-point-maps",
+    "paper-10.11-part-i",
+    "paper-10.4"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.11-map-section"
+      ],
+      "text": "Use the free-object universal property to view \u03c6 as a section s \u2208 Z[Y](X)."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.11-local-sheafification",
+        "paper-10.4"
+      ],
+      "text": "By local representability, s is represented on each member U_j of a finite covering family of X by a finite integral combination \u2211_a n_{j,a}[f_{j,a}] with continuous f_{j,a}: U_j \u2192 Y."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.11-finite-cover-partition",
+        "paper-10.11-finite-branch"
+      ],
+      "text": "The disjoint union of the U_j maps surjectively to X. Since X is extremally disconnected, split this surjection. The section gives a finite clopen partition X = \u2a3f_k V_k and maps V_k \u2192 U_{j(k)}; pulling each local representative back to V_k yields a finite branch representation of \u03c6."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.11-generator-restriction",
+        "paper-10.11-part-i"
+      ],
+      "text": "For any finite branch representation R, any piece i, and any x in that piece, restrict R.represents i along the constant point map into the piece. Functoriality and naturality of \u03c6 identify the left side with \u03c6 evaluated at \u2217 on the point bracket [x.val]. Restriction of each branch generator gives the bracket of its value at x, and restrictions preserve finite sums and integer multiples. Apply the inverse additive equivalence of part (i) to obtain the stated equality in the ordinary FreeAbelianGroup Y.obj. This applies to every representation, not just the one constructed in the first three steps."
+    }
+  ],
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proof of Lemma 10.11(ii), p. 70"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "finite clopen partition continuous branches",
+      "path": "lean/.lake/packages/mathlib/Mathlib",
+      "result": "no direct finite-branch theorem; uses Mathlib continuous composition and clopen primitives plus paper Lemma 10.8",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "FiniteBranchRepresentation; finiteBranchRepresentation_exists_and_pointwise; finite branch in Condensed/Stonean; NatTrans.naturality; map_sum; map_zsmul",
+      "path": "lean/Paper; lean/Targets; dag/nodes; lean/.lake/packages/mathlib/Mathlib/{Condensed,Topology/Category/Stonean,Topology/ExtremallyDisconnected.lean,CategoryTheory/NatTrans.lean,Algebra/Category/Grp/Basic.lean}",
+      "result": "Reused the accepted FiniteBranchRepresentation data structure and the canonical point additive equivalence. No existing project or Mathlib finite-branch existence/pointwise theorem was found. The accepted finite-cover partition theorem supplies the topological existence step, and NatTrans.naturality plus additive homomorphism laws are the generic ingredients of the pointwise step.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.CategoryTheory.FiniteBranchExistence",
+  "declaration": "Paper.finiteBranchRepresentation_exists_and_pointwise",
+  "lean": {
+    "module": "Paper.CategoryTheory.FiniteBranchExistence",
+    "declaration": "Paper.finiteBranchRepresentation_exists_and_pointwise",
+    "declarations": [
+      "Paper.finiteBranchRepresentation_exists_and_pointwise"
+    ],
+    "statement": "theorem Paper.finiteBranchRepresentation_exists_and_pointwise {\u03ba : Cardinal.{u}}\n    (h\u03ba : Paper.IsUncountableStrongLimit \u03ba) (X Y : Paper.TestSpaceCategory \u03ba)\n    [ExtremallyDisconnected X.obj]\n    (\u03c6 : Paper.freeCondensedAbelian h\u03ba X \u27f6 Paper.freeCondensedAbelian h\u03ba Y) :\n    Nonempty (Paper.FiniteBranchRepresentation h\u03ba \u03c6) \u2227\n      \u2200 (R : Paper.FiniteBranchRepresentation h\u03ba \u03c6) (i : Fin R.pieceCount)\n        (x : (Paper.clopenTestSpace X (R.piece i)).obj),\n        (Paper.freeCondensedPointEquiv h\u03ba Y).symm\n            (\u03c6.hom.app (Opposite.op (Paper.pointTestSpace h\u03ba))\n              (Paper.freeCondensedBracket h\u03ba X (Paper.pointTestSpace h\u03ba)\n                (Paper.testSpacePointMap h\u03ba X x.val))) =\n          \u2211 a, R.coeff i a \u2022 FreeAbelianGroup.of ((R.branch i a).hom x)"
+  },
+  "formalization_notes": [
+    "The theorem is now proved without sorry. A local finite-sum decomposition of each raw free-abelian representative handles zero, negative, repeated, and canceling branches.",
+    "The proof obtains a finite cover from local sheafification, applies the finite clopen partition theorem, pulls each representative back along the partition section, and packages the resulting data as FiniteBranchRepresentation.",
+    "For an arbitrary representation, restriction along the point map is combined with freeCondensedEvaluation_app, freeCondensedBracket_restrict_point, and the inverse point additive equivalence to establish the displayed pointwise formula.",
+    "The frozen theorem statement and all existing definitions are unchanged. The module adds direct imports for FreeEvaluation, GeneratorRestriction, and FiniteCoverBasis because their declarations are used by the proof.",
+    "No sorry remains in this module; the proof transitively uses the already stated dependencies, whose own postponed proofs are recorded in their nodes."
+  ],
+  "edge_cases": [
+    "If X is empty, the actual empty Fin 0 partition, empty branch families, and vacuous correctness fields form a representation of any morphism. This is typechecked independently of the new sorry.",
+    "If the associated section is zero, a single whole-space piece with zero branches is an actual representation for arbitrary X and Y, including empty Y. This is typechecked without using the new theorem.",
+    "Empty partition pieces have no points and their formulas are vacuous. Empty branch lists evaluate to zero; the statement never requires a branch into empty Y.",
+    "Repeated branches and zero, negative, or canceling integer coefficients remain valid. A sandbox check verifies cancellation of a branch sum with the sum of the opposite coefficients using actual subtype branch evaluation.",
+    "The formula is an equality of ordinary free-group elements under the fixed canonical identification, not merely a pointwise equality of functions or an equality in the unsheafified presheaf."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w006 tools/lean_file.sh lean/.sandbox/w006/s3-paper-10.11-part-ii/lean/Paper/CategoryTheory/FiniteBranchExistence.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "sorries": [],
+    "axiom_check_command": "SHEAF_GROUP=w006 tools/lean_file.sh lean/.sandbox/w006/s3-paper-10.11-part-ii/Verify.lean",
+    "axiom_check_result": "passed; Paper.finiteBranchRepresentation_exists_and_pointwise depends only on propext, Classical.choice, and Quot.sound",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile_gate": "tools/lean_file.sh, which acquires tools/compile_slot.py for every Lean invocation"
+  }
+}

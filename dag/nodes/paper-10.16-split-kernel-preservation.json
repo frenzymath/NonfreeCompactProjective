@@ -1,0 +1,105 @@
+{
+  "id": "paper-10.16-split-kernel-preservation",
+  "kind": "statement",
+  "status": "stated",
+  "label": "Split kernels are preserved",
+  "statement": "If f is a split epimorphism of abelian sheaves on Cκ with split kernel P, then L(P) is the split kernel of L(f) on Cκ′.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16, final sentence",
+    "location": "p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.16-split-kernel"
+  ],
+  "proof_deps": [
+    "paper-10.16-split-kernel",
+    "mathlib-left-adjoint-colimits",
+    "paper-10.16-adjunction"
+  ],
+  "proof": [
+    {
+      "step": "For f with its specified section e.section_, the existing splitKernelBicone f e has source object M, first projection the complementary kernel projection, second projection f, first inclusion kernel.ι f, and second inclusion the specified section. splitKernelBiconeIsBilimit f e proves that it is a direct sum.",
+      "uses": [
+        "paper-10.16-split-kernel"
+      ]
+    },
+    {
+      "step": "The given adjunction makes L a left adjoint and hence a functor preserving zero morphisms. Apply Mathlib Adjunction.leftAdjoint_preservesColimits directly to adj. In particular L preserves binary coproducts; in preadditive categories a zero-morphism-preserving functor preserving binary coproducts preserves binary biproducts.",
+      "uses": [
+        "paper-10.16-adjunction",
+        "mathlib-left-adjoint-colimits"
+      ]
+    },
+    {
+      "step": "Map the split-kernel bicone by L. Preservation of binary biproducts makes the image bicone a bilimit. Its first inclusion L.map (kernel.ι f) is therefore a kernel of its second projection L.map f. Mathlib isLimitMapConeForkEquiv' identifies this limiting kernel fork with the image of the original kernel cone, and preservesLimit_of_preserves_limit_cone concludes preservation of parallelPair f 0. Functoriality transports the original section to a section of L.map f.",
+      "uses": [
+        "paper-10.16-split-kernel"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"split.*kernel|leftAdjoint_preservesColimits|biproduct\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Abelian",
+      "results": "Mathlib supplies general biproduct and split-morphism facts, but no theorem combining them with this bounded-site extension.",
+      "date": "2026-11-15",
+      "match": "General abelian-category facts only"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Adjunction.isLeftAdjoint; preservesZeroMorphisms_of_isLeftAdjoint; Adjunction.leftAdjoint_preservesColimits; preservesBinaryBiproducts_of_preservesBinaryCoproducts; isBinaryBilimitOfPreserves; BinaryBicone.isLimitSndKernelFork; isLimitMapConeForkEquiv'; PreservesKernel.iso",
+      "results": "These exact Mathlib APIs give the full direct-summand proof without introducing a new preservation notion or assuming preservation of arbitrary kernels. The split bicone is supplied by Paper.splitKernelBiconeIsBilimit. Mathlib PreservesKernel.iso and kernelComparison_comp_ι validate the intended canonical object-and-inclusion interpretation in the scratch consequence check.",
+      "date": "2026-11-15",
+      "match": "Exact generic preservation and kernel APIs composed with the paper split-kernel bicone"
+    }
+  ],
+  "module": "Paper.CategoryTheory.SplitKernelPreservation",
+  "declaration": "Paper.extension_preserves_split_kernels",
+  "declarations": [
+    "Paper.extension_preserves_split_kernels"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.SplitKernelPreservation",
+    "declaration": "Paper.extension_preserves_split_kernels",
+    "statement": "theorem Paper.extension_preserves_split_kernels\n    {κ κ' : Cardinal.{u}}\n    (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ')\n    (L : Paper.CondensedAbelianGroups κ hκ ⥤\n      Paper.CondensedAbelianGroups κ' hκ')\n    (adj : L ⊣ Paper.boundedSiteRestriction hκ hκ' hκκ')\n    {M N : Paper.CondensedAbelianGroups κ hκ}\n    (f : M ⟶ N) (e : CategoryTheory.SplitEpi f) :\n    CategoryTheory.Limits.PreservesLimit\n      (CategoryTheory.Limits.parallelPair f 0) L"
+  },
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Proposition 10.16, last proof paragraph, printed p.73"
+  },
+  "formalization_notes": [
+    "The extension functor L is parameterized by its actual adjunction to boundedSiteRestriction, following the already stated ColimitPreservation and BoundedSiteFullyFaithful interfaces. This does not assume the kernel-preservation conclusion, additivity, exactness, or a stronger limit-preservation property. The separately constructed extension and adjunction instantiate this theorem when available.",
+    "The conclusion is Mathlib PreservesLimit (parallelPair f 0) L. Kernels are exactly these equalizers. The adjunction supplies preservation of zero morphisms, so the conclusion identifies L.obj (kernel f), with L.map (kernel.ι f), as a kernel of L.map f. It does not merely assert an unrelated isomorphism of objects.",
+    "SplitEpi f stores exactly the specified section and its splitting identity; being an epimorphism is automatic. There are no extra nonzero, nonempty, regularity, sheafification, or cardinal assumptions.",
+    "The single theorem has a complete source docstring and natural-language proof, and its Lean proof is finished. No sorry or custom axiom is introduced.",
+    "The proof calls the exact generic Mathlib left-adjoint colimit theorem directly. The redundant paper-10.16-colimit-preservation proof dependency and its module import are removed from this node, and replaced by the existing mathlib-left-adjoint-colimits node and Mathlib.CategoryTheory.Adjunction.Limits import. No other node is changed.",
+    "Final imports are Mathlib.CategoryTheory.Adjunction.Limits, Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels, Paper.CategoryTheory.SitePair, and Paper.CategoryTheory.SplitKernel.",
+    "Mathematical edge checks before drafting: for an identity epimorphism the kernel is zero and L preserves it; for a split zero morphism the target is zero and its kernel is the whole domain, which the transported direct sum retains. The theorem quantifies only over split epimorphisms and asserts no preservation for a nonsplit epimorphism.",
+    "Sandbox Checks.lean verifies that the theorem supplies a canonical kernel isomorphism whose hom commutes with the mapped original kernel inclusion, and that the specified section itself is carried to a section. All scratch work remains in the assigned sandbox."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w015 tools/lean_file.sh lean/.sandbox/w015/s2-paper-10.16-split-kernel-preservation/Checks.lean",
+    "result": "passed without warnings; Checks.lean contains the complete final module followed by the downstream checks",
+    "seconds": 1.8,
+    "checks": [
+      "Final module compiles",
+      "Canonical isomorphism L.obj (kernel f) ≅ kernel (L.map f) commutes with the original mapped kernel inclusion",
+      "L.map e.section_ remains a section of L.map f",
+      "#print axioms Paper.extension_preserves_split_kernels contains only the three allowed axioms"
+    ],
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "process_observations": [
+    "An earlier scratch check observed that the compiled Paper.extension_preserves_colimits reports sorryAx, although its current source has a complete one-line proof and the currently loaded boundedSiteRestriction, boundedPresheafRestriction_isSheaf, and generatedTopology each report only the allowed axioms. This suggests a dependent compiled artifact needs refreshing; no shared source or process tool was changed. The delivered proof uses the standard Mathlib colimit theorem directly and its final axiom check has no sorryAx."
+  ]
+}

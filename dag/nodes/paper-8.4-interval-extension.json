@@ -1,0 +1,104 @@
+{
+  "id": "paper-8.4-interval-extension",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Extend a positive-meet embedding to a prescribed larger interval",
+  "statement": "Let A be a nontrivial Boolean algebra, B any Boolean algebra, and g:A -> B a unital Boolean homomorphism. If h <= x and h meet g(a) is nonzero for every nonzero a, there exists a unital injective Boolean homomorphism A -> B restricted to x.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.7",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-2.7",
+    "paper-2.13",
+    "paper-2.6-interval-split",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The projection f(a)=h meet g(a) is a bounded lattice homomorphism into the relative interval below h. Its kernel is zero by the positive-meet hypothesis.",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If f(a)=f(b), both f(a minus b) and f(b minus a) vanish. Zero kernel makes both differences zero, giving a<=b and b<=a, hence injectivity.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Choose a two-valued homomorphism epsilon from A using its nonzero unit. Map Bool into the interval below c=x meet complement(h) by false->0 and true->c. Pair its composite with epsilon with f.",
+      "uses": [
+        "paper-2.13",
+        "paper-2.7"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The pieces h and c are disjoint and join to x. Compose the paired homomorphism with the inverse of the interval decomposition. The resulting map is unital at x and injective because the first coordinate is f.",
+      "uses": [
+        "paper-2.6-interval-split",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 8.4",
+    "pages": [
+      59
+    ],
+    "note": "The finite-support and two-coordinate arguments are written out from the source proof."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0, the shared library, and the DAG",
+      "query": "Boolean coproduct rectangle meets one factor; countable coproduct unused factor; injective Boolean hom into a larger principal interval",
+      "results": "No matching theorem or duplicate project declaration. Reused rectangleTest, interval_split, twoValuedPoints, Finset.inf_le/le_inf, Infinite.exists_notMem_finset, and bounded lattice homomorphism preservation laws. The Lean LSP name search was unavailable because its process could not find rg; shell rg searches succeeded.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.IntervalEmbeddingExtension",
+  "declaration": "Paper.exists_embedding_interval_of_nonzero_meets",
+  "declarations": [
+    "Paper.exists_embedding_interval_of_nonzero_meets"
+  ],
+  "lean_statement": "theorem exists_embedding_interval_of_nonzero_meets\n    {A B : Type*} [BooleanAlgebra A] [Nontrivial A] [BooleanAlgebra B]\n    (g : BoundedLatticeHom A B) (h x : B) (hhx : h ≤ x)\n    (hpos : ∀ a : A, a ≠ ⊥ → h ⊓ g a ≠ ⊥) :\n    ∃ f : BoundedLatticeHom A (BooleanInterval x), Function.Injective f",
+  "edge_cases": [
+    "If h=x the complementary interval is trivial; its Bool homomorphism remains well-defined.",
+    "A sandbox example applies the theorem with g the identity and h=x=top, verifying the zero complementary piece.",
+    "Neither completeness nor nontriviality of B is assumed.",
+    "If h=0 the positive-meet hypothesis is impossible, since A is nontrivial."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "command": "tools/lean_file.sh lean/.sandbox/w020/s3-paper-8.4/lean/Paper/BooleanAlgebra/Combined.lean",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "No sorry in this declaration. The axiom check contains only the permitted axioms."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "paper-4.11-restriction-commutation",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Shift commutes with total restrictions",
+  "statement": "With the shift s_xi from Definition 4.11 and the total restriction maps Res_i^m of Definition 3.3, for every xi in H, every node v in K_xi, every i in Nat and every m<3, Res_i^m(s_xi(v)) = s_xi(Res_i^m(v)). The equation includes the root and the cases where the indicated position is scalar or absent.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 verification, restriction paragraph",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-4.11-tagged-sum-data"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "The first verification paragraph after Definition 4.11, p. 27"
+  },
+  "proof": [
+    {
+      "step": "The root is fixed by shift and by every restriction, so its case is definitional reflexivity.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a scalar-only terminal, every restriction fixes the source and the shifted scalar-only terminal. Simplifying the two explicit definitions gives equality.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a terminal with a first triple and index zero, restriction selects the same translated m-th scalar on either side. For a successor index i+1, split on i being smaller than the remaining triple-list length. If true, both results retain the shifted first triple, the same included prefix of the tail and the same included selected scalar, discarding the remainder; list-map simplification proves equality. If false, both restrictions fix their inputs.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For a branch, split on the index being zero or a successor. The zero case selects the same shifted scalar. In the successor case, expand List.ofFn at its first entry, push inclusion through List.ofFn using List.map_ofFn, and unfold function composition. The first triple is shifted and every remaining prefix entry and the selected terminal scalar are included unchanged, giving identical terminal nodes.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "ordinal block shift commutes with triple-to-scalar restriction",
+      "results": "No exact restriction construction exists in Mathlib; the result is a direct case analysis on the paper-specific node and restriction definitions."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct installed-source inspection",
+      "query": "total restriction maps on scalar/triple/branch nodes",
+      "results": "No matching Mathlib tree API; only generic prefix trees with different node shapes were found."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_local_search, rg and pinned source inspection",
+      "query": "RawNode; shift/restrict in Paper.Tree and Mathlib generic descriptive, binary and rooted-tree modules",
+      "results": "No Mathlib theorem uses these raw-node shapes. Reuse Paper.TaggedSum.shift from the independent paper-4.11-tagged-sum-data node rather than defining a second shift. The local LSP search failed because its backend cannot find rg; shell rg is available. Paper.Tree.Restriction supplies the exact total restriction formula."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned local source inspection",
+      "query": "List.ofFn_succ, List.map_ofFn, finite-list map/take/get simplification; accepted Paper.Tree.RestrictionComposition",
+      "results": "The existing list API handles the finite and branch prefixes directly. No paper-specific helper theorem or alternate node representation is needed. The proof imports only the existing tagged-sum data module."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "At level zero a first triple yields one of its three shifted scalar entries.",
+    "At positive levels the first coordinate is retained, including when the restriction returns the original node.",
+    "For a finite node beyond its final scalar, the indicated position is absent and the restriction is the identity.",
+    "The root is fixed for every restriction."
+  ],
+  "scope_note": "The case split records the level-zero versus later-level distinction required by the paper; it does not assume restrictions are arbitrary raw-prefix maps.",
+  "module": "Paper.Tree.ShiftRestriction",
+  "declaration": "Paper.TaggedSum.restrict_shift",
+  "lean": {
+    "module": "Paper.Tree.ShiftRestriction",
+    "declaration": "Paper.TaggedSum.restrict_shift",
+    "statement": "theorem Paper.TaggedSum.restrict_shift (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) (xi : H)\n    (v : Paper.RawNode (Set.Iio lam)) (i : ℕ) (m : Fin 3) :\n    (Paper.TaggedSum.shift lam H xi v).restrict i m =\n      Paper.TaggedSum.shift lam H xi (v.restrict i m)",
+    "imports": [
+      "Paper.Tree.TaggedSumData"
+    ]
+  },
+  "formalization_notes": "Stage 3 is complete. The frozen theorem signature and every source/proof docstring are unchanged. The proof performs cases on RawNode, on whether a terminal triple list is empty, and on whether the restriction index is zero. Positive terminal indices are split by the actual tail-list length; simplification of shift and RawNode.restrict establishes the corresponding genuine-restriction or fixed-input case. For branches, List.ofFn_succ exposes the first triple and List.map_ofFn plus Function.comp_def identifies the remaining included prefix. There are no auxiliary declarations, new nodes, custom axioms or remaining sorry proofs. The actual project proof dependencies are exactly paper-3.3 and paper-4.11-tagged-sum-data, both also used by the statement. The sole import Paper.Tree.TaggedSumData is necessary and sufficient, so no import or project node can be pruned. Lean LSP diagnostics of the exact delivered module have no errors or warnings. An exact copy followed only by #print axioms Paper.TaggedSum.restrict_shift reports precisely propext, Classical.choice and Quot.sound. The prescribed tools/lean_file.sh compile was attempted and stops before elaboration because the w013 private mirror lacks the already submitted Paper/Tree/TaggedSumData.olean. This is the same previously reported cache refresh defect; no script, mirror, shared source or build artifact was edited. The official submit command must perform its normal compilation against the submitted library.",
+  "verification": {
+    "file": "Paper/Tree/ShiftRestriction.lean",
+    "sha256": "5c017bd0dbf2425a56bc9f572b0de38b208007479f5d2b11f3cade952178ee18",
+    "method": "Lean LSP diagnostics of exact delivered source; identical source with only #print axioms appended in sandbox CheckAxioms.lean",
+    "diagnostics": [],
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "frozen_interface_changes": [],
+    "shell_compile": "tools/lean_file.sh attempted; import fails in 0.2 seconds before elaboration because the existing w013 mirror lacks Paper/Tree/TaggedSumData.olean while the shared submitted .olean exists. No workaround was made."
+  },
+  "lean_proof_uses": [
+    "Paper.RawNode.restrict",
+    "Paper.TaggedSum.shift",
+    "List.ofFn_succ",
+    "List.map_ofFn",
+    "Function.comp_def",
+    "simp",
+    "cases",
+    "by_cases"
+  ]
+}

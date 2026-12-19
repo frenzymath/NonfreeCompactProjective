@@ -1,0 +1,100 @@
+{
+  "id": "paper-7-chain-redense-step",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Definitions 7.1 and 7.6: rechoose one recorded successor dense algebra",
+  "statement": "For any recorded chain step S to T and any new order-dense subalgebra A of S.Carrier, there is a new dense subalgebra B of T.Carrier and a recorded step on the same complete carriers and old map, whose parameters use A and the specified factor generators, preserve the original insertion point, and carry A into B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.6: rechoose one recorded successor dense algebra",
+    "pages": [
+      43,
+      44,
+      45,
+      46,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.5"
+  ],
+  "proof_deps": [
+    "paper-7.5-factor-generators",
+    "paper-7.1",
+    "paper-7.3",
+    "paper-7.6"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Rechoose insertion parameters for A and F.GGenerators gamma, whose generation was proved independently. Proposition 7.3 gives density of the new output and a commuting inclusion of A.",
+      "uses": [
+        "paper-7.5-factor-generators",
+        "paper-7.3"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Eliminate the original stage equality and old-map equality. For a zero point both old maps are identities and the output complete algebra is the old one, so use the new old dense algebra.",
+      "uses": [
+        "paper-7.6",
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For a nonzero point expand formula (2). Equal insertion points give the identical product carrier, complete Boolean structure and old homomorphism. Use the new generated dense algebra in that carrier. Heterogeneous equality removes only the equality transport in the recorded old map.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "InsertionChainStep auxiliary-parameter replacement, booleanInsertion branches, equal complete carriers, dense restriction",
+      "results": "No insertion-specific theorem exists in Mathlib or the accepted library. Reused the project prerequisites and the Mathlib subalgebra and order APIs recorded in the dependencies.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No nontriviality of the old complete carrier is imposed.",
+    "A zero insertion preserves A and uses the identity old map.",
+    "For a top insertion the complementary coordinate may be trivial.",
+    "Only designated dense algebras change; the complete Boolean structures and map are retained literally."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChainRedenseStep",
+  "declaration": "Paper.InsertionChainStep.exists_redense",
+  "lean_statement": "universe u\n\nnamespace Paper\n\ntheorem InsertionChainStep.exists_redense\n    {F : TestFamily.{u}} {S T : InsertionStage}\n    {\u03b3 : F.Index} {f : BoundedLatticeHom S.Carrier T.Carrier}\n    (s : InsertionChainStep S T \u03b3 f)\n    (A : BooleanSubalgebra S.Carrier) (hA : IsOrderDense (A : Set S.Carrier)) :\n    \u2203 (B : BooleanSubalgebra T.Carrier)\n      (t : InsertionChainStep { S with dense := A } { T with dense := B } \u03b3 f),\n      IsOrderDense (B : Set T.Carrier) \u2227\n        (\u2200 a \u2208 A, f a \u2208 B) \u2227\n        t.parameters.oldDense = A \u2227\n        t.parameters.generators = F.GGenerators \u03b3 \u2227\n        t.parameters.element = s.parameters.element\n\nend Paper",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainRedenseStep",
+    "declaration": "Paper.InsertionChainStep.exists_redense",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem InsertionChainStep.exists_redense\n    {F : TestFamily.{u}} {S T : InsertionStage}\n    {\u03b3 : F.Index} {f : BoundedLatticeHom S.Carrier T.Carrier}\n    (s : InsertionChainStep S T \u03b3 f)\n    (A : BooleanSubalgebra S.Carrier) (hA : IsOrderDense (A : Set S.Carrier)) :\n    \u2203 (B : BooleanSubalgebra T.Carrier)\n      (t : InsertionChainStep { S with dense := A } { T with dense := B } \u03b3 f),\n      IsOrderDense (B : Set T.Carrier) \u2227\n        (\u2200 a \u2208 A, f a \u2208 B) \u2227\n        t.parameters.oldDense = A \u2227\n        t.parameters.generators = F.GGenerators \u03b3 \u2227\n        t.parameters.element = s.parameters.element\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.InsertionProperties",
+      "Paper.BooleanAlgebra.InsertionParametersExistence",
+      "Paper.BooleanAlgebra.TestFamilyFactorProperties"
+    ]
+  },
+  "proof_source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 7.1 and 7.6: rechoose one recorded successor dense algebra",
+    "pages": [
+      43,
+      44,
+      45,
+      46,
+      49
+    ],
+    "kind": "written_by_agent",
+    "note": "Derived explicitly from the source definitions; all Lean proofs are complete."
+  },
+  "remaining_sorries": []
+}

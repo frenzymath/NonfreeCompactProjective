@@ -1,0 +1,101 @@
+{
+  "id": "paper-8.6-insertion-dense-size",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Size of the dense algebra in one insertion",
+  "statement": "Let p be BooleanInsertionParameters C G. If kappa is infinite, kappa^aleph_0=kappa, |C|<=kappa and |G|<=kappa, then the designated dense subalgebra of booleanInsertion p has cardinality at most kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Size of the dense algebra in one insertion",
+    "pages": [
+      42,
+      43,
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-8.6-generated-subalgebra-size",
+    "mathlib-cardinal-range-le",
+    "mathlib-infinite-cardinal-square",
+    "mathlib-infinite-cardinal-add-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "If the insertion element is bottom, the output dense algebra is p.oldDense, a subset of C, so the bound follows from |C|<=kappa.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Otherwise the output dense algebra is the Boolean closure of the old dense image union the local-meet set. The old image has size at most |C|. The local-meet set is exactly the range of the function from p.labels times p.generators sending (n,x) to old(p.pieces n) meet inserted(x). The labels are a subset of Nat and the generators a subset of G, so its size is at most kappa times kappa = kappa.",
+      "uses": [
+        "paper-7.1",
+        "mathlib-cardinal-range-le",
+        "mathlib-infinite-cardinal-square"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The union has size at most kappa+kappa<=kappa. The generated-subalgebra cardinal bound gives the result.",
+      "uses": [
+        "mathlib-infinite-cardinal-add-bound",
+        "paper-8.6-generated-subalgebra-size"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Size of the dense algebra in one insertion",
+    "pages": [
+      42,
+      43,
+      60
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionDenseSize",
+    "declaration": "Paper.booleanInsertion_dense_cardinal_mk_le",
+    "declarations": [
+      "Paper.booleanInsertion_dense_cardinal_mk_le"
+    ],
+    "statement": "theorem booleanInsertion_dense_cardinal_mk_le {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) {κ : Cardinal.{u}}\n    (hκ : ℵ₀ ≤ κ) (hpow : κ ^ ℵ₀ = κ)\n    (hC : Cardinal.mk C ≤ κ) (hG : Cardinal.mk G ≤ κ) :\n    Cardinal.mk (booleanInsertion p).dense ≤ κ",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.GeneratedSubalgebraSize"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "New supporting theorem, fully proved; no existing declaration, definition or hypothesis changes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "paper-3.8",
+  "kind": "statement",
+  "status": "proved",
+  "statement": "If a subtree contains the root and is closed under restrictions, quantifier-free types of tuples and parameters are computed identically in the subtree and ambient tree; selecting corresponding positions from equal-type tuples preserves type.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 3.8 (Restricting the tree or the list of names), section 3.4",
+    "pages": [
+      14
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.3",
+    "paper-3.5",
+    "paper-3.6",
+    "mathlib-first-order-structure-embedding",
+    "mathlib-first-order-qf-embedding",
+    "mathlib-first-order-qf-relabel",
+    "mathlib-first-order-relabel-realization"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Construct the local bundled language embedding e : J.Node -> I.Node from the carrier inclusion h. Its value is the same raw node with its ambient membership proof. Injectivity follows by taking raw-node values and Subtype.ext. Cases on the root and restriction function symbols prove map_fun by reflexivity. Cases on the relation symbols prove map_rel by reflexivity for levels, initial segments, equal prefixes and sibling order. For the successor relation unfold IsSuccessor and Node.restrict, and use Subtype.ext_iff to reduce both equalities to the identical raw-node equality. This constructs all interpretation data and law proofs without changing or defining any exported object.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5",
+        "mathlib-first-order-structure-embedding"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply set extensionality to an arbitrary quantifier-free formula phi. Use IsQF.realize_embedding for e, the combined tuple/parameter assignment Sum.elim tuple params, and the empty bound-variable assignment. The image of the empty bound assignment equals the target empty assignment by subsingleton elimination. Sum.comp_elim identifies the included combined assignment. Formula.Realize unfolds to bounded realization with that empty assignment, yielding exactly the membership equivalence and thus equality of the two qftpWith records.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-qf-embedding"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For a formula phi on the selected tuple, set names = Sum.map select id. Form psi by relabeling phi along names; IsQF.relabel proves that psi belongs to the original QFFormula carrier. Equality h of the original type records gives equivalent membership of psi. Formula.realize_relabel changes the two memberships into realization of phi on the two original assignments composed with names. On either side, function extensionality followed by cases on Sum shows that this assignment is Sum.elim of the selected tuple and the unchanged parameters. Rewriting these two function equalities gives membership equivalence for phi in the selected types; set extensionality finishes. No condition on select or on equality of the two tree carriers is used.",
+      "uses": [
+        "paper-3.6",
+        "mathlib-first-order-qf-relabel",
+        "mathlib-first-order-relabel-realization"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 3.4, Lemma 3.8, page 14"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "quantifier-free tree type restriction subtree Mathlib",
+      "results": "No matching Mathlib theorem; the restriction predicates and type notion are defined in the paper.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_local_search attempted; shell rg and direct source inspection of Mathlib/ModelTheory/Complexity.lean and Semantics.lean",
+      "query": "IsQF.realize_embedding; IsQF.relabel; Formula.realize_relabel; qftp restriction subtree selection",
+      "results": "Mathlib supplies BoundedFormula.IsQF.realize_embedding, IsQF.relabel and Formula.realize_relabel as generic proof ingredients. The library has no tree-type restriction/selection theorem. These results do not directly encode the paper-specific subtype tree inclusion. lean_local_search backend failed because rg is absent from its PATH; shell rg succeeds. The existing tree language, structure and qftpWith definitions were reused."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and source inspection of Mathlib/ModelTheory/Basic.lean, Complexity.lean and Semantics.lean; live Lean goal and tactic checks",
+      "query": "FirstOrder.Language.Embedding; BoundedFormula.IsQF.realize_embedding; BoundedFormula.IsQF.relabel; Formula.realize_relabel",
+      "results": "Reused all four exact Mathlib declarations and recorded them as new Mathlib leaves after searching existing nodes. The generic embedding theorem discharges Boolean/term induction, and the relabeling lemmas discharge variable-selection syntax and semantics. No direct theorem for the paper-specific tree subtype inclusion exists."
+    }
+  ],
+  "label": "Lemma 3.8 (Restricting the tree or the list of names)",
+  "module": "Paper.Tree.TypeRestriction",
+  "declaration": "Paper.Tree.qftp_restrictions",
+  "lean": {
+    "module": "Paper.Tree.TypeRestriction",
+    "declaration": "Paper.Tree.qftp_restrictions",
+    "declarations": [
+      "Paper.Tree.qftp_restrictions"
+    ],
+    "statement": "theorem Paper.Tree.qftp_restrictions {L : Set (Ordinal.{u})} (I : Tree L) :\n    (∀ {ι : Type v} {π : Type w} (J : Tree L) (h : J.carrier ⊆ I.carrier)\n      (params : π → J.Node) (tuple : ι → J.Node),\n      Tree.qftpWith params tuple =\n        Tree.qftpWith\n          (fun p ↦ (⟨(params p).val, h (params p).property⟩ : I.Node))\n          (fun j ↦ (⟨(tuple j).val, h (tuple j).property⟩ : I.Node))) ∧\n    (∀ {L' : Set (Ordinal.{u'})} (J : Tree L')\n      {ι : Type v} {κ : Type v'} {π : Type w}\n      (params : π → I.Node) (params' : π → J.Node)\n      (tuple : ι → I.Node) (tuple' : ι → J.Node) (select : κ → ι),\n      Tree.qftpWith params tuple = Tree.qftpWith params' tuple' →\n        Tree.qftpWith params (tuple ∘ select) = Tree.qftpWith params' (tuple' ∘ select))",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType"
+    ],
+    "notion_map": {
+      "root-containing restriction-closed smaller tree": "J : Paper.Tree L, using the existing root_mem and restrict_mem fields",
+      "subtree inclusion": "h : J.carrier ⊆ I.carrier",
+      "same nodes in the ambient tree": "Subtype inclusion preserving the underlying RawNode L value",
+      "tuple and parameter names": "Independent types iota and pi, interpreted by tuple and params, using the existing qftpWith",
+      "types computed by the same tests": "Equality of Tree.QFType truth-record sets with the identical slot and parameter syntax",
+      "same positions in any fixed order": "An arbitrary function select : kappa -> iota, including repeated positions",
+      "fixed parameters": "params and params-prime remain unchanged when composing the tuples with select"
+    }
+  },
+  "edge_cases": [
+    "The label set can be empty and the tree can consist only of the root; no scalar, triple or branch is required.",
+    "The subtree can equal the ambient tree; the inclusion is the identity on raw-node values.",
+    "Tuple slots and parameter names can both be empty; root-only formulas are still included in the truth record.",
+    "The selected index type can be empty, even when the original tuple is not.",
+    "select need not be injective: a fixed original slot can be selected repeatedly, even infinitely often.",
+    "The original tuple, selected tuple and parameter-name type can all be infinite; formulas remain finite.",
+    "A fixed order may permute positions. No increasing-order assumption is imposed.",
+    "Distinct names can denote the same node, and tuple entries can equal named parameters.",
+    "The second clause compares the common syntax across trees over different label sets and independent ordinal universes; same-tree fixed-parameter comparison is the specialization J = I and params-prime = params."
+  ],
+  "formalization_notes": "The sole sorry in Paper.Tree.qftp_restrictions is replaced by a complete proof with the frozen signature and all source/docstrings unchanged. The first clause constructs a local Mathlib language embedding, checks its root/restriction function laws and all inherited relations, and applies IsQF.realize_embedding. The successor relation requires Subtype.ext_iff because the two membership subtypes differ. The second clause uses Sum.map select id, IsQF.relabel and Formula.realize_relabel; the assignment equalities are proved by function extensionality and cases on the name sum. Every data field and proof field of the local embedding is explicit. No new paper-specific definition, auxiliary theorem, proof hole or axiom is introduced. Four exact Mathlib leaves record the newly used embedding definition and three generic semantic/relabeling results; no existing DAG node has the same match. All their prerequisite nodes already exist. The actual paper proof dependencies are Definitions 3.3, 3.5 and 3.6; Proposition 3.7 and restriction normalization are unnecessary. The sole import remains Paper.Tree.QuantifierFreeType, which supplies every proof ingredient transitively, so no additional import or module is required. The single-file tools/lean_file.sh check passed in 1.7 seconds in group w015; the prior stale-mirror problem has been repaired in the shared tool. Final LSP diagnostics report zero errors and warnings. lean_verify of Paper.Tree.qftp_restrictions reports only propext, Classical.choice and Quot.sound. Independent source scanning found no sorry, admit, native_decide, implemented_by, unsafe or added axiom. The submit interface checker reports no frozen interface changes, and the full module prefix through the theorem statement matches the library byte-for-byte. All lines fit the 100-column convention. Only the assigned theorem module and sandbox node files were edited; no other module was adapted, and no scratch file was created.",
+  "verification": {
+    "file": "Paper/Tree/TypeRestriction.lean",
+    "sha256": "d1e49bf9808593dc8acfa41dbca09f8edd54994a50a013f92d478516f2868bbc",
+    "method": "tools/lean_file.sh, Lean LSP diagnostics and lean_verify, frozen interface comparison and source scan",
+    "errors": [],
+    "warnings": [],
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "shell_compile": "Passed in 1.7 seconds, SHEAF_GROUP=w015",
+    "frozen_interface_changes": []
+  }
+}

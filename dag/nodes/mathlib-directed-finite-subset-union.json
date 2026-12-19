@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-directed-finite-subset-union",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Finite subsets of directed unions",
+  "statement": "For any type X, nonempty index type iota, inclusion-directed family F : iota -> Set X, and finset s of X, if the set of entries of s is contained in the union of the F_i, then there exists an index i with the set of entries of s contained in F_i.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Lattice.lean",
+    "label": "Directed.exists_mem_subset_of_finset_subset_biUnion",
+    "line": 454,
+    "paper_use": "literature/nonfree_tree_algebra_lecture.pdf, proof of Lemma 4.19, p. 33: choosing a largest entry level for finitely many control nodes"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "A finite subset of the union of a directed family of sets is contained in one member of the family",
+      "results": "Exact general result Directed.exists_mem_subset_of_finset_subset_biUnion in Mathlib.Data.Set.Finite.Lattice. Also found its DirectedOn and finite-set/sUnion variants."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "subset.*iUnion|iUnion.*subset|Finite.*iUnion|exists_mem_subset_of_finset_subset_biUnion in Mathlib/Data/Set/Finite/Lattice.lean",
+      "results": "Verified the exact declaration and its proof at lines 454-463. Its proof is finite-set induction and directedness. A lean_local_search verification was attempted but that MCP tool failed because rg is absent from its server PATH; source inspection with the workspace rg succeeded."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Set.Finite.Lattice",
+    "declaration": "Directed.exists_mem_subset_of_finset_subset_biUnion",
+    "match": "exact",
+    "statement": "{X iota : Type*} [Nonempty iota] {F : iota -> Set X} (h : Directed (fun A B => A subset B) F) {s : Finset X} (hs : (s : Set X) subset Union_i F i) : exists i, (s : Set X) subset F i",
+    "specialization": "Use the family of cuts C_n and the finset underlying the finite union of the lists P_i. Directedness follows from cut monotonicity by taking max(a,b)."
+  }
+}

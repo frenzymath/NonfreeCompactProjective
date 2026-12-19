@@ -1,0 +1,47 @@
+{
+  "id": "paper-9.3",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 9.3 (Extremal disconnectedness)",
+  "statement": "A topological space is extremally disconnected when the closure of every open subset is open.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 9.3",
+    "page": 64
+  },
+  "stmt_deps": [
+    "mathlib-extremally-disconnected"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"class ExtremallyDisconnected|extremally disconnected|open_closure\" lean/.lake/packages/mathlib/Mathlib/Topology/ExtremallyDisconnected.lean",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg",
+      "query": "rg -n \"class ExtremallyDisconnected\" lean/.lake/packages/mathlib/Mathlib/Topology/ExtremallyDisconnected.lean",
+      "results": "Exact Mathlib match: class ExtremallyDisconnected with field open_closure : ∀ U, IsOpen U → IsOpen (closure U).",
+      "date": "2026-11-15",
+      "match": "Mathlib.Topology.ExtremallyDisconnected.ExtremallyDisconnected"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.ExtremallyDisconnected",
+    "declaration": "ExtremallyDisconnected",
+    "statement": "class ExtremallyDisconnected (X : Type u) [TopologicalSpace X] : Prop where\n  open_closure : ∀ U : Set X, IsOpen U → IsOpen (closure U)",
+    "defined_in": "Mathlib.Topology.ExtremallyDisconnected",
+    "specialization": "Use Mathlib's class directly, with no compactness, Hausdorffness, or nonemptiness hypothesis."
+  },
+  "edge_cases": [
+    "The empty space satisfies the definition: its only subset is empty, whose closure is empty and open.",
+    "The empty and whole subsets satisfy the closure condition in every topological space.",
+    "Indiscrete spaces satisfy the definition, so Hausdorffness must not be added.",
+    "The universe of X is arbitrary; no cardinality or compactness restriction is present."
+  ],
+  "formalization_notes": "Definition 9.3 is an exact match for the global Mathlib declaration ExtremallyDisconnected. The paper module only imports and documents that declaration, avoiding a duplicate definition. The dependency node records a module-qualified string as mathlib_match; the actual Lean declaration is the unqualified global name ExtremallyDisconnected."
+}

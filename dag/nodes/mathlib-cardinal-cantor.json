@@ -1,0 +1,38 @@
+{
+  "id": "mathlib-cardinal-cantor",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cantor's strict power-set bound",
+  "statement": "For every cardinal kappa, kappa < 2^kappa.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Diagonal argument after Definition 4.4",
+    "pages": [
+      23
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-function-space"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "cantor in Mathlib/SetTheory/Cardinal/Order.lean; Cantor and power-set statements in dag/nodes",
+      "results": "Cardinal.cantor at Order.lean line 335 is an exact match. No existing DAG node states it."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.cantor",
+    "match": "exact",
+    "statement": "(kappa : Cardinal) : kappa < 2 ^ kappa",
+    "specialization": "Apply first to aleph_0 and then to c = 2^aleph_0."
+  },
+  "edge_cases": [
+    "There is no infinitude hypothesis; the theorem also holds at zero and at finite cardinals."
+  ]
+}

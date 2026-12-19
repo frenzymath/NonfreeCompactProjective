@@ -1,0 +1,23 @@
+{
+  "id": "mathlib-extremally-disconnected",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "ExtremallyDisconnected predicate",
+  "statement": "A topological space is extremally disconnected when the closure of every open set is open.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.Topology.ExtremallyDisconnected"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_match": "Mathlib.Topology.ExtremallyDisconnected.ExtremallyDisconnected",
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"class ExtremallyDisconnected\" lean/.lake/packages/mathlib/Mathlib/Topology/ExtremallyDisconnected.lean",
+      "results": "Exact match: class ExtremallyDisconnected with field open_closure : ∀ U, IsOpen U → IsOpen (closure U).",
+      "date": "2026-11-15",
+      "match": "Mathlib.Topology.ExtremallyDisconnected.ExtremallyDisconnected"
+    }
+  ]
+}

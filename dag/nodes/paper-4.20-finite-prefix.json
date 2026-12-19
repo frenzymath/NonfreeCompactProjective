@@ -1,0 +1,77 @@
+{
+  "id": "paper-4.20-finite-prefix",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Prefix sums include earlier entries",
+  "statement": "For f : Fin n -> Nat and i < j, the sum of the entries before i plus f i is at most the sum of the entries before j. The prefix through i is also bounded by the full sum.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Elementary finite-sum details for the parameter reading rule in Definition 3.19",
+    "place": "pp. 18-19 and 34"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "Induct on n; n=0 has no index i. For n+1 split each index into zero or a successor.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "The zero-index prefix is zero. At a successor index split the finite sum into f(0) and the prefix of the tail family.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "For i<j the zero/zero and successor/zero cases are impossible; the zero/successor case is nonnegativity of the remaining terms; successor/successor follows by adding f(0) to the induction inequality.",
+      "uses": [],
+      "kind": "elementary"
+    }
+  ],
+  "proof_origin": "Agent-written formal details of the source argument; no additional mathematical hypothesis.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Fin.sum_univ_succ; finite prefix sums; sum prefix at Fin.castLE; existing DAG",
+      "results": "Mathlib has Fin.sum_univ_succ and general Finset sum inequalities, but no exact prefix-through-one-entry inequality with this Fin.castLE representation. A small inductive proof avoids subtype-sum rearrangements.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Order.FinitePrefix",
+    "declaration": "Paper.FinitePrefix.fin_prefix_le_prefix",
+    "declarations": [
+      "Paper.FinitePrefix.finPrefix",
+      "Paper.FinitePrefix.fin_sum_prefix_add_le",
+      "Paper.FinitePrefix.fin_prefix_le_prefix"
+    ],
+    "statement": "{n : Nat} (f : Fin n → Nat) (i j : Fin n) (hij : i < j) : finPrefix f i + f i ≤ finPrefix f j",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ]
+  },
+  "formalization_notes": "The reusable arithmetic on Fin is isolated from code shapes in its own module. No assumptions, instances or attributes are added to the existing library.",
+  "edge_cases_checked": [
+    "For n=0 every indexed claim is vacuous.",
+    "The first prefix is zero, and zero-valued intermediate entries are allowed."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w028 tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "result": "Combined sandbox verification passed in 1.9 seconds, no errors or warnings; all new module bodies precede the unchanged main statement in import order.",
+    "sha256": "a021c84874c2956087672c92d100cdbf8c8784a5cb7069c4d1c554be82316f95",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "additional_checks": {
+      "FinitePrefix": "Standalone module compile passed in 1.6 seconds.",
+      "ShapeCardinality": "Standalone module compile passed in 1.4 seconds.",
+      "ShapeLengths": "Dependency-minimal combined ShapeCardinality+ShapeLengths compile passed in 1.4 seconds.",
+      "ShapeSlotRanks": "Dependency-minimal combined FinitePrefix+ShapeSlotRanks compile passed in 1.8 seconds."
+    }
+  }
+}

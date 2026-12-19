@@ -1,0 +1,55 @@
+{
+  "id": "paper-10.2-presheaf-morphism",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Morphisms of abelian presheaves",
+  "statement": "A morphism M→N of abelian-group presheaves on Cκ is a natural transformation: for each test space U, a group homomorphism M(U)→N(U), commuting with every restriction map f*:M(U)→M(V). Identity and composition are those of natural transformations.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, morphisms paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.2-presheaf"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "NatTrans; natural transformation between functors to AddCommGrpCat",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/NatTrans.lean",
+      "results": "Mathlib defines CategoryTheory.NatTrans with app and naturality fields, together with NatTrans.id and vertical composition. Components into AddCommGrpCat are additive-group homomorphisms, exactly the paper’s map-of-presheaves notion.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declaration": "CategoryTheory.NatTrans",
+    "module": "Mathlib.CategoryTheory.NatTrans",
+    "specialization": "Apply to M,N:Cκᵒᵖ⥤AddCommGrpCat."
+  },
+  "edge_cases": [
+    "Naturality includes the empty-space maps and all continuous maps in Cκ.",
+    "No pointwise cardinal bound is imposed on the homomorphism components."
+  ],
+  "module": "Paper.CategoryTheory.PresheafMorphism",
+  "declaration": "Paper.AbelianPresheafMorphism",
+  "lean": {
+    "module": "Paper.CategoryTheory.PresheafMorphism",
+    "declaration": "Paper.AbelianPresheafMorphism",
+    "statement": "universe u\n\nabbrev Paper.AbelianPresheafMorphism {κ : Cardinal.{u}}\n    (M N : Paper.AbelianPresheaf κ) := CategoryTheory.NatTrans M N"
+  },
+  "formalization_notes": [
+    "The paper-specific morphism is represented by the transparent abbreviation `Paper.AbelianPresheafMorphism M N` for Mathlib `CategoryTheory.NatTrans M N`, where both presheaves are `Paper.AbelianPresheaf κ` on the same fixed bounded site.",
+    "For every test space U, the component `η.app (op U)` is a morphism in `AddCommGrpCat`, hence a group homomorphism `M(U) → N(U)`. The naturality field gives `M.map f.op ≫ η.app (op V) = η.app (op U) ≫ N.map f.op` for every `f : V ⟶ U`, exactly the commuting restriction square in Definition 10.2.",
+    "Identity and composition are inherited from Mathlib natural transformations (`NatTrans.id` and vertical composition). Naturality includes the empty test space and all maps in the bounded test category, and no pointwise cardinal bound is imposed on component homomorphisms.",
+    "The module imports the stated `Paper.CategoryTheory.Presheaf` definition and Mathlib `CategoryTheory.NatTrans`; no second presheaf definition or custom morphism structure is introduced."
+  ],
+  "validation": {
+    "command": "SHEAF_GROUP=w013 tools/lean_file.sh lean/.sandbox/w013/s2-paper-10.2-presheaf-morphism/lean/Paper/CategoryTheory/PresheafMorphism.lean",
+    "result": "compiled",
+    "edge_check": "A sandbox-only check elaborates a component, its naturality square, NatTrans.id, and vertical composition for arbitrary bounded test objects and maps."
+  }
+}

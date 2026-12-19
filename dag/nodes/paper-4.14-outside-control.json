@@ -1,0 +1,116 @@
+{
+  "id": "paper-4.14-outside-control",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "First-exit finite control for a node outside the support cut",
+  "statement": "Fix gamma < lambda, theta <= beta <= lambda, J = J_gamma, K = J_gamma[beta], and w in J outside K. There exists a finite list P from K, chosen before any ordinal rho, such that equality of the types of two K-valued rho-tuples over P implies equality of their joint types with w.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, pp. 29–30, first-exit construction and mixed atomic checks",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit",
+    "paper-4.14-first-exit-singleton-control",
+    "paper-4.14-singleton-control-transfer"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply the current proved omittedTree_exists_first_exit to the outside node w, obtaining a natural k with an outside restriction there and every earlier restriction inside the cut.",
+      "uses": [
+        "paper-4.14-first-exit"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Apply the bounded first-exit singleton-control theorem with that k and its witness. Obtain one list P of at most 3k+4 cut nodes which controls the joint type of w with any single cut node. Discard only the list-length bound.",
+      "uses": [
+        "paper-4.14-first-exit-singleton-control"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Fix any ordinal rho and two rho-tuples with equal types over P. The generic singleton-control transfer theorem applies to their arbitrary index type rho.ToType and gives equal joint types after adjoining w. The chosen P precedes rho and is unchanged.",
+      "uses": [
+        "paper-4.14-singleton-control-transfer"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29–30, first-exit construction and mixed atomic checks",
+    "note": "The source argument is expanded explicitly in the declaration docstring and the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg over accepted Lean sources, DAG, pinned Mathlib ModelTheory; source text inspection",
+      "query": "qftp singleton pointwise control; atomicTest_usesAtMostTwo; freeNameSupport; qftpWith_pullback_names; first exit",
+      "results": "No existing theorem transfers control of each varying singleton to a varying tuple. qftp_sum_of_singletons varies the whole tuple and adjoins many fixed entries, so it is a different statement. Reused atomicTest_usesAtMostTwo, realize_iff_of_freeNameSupport_eqOn and qftpWith_pullback_names. Read the first-exit construction and mixed atomic tests in the supplied paper, pp. 29-30. The current omittedTree_exists_first_exit is already proved and is reused without editing its node."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FiniteControlOutside",
+  "declaration": "Paper.omittedTree_outside_finite_control",
+  "lean": {
+    "module": "Paper.Tree.FiniteControlOutside",
+    "declaration": "Paper.omittedTree_outside_finite_control",
+    "declarations": [
+      "Paper.omittedTree_outside_finite_control"
+    ],
+    "statement": "theorem Paper.omittedTree_outside_finite_control (γ : (Cardinals.lam.{u}).ord.ToType)\n    (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β)\n    (hβ : β ≤ (Cardinals.lam.{u}).ord) (w : (omittedStationaryTree γ).Node)\n    (hw : w ∉ omittedTreeCut γ β) :\n    ∃ P : List (omittedTreeCut γ β),\n      ∀ (ρ : Ordinal.{v}) (a a' : ρ.ToType → omittedTreeCut γ β),\n        Tree.qftpOverList (fun i ↦ (a i).val) (P.map (fun p ↦ p.val)) =\n          Tree.qftpOverList (fun i ↦ (a' i).val) (P.map (fun p ↦ p.val)) →\n        Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a i).val)) =\n          Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun i ↦ (a' i).val))",
+    "imports": [
+      "Paper.Tree.FirstExitSingletonControl",
+      "Paper.Tree.SingletonControlTransfer",
+      "Paper.Tree.FirstExit",
+      "Paper.Tree.RestrictionComposition",
+      "Paper.Tree.SupportRestriction"
+    ]
+  },
+  "edge_cases": [
+    "beta = lambda: every node belongs to the cut, so P_w = (w) proves the first assertion; no type-counting conclusion is claimed.",
+    "rho = 0 and arbitrarily large infinite rho: atomic formulas remain finite and use at most two names, so the argument has no tuple-length bound.",
+    "k = 0: the sibling fibre is global across tags, q may be chosen in another summand, and the least larger cut sibling can lie in another block.",
+    "k > 0: earlier restrictions supply every entry of the raw prefix and the tag, even though the raw prefix itself is not a node.",
+    "A scalar at the first-exit level: all r_m equal w, later restrictions fix w, and repeated slots cause no problem.",
+    "An infinite outside branch: every support label is visible in some finite restriction, so the first exit is still a finite natural level.",
+    "Eq_0 always holds, including with the root; a missing later position fixes a finite node rather than producing the root.",
+    "At a genuine restriction the successor test is strict shortening, not merely equality with a restriction value.",
+    "The cut need not have a successor tag or a least node above the outside node; case (c) handles the absence of any larger cut sibling.",
+    "The theorem uses no assumption gamma < beta: the omitted tag is any gamma < lambda, as enforced by its ToType index.",
+    "The quantifiers place one finite control list before all ordinal lengths and tuples. Empty and repeated tuple slots and repeated list entries are allowed.",
+    "The theta <= beta <= lambda hypotheses govern both components; only the counting component additionally assumes beta < lambda. The root and beta = lambda use the one-entry control list."
+  ],
+  "verification": {
+    "method": "Exact-source concatenation of all three delivered files in sandbox CheckAxioms.lean, removing only intra-delivery imports; tools/lean_file.sh and #print axioms",
+    "compile": "Passed in 1.6 s; exactly one warning for the named pending singleton-control theorem",
+    "local_sorry_count": 0,
+    "transitive_pending": [
+      "Paper.omittedTree_first_exit_singleton_control"
+    ],
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_sha256": "85276f14eee5f1c6ff99797b2bb0fc2ca65915c45f45d431c2c80da477618e91"
+  },
+  "scope_note": "Partial mathematical delivery: the original frozen theorem and docstring are preserved, and its body is fully reduced to the proved least-exit theorem, a new bounded singleton-control obligation, and a fully proved generic transfer theorem. The tree-specific singleton construction remains sorry; this is not an axiom-free completion of outside finite control. No other existing node is delivered."
+}

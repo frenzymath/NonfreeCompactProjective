@@ -1,0 +1,98 @@
+{
+  "id": "paper-10.16-split-kernel",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Split kernel in an abelian sheaf category",
+  "statement": "If f : M → N is an epimorphism of abelian sheaves with a section s, its split kernel is the kernel P with inclusion k together with the complementary projection π : M → P determined by kπ = idM − sf and πk = idP; equivalently M is the direct sum P ⊕ N.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "§10.3 paragraph before Theorem 10.14 and Proposition 10.16",
+    "location": "p.70 and p.73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"split.*kernel|id.*section|kernel.*direct summand\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Abelian",
+      "results": "Mathlib contains general abelian-category kernel and split-morphism APIs, but no node with the paper's named split-kernel convention.",
+      "date": "2026-11-15",
+      "match": "General abelian kernel/split morphism APIs only"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "SplitEpi; kernel.lift; kernel.lift_ι; binaryBiconeOfIsSplitEpiOfKernel; isBilimitBinaryBiconeOfIsSplitEpiOfKernel; isBinaryBilimitOfTotal; conePointUniqueUpToIso; HasBinaryBiproducts.of_hasBinaryProducts",
+      "results": "Mathlib CategoryTheory/EpiMono.lean supplies explicit SplitEpi. Limits/Shapes/Kernels.lean supplies the kernel, its inclusion, and the universal lift. Preadditive/Biproducts.lean already supplies the general splitting lemma using a class-chosen section. To retain the paper’s specified section, define the complementary projection directly by kernel.lift and reuse Mathlib BinaryBicone and isBinaryBilimitOfTotal rather than defining a new kernel or biproduct notion. Sites/Limits.lean and Algebra/Category/Grp/Limits.lean supply kernels and products of the existing bounded abelian sheaf categories.",
+      "date": "2026-11-15",
+      "match": "Exact generic kernel and direct-sum APIs reused; explicit-section complementary projection provided by this node"
+    }
+  ],
+  "module": "Paper.CategoryTheory.SplitKernel",
+  "declaration": "Paper.splitKernelComplement_condition, Paper.splitKernelProjection, Paper.splitKernelProjection_ι, Paper.kernel_ι_splitKernelProjection, Paper.section_splitKernelProjection, Paper.splitKernel_total, Paper.splitKernelBicone, Paper.splitKernelBiconeIsBilimit, Paper.splitKernelIsoBiprod",
+  "declarations": [
+    "Paper.splitKernelComplement_condition",
+    "Paper.splitKernelProjection",
+    "Paper.splitKernelProjection_ι",
+    "Paper.kernel_ι_splitKernelProjection",
+    "Paper.section_splitKernelProjection",
+    "Paper.splitKernel_total",
+    "Paper.splitKernelBicone",
+    "Paper.splitKernelBiconeIsBilimit",
+    "Paper.splitKernelIsoBiprod"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.SplitKernel",
+    "declaration": "Paper.splitKernelComplement_condition, Paper.splitKernelProjection, Paper.splitKernelProjection_ι, Paper.kernel_ι_splitKernelProjection, Paper.section_splitKernelProjection, Paper.splitKernel_total, Paper.splitKernelBicone, Paper.splitKernelBiconeIsBilimit, Paper.splitKernelIsoBiprod",
+    "statement": "universe v u\nopen CategoryTheory CategoryTheory.Limits\nvariable {C : Type u} [Category.{v} C] [Preadditive C]\nvariable {M N : C} (f : M ⟶ N) (e : SplitEpi f)\n\ntheorem Paper.splitKernelComplement_condition :\n    (𝟙 M - f ≫ e.section_) ≫ f = 0\n\nvariable [HasKernel f]\n\nnoncomputable def Paper.splitKernelProjection : M ⟶ kernel f\n\ntheorem Paper.splitKernelProjection_ι :\n    Paper.splitKernelProjection f e ≫ kernel.ι f = 𝟙 M - f ≫ e.section_\n\ntheorem Paper.kernel_ι_splitKernelProjection :\n    kernel.ι f ≫ Paper.splitKernelProjection f e = 𝟙 (kernel f)\n\ntheorem Paper.section_splitKernelProjection :\n    e.section_ ≫ Paper.splitKernelProjection f e = 0\n\ntheorem Paper.splitKernel_total :\n    Paper.splitKernelProjection f e ≫ kernel.ι f + f ≫ e.section_ = 𝟙 M\n\nnoncomputable def Paper.splitKernelBicone : BinaryBicone (kernel f) N\n\nnoncomputable def Paper.splitKernelBiconeIsBilimit :\n    (Paper.splitKernelBicone f e).IsBilimit\n\nnoncomputable def Paper.splitKernelIsoBiprod [HasBinaryBiproduct (kernel f) N] :\n    M ≅ kernel f ⊞ N"
+  },
+  "proof_origin": {
+    "kind": "source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Paragraph before Theorem 10.14, printed p.70; final proof paragraph of Proposition 10.16, printed p.73"
+  },
+  "proof": [
+    {
+      "step": "Represent the split epimorphism by Mathlib SplitEpi f, retaining its specified section. Use Mathlib kernel f and kernel.ι f for the split-kernel object and inclusion; no parallel kernel definition is introduced.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": "In diagrammatic composition order, (id_M - f ≫ s) ≫ f = f - f ≫ (s ≫ f) = 0. The universal kernel lift therefore defines π : M ⟶ kernel f with π ≫ kernel.ι f = id_M - f ≫ s.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": "Postcompose kernel.ι f ≫ π with the monic kernel inclusion. Its composite is kernel.ι f ≫ (id_M - f ≫ s) = kernel.ι f, since kernel.ι f ≫ f = 0, so kernel.ι f ≫ π = id. The same cancellation gives s ≫ π = 0, using s ≫ f = id.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": "The maps π, f, kernel.ι f, and the specified section s form a BinaryBicone. The projection equation gives π ≫ kernel.ι f + f ≫ s = id_M. Mathlib isBinaryBilimitOfTotal makes this bicone both a product and a coproduct, expressing M as kernel f ⊕ N. With any chosen binary biproduct, uniqueness of product limits gives the named isomorphism M ≅ kernel f ⊞ N.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "formalization_notes": [
+    "The split kernel is exactly Mathlib Limits.kernel f with Limits.kernel.ι f. The paper-specific data is the universal lift splitKernelProjection f e for an explicit SplitEpi f; no arbitrary chosen section replaces the supplied one.",
+    "The construction is generic for a preadditive category with HasKernel f, hence applies to both bounded abelian sheaf categories from the stated site-pair dependency. SplitEpi already implies Epi, so no redundant epimorphism assumption is added.",
+    "All defining data is concrete and all accompanying equations and bilimit constructions are proved. No sorry, axiom, or anonymous postponed proof is introduced.",
+    "splitKernelBiconeIsBilimit supplies the direct sum without a separate HasBinaryBiproduct assumption. The optional splitKernelIsoBiprod compares with a chosen binary biproduct. Mathlib HasBinaryBiproducts.of_hasBinaryProducts supplies that choice in the bounded sheaf specialization when installed locally.",
+    "Imports are Mathlib.Algebra.Category.Grp.Limits, Mathlib.CategoryTheory.Preadditive.Biproducts, Mathlib.CategoryTheory.Sites.Limits, and the required Paper.CategoryTheory.SitePair. The first and third imports supply the existing kernels and products of the bounded sheaf categories.",
+    "Edge cases were checked mathematically before drafting: the identity epimorphism has zero complementary kernel projection; a split zero morphism has the entire domain as its complementary summand; no nonzero or nonempty hypothesis is needed. These two cases and the actual bounded-sheaf specialization were then compiled in sandbox Checks.lean."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w022 tools/lean_file.sh lean/.sandbox/w022/s2-paper-10.16-split-kernel/lean/Paper/CategoryTheory/SplitKernel.lean",
+    "result": "passed without warnings",
+    "additional_command": "SHEAF_GROUP=w022 tools/lean_file.sh lean/.sandbox/w022/s2-paper-10.16-split-kernel/Checks.lean",
+    "additional_result": "passed: identity and zero morphism edge cases, projection and biproduct isomorphism in CondensedAbelianGroups, and #print axioms for every delivered declaration",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "paper-10.2-overlap-compatibility",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Explicit bounded overlaps detect matching-family compatibility",
+  "statement": "For any type-valued presheaf on the bounded test-space category and any family q_j : U_j → U, an explicit section family is compatible in the Mathlib presieve sense iff its restrictions along the two projections of every bounded overlap U_j ×_U U_k agree.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, overlap matching condition; universal-property argument written by agent"
+  },
+  "proof_author": "agent",
+  "stmt_deps": [
+    "paper-10.1-overlap-closure",
+    "mathlib-explicit-arrow-sheaf-criterion"
+  ],
+  "proof_deps": [
+    "paper-10.1-overlap-closure",
+    "mathlib-comphaus-explicit-pullback",
+    "mathlib-explicit-arrow-sheaf-criterion"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-explicit-arrow-sheaf-criterion",
+        "paper-10.1-overlap-closure",
+        "mathlib-comphaus-explicit-pullback"
+      ],
+      "text": "Test abstract compatibility on the overlap projections. Their composites with q_j and q_k agree by the explicit pullback condition."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-comphaus-explicit-pullback",
+        "paper-10.1-overlap-closure"
+      ],
+      "text": "Given a : Z → U_j and b : Z → U_k with a ≫ q_j = b ≫ q_k, wrap the explicit CompHaus pullback lift as a morphism to the bounded overlap. Its two composites with the overlap projections are definitionally a and b."
+    },
+    {
+      "step": 3,
+      "uses": [],
+      "text": "Apply P.map to the opposite of this lift and to the assumed equality of overlap restrictions. The functor composition law identifies the resulting two sides with restriction along a and b.",
+      "elementary": true
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "Arrows.pullbackCompatible_iff; CompHausLike.pullback.lift; pullback.condition",
+      "scope": "Mathlib/CategoryTheory/Sites/IsSheafFor.lean; Topology/Category/CompHausLike/Limits.lean; dag/nodes",
+      "results": "Mathlib has abstract pullback compatibility for categories with chosen pullbacks. The paper uses its fixed concrete bounded overlap, so the short bridge uses that explicit pullback lift directly.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No finiteness, covering, or surjectivity assumption is needed.",
+    "Empty overlaps and empty index types are included.",
+    "No further cardinal assumptions beyond aleph0 ≤ κ are used."
+  ],
+  "module": "Paper.CategoryTheory.OverlapCompatibility",
+  "declaration": "Paper.overlapCompatibility_iff",
+  "lean": {
+    "module": "Paper.CategoryTheory.OverlapCompatibility",
+    "declaration": "Paper.overlapCompatibility_iff",
+    "statement": "theorem overlapCompatibility_iff {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)\n    (P : (TestSpaceCategory κ)ᵒᵖ ⥤ Type w)\n    {J : Type v} {U : TestSpaceCategory κ} {Uj : J → TestSpaceCategory κ}\n    (q : ∀ j, Uj j ⟶ U) (m : ∀ j, P.obj (op (Uj j))) :\n    Presieve.Arrows.Compatible P q m ↔\n      ∀ j k,\n        P.map (testSpaceOverlapFst hκ (q j) (q k)).op (m j) =\n          P.map (testSpaceOverlapSnd hκ (q j) (q k)).op (m k)"
+  },
+  "verification": {
+    "result": "passed",
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/preflight.py",
+    "seconds": 1.77,
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile_result": "passed",
+    "module_compile_gate": "tools/compile_slot.py timeout 60",
+    "axiom_log": "lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/axioms.log",
+    "sorries": []
+  }
+}

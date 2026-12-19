@@ -1,0 +1,82 @@
+{
+  "id": "paper-10-global-free-data",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Explicit representatives, normalized bound comparisons and global free maps",
+  "statement": "Choose a strong-limit bound strictly above the cardinality of each compact Hausdorff space separately. Its global free object is the image of the actual bounded free sheaf at that bound. The canonical enlargement is the localized extension unit followed by the image of the adjoint transpose of the larger identity bracket. Compare arbitrary admissible bounds at a strictly larger common bound. A continuous map is the bounded free map at a common bound conjugated by these explicit enlargement isomorphisms.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.4, Proposition 10.16 and the assembly paragraph of Section 10.5",
+    "pages": [
+      67,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10.4",
+    "paper-10-bounded-comparison-witness",
+    "paper-10.16-free-preservation",
+    "paper-10-global-category-larger-bound"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "module": "Paper.CategoryTheory.GlobalFreeData",
+  "declaration": "Paper.globalFreeObject",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeData",
+    "declaration": "Paper.globalFreeObject",
+    "statement": "import Paper.CategoryTheory.GlobalCondensed\nimport Paper.CategoryTheory.FreePreservation\n\n/-!\n# Explicit representatives and maps for global free condensed groups\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, Definition 10.4,\npp. 67--68, Proposition 10.16 and the assembly paragraph of §10.5, p. 73.\nEvery compact Hausdorff space is assigned its own larger strong-limit bound.\nMaps are the bounded free maps at a common larger bound, conjugated by the\ncanonical free-object comparisons. No category data are supplied by a proof hole.\n-/\n\nuniverse u\n\nopen CategoryTheory\n\nnamespace Paper\n\nnoncomputable section\n\n/-- A strong-limit bound above two given cardinals; Definition 10.1 and §10.5.\nThe underlying existence theorem uses the power-set iteration from the paper. -/\ndef globalFreeCommonBound (κ μ : Cardinal.{u}) : Cardinal.{u} :=\n  Classical.choose (exists_uncountableStrongLimit_gt (max κ μ))\n\n/-- The chosen common bound is uncountable and strong-limit; Definition 10.1.\nProof: this is the first component of its defining existence witness. -/\ntheorem globalFreeCommonBound_strongLimit (κ μ : Cardinal.{u}) :\n    IsUncountableStrongLimit (globalFreeCommonBound κ μ) :=\n  (Classical.choose_spec (exists_uncountableStrongLimit_gt (max κ μ))).1\n\n/-- The common bound is strictly above its first input; §10.5, p. 73.\nProof: compose `κ ≤ max κ μ` with the chosen strict inequality. -/\ntheorem globalFreeCommonBound_left (κ μ : Cardinal.{u}) :\n    κ < globalFreeCommonBound κ μ :=\n  lt_of_le_of_lt (le_max_left κ μ)\n    (Classical.choose_spec (exists_uncountableStrongLimit_gt (max κ μ))).2\n\n/-- The common bound is strictly above its second input; §10.5, p. 73.\nProof: compose `μ ≤ max κ μ` with the chosen strict inequality. -/\ntheorem globalFreeCommonBound_right (κ μ : Cardinal.{u}) :\n    μ < globalFreeCommonBound κ μ :=\n  lt_of_le_of_lt (le_max_right κ μ)\n    (Classical.choose_spec (exists_uncountableStrongLimit_gt (max κ μ))).2\n\n/-- The bounded free functor, viewed in the global category; Definition 10.4\nand §10.5, p. 73. The bound is a parameter, not a global size restriction. -/\ndef globalFreeAtBound (κ : Cardinal.{u}) (hκ : IsUncountableStrongLimit κ) :\n    TestSpaceCategory κ ⥤ GlobalCondensedCategory.{u} :=\n  freeCondensedFunctor hκ ⋙ globalCondensedInclusion κ hκ\n\n/-- The canonical free-object enlargement; Proposition 10.16, p. 73.\nThe bounded comparison is the adjoint transpose of `[id_X]`. This normalization\nis needed for coherent maps; an arbitrary choice of an object isomorphism\nwould not suffice. -/\ndef globalFreeEnlargeIso {κ μ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (h : κ < μ) (X : TestSpaceCategory κ) :\n    (globalFreeAtBound κ hκ).obj X ≅\n      (globalFreeAtBound μ hμ).obj ((boundedSiteInclusion h.le).obj X) :=\n  (globalCondensedExtensionIso hκ hμ h).app (freeCondensedAbelian hκ X) ≪≫\n    (globalCondensedInclusion μ hμ).mapIso\n      (freeCondensedExtensionIso hκ hμ h\n        (globalBoundedExtension hκ hμ h) (globalBoundedRestriction hκ hμ h)\n        (globalBoundedExtensionAdjunction hκ hμ h)\n        (globalBoundedRestrictionIso hκ hμ h) X)\n\n/-- Identify the bounded free objects on the same space at any two bounds.\nSource: §10.5, p. 73. Enlarge both to the specified common strong-limit bound\nand use their identity-generator-normalized comparisons there. -/\ndef globalFreeBoundComparison {κ μ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (X : CompHaus.{u}) (hXκ : Cardinal.mk X < κ) (hXμ : Cardinal.mk X < μ) :\n    (globalFreeAtBound κ hκ).obj ⟨X, hXκ⟩ ≅\n      (globalFreeAtBound μ hμ).obj ⟨X, hXμ⟩ :=\n  globalFreeEnlargeIso hκ (globalFreeCommonBound_strongLimit κ μ)\n      (globalFreeCommonBound_left κ μ) ⟨X, hXκ⟩ ≪≫\n    (globalFreeEnlargeIso hμ (globalFreeCommonBound_strongLimit κ μ)\n      (globalFreeCommonBound_right κ μ) ⟨X, hXμ⟩).symm\n\n/-- A separate admissible bound for each space; Definitions 10.1 and 10.4.\nIn particular, the input space has no predetermined cardinality restriction. -/\ndef globalFreeBound (X : CompHaus.{u}) : Cardinal.{u} :=\n  Classical.choose (exists_uncountableStrongLimit_gt (Cardinal.mk X))\n\n/-- The chosen bound is uncountable strong-limit; Definition 10.1.\nProof: project the chosen existence witness. -/\ntheorem globalFreeBound_strongLimit (X : CompHaus.{u}) :\n    IsUncountableStrongLimit (globalFreeBound X) :=\n  (Classical.choose_spec (exists_uncountableStrongLimit_gt (Cardinal.mk X))).1\n\n/-- The chosen bound strictly contains the space, including the empty space.\nSource: Definitions 10.1 and 10.4. Proof: project the chosen witness. -/\ntheorem globalFreeBound_contains (X : CompHaus.{u}) :\n    Cardinal.mk X < globalFreeBound X :=\n  (Classical.choose_spec (exists_uncountableStrongLimit_gt (Cardinal.mk X))).2\n\n/-- The bounded test-space representative at the chosen bound;\nsource: Definitions 10.1, 10.2 and 10.4. -/\ndef globalFreeBoundedSpace (X : CompHaus.{u}) : TestSpaceCategory (globalFreeBound X) :=\n  ⟨X, globalFreeBound_contains X⟩\n\n/-- The global free object, with explicit bounded free sheaf data;\nsource: Definition 10.4 and §10.5, p. 73. -/\ndef globalFreeObject (X : CompHaus.{u}) : GlobalCondensedCategory.{u} :=\n  (globalFreeAtBound (globalFreeBound X) (globalFreeBound_strongLimit X)).obj\n    (globalFreeBoundedSpace X)\n\n/-- Compare the chosen representative with the free object at any admissible\nbound; source: Proposition 10.16 and §10.5, p. 73. -/\ndef globalFreeComparison {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (X : TestSpaceCategory κ) :\n    globalFreeObject X.obj ≅ (globalFreeAtBound κ hκ).obj X :=\n  globalFreeBoundComparison (globalFreeBound_strongLimit X.obj) hκ X.obj\n    (globalFreeBound_contains X.obj) X.property\n\nset_option backward.isDefEq.respectTransparency false in\n/-- A continuous map acts by its bounded free map at a common larger bound.\nSource: Definition 10.4 and §10.5, p. 73. This is explicit morphism data in\nthe localization, with no choice of an unspecified map. -/\ndef globalFreeMap {X Y : CompHaus.{u}} (f : X ⟶ Y) :\n    globalFreeObject X ⟶ globalFreeObject Y :=\n  let κ := globalFreeCommonBound (globalFreeBound X) (globalFreeBound Y)\n  let hκ := globalFreeCommonBound_strongLimit (globalFreeBound X) (globalFreeBound Y)\n  let hX := globalFreeCommonBound_left (globalFreeBound X) (globalFreeBound Y)\n  let hY := globalFreeCommonBound_right (globalFreeBound X) (globalFreeBound Y)\n  let eX := globalFreeEnlargeIso (globalFreeBound_strongLimit X) hκ hX\n    (globalFreeBoundedSpace X)\n  let eY := globalFreeEnlargeIso (globalFreeBound_strongLimit Y) hκ hY\n    (globalFreeBoundedSpace Y)\n  let Xκ := (boundedSiteInclusion hX.le).obj (globalFreeBoundedSpace X)\n  let Yκ := (boundedSiteInclusion hY.le).obj (globalFreeBoundedSpace Y)\n  let fκ : Xκ ⟶ Yκ := ObjectProperty.homMk (X := Xκ) (Y := Yκ) f\n  eX.hom ≫ (globalFreeAtBound κ hκ).map fκ ≫ eY.inv\n\nend\n\nend Paper\n"
+  },
+  "declarations": [
+    "Paper.globalFreeCommonBound",
+    "Paper.globalFreeCommonBound_strongLimit",
+    "Paper.globalFreeCommonBound_left",
+    "Paper.globalFreeCommonBound_right",
+    "Paper.globalFreeAtBound",
+    "Paper.globalFreeEnlargeIso",
+    "Paper.globalFreeBoundComparison",
+    "Paper.globalFreeBound",
+    "Paper.globalFreeBound_strongLimit",
+    "Paper.globalFreeBound_contains",
+    "Paper.globalFreeBoundedSpace",
+    "Paper.globalFreeObject",
+    "Paper.globalFreeComparison",
+    "Paper.globalFreeMap"
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, the existing DAG and paper",
+      "date": "2026-11-15",
+      "query": "Condensed.freeAb; freeCondensedHomEquiv; freeCondensedExtensionIso; ObjectProperty.homMk; globalCondensedExtensionIso; finite empty coproduct",
+      "results": "The bounded free functor and the identity-generator-normalized extension comparison already exist. Compose their actual data with the global inclusion. Mathlib Condensed.freeAb does not provide the requested arbitrary strong-limit global construction. The coherence and global empty-space statements are paper-specific and receive their own reachable nodes."
+    }
+  ],
+  "edge_cases": [
+    "No fixed cardinal bound is imposed on the domain CompHaus.",
+    "The empty compact Hausdorff space has an admissible bound.",
+    "Two arbitrary admissible bounds need not be comparable; their strict common bound is supplied by exists_uncountableStrongLimit_gt.",
+    "The bounded free comparison is normalized on the identity bracket; no arbitrary choice of an object isomorphism is used for map coherence."
+  ],
+  "formalization_notes": [
+    "All object, arrow and isomorphism data are explicit. Only proofs of existence or isomorphism are used to select witnesses.",
+    "The already frozen globalBoundedExtensionFreeIso is an arbitrary selected isomorphism. Coherence instead uses the existing canonical freeCondensedExtensionIso with the very same chosen adjunction and restriction identification as globalCondensedExtensionIso.",
+    "Coefficient groups use the auxiliary universe u+1 of Definition 10.4.",
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s2-paper-10-global-free/preflight.py",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms_checked": [
+      "Paper.globalFreeObject",
+      "Paper.globalFreeMap",
+      "Paper.globalFreeEnlargeIso"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "paper-7.14",
+  "kind": "target",
+  "target": true,
+  "status": "stated",
+  "label": "Proposition 7.14",
+  "statement": "Stage codes give an ordinary representation of an insertion chain's dense algebra, including the stated initial-segment and restarted-chain variants.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.14",
+    "place": "Section 7.4, Proposition 7.14, printed p. 52; Definition 7.11, pp. 49–50",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11-source-tree-parameters",
+    "paper-7.11-tagged-sum-inclusion",
+    "paper-7.11",
+    "paper-3.22",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.11-assignment-existence",
+    "paper-7.14-tree-transfer"
+  ],
+  "proof": [
+    {
+      "step": "Construct the actual source parameters: identify the factors and their specified generators with the tree algebras; retain the earlier base tags and add precisely the nonzero insertion tags in the selected interval; use the literal old-sum inclusion, markers and tagged generator nodes.",
+      "uses": [
+        "paper-7.11-source-tree-parameters",
+        "paper-7.11-tagged-sum-inclusion"
+      ]
+    },
+    {
+      "step": "Apply exists_stageCodeAssignment to the given initial finite codes. This produces the actual assignment, so its existence is part of the conclusion rather than an input hypothesis.",
+      "uses": [
+        "paper-7.11-assignment-existence"
+      ]
+    },
+    {
+      "step": "Apply tree_stage_codes_ordinary to that assignment and the initial ordinary property. The arbitrary interval bounds yield the full chain, initial-segment and restarted-chain conclusions.",
+      "uses": [
+        "paper-7.14-tree-transfer"
+      ]
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 7.11, pp. 49–50, and Proposition 7.14, p. 52"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "ordinary representation finite codes insertion chain stage codes",
+      "results": "No matching Mathlib declaration; these are paper-specific constructions.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "module": "Targets.StageCodes",
+  "declaration": "Paper.exists_ordinary_tree_stage_codes",
+  "lean": {
+    "module": "Targets.StageCodes",
+    "declaration": "Paper.exists_ordinary_tree_stage_codes",
+    "declarations": [
+      "Paper.exists_ordinary_tree_stage_codes"
+    ],
+    "statement": "theorem exists_ordinary_tree_stage_codes {F : TestFamily.{u}} (D : InsertionTreeFamily F)\n    (C : InsertionChain F) (hC : C.IsSourceCompatible)\n    (ζ δ : InsertionChainIndex F) (hζδ : ζ ≤ δ)\n    (H₀ : Set (Ordinal.{u})) (hH₀ : H₀ ⊆ D.priorTags ζ)\n    (A : CodeAlphabet.{v})\n    (initialCode : (C.stage ζ).dense →\n      FiniteCode A (stationaryTaggedSum H₀ (hH₀.trans (D.priorTags_subset ζ))).Node)\n    (hinitial : CodeRepresentation.IsOrdinary\n      (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a))) :\n    let H := D.codeTags C H₀ ζ δ\n    let hOld := hH₀.trans (D.priorTags_subset ζ)\n    let hH := D.codeTags_subset C H₀ hOld ζ δ\n    let includeNode := stationaryTaggedSumInclusion hOld hH\n      (show H₀ ⊆ H from fun _ h ↦ Or.inl h)\n    ∃ assignment : StageCodeAssignment C (D.codeParameters C hC H hH) A includeNode\n        ζ δ hζδ initialCode,\n      CodeRepresentation.IsOrdinary\n        (fun a : (C.stage δ).dense ↦\n          Code.finite (assignment.code δ hζδ le_rfl a))",
+    "imports": [
+      "Paper.Codes.StageAssignmentExistence",
+      "Paper.Codes.TreeStageOrdinary"
+    ]
+  },
+  "formalization_notes": [
+    "Frozen-compatible correction after the accepted defect review: new declarations and a new target binding; no existing Lean signature or definition is edited.",
+    "InsertionTreeFamily includes equality with the fixed source cardinal and order isomorphisms from the actual stationary tree algebras, with exact equality of specified generator sets. IsSourceCompatible records the two agreements implicit in Definitions 7.5–7.6, not new mathematical assumptions.",
+    "The initial tagged sum is restricted to tags below zeta. The final sum is exactly those tags together with nonzero insertion stages in the interval. Code parameter maps are computed from literal stageCodeMarker/stageCodeTaggedNode and the old-sum inclusion is canonical, so collapsed arbitrary maps cannot be supplied.",
+    "The target existentially supplies StageCodeAssignment and its ordinary property. All resulting codes are finite by their type. The target proof body is complete; two named source obligations remain postponed in their own modules and DAG nodes: Paper.exists_stageCodeAssignment and Paper.tree_stage_codes_ordinary. Therefore #print axioms for the target still contains sorryAx and no completed target proof is claimed.",
+    "The old unrestricted statement is recorded separately as paper-7.14-legacy-disputed and is excluded from the new target dependency/import closure."
+  ],
+  "edge_cases": [
+    "Empty and nullary alphabets, zero variable counts, repeated inputs and repeated node/piece/copy slots retain the accepted syntax.",
+    "The common root is fixed by the actual old-sum inclusion.",
+    "The final tag set includes every nonzero insertion in zeta <= alpha < delta and includes no new tag from a zero insertion.",
+    "If all insertion elements in the selected interval are zero, the final tag set equals the base tag set; this was checked by a sandbox Lean proof.",
+    "The bounds permit zeta = delta, arbitrary initial segments and restarts. The base uses only prior tags, and at a nonzero limit the existing limit_union plus assignment retention applies.",
+    "Factor order isomorphisms allow the source tree presentations and small TestFamily carriers to live in different universes without changing any Boolean algebra or generator."
+  ],
+  "legacy_statement": {
+    "module": "Paper.Codes.StageOrdinary",
+    "declaration": "Paper.stage_codes_ordinary",
+    "status": "STATEMENT-DISPUTED: arbitrary tagged maps permit distinct new values to have identical codes; source tree-factor and literal-map hypotheses are absent. Frozen legacy declaration retained unchanged, not an active target or proof dependency."
+  },
+  "change_record": {
+    "sandbox_path": "lean/.sandbox/w008/fix-paper-7.14/files/coord/changes/fix-paper-7.14.md",
+    "status": "Prepared for delivery; task files=[] prevents acceptance of the required canonical change record.",
+    "reason": "Accepted review found absent tree-factor and literal-map hypotheses and absent assignment existence.",
+    "old": "Paper.stage_codes_ordinary in Paper.Codes.StageOrdinary; arbitrary factors/maps and assignment as input.",
+    "new": "Paper.exists_ordinary_tree_stage_codes in Targets.StageCodes; exact source tree data and canonical maps; assignment existence and ordinariness in the conclusion.",
+    "users": {
+      "TargetsCheck": "Only downstream module; regenerated by tools from the active target module. No explicit canonical theorem users exist outside the former module."
+    },
+    "policy_issue": "Stage 3 requires a coord/changes record, but tools/accept.py permits only task.files and fix-paper-7.14 lists none. The record is written in the sandbox and its substantive content is preserved here and in the delivery report; no tool or task configuration is changed."
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w008/fix-paper-7.14/preflight.py",
+    "result": "All five delivered modules compile under their actual module names against a private artifact mirror. Every individual Lean compiler takes a global slot through tools/compile_slot.py and has a 60-second timeout. No whole-library build or Mathlib rebuild.",
+    "new_named_sorries": [
+      "Paper.exists_stageCodeAssignment",
+      "Paper.tree_stage_codes_ordinary"
+    ],
+    "target_direct_sorries": 0,
+    "sandbox_checks": "Root inclusion, literal present-tag marker, literal present-tag generator node, nonzero-stage tag membership, and absence of added tags when all insertions are zero.",
+    "frozen_interface": "All delivered Lean modules are new; all existing Lean sources and definitions remain untouched."
+  }
+}

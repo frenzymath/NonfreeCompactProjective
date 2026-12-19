@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-ultrafilter-sets-injective",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Ultrafilters inject into the double power set",
+  "statement": "For every type E, sending an ultrafilter to its set of member subsets is an injective function from Ultrafilter E to Set (Set E).",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/Filter/Basic.lean and Order/Filter/Ultrafilter/Defs.lean",
+    "label": "Filter.sets_injective, Ultrafilter.coe_injective"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Filter.sets_injective, Ultrafilter.coe_injective",
+      "results": "The one-line proof is Filter.sets_injective.comp Ultrafilter.coe_injective. The two injections occur in Order/Filter/Basic.lean line 113 and Order/Filter/Ultrafilter/Defs.lean line 74. They apply to every E, including finite and empty E.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+    "declarations": [
+      "Filter.sets_injective",
+      "Ultrafilter.coe_injective"
+    ],
+    "specialization": "The one-line proof is Filter.sets_injective.comp Ultrafilter.coe_injective. The two injections occur in Order/Filter/Basic.lean line 113 and Order/Filter/Ultrafilter/Defs.lean line 74. They apply to every E, including finite and empty E."
+  }
+}

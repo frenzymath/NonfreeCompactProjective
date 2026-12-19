@@ -1,0 +1,71 @@
+{
+  "id": "paper-4.20-padding-transport",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Coherent transport of padded tuple entries and slot indices",
+  "statement": "Equal ShortTuples have heterogeneously equal entry functions. If two shapes are equal and their padded lengths are identified with one common ordinal rho, casting either shape slot index to rho gives the same index. Transport of a padding slot along equality of shapes preserves its underlying canonical address.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.20, proof",
+    "place": "printed p. 34; shape reading rule on pp. 18-19"
+  },
+  "stmt_deps": [
+    "paper-4.20-shape-padding"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "Eliminate the equality of ShortTuple structures. The two entry functions are then identical, so their heterogeneous equality is reflexive.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Eliminate the shape equality and both length equalities. Every remaining cast is reflexive, and the two padded indices coincide.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "Eliminate the shape equality. The transported slot has the same subtype value, hence the same underlying address.",
+      "uses": [],
+      "kind": "elementary"
+    }
+  ],
+  "proof_origin": "Agent-written dependent equality bookkeeping for the source projection argument.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "ShortTuple entries HEq; cast slotIndex; PaddingSlot address transport; cast_heq; congr_heq",
+      "results": "The library has no theorem for the dependent ShortTuple entry projection or shape-index casts. Generic equality elimination proves these three statements directly; cast_heq and congr_heq are used at their application sites.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.PaddingTransport",
+    "declaration": "Paper.PaddingTransport.cast_slot_transport",
+    "declarations": [
+      "Paper.PaddingTransport.shortTuple_entries_heq",
+      "Paper.PaddingTransport.cast_slot_transport",
+      "Paper.PaddingTransport.padding_address_transport"
+    ],
+    "imports": [
+      "Paper.Codes.ShapePadding"
+    ]
+  },
+  "edge_cases_checked": [
+    "The equalities are eliminated uniformly for empty slots and zero-length tuple types.",
+    "No nonempty-slot or positive-length hypothesis is introduced."
+  ],
+  "verification": {
+    "method": "Actual-module sandbox preflight using tools/compile_slot.py for every Lean CLI, plus combined tools/lean_file.sh check",
+    "command": "python3 lean/.sandbox/w004/s3-paper-4.20/preflight.py",
+    "result": "Passed without errors or warnings; module imports checked against sandbox-compiled delivery artifacts",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "a842417355c8ac3a169bbc9af7b0c26d352f3e80d7b6cb7cc0dec0a36afce68f"
+  }
+}

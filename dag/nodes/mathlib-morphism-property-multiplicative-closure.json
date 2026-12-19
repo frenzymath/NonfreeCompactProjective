@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-morphism-property-multiplicative-closure",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Multiplicative closure of a morphism property",
+  "statement": "A morphism property has an inductively generated multiplicative closure, adding identities and finite composites. This closure is contained in a multiplicative property precisely when the original property is contained in it.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib/CategoryTheory/MorphismProperty/Composition.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources and DAG",
+      "date": "2026-11-15",
+      "query": "multiplicativeClosure; StrictUniversalPropertyFixedTarget; IsLocalization.mk'; HasLeftCalculusOfFractions; exists_leftFraction; map_eq_iff_postcomp; adjunction unit fully faithful",
+      "results": "Mathlib has the universal-property constructor, multiplicative closure and complete calculus-of-fractions API. It has no exact theorem asserting invariance of the explicit localization under multiplicative closure and no paper-specific transition or fixed-bound result."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.MorphismProperty.Composition",
+    "declarations": [
+      "CategoryTheory.MorphismProperty.multiplicativeClosure",
+      "CategoryTheory.MorphismProperty.le_multiplicativeClosure",
+      "CategoryTheory.MorphismProperty.multiplicativeClosure_le_iff"
+    ]
+  }
+}

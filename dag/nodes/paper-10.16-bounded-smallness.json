@@ -1,0 +1,83 @@
+{
+  "id": "paper-10.16-bounded-smallness",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Essential smallness of the bounded test-space category",
+  "statement": "For every cardinal κ in the universe of the bounded compact-Hausdorff site, the full subcategory Cκ of compact Hausdorff spaces of cardinality <κ is essentially small in that same universe. Hence a small category of representatives can be chosen, and every costructured-arrow category formed from the bounded-site inclusion is essentially small there as well.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, universe and representatives sentence",
+    "location": "p.72"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category"
+  ],
+  "proof_deps": [
+    "paper-10.1-test-space-category"
+  ],
+  "proof": [
+    {
+      "step": "Let K = Cardinal.out κ. Index representatives by a subset S of K and a topology on S satisfying CompactSpace and T2Space. The dependent sum of these data is a type R in Type u. Bundle every representative as X r : CompHaus; the object property ofObj X is u-small.",
+      "uses": [
+        "paper-10.1-test-space-category"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "For U with Cardinal.mk U < κ, Cardinal.le_def and Cardinal.mk_out give an embedding f : U ↪ K, including when U is empty. Equiv.ofInjective identifies U with Set.range f. Pull the topology of U back along the inverse equivalence; Equiv.homeomorph supplies a homeomorphism U ≃ₜ Set.range f. Homeomorph.compactSpace and Homeomorph.t2Space show this is one of the representatives.",
+      "uses": [
+        "paper-10.1-test-space-category"
+      ],
+      "elementary": true
+    },
+    {
+      "step": "CompHausLike.isoOfHomeo shows that BoundedTestSpace κ is contained in the isomorphism closure of the small property ofObj X. This constructs ObjectProperty.EssentiallySmall for the bounded property. Mathlib's locally-small full-subcategory instance then yields EssentiallySmall.{u} (TestSpaceCategory κ). Representatives need not be restricted to the bounded property: Mathlib intersects with its isomorphism closure when constructing the small full subcategory.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "EssentiallySmall; EssentiallySmall.mk'; essentiallySmall_of_small_of_locallySmall; CostructuredArrow.essentiallySmall",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/{EssentiallySmall,Comma/StructuredArrow/Small}.lean",
+      "results": "Mathlib supplies the essentially-small interface, full-subcategory instances, and the costructured-arrow transfer from an essentially-small source and locally-small target. The bounded representative construction itself is paper-specific.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "ObjectProperty.EssentiallySmall; ofObj; Cardinal.le_def; Cardinal.mk_out; Equiv.ofInjective; Equiv.homeomorph; CompHausLike.isoOfHomeo",
+      "scope": "Mathlib/CategoryTheory/ObjectProperty/Small.lean, Mathlib/Topology/Homeomorph/TransferInstance.lean, Mathlib/Topology/Category/CompHausLike/Basic.lean, Mathlib/SetTheory/Cardinal/Order.lean",
+      "results": "ObjectProperty.EssentiallySmall supplies the small representative interface and the locally-small full-subcategory instance. Equiv.homeomorph transports topology; compactness and Hausdorffness transfer along the resulting homeomorphism. No new auxiliary theorem is needed.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Topology.TestSpaceSmall",
+  "declaration": "Paper.boundedTestSpaceCategory_essentiallySmall",
+  "lean": {
+    "module": "Paper.Topology.TestSpaceSmall",
+    "declaration": "Paper.boundedTestSpaceCategory_essentiallySmall",
+    "statement": "theorem Paper.boundedTestSpaceCategory_essentiallySmall (κ : Cardinal.{u}) :\n    CategoryTheory.EssentiallySmall.{u} (Paper.TestSpaceCategory κ)"
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and instance attribute are unchanged. Its proof is complete, with no sorry or new axiom and no auxiliary declarations.",
+    "The proof uses only the test-space-category node as a project dependency. All smallness, cardinal, equivalence and topology transport lemmas are supplied by Mathlib.",
+    "No uncountability, regularity, or strong-limit hypothesis is needed. For κ = 0 the bounded predicate is empty; the general proof covers this case without choosing a point of κ.out."
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w020/s3-paper-10.16-bounded-smallness/lean/Paper/Topology/TestSpaceSmall.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "seconds": 1.7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "edge_checks": "Verify.lean compiles the exact delivered source and checks instance synthesis at κ = 0 and κ = 1, then prints the theorem axioms.",
+    "module_compile_gate": "tools/lean_file.sh via tools/compile_slot.py"
+  }
+}

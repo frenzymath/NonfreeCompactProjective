@@ -1,0 +1,89 @@
+{
+  "id": "paper-10-global-category-presentation",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Bounded representatives, restriction arrows and extension units",
+  "statement": "A bounded representative consists of an uncountable strong-limit bound κ and an abelian sheaf on that site. Coefficients use the auxiliary universe already used by Definition 10.4 and corrected Proposition 10.16. An arrow A → B consists of A.bound ≤ B.bound and a natural transformation from A to the restriction of B. Composition is componentwise composition after restriction. Chosen left adjoints, right adjoints, adjunctions, coherent restriction isomorphisms and free-object isomorphisms are projections of one and the same witness of corrected Proposition 10.16. Its unit, followed by the restriction identification, defines a raw transition arrow; globalCondensedTransitions is the class of all these unit arrows.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 10.1--10.2 and Proposition 10.16, §10.5 assembly paragraph",
+    "pages": [
+      65,
+      66,
+      72,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10.2",
+    "paper-10-bounded-comparison-witness"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "module": "Paper.CategoryTheory.GlobalCondensedPresentation",
+  "declaration": "Paper.BoundedCondensedRepresentative",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalCondensedPresentation",
+    "declaration": "Paper.BoundedCondensedRepresentative",
+    "statement": "abbrev Paper.GlobalBoundedAbelianGroups (κ : Cardinal.{u})\n    (hκ : Paper.IsUncountableStrongLimit κ) :=\n  CategoryTheory.Sheaf (Paper.generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}\n\nstructure Paper.BoundedCondensedRepresentative where\n  bound : Cardinal.{u}\n  hbound : Paper.IsUncountableStrongLimit bound\n  obj : Paper.GlobalBoundedAbelianGroups bound hbound\n\nstructure Paper.BoundedCondensedRepresentative.Hom\n    (A B : Paper.BoundedCondensedRepresentative.{u}) where\n  le : A.bound ≤ B.bound\n  hom : A.obj.obj ⟶ (Paper.boundedSiteInclusion le).op ⋙ B.obj.obj\n\ninstance : CategoryTheory.Category Paper.BoundedCondensedRepresentative.{u}\n\ndef Paper.globalCondensedTransitions :\n    CategoryTheory.MorphismProperty Paper.BoundedCondensedRepresentative.{u}"
+  },
+  "declarations": [
+    "Paper.GlobalBoundedAbelianGroups",
+    "Paper.globalBoundedExtension",
+    "Paper.globalBoundedRestriction",
+    "Paper.globalBoundedExtensionAdjunction",
+    "Paper.globalBoundedRestrictionIso",
+    "Paper.globalBoundedExtensionUnit",
+    "Paper.globalBoundedExtension_full",
+    "Paper.globalBoundedExtension_faithful",
+    "Paper.globalBoundedExtension_preservesColimits",
+    "Paper.globalBoundedExtensionFreeIso",
+    "Paper.BoundedCondensedRepresentative",
+    "Paper.BoundedCondensedRepresentative.Hom",
+    "Paper.BoundedCondensedRepresentative.Hom.ext",
+    "Paper.BoundedCondensedRepresentative.id",
+    "Paper.BoundedCondensedRepresentative.comp",
+    "Paper.BoundedCondensedRepresentative.instCategory",
+    "Paper.BoundedCondensedRepresentative.inclusion",
+    "Paper.BoundedCondensedRepresentative.extend",
+    "Paper.BoundedCondensedRepresentative.transition",
+    "Paper.GlobalCondensedTransition",
+    "Paper.globalCondensedTransitions"
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "Grothendieck; Functor.whiskerLeft; NatIso; adjunction unit; boundedSite_comparison_sameFunctor",
+      "results": "The raw category is the explicit category of elements for restriction. Existing Grothendieck expects a strict functor to Cat; direct componentwise category data avoid adding arbitrary strictification data. Every chosen adjunction datum is projected from the updated single-functor comparison theorem."
+    }
+  ],
+  "edge_cases": [
+    "At equal bounds the raw hom is an ordinary bounded natural transformation.",
+    "Raw arrows only go towards larger bounds; the localization supplies backwards identifications.",
+    "No condition excludes zero sheaves or empty test spaces.",
+    "The coefficient lift is explicit and agrees with freeCondensedAbelian; no coefficient-cardinality bound or regularity is added."
+  ],
+  "formalization_notes": [
+    "This is new unfrozen source. Existing bounded definitions, target statements and dependency nodes are unchanged.",
+    "All data are explicit; the only choices are theorem witnesses, not unspecified category operations.",
+    "The live paper-10.16 node now names boundedSite_comparison_sameFunctor; the task snapshot still named the legacy boundedSite_comparison, which is deliberately not used.",
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s2-paper-10-global-category/preflight.py",
+    "result": "passed; four modules compiled in import order through compile_slot.py",
+    "sorry_count": 0,
+    "axioms_checked": [
+      "Paper.BoundedCondensedRepresentative.instCategory",
+      "Paper.globalCondensedTransitionIso",
+      "Paper.globalCondensedExtensionIso",
+      "Paper.globalBoundedExtensionFreeIso"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

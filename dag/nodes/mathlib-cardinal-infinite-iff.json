@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-cardinal-infinite-iff",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An infinite type has cardinality at least aleph zero",
+  "statement": "For every type K, aleph_0<=Cardinal.mk K if and only if K is infinite.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Basic.lean",
+    "label": "Cardinal.aleph0_le_mk_iff",
+    "line": 528,
+    "paper_use": "Finite records in Lemma 4.14, p. 30"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Basic",
+    "declaration": "Cardinal.aleph0_le_mk_iff",
+    "match": "exact"
+  }
+}

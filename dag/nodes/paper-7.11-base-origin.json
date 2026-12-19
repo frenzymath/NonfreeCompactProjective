@@ -1,0 +1,97 @@
+{
+  "id": "paper-7.11-base-origin",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Recognize an initial origin from the outer Base shape",
+  "statement": "If an assigned code at any stage in a restart interval has the shape of a Base-wrapped initial code, its element is the image of an initial dense element. A Base shape cannot equal the shape of a successor description.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.19",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-7.14-stage-origin",
+    "paper-7.11"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Read the outer symbol of a finite code shape. A Base shape has outer symbol base and a description has insertion r s term pairs; disjointness of the StageCodeSymbol constructors proves they are unequal, even if the original alphabet has similarly named symbols.",
+      "uses": [
+        "paper-7.11",
+        "paper-3.19"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Apply StageCodeAssignment.origin to the element. Its base alternative supplies the desired representative. In the new-successor alternative, successor_code identifies its code with a description code. The assumed Base shape contradicts the preceding disjointness theorem.",
+      "uses": [
+        "paper-7.14-stage-origin",
+        "paper-7.11"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, DAG, and pinned Mathlib sources",
+      "query": "initial_origin_of_base_shape; Base shape versus insertion shape; StageCodeAssignment.origin",
+      "results": "Reused the accepted StageOrigin, BaseSimilarity and literal-inclusion infrastructure. No existing declaration proves this tuple-by-tuple initial-origin implication. Generic constructor injectivity and the Mathlib symmetric-difference criterion supply the elementary algebra and syntax steps."
+    }
+  ],
+  "module": "Paper.Codes.StageBaseOrigin",
+  "declaration": "Paper.StageCodeAssignment.initial_origin_of_base_shape",
+  "lean": {
+    "module": "Paper.Codes.StageBaseOrigin",
+    "declaration": "Paper.StageCodeAssignment.initial_origin_of_base_shape",
+    "declarations": [
+      "Paper.stageCodeBase_shape_ne_description",
+      "Paper.StageCodeAssignment.initial_origin_of_base_shape"
+    ],
+    "statement": "theorem initial_origin_of_base_shape\n    {F : TestFamily.{u}} {C : InsertionChain F} {J : Type v}\n    {P : StageCodeParameters.{u, v, w} C J} {A : CodeAlphabet.{x}} {J₀ : Type y}\n    {includeNode : J₀ → J} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A J₀}\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (β : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ)\n    (b : (C.stage β).dense) (a : FiniteCode A J₀)\n    (hshape : (Code.finite (assignment.code β hζβ hβδ b)).shape =\n      (Code.finite (stageCodeBase includeNode a)).shape) :\n    ∃ b₀ : (C.stage ζ).dense, C.codeDenseMap hζβ b₀ = b",
+    "imports": [
+      "Paper.Codes.StageOrigin",
+      "Paper.Codes.Similarity"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w014/s3-paper-7.14-tree-transfer/compile.py Verification",
+    "compiler_gate": "Every Lean CLI invocation runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2.",
+    "result": "Passed. All new declarations have only propext, Classical.choice and Quot.sound; no new sorry. Combined imports include the concurrently accepted BaseSimilarity, StageBaseOrdinary and StationarySumInclusionTypes modules.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0
+  },
+  "edge_cases": [
+    "Empty tuples and constant Boolean terms",
+    "Repeated elements, pieces, nodes and code addresses",
+    "An arbitrary restart and any later comparison stage, including top",
+    "The base-only interval, zero insertions, and trivial Boolean algebras"
+  ],
+  "formalization_notes": "Every declaration in this new module is proved. No sorry or custom axiom is introduced. No accepted declaration or definition is changed. The source target retains its unchanged statement and its positive-marker induction remains a named postponed proof in Paper.tree_stage_codes_ordinary."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "mathlib-generalized-boolean-algebra",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Generalized Boolean algebras and relative differences",
+  "statement": "A generalized Boolean algebra is a distributive lattice with bottom and relative difference a\\b satisfying (a meet b) join (a\\b)=a and (a meet b) meet (a\\b)=0. In particular, below a fixed c the operation c\\(-) is involutive; no global top is required.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra/Defs.lean",
+    "label": "GeneralizedBooleanAlgebra and its BooleanAlgebra instance",
+    "place": "Generalized Boolean algebras section; supporting relative-difference identities in Mathlib/Order/BooleanAlgebra/Basic.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct reads in pinned Mathlib and dag/nodes",
+      "query": "class GeneralizedBooleanAlgebra; sdiff_sdiff_eq_self; sup_sdiff_cancel_right",
+      "results": "Defs.lean defines GeneralizedBooleanAlgebra directly. Basic.lean supplies the involution and relative-join reconstruction identities. No existing DAG node has this Mathlib match."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.BooleanAlgebra.Basic",
+    "declaration": "GeneralizedBooleanAlgebra",
+    "supporting_declarations": [
+      "sdiff_sdiff_eq_self",
+      "sup_sdiff_cancel_right"
+    ],
+    "adaptation": "Use relative difference directly for form and form_eq_iff; BooleanAlgebra has the canonical generalized Boolean algebra instance."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "paper-10.16-pointwise-small",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Pointwise Kan extension on a small test space",
+  "statement": "For a Cκ test space U, the value F′(U) is the colimit over arrows f : U → j(V), with V in Cκ, of F(V). The object (U, idU) is terminal because j is full and faithful, so the canonical map F(U) → F′(U) is an isomorphism, naturally in U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, paragraph beginning “At a smaller test space U”",
+    "location": "p.72"
+  },
+  "stmt_deps": [
+    "paper-10.16-left-kan",
+    "paper-10.16-site-pair"
+  ],
+  "proof_deps": [
+    "paper-10.16-left-kan",
+    "paper-10.16-site-pair",
+    "mathlib-pointwise-left-kan"
+  ],
+  "proof": [
+    {
+      "step": "Use Mathlib Functor.leftKanExtensionObjIsoColimit for the existing boundedPresheafExtension along the opposite bounded-site inclusion. This gives the recorded concrete pointwise colimit comparison.",
+      "uses": [
+        "paper-10.16-left-kan",
+        "mathlib-pointwise-left-kan"
+      ]
+    },
+    {
+      "step": "Obtain local Full and Faithful instances from boundedSiteInclusionFullyFaithful and apply CostructuredArrow.mkIdTerminal to construct the terminal identity object concretely.",
+      "uses": [
+        "paper-10.16-site-pair",
+        "mathlib-pointwise-left-kan"
+      ]
+    },
+    {
+      "step": "For boundedPresheafExtensionUnit_isIso, obtain the same Full and Faithful instances; their opposite instances are automatic. Unfold only boundedPresheafExtensionUnit and apply Functor.coreflective with H = AddCommGrpCat. The existing boundedSite_hasPointwiseLeftKanExtension instance supplies the pointwise extensions. Mathlib coreflective proves the Kan unit is an isomorphism using the terminal identity object and pointwise colimits. This proves the natural isomorphism at once in both presheaves and smaller test spaces.",
+      "uses": [
+        "paper-10.16-left-kan",
+        "paper-10.16-site-pair",
+        "mathlib-pointwise-left-kan"
+      ]
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"pointwiseLeftKanExtension|colimit.*terminal|terminal.*colimit\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory",
+      "results": "Mathlib has the pointwise Kan formula and general colimit lemmas, but not this specialization to the inclusion of the two bounded test sites.",
+      "date": "2026-11-15",
+      "match": "General pointwise Kan and terminal-colimit facts"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "leftKanExtensionObjIsoColimit; mkIdTerminal; IsPointwiseLeftKanExtensionAt.isIso_hom_app; fully faithful lanUnit IsIso instances",
+      "scope": "Mathlib/CategoryTheory/Functor/KanExtension/{Adjunction,Pointwise}.lean and Mathlib/CategoryTheory/Comma/StructuredArrow/Basic.lean; existing Paper.CategoryTheory modules and DAG",
+      "results": "The pointwise formula and identity terminal object specialize directly. Mathlib also proves that lanUnit is an isomorphism for fully faithful functors with pointwise left Kan extensions. The named theorem records that result for the existing bounded presheaf extension unit, without changing the inclusion, extension, or unit definitions.",
+      "date": "2026-11-15",
+      "match": "Functor.leftKanExtensionObjIsoColimit; CostructuredArrow.mkIdTerminal; fully faithful Functor.lanUnit IsIso instances"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedPointwiseSmall",
+  "declaration": "Paper.boundedPresheafExtensionObjIsoColimit, Paper.boundedPresheafExtensionIdentityIsTerminal, Paper.boundedPresheafExtensionUnit_isIso",
+  "declarations": [
+    "Paper.boundedPresheafExtensionObjIsoColimit",
+    "Paper.boundedPresheafExtensionIdentityIsTerminal",
+    "Paper.boundedPresheafExtensionUnit_isIso"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedPointwiseSmall",
+    "declaration": "Paper.boundedPresheafExtensionObjIsoColimit, Paper.boundedPresheafExtensionIdentityIsTerminal, Paper.boundedPresheafExtensionUnit_isIso",
+    "statement": "noncomputable def Paper.boundedPresheafExtensionObjIsoColimit\n    {κ κ' : Cardinal.{u}} (hκκ' : κ ≤ κ') (F : Paper.AbelianPresheaf κ)\n    (U : Paper.TestSpaceCategory κ) :\n    ((Paper.boundedPresheafExtension hκκ').obj F).obj\n        (op ((Paper.boundedSiteInclusion hκκ').obj U)) ≅\n      colimit (CostructuredArrow.proj (Paper.boundedSiteInclusion hκκ').op\n        (op ((Paper.boundedSiteInclusion hκκ').obj U)) ⋙ F)\n\nnoncomputable def Paper.boundedPresheafExtensionIdentityIsTerminal\n    {κ κ' : Cardinal.{u}} (hκκ' : κ ≤ κ') (U : Paper.TestSpaceCategory κ) :\n    IsTerminal (CostructuredArrow.mk (S := (Paper.boundedSiteInclusion hκκ').op)\n      (Y := op U) (𝟙 (op ((Paper.boundedSiteInclusion hκκ').obj U))))\n\n@[instance] theorem Paper.boundedPresheafExtensionUnit_isIso\n    {κ κ' : Cardinal.{u}} (hκκ' : κ ≤ κ') :\n    IsIso (Paper.boundedPresheafExtensionUnit hκκ')"
+  },
+  "formalization_notes": [
+    "The costructured-arrow category is formed from j.op and op (j.obj U). Its objects are exactly maps U → j(V), and a morphism from (V,f) to (V',f') is h : V' → V with f = j(h) ∘ f'. The source paper and stage-1 node have the correct terminal-object orientation.",
+    "The pointwise comparison and terminal-object structure are concrete Mathlib constructions; neither has postponed data. Full and Faithful instances are obtained locally from boundedSiteInclusionFullyFaithful.",
+    "The IsIso theorem concerns the existing natural transformation boundedPresheafExtensionUnit itself. Its components therefore give F(U) ≅ F'(U), with the canonical Kan-unit map and naturality both in U and F. No sheafification unit is identified with the presheaf-level unit.",
+    "Only κ ≤ κ' is needed. The paper's uncountable strong-limit assumptions and strict inequality are unnecessary for this fully faithful Kan calculation. This specialization applies to arbitrary abelian presheaves, hence also to underlying sheaf presheaves.",
+    "Edge cases checked mathematically before drafting: the empty test space still has the terminal identity indexing object, and its presheaf value need not vanish; equality κ = κ' gives extension along the identity inclusion; when κ = 0 the smaller category is empty and the natural unit is an isomorphism vacuously. No nonempty, positive-cardinal, or sheaf hypothesis is introduced.",
+    "Stage 3 completely proves Paper.boundedPresheafExtensionUnit_isIso with the exact frozen statement. No sorry or new declaration is added, and all definition bodies, docstrings, imports and declaration signatures remain unchanged. The proof supplies local full-faithful instances and applies Mathlib Functor.coreflective explicitly.",
+    "No DAG dependency is pruned: the proof still uses the bounded extension definitions, the inclusion full-faithful structure, and the generic pointwise Kan theorem. The existing imports are retained; no other module requires adaptation.",
+    "The single-file candidate compiles and the evaluated unit component is found by typeclass inference. leanindex.interface_changes reports the empty list. All lines are at most 100 characters.",
+    "Infrastructure issue: the current imported Paper.CategoryTheory.BoundedLeftKan artifact retains sorryAx in boundedSite_hasPointwiseLeftKanExtension, boundedPresheafExtension and boundedPresheafExtensionUnit, although their current source contains no sorry. Imported boundedTestSpaceCategory_essentiallySmall itself already has only standard axioms. Re-elaborating the unchanged BoundedLeftKan source inside the assigned sandbox eliminates the inherited sorryAx. FreshVerify.lean re-elaborates that unchanged upstream source together with the exact candidate declarations; all three delivered declarations then have only propext, Classical.choice and Quot.sound. A normal dependency rebuild should refresh BoundedLeftKan and its downstream artifacts; no shared source or artifact was modified by this worker."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w018 tools/lean_file.sh lean/.sandbox/w018/s3-paper-10.16-pointwise-small/lean/Paper/CategoryTheory/BoundedPointwiseSmall.lean",
+    "result": "passed in 1.8 s, no warnings",
+    "sorry_count": 0,
+    "sorries": [],
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "interface_changes": [],
+    "component_check": "Verify.lean compiled in 1.7 s; infer_instance proves IsIso (((boundedPresheafExtensionUnit h).app F).app (op U)) for arbitrary F and U.",
+    "imported_cache_axiom_check": "VerifyDeps.lean: imported boundedSite_hasPointwiseLeftKanExtension and the extension/unit still inherit sorryAx; imported boundedTestSpaceCategory_essentiallySmall and Functor.coreflective have only standard axioms.",
+    "fresh_upstream_check": "RecheckBoundedLeftKan.lean compiled the unchanged upstream source in 1.9 s and reported only standard axioms for boundedSite_hasPointwiseLeftKanExtension and boundedPresheafExtensionUnit.",
+    "fresh_combined_check": "FreshVerify.lean compiled unchanged upstream source plus exact candidate declarations in 2.0 s. All three declarations have only standard axioms, and generic component inference succeeds.",
+    "axioms_after_fresh_upstream_elaboration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compilation_gate": "Every Lean CLI invocation used tools/lean_file.sh, hence tools/compile_slot.py."
+  }
+}

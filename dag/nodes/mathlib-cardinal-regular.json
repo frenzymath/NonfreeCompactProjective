@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-cardinal-regular",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Regular infinite cardinal",
+  "statement": "An infinite cardinal kappa is regular when the cofinality of its initial ordinal kappa.ord equals kappa. Equivalently, every set of ordinals below kappa.ord of cardinality less than kappa has an upper bound strictly below kappa.ord.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Regularity paragraph after Example 4.3",
+    "pages": [
+      23
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "regular infinite cardinal; Cardinal.IsRegular; IsRegular.cof_ord",
+      "results": "LeanSearch returned Cardinal.IsRegular. Regular.lean lines 40-47 define infinitude and kappa <= kappa.ord.cof and derive the equality. No existing DAG definition matches this notion."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Regular",
+    "declaration": "Cardinal.IsRegular",
+    "match": "exact",
+    "verification": "The fields are aleph0_le and le_cof_ord. Cardinal.IsRegular.cof_ord supplies kappa.ord.cof = kappa, so the Mathlib definition matches the equivalent cofinality formulation stated in the paper."
+  },
+  "edge_cases": [
+    "Regularity here is restricted to infinite cardinals, as in the paper and Mathlib; it includes aleph_0."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "paper-10.14-clopen-map-extension",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A continuous map from a clopen subspace extends to a nonempty target",
+  "statement": "For arbitrary topological spaces X and Y with Y nonempty, a clopen U in X, and a continuous map f : U -> Y, there exists a continuous F : X -> Y agreeing with f on U.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "label": "Theorem 10.14, Step 2; elementary formalization ingredient"
+  },
+  "stmt_deps": [
+    "mathlib-clopen-subset"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "text": "Choose y0 in the nonempty target. Extend f along the subtype injection using Function.extend and use the constant y0 outside the range. Injectivity of the subtype inclusion makes the restriction to U equal to f.",
+      "uses": [],
+      "elementary": true,
+      "step": 1
+    },
+    {
+      "text": "The restriction to U is continuous by the subtype criterion for ContinuousOn; the restriction to the complement is constant. The two domains are open and cover X. ContinuousOn.union_of_isOpen therefore proves global continuity.",
+      "uses": [],
+      "elementary": true,
+      "step": 2
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      71
+    ],
+    "location": "Elementary auxiliary argument inserted by the formalizer, used in the finite-branch proof on p. 71."
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection; Lean LSP lean_leansearch for clopen extensions",
+      "query": "continuous clopen subtype extension; Function.extend; ContinuousMap.liftCover; ContinuousOn.union_of_isOpen",
+      "scope": "lean/.lake/packages/mathlib/Mathlib; lean/Paper; dag/nodes",
+      "results": "No exact existing project or Mathlib lemma found. Semantic search returned Tietze extension theorems requiring extra target assumptions. Mathlib provides the exact Function.extend identities and open-cover continuity ingredients used here.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The empty clopen extends by a constant; no point of U is chosen.",
+    "For U = univ the extension agrees everywhere with f.",
+    "No compactness, separation, zero dimensionality, or nonemptiness of X is assumed.",
+    "Y nonempty is necessary for empty U in a nonempty X."
+  ],
+  "lean": {
+    "module": "Paper.Topology.ClopenMapExtension",
+    "declaration": "Paper.exists_continuousMap_extension_of_isClopen",
+    "statement": "theorem Paper.exists_continuousMap_extension_of_isClopen\n    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y]\n    {U : Set X} (hU : IsClopen U) (f : C(U, Y)) :\n    \u2203 F : C(X, Y), \u2200 x : U, F x = f x"
+  },
+  "verification": {
+    "command": "bash lean/.sandbox/w012/s3-paper-10.14-factorization-clopen/compile.sh Paper/Topology/ClopenMapExtension",
+    "result": "passed, no warnings",
+    "compiler_gate": "tools/compile_slot.py, with timeout 60 and two Lean threads",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

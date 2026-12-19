@@ -1,0 +1,79 @@
+{
+  "id": "paper-3.7-restriction-test-data",
+  "kind": "definition",
+  "target": false,
+  "status": "defined",
+  "label": "Normalized restriction values and primitive binary tests",
+  "statement": "RestrictionIndex is Option(Nat x Fin 3), with none interpreted as the node and some(i,m) as its total restriction. PrimitiveTest consists of equality, initial-segment, equality of raw prefixes at a natural level, and sibling order, interpreted by the existing predicates.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Normalized restriction values and primitive binary tests",
+    "pages": [
+      12,
+      13,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.5"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use explicit case definitions for both the normalized evaluation and the four existing primitive predicates. There is no choice or postponed data.",
+      "uses": [
+        "paper-3.3",
+        "paper-3.5"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Normalized restriction values and primitive binary tests, pp. 12, 13, 29, 30",
+    "note": "The source argument is expanded in the declaration docstrings. Only the named pending theorem, when present, uses sorry."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection; Lean LSP lean_local_search",
+      "query": "restriction lengths and fixed points; normalization of tree terms; primitive atomic agreement; first-exit records; successor equality reduction",
+      "results": "Reused restriction_composition, qftpOver_eq_iff_atomic, support_restrict_subset and the existing explicit tree-language interpretation. No library theorem already gives these new specializations or the pure/mixed primitive-test statements. The pinned Mathlib supplies term induction and the IsAtomic constructors; WellFounded.min is available for the source minimum argument. Lean LSP local search was unavailable because the server PATH lacks rg; local shell rg works and was used instead."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictionTestData",
+  "declaration": "Paper.Tree.RestrictionIndex",
+  "lean": {
+    "module": "Paper.Tree.RestrictionTestData",
+    "declaration": "Paper.Tree.RestrictionIndex",
+    "declarations": [
+      "Paper.Tree.RestrictionIndex",
+      "Paper.Tree.Node.restrictionValue",
+      "Paper.Tree.PrimitiveTest",
+      "Paper.Tree.PrimitiveTest.Holds"
+    ],
+    "statement": "universe u\n\n/-- `none` denotes the node itself; `some (i,m)` denotes one total restriction.\nSource: the term-normalization paragraph following Definition 3.6, p. 13. -/\nabbrev RestrictionIndex := Option (ℕ × Fin 3)\n\n/-- Interpret a normalized restriction index on a node. -/\ndef Node.restrictionValue {L : Set (Ordinal.{u})} {I : Tree L} (w : I.Node) :\n    RestrictionIndex → I.Node\n  | none => w\n  | some (i, m) => w.restrict i m\n\n/-- The binary primitive tests needed after eliminating successor by restriction and\nequality. Level tests are determined by lengths.\nSource: Definition 3.5, p. 12, and the atomic checks of Lemma 4.14, pp. 29–30. -/\ninductive PrimitiveTest\n  | equal\n  | initialSegment\n  | equalPrefix (i : ℕ)\n  | siblingLess\n\n/-- Interpret a primitive test on two nodes of one tree. -/\ndef PrimitiveTest.Holds {L : Set (Ordinal.{u})} {I : Tree L} :\n    PrimitiveTest → I.Node → I.Node → Prop\n  | .equal, x, y => x = y\n  | .initialSegment, x, y => x.IsInitialSegment y\n  | .equalPrefix i, x, y => Node.EqualPrefix i x y\n  | .siblingLess, x, y => x.SiblingLess y",
+    "imports": [
+      "Paper.Tree.Language"
+    ]
+  },
+  "edge_cases": [
+    "The identity index is distinct from every restriction index, even when their evaluated values coincide.",
+    "Equality is included as a logical test, not added as a new language predicate.",
+    "Successor is omitted because restriction-shape gives its equality reduction."
+  ],
+  "verification": {
+    "method": "Exact-source concatenation in assigned sandbox; tools/lean_file.sh; #print axioms",
+    "sha256": "d46bdcbbfba8e1b078c9b22ef566f7bf0478ed7e93338a8460c5ed483619a854",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "compile": "Exact seven-source CheckAxioms.lean passed tools/lean_file.sh in 1.6 seconds; only the two named pending-theorem warnings. Root-only/empty-label specialization and cut-closure specializations at beta=0 also passed.",
+    "static_checks": "accept.check_nodes passed read-only; no missing dependency, DAG cycle, import cycle, declaration collision or duplicate library statement. All Lean lines are at most 100 characters. Original theorem signature and docstring are byte-for-byte unchanged. Pruned direct imports remain publicly reachable.",
+    "data_check": "All definitions are explicit case definitions without sorry; the data module also passed standalone tools/lean_file.sh in 1.3 seconds."
+  }
+}

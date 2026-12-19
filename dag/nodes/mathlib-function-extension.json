@@ -1,0 +1,28 @@
+{
+  "id": "mathlib-function-extension",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Extend a function along an injection with specified outside values",
+  "statement": "For an injection f : alpha -> beta, Function.extend f g j agrees with g at f a and agrees with j at each b outside the range of f.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Logic/Function/Basic.lean",
+    "label": "Function.Injective.extend_apply; Function.extend_apply'"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "Function.extend; Injective.extend_apply; extend_apply'",
+      "results": "The definition is at line 841, Injective.extend_apply at line 864, and extend_apply' at line 869. They exactly implement original values on slot positions and roots elsewhere. No existing DAG node records this function extension.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Logic.Function.Basic",
+    "declaration": "Function.Injective.extend_apply; Function.extend_apply'",
+    "match": "exact"
+  }
+}

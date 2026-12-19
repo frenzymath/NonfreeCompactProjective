@@ -1,0 +1,96 @@
+{
+  "id": "paper-3.6-type-term-substitution",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Evaluating terms preserves equality of quantifier-free records",
+  "statement": "If two tuples have equal quantifier-free types with the same parameter interpretation, then evaluating any fixed family of terms in those tuple and parameter names again gives equal types with the same parameters. Old and new slot types can have arbitrary universes, and terms may repeat.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Evaluating terms preserves equality of quantifier-free records",
+    "pages": [
+      13,
+      14
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "aux-first-order-qf-substitution",
+    "mathlib-first-order-substitution-realization"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Replace every new tuple name by its specified term, and each parameter name by the same parameter variable.",
+      "uses": [
+        "paper-3.6",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "The substituted test is quantifier-free. Apply equality of the original truth records to it.",
+      "uses": [
+        "paper-3.6",
+        "aux-first-order-qf-substitution"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Realization of substitution evaluates the original test on the term-valued tuple while leaving parameter and bound-variable interpretations fixed. Extensionality gives equality of the new records.",
+      "uses": [
+        "mathlib-first-order-substitution-realization",
+        "paper-3.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Evaluating terms preserves equality of quantifier-free records, pp. 13, 14",
+    "note": "The complete natural-language proof is also in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.TypeTermSubstitution",
+  "declaration": "Paper.Tree.qftpWith_realize_terms",
+  "lean": {
+    "module": "Paper.Tree.TypeTermSubstitution",
+    "declaration": "Paper.Tree.qftpWith_realize_terms",
+    "declarations": [
+      "Paper.Tree.qftpWith_realize_terms"
+    ],
+    "statement": "namespace Paper.Tree\n\ntheorem qftpWith_realize_terms {L : Set (Ordinal.{u})} {I : Paper.Tree L}\n    {ι : Type v} {π : Type w} {κ : Type v'} (params : π → I.Node)\n    (a a' : ι → I.Node) (terms : κ → language.Term (ι ⊕ π))\n    (h : qftpWith params a = qftpWith params a') :\n    qftpWith params (fun k ↦ (terms k).realize (Sum.elim a params)) =\n      qftpWith params (fun k ↦ (terms k).realize (Sum.elim a' params))\n\nend Paper.Tree",
+    "imports": [
+      "Paper.Tree.QuantifierFreeType",
+      "Paper.ModelTheory.QuantifierFreeSubstitution"
+    ]
+  },
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in the assigned sandbox",
+    "source_sha256": "41fa8c9bc6d332253e3b1902d41688e9700d3b73c2c74f138e4bda8a096a55b1",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed; only the named geometric theorem has the intended sorry warning.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "paper-9.2-intervals",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Relative Boolean algebras correspond to basic clopen subspaces",
+  "statement": "For any b in a Boolean algebra B, restriction a ↦ [a] within [b] identifies BooleanInterval b with Clopens([b]); Stone(BooleanInterval b) is homeomorphic to [b], and membership is restriction of the ambient ultrafilter.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.2 and its proof",
+    "pages": [
+      63,
+      64
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "paper-2.7",
+    "mathlib-clopen-algebra"
+  ],
+  "proof_deps": [
+    "paper-9.2-representation",
+    "paper-9.2-recovery",
+    "paper-9.2-maps",
+    "paper-2.7"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 9.2, pp. 63–64",
+    "note": "A Lean proof of the paper statement. Auxiliary routes are spelled out below; no assertion is postponed."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a ≤ b send a to the preimage of [a] along inclusion [b] → Stone B. Continuity makes this clopen. Its bottom is empty, its relative top b gives all of [b], and meet and join formulas are the restricted ambient formulas. If one restricted clopen is contained in another, all points of the ambient first clopen lie in [b] because a ≤ b; order reflection of the ambient representation therefore reflects the restricted order.",
+      "uses": [
+        "paper-9.2-representation",
+        "paper-9.2-recovery",
+        "paper-9.2-maps",
+        "paper-2.7"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "A clopen c of [b] has ambient clopen image because [b] is both closed and open, so its inclusion is both a closed and an open map. Represent that image as [a]. The image is contained in [b], so reflected order gives a ≤ b. Pullback of the image along the injective inclusion recovers c. Thus the interval homomorphism is surjective as well as order reflecting, and gives the required order isomorphism.",
+      "uses": [
+        "paper-9.2-representation",
+        "paper-9.2-recovery",
+        "paper-9.2-maps",
+        "paper-2.7"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "The subspace [b] is compact because it is closed, and inherits Hausdorffness and total disconnectedness. Evaluate its points on their clopens, then pull these ultrafilters back along the interval isomorphism. The map correspondence says that pullback of the Boolean isomorphism is both injective and surjective; evaluation is also a bijection by recovery. This continuous bijection is a homeomorphism. Its point formula is a in the interval ultrafilter iff the ambient ultrafilter contains a. Taking its inverse gives Stone(BooleanInterval b) → [b] with the required formula.",
+      "uses": [
+        "paper-9.2-representation",
+        "paper-9.2-recovery",
+        "paper-9.2-maps",
+        "paper-2.7"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Relative Boolean algebras correspond to basic clopen subspaces; paper-9.2-representation paper-9.2-recovery paper-9.2-maps paper-2.7",
+      "results": "No existing arbitrary-Boolean-ultrafilter declaration matches this component. Existing objects and all exact Mathlib matches are reused through the recorded dependencies.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneIntervals",
+    "declaration": "Paper.Stone.intervalCorrespondence",
+    "declarations": [
+      "Paper.Stone.intervalHom",
+      "Paper.Stone.intervalHom_le_iff",
+      "Paper.Stone.intervalHom_surjective",
+      "Paper.Stone.intervalOrderIso",
+      "Paper.Stone.instCompactSpaceBasic",
+      "Paper.Stone.intervalEvaluation",
+      "Paper.Stone.mem_intervalEvaluation",
+      "Paper.Stone.intervalEvaluationHomeomorph",
+      "Paper.Stone.intervalCorrespondence"
+    ],
+    "statement": "theorem intervalCorrespondence (b : B) :\n    (∃ e : BooleanInterval b ≃o Clopens (basic b),\n      ∀ (a : BooleanInterval b) (U : basic b), U ∈ e a ↔ (a : B) ∈ U.val.val) ∧\n    (∃ e : Stone (BooleanInterval b) ≃ₜ basic b,\n      ∀ (U : Stone (BooleanInterval b)) (a : BooleanInterval b),\n        a ∈ U.val ↔ (a : B) ∈ (e U).val.val)",
+    "imports": [
+      "Paper.Topology.StoneRecovery",
+      "Paper.Topology.StoneMaps",
+      "Paper.BooleanAlgebra.Interval"
+    ]
+  },
+  "formalization_notes": "The existing Paper.BooleanInterval and its actual relative Boolean instance are used throughout. intervalEvaluation uses the explicit intervalHom, avoiding costly unfolding of the chosen inverse of intervalOrderIso. Zero and unit intervals need no exceptional hypotheses. All supporting declarations are in this component module. There are no sorries, axioms or unproved data in it."
+}

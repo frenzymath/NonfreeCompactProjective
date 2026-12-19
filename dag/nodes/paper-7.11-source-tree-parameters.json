@@ -1,0 +1,68 @@
+{
+  "id": "paper-7.11-source-tree-parameters",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Source tree-factor interpretation of stage codes",
+  "statement": "Identify every specified test algebra and generating set with the fixed stationary tree algebra and its node generators. For a source-compatible insertion chain, form stage-code parameters from those generators and the literal ordinal-shift marker and tagged-node maps. The enlarged tag set consists exactly of the old base tags and nonzero insertion stages in the chosen interval.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 7.4, Definition 7.11, and Definitions 3.10/4.11",
+    "pages": [
+      15,
+      26,
+      27,
+      49,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.10",
+    "paper-4.10",
+    "paper-7.6"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "Record the equality with the fixed cardinal and order isomorphisms from the actual stationary tree algebras, with exact equality of specified generator sets. The index cast and ordinal coercion give the actual tag. Prior tags are exactly images of indices below the restart; new tags are exactly stages in the interval with nonzero insertion element. Their upper bounds follow from the canonical bounded ordinal indices. Transport an unshifted tree node to the summand indexed by that ordinal tag using the inverse laws of Ordinal.ToType.mk. Interpret its generator by the order isomorphism. Set.range_comp proves the generator-range equation. For tags present in the sum use the accepted literal marker and tagged-node definitions. Other tags use the common root, and cannot occur as new stages in the coded interval. The chain compatibility pair supplies the exact dense-algebra and copied-generator agreement fields.",
+      "uses": [
+        "paper-7.11",
+        "paper-3.10",
+        "paper-4.10",
+        "paper-7.6"
+      ]
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.TreeStageParameters",
+    "declaration": "Paper.InsertionTreeFamily.codeParameters",
+    "declarations": [
+      "Paper.InsertionTreeFamily",
+      "Paper.InsertionTreeFamily.index",
+      "Paper.InsertionTreeFamily.tree",
+      "Paper.InsertionTreeFamily.tag",
+      "Paper.InsertionTreeFamily.priorTags",
+      "Paper.InsertionTreeFamily.priorTags_subset",
+      "Paper.InsertionTreeFamily.codeTags",
+      "Paper.InsertionTreeFamily.codeTags_subset",
+      "Paper.InsertionTreeFamily.summandNode",
+      "Paper.InsertionChain.IsSourceCompatible",
+      "Paper.InsertionTreeFamily.codeParameters"
+    ],
+    "statement": "def InsertionTreeFamily.codeParameters {F : TestFamily.{u}} (D : InsertionTreeFamily F) (C : InsertionChain F) (hC : C.IsSourceCompatible) (H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) : StageCodeParameters.{u, u + 1, u + 1} C (stationaryTaggedSum H hH).Node",
+    "imports": [
+      "Paper.Codes.Stage",
+      "Paper.Tree.Algebra"
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct local source inspection",
+      "query": "StageCodeAssignment existence; literal stage markers and tagged generator maps; tree-algebra factor identification; stationary tagged-sum inclusion",
+      "results": "The existing Stage module provides the generic syntax and chosen-data record, and StageTreeParameters provides literal shifted nodes and markers. No canonical source-parameter package, nested-sum inclusion, or assignment-existence theorem exists. Reuse those definitions, Tree.Algebra/generator, stationaryTaggedSum, TaggedSum.shift, OrderIso, and the accepted CodeRepresentation.IsOrdinary.",
+      "date": "2026-11-15"
+    }
+  ],
+  "formalization_notes": "All data are explicit and all agreement/membership proofs are complete. No representation property is a field. Root fallback occurs only for absent tags; the new target uses codeTags, which contains every nonzero insertion stage being coded. Factor order isomorphisms allow small universe-local carriers without changing any Boolean operations or generators."
+}

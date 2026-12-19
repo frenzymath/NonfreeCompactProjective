@@ -1,0 +1,178 @@
+{
+  "id": "paper-7.19",
+  "kind": "statement",
+  "status": "proved",
+  "target": false,
+  "label": "Lemma 7.19",
+  "statement": "If C+ is obtained by inserting G below u and c is positive, then the interval C+ restricted below c is unchanged when c ∧ u = 0; when c ∧ u > 0 it is the insertion below c ∧ u in the old interval C restricted below c, with the corresponding interval map.",
+  "precise_statement": "Let (A+, C+) be the insertion of a nontrivial Knaster Boolean algebra G below u in the complete ccc Boolean algebra C, as in Definition 7.1, and let 0 < c in C. Put v = c ∧ u. If v = 0, the old embedding identifies C restricted to c with C+ restricted to c. If v > 0, the old embedding identifies C+ restricted to c with the insertion of G below v in the relative Boolean algebra C restricted to c: its first coordinate is the interval below the relative complement of v, its second coordinate is the completion of (C restricted to v) * G, and e ≤ c is sent to (e ∧ (c ∧ ¬u), e ∧ v).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.19 (Restriction of an insertion), §7.6, pp. 55–56",
+    "pages": [
+      55,
+      56
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.7"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-2.7",
+    "paper-2.7-product-interval",
+    "paper-2.7-nested-interval",
+    "paper-2.16-congr",
+    "paper-6.5-congr",
+    "paper-6.1-completion",
+    "paper-7.19-coproduct-interval",
+    "paper-6.5-interval",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proof of Lemma 7.19, §7.6, pp. 55–56",
+    "note": "The coordinate restriction follows the paper. Coproduct comparison over the flattened old factor and completion comparison over the resulting old-algebra isomorphism are explicit. The Lean proof uses no rectangle test or disjoint-piece interval_split theorem."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "If p.element=0, unfold booleanInsertion to the idle branch, whose old map is the identity. The unchanged interval is identified by OrderIso.refl, and the positive-intersection premise is impossible. Otherwise write O for positiveInsertionOldHom, K for the chosen insertion coproduct and J for its chosen completion.",
+      "uses": [
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply the explicit product-interval coordinate isomorphism below O(c). Its first bound is c meet complement(u); its second bound is J.embedding(K.inclusion(false)(c meet u)).",
+      "uses": [
+        "paper-7.1",
+        "paper-2.7-product-interval"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "When c meet u=0, the complement identity c=(c meet u) join (c meet complement(u)) gives c meet complement(u)=c. The second bound is zero because both embeddings preserve bottom. Its interval has only bottom. Flattening the first coordinate and adjoining that bottom gives an explicit inverse isomorphism from the old interval. For a≤c one has a meet u=0 and a meet complement(u)=a, so its ambient image equals O(a).",
+      "uses": [
+        "paper-2.7",
+        "mathlib-boolean-algebra",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For positive v=c meet u, apply the coproduct-interval theorem to K and the chosen coproduct L of (C restricted to v) and G. It gives t:L≃oK restricted to K.inclusion(false)(v) with the specified old-factor formula. Flattening the nested interval (C restricted to c) restricted to v identifies its old factor with C restricted to v. Coproduct comparison on this factor isomorphism and the identity on G gives q from the coproduct R used by the relative insertion to L. Thus E=q followed by t identifies R with the restricted K and preserves every old factor element.",
+      "uses": [
+        "paper-7.19-coproduct-interval",
+        "paper-2.7-nested-interval",
+        "paper-2.16-congr",
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "Completion-interval compatibility gives injectivity and density for the embedding from the restricted K into the interval of J below J.embedding(K.inclusion(false)(v)). Bundle those two facts with the inherited complete Boolean structure into a completion Cb. Compare Cb with the chosen completion D of R over E inverse. Completion comparison supplies F from that interval of J to D, with F applied to the restricted J embedding equal to D.embedding followed by E inverse.",
+      "uses": [
+        "paper-6.5-interval",
+        "paper-6.1-completion",
+        "paper-6.5-congr"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 6,
+      "text": "The relative complement of v in the interval below c has ambient value c meet complement(c meet u)=c meet complement(u), by De Morgan and distributivity. Repackage the first coordinate as the nested interval below this relative complement. Pair that coordinate isomorphism with F and compose with the product-interval decomposition. This gives the required complete-carrier order isomorphism.",
+      "uses": [
+        "paper-2.7",
+        "paper-2.7-product-interval",
+        "mathlib-boolean-algebra",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "For an old a≤c, the first coordinate is unchanged by repackaging because a meet c=a. For the second, apply the defining equation for F to E(R.inclusion(false)(a meet v)); use q and t on their old factor inclusions. The resulting J image is exactly the old second coordinate because a meet (c meet u)=a meet u. Hence the product is exactly positiveInsertionOld inside C restricted to c.",
+      "uses": [
+        "paper-7.1",
+        "paper-2.16-congr",
+        "paper-7.19-coproduct-interval",
+        "paper-6.5-congr",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "restriction of Boolean algebra insertion to interval",
+      "results": "No exact Mathlib result found. The statement is specific to the paper's insertion, coproduct, and completion constructions.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean interval product decomposition completion restriction",
+      "results": "Only general lattice interval APIs were found; no theorem combines the required product, coproduct, and completion identifications.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the current Paper library and pinned Mathlib v4.35.0",
+      "query": "booleanInsertion_interval; InsertionInterval; positiveInsertionCarrier; interval/prod and Iic/prod in Mathlib.Order.LatticeIntervals and CompleteLatticeIntervals",
+      "results": "No insertion-restriction theorem exists. Reuse Paper.BooleanInterval and its existing complete Boolean instance, Paper.booleanInsertion, Paper.positiveInsertionCarrier and Paper.positiveInsertionOld. Existing coproduct-interval, completion-interval and interval-split statements provide the proof route. No new definition or auxiliary node is required.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP inspection and verification; rg over pinned Mathlib and project sources",
+      "query": "Coproduct comparison along factor order isomorphisms; completion comparison over an old order isomorphism; nested Iic flattening and product Iic coordinate isomorphism",
+      "results": "Reused the existing insertion, coproduct-interval and completion-interval declarations. Added four fully proved reusable auxiliary nodes for the missing computational comparisons. The main proof needs neither rectangleTest nor interval_split.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "p.element = bottom: booleanInsertion is idle, its carrier is exactly C and its old map is the identity; c meet p.element = bottom, so only the unchanged case applies.",
+    "c meet p.element = bottom with p.element positive: the completed second coordinate interval is trivial; c meet complement(p.element) = c, giving the unchanged old interval.",
+    "c = top: the relative insertion point has ambient value p.element. The conclusion recovers the original insertion formula up to its canonical nested-interval identifications.",
+    "c <= p.element: v is the top of BooleanInterval c, its relative complement is bottom and its first coordinate is trivial.",
+    "v > bottom forces p.element nonzero and makes the restricted old factor nontrivial, as needed for the coproduct rectangle argument.",
+    "c = bottom is excluded by the source positivity hypothesis; no density witness or positive factor is requested in that case.",
+    "c is not required to lie in p.oldDense. The old-map restriction witness uses only monotonicity and a <= c."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionInterval",
+  "declaration": "Paper.booleanInsertion_interval",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionInterval",
+    "declaration": "Paper.booleanInsertion_interval",
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem booleanInsertion_interval {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (c : C) (hc : ⊥ < c) :\n    let I := booleanInsertion p\n    let v : BooleanInterval c := ⟨c ⊓ p.element, inf_le_left⟩\n    (c ⊓ p.element = ⊥ →\n      ∃ e : BooleanInterval c ≃o BooleanInterval (I.old c),\n        ∀ a : BooleanInterval c, (e a : I.Carrier) = I.old (a : C)) ∧\n      (⊥ < c ⊓ p.element →\n        ∃ e : BooleanInterval (I.old c) ≃o\n            positiveInsertionCarrier (BooleanInterval c) G v,\n          ∀ a : BooleanInterval c,\n            e ⟨I.old (a : C), OrderHomClass.monotone I.old a.property⟩ =\n              positiveInsertionOld (BooleanInterval c) G v a)\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.CompletionInterval",
+      "Paper.BooleanAlgebra.CoproductInterval",
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.Interval",
+      "Paper.BooleanAlgebra.IntervalSplit",
+      "Paper.BooleanAlgebra.CoproductCongr",
+      "Paper.BooleanAlgebra.CompletionCongr",
+      "Paper.BooleanAlgebra.IntervalNested",
+      "Paper.BooleanAlgebra.IntervalProduct"
+    ]
+  },
+  "formalization_notes": [
+    "The frozen theorem statement, definitions and original docstring are unchanged. Both conditional branches and their pointwise old-map equations are proved without sorry.",
+    "The construction uses explicit subtype coordinate maps, the existing coproduct-interval theorem, coproduct congruence, and completion congruence applied to the dense restricted embedding. Four reusable auxiliary declarations are separate nodes/modules.",
+    "The proof does not use paper-2.17, paper-2.6-interval-split or a direct invocation of paper-6.5; these direct proof dependencies are pruned. Completion uniqueness is reached through paper-6.5-congr.",
+    "The unused direct CompletionTheorem import is pruned because it remains publicly reachable through retained imports. The unused IntervalSplit import is retained to preserve the frozen public import interface.",
+    "The sandbox combined verification file assembles exactly the delivered declaration bodies to test the new helpers and main proof together without publishing shared sources. tools/lean_file.sh compiles it; individual helper files compile separately. Lean LSP verifies that the main proof and both comparison helpers use only propext, Classical.choice and Quot.sound. The only diagnostic for the main theorem is that the frozen hc hypothesis is not explicitly used."
+  ],
+  "local_validation": {
+    "statement_lsp": "lean_diagnostic_messages: success=true, partial=false, no errors; the only diagnostic is declaration uses sorry for Paper.booleanInsertion_interval.",
+    "independent_edge_checks": "Sandbox-only EdgeChecks.lean passes Lean LSP validation with zero errors or warnings. It proves the relative complement formula, the unchanged first-coordinate bound for c meet u=bottom, the c=top insertion-point formula, the relative v=top formula for c<=u, idle carrier identity, and well-typed old-map restriction without oldDense membership. It does not invoke the postponed theorem.",
+    "single_file_compile": "tools/lean_file.sh fails before elaboration because local/build/w024/Paper/BooleanAlgebra/CompletionInterval.olean is absent. No process script or cache was modified or bypassed. Normal submit_frozen acceptance should compile the module against a fresh mirror."
+  }
+}

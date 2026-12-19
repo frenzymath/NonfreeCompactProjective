@@ -1,0 +1,97 @@
+{
+  "id": "paper-4.11-label-inclusion",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Nested tagged-label inclusion commutes with the literal shift",
+  "statement": "If H is contained in K, include the ambient tagged scalar labels by retaining their ordinals. Applying this order embedding to all coordinates of a node shifted into H equals shifting the same node with the same tag into K.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11 and its coordinate shift formulas",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11-tagged-sum-data",
+    "paper-3.6-label-embedding"
+  ],
+  "proof_deps": [
+    "paper-4.11-tagged-sum-data",
+    "paper-3.6-label-embedding"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Construct labelsInclusion with identical ordinal values. An original-label witness stays unchanged; for a tagged-label witness xi in H use H subset K to witness membership in K. Equality and order are those of the same underlying ordinals.",
+      "uses": [
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Check the node constructors. The root is fixed. A scalar-only terminal translates the same ordinal. A longer terminal translates the first triple with the same tag, while later triples and its scalar retain all ordinal values; List.map composition gives the identical tail. For branches use function extensionality and split coordinates into zero and nonzero. Subtype proof irrelevance identifies all membership witnesses.",
+      "uses": [
+        "paper-4.11-tagged-sum-data",
+        "paper-3.6-label-embedding"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11, explicit shift formulas",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, Mathlib and DAG sources",
+      "query": "mapLabels; coordinate/order embedding; prefix/restriction transport; FirstOrder.Language.Embedding; IsQF.realize_embedding",
+      "results": "No coordinatewise raw-node transport or tagged-label inclusion theorem exists. Reused the existing structure-embedding and QF-realization Mathlib leaves; List.map_injective_iff, Option.map_injective, Sum.map_injective and order-embedding injectivity handle coordinate transport. The existing same-label subtree theorem does not apply to different scalar subtypes."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The source tag set may be empty.",
+    "No positivity or bound on lambda is needed.",
+    "Root, scalar-only terminal, longer terminal, and branch cases are all covered."
+  ],
+  "module": "Paper.Tree.TaggedSumLabelInclusion",
+  "declaration": "Paper.TaggedSum.mapLabels_shift",
+  "lean": {
+    "module": "Paper.Tree.TaggedSumLabelInclusion",
+    "declaration": "Paper.TaggedSum.mapLabels_shift",
+    "statement": "theorem mapLabels_shift (lam : Ordinal.{u}) {H K : Set (Ordinal.{u})}\n    (h : H ⊆ K) (xi : H) (a : RawNode (Set.Iio lam)) :\n    (shift lam H xi a).mapLabels (labelsInclusion lam h) =\n      shift lam K ⟨xi.val, h xi.property⟩ a",
+    "imports": [
+      "Paper.Tree.TaggedSumData",
+      "Paper.Tree.LabelEmbedding"
+    ],
+    "sha256": "1aa5617bdededcf4591f6d281630139777f2cfae8d3516a7f4a98109dc317cb5",
+    "declarations": [
+      "Paper.TaggedSum.labelsInclusion",
+      "Paper.TaggedSum.mapLabels_shift"
+    ]
+  },
+  "formalization_notes": "Explicit ambient label inclusion and proved shift compatibility, reusable for arbitrary tagged sums. No hollow data, postponed theorem or existing definition change.",
+  "verification": {
+    "method": "Sandbox import-order compilation, axiom/edge-case checks, frozen-interface check",
+    "command": "python3 lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/preflight.py Paper.Tree.LabelEmbedding Paper.Tree.TaggedSumLabelInclusion Paper.Tree.StationarySumInclusionTypes",
+    "compile_exit_code": 0,
+    "compiler_gate": "tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w010/s3-paper-7.21-tagged-sum-inclusion-types/axioms-and-edge-cases.log",
+    "frozen_interface_changes": []
+  }
+}

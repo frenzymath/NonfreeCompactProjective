@@ -1,0 +1,46 @@
+{
+  "id": "paper-2.15",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 2.15 (Presentation by generators and relations)",
+  "statement": "A presentation consists of generators in a Boolean algebra satisfying prescribed Boolean equations and the universal property that every satisfying assignment into any Boolean algebra extends uniquely to a homomorphism.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15",
+    "place": "pp. 7–8"
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and source inspection",
+      "query": "Boolean algebra homomorphisms and Boolean subalgebras in pinned Mathlib",
+      "results": "Mathlib.Order.Hom.BoundedLattice defines BoundedLatticeHom; for BooleanAlgebra carriers it preserves complement by map_compl'. Mathlib has no paper-specific presentation constructor. Finite Boolean terms and equations are therefore represented explicitly in this module; IsBooleanGenerating states closure under the Boolean operations.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Order.BooleanAlgebra.Basic; Mathlib.Order.Hom.BoundedLattice"
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.Presentation",
+  "declaration": "Paper.BooleanPresentation",
+  "declarations": [
+    "Paper.BooleanTerm",
+    "Paper.BooleanTerm.eval",
+    "Paper.BooleanEquation",
+    "Paper.BooleanEquation.Satisfies",
+    "Paper.IsBooleanGenerating",
+    "Paper.BooleanPresentation"
+  ],
+  "lean_statement": "import Mathlib.Order.BooleanAlgebra.Basic\nimport Mathlib.Data.Set.Defs\nimport Mathlib.Order.Hom.BoundedLattice\n\nuniverse u v\n\nnamespace Paper\n\n/-- Finite Boolean terms in the symbols `S`, used to write the prescribed equations\nof Definition 2.15 (pp. 7–8). -/\ninductive BooleanTerm (S : Type u) : Type u\n  | symbol (s : S) : BooleanTerm S\n  | bot : BooleanTerm S\n  | top : BooleanTerm S\n  | compl (t : BooleanTerm S) : BooleanTerm S\n  | inf (t₁ t₂ : BooleanTerm S) : BooleanTerm S\n  | sup (t₁ t₂ : BooleanTerm S) : BooleanTerm S\n\nnamespace BooleanTerm\n\n/-- Evaluation of a finite Boolean term in a Boolean algebra under an assignment. -/\ndef eval {S : Type u} {D : Type v} [BooleanAlgebra D] :\n    BooleanTerm S → (S → D) → D\n  | .symbol s, d => d s\n  | .bot, _ => ⊥\n  | .top, _ => ⊤\n  | .compl t, d => (eval t d)ᶜ\n  | .inf t₁ t₂, d => eval t₁ d ⊓ eval t₂ d\n  | .sup t₁ t₂, d => eval t₁ d ⊔ eval t₂ d\n\nend BooleanTerm\n\n/-- A prescribed Boolean equation between finite terms in the symbols `S`, as in\nDefinition 2.15 (pp. 7–8). -/\nstructure BooleanEquation (S : Type u) where\n  lhs : BooleanTerm S\n  rhs : BooleanTerm S\n\nnamespace BooleanEquation\n\n/-- An assignment satisfies an equation when its two terms evaluate equally. -/\ndef Satisfies {S : Type u} {D : Type v} [BooleanAlgebra D]\n    (e : BooleanEquation S) (d : S → D) : Prop :=\n  e.lhs.eval d = e.rhs.eval d\n\nend BooleanEquation\n\n/-- A family of elements generates a Boolean algebra when every subset closed under\nBoolean operations and containing the family is the whole algebra, the generation\ncondition used in Definition 2.15 (pp. 7–8). -/\ndef IsBooleanGenerating {S : Type u} {B : Type v} [BooleanAlgebra B]\n    (x : S → B) : Prop :=\n  ∀ (U : Set B),\n    (∀ s, x s ∈ U) →\n    (⊥ ∈ U) →\n    (∀ {a}, a ∈ U → aᶜ ∈ U) →\n    (∀ {a b}, a ∈ U → b ∈ U → a ⊓ b ∈ U) →\n    (∀ {a b}, a ∈ U → b ∈ U → a ⊔ b ∈ U) →\n    ∀ b, b ∈ U\n\n/-- A Boolean presentation by generators and equations, as in Definition 2.15\n(pp. 7–8).\nThe relations are finite Boolean equations in the symbols, while `extend` and\n`extend_unique` express the universal property over Boolean algebras in the\nuniverse of the presented algebra. -/\nstructure BooleanPresentation (S : Type u) (B : Type v) [BooleanAlgebra B] where\n  /-- The distinguished generator associated to each symbol. -/\n  generator : S → B\n  /-- The prescribed Boolean equations. -/\n  relations : Set (BooleanEquation S)\n  /-- The distinguished generators satisfy every prescribed equation in `B`. -/\n  generator_satisfies : ∀ e ∈ relations, e.Satisfies generator\n  /-- The distinguished generators generate `B` under finite Boolean operations. -/\n  generates : IsBooleanGenerating generator\n  /-- Every satisfying assignment extends to a bounded lattice homomorphism. -/\n  extend : ∀ {D : Type v} [BooleanAlgebra D] (d : S → D),\n    (∀ e ∈ relations, e.Satisfies d) → BoundedLatticeHom B D\n  /-- The extension sends each distinguished generator to its assigned value. -/\n  extend_generator : ∀ {D : Type v} [BooleanAlgebra D] (d : S → D)\n    (hd : ∀ e ∈ relations, e.Satisfies d) (s : S),\n    extend d hd (generator s) = d s\n  /-- The extension is unique among homomorphisms with the prescribed generator values. -/\n  extend_unique : ∀ {D : Type v} [BooleanAlgebra D] (d : S → D)\n    (hd : ∀ e ∈ relations, e.Satisfies d) (f : BoundedLatticeHom B D),\n    (∀ s, f (generator s) = d s) → f = extend d hd\n\nend Paper\n",
+  "edge_cases": [
+    "The symbol type may be empty; then generation says that the Boolean algebra is generated by the Boolean constants alone, so the only possible generated algebra is the two-element algebra.",
+    "The relation set may be empty; the universal property is the free Boolean algebra on the symbols.",
+    "The target algebra in the universal property may be the trivial Boolean algebra; no Nontrivial assumption is imposed.",
+    "An inequality in the source is represented by the Boolean equation u ∧ v = u, so no separate order relation is added."
+  ],
+  "formalization_notes": "The source calls the relations Boolean equations in symbols. BooleanTerm and BooleanEquation provide that syntax, and BooleanEquation.Satisfies evaluates an equation under an assignment. `IsBooleanGenerating` is the closure formulation of generation and derives top from bottom and complement. The homomorphism is Mathlib BoundedLatticeHom; over Boolean algebras Mathlib theorem map_compl' supplies complement preservation, so the universal property has exactly the paper's Boolean homomorphisms. As is standard for a Lean structure, target algebras are quantified in the universe parameter of the presented algebra; the construction has no nontriviality or finiteness hypothesis."
+}

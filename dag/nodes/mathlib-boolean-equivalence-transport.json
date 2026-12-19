@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-boolean-equivalence-transport",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Transporting a Boolean algebra across an equivalence",
+  "statement": "For an equivalence e : C ≃ B and a Boolean algebra structure on B, the pullback structure e.booleanAlgebra makes C a Boolean algebra with order and operations transported through e.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/BooleanAlgebra/Basic.lean",
+    "label": "Equiv.booleanAlgebra",
+    "line": 666,
+    "paper_use": "Universe resizing for Proposition 7.22, p. 57"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "Equiv.booleanAlgebra; existing nodes mentioning smallness, carrier transport and countable injections",
+      "results": "No existing node records Boolean structure transport. Equiv.booleanAlgebra is the exact structure constructor, including order, constants and complement; the resulting equivalence is an order isomorphism by the definition of the transported order."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.BooleanAlgebra.Basic",
+    "declaration": "Equiv.booleanAlgebra",
+    "match": "exact",
+    "statement": "(e : C ≃ B) [BooleanAlgebra B] : BooleanAlgebra C",
+    "specialization": "No existing node records Boolean structure transport. Equiv.booleanAlgebra is the exact structure constructor, including order, constants and complement; the resulting equivalence is an order isomorphism by the definition of the transported order."
+  }
+}

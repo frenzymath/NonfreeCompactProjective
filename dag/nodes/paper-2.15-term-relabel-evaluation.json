@@ -1,0 +1,75 @@
+{
+  "id": "paper-2.15-term-relabel-evaluation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Evaluation after renaming finite Boolean terms",
+  "statement": "Evaluating a term renamed along f:S→T under an assignment b:T→B equals evaluating the original term under b∘f, in any Boolean algebra B.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15, recursive interpretation of finite syntax, p. 8"
+  },
+  "stmt_deps": [
+    "paper-2.15-term-relabel",
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Induct on the original term. A symbol evaluates to b(f(s)); both constants agree. Evaluation and renaming preserve each Boolean constructor, so the induction hypotheses prove the complement, meet and join cases.",
+      "uses": [
+        "paper-2.15-term-relabel",
+        "paper-2.15-term-syntax"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Definition 2.15, recursive interpretation of finite syntax, p. 8",
+    "written_by": "agent",
+    "note": "Detailed formal elaboration of the cited finite syntax or cell-test proof, using the existing definitions."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection of the accepted project library and pinned Mathlib v4.35.0",
+      "query": "BooleanTerm.(relabel|rename|map), exists_finite_relabel, cell_nonzero_iff_total, signedProduct_zero_iff, forcedSet/qftp",
+      "results": "No matching declaration for the existing arbitrary-symbol BooleanTerm or the custom tree algebra. Mathlib first-order syntax has relabeling but is a different inductive type. Mathlib Finset.inf_image and Finset.inf_ite supply finite-product rewriting; atomic equality/relational formula realization and IsAtomic.isQF supply the tree type tests. Existing presentationTerm_zero_iff_cells is reused for Boolean equation reduction.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "target": false,
+  "module": "Paper.BooleanAlgebra.RelabelEvaluation",
+  "declaration": "Paper.BooleanTerm.eval_relabel",
+  "declarations": [
+    "Paper.BooleanTerm.eval_relabel"
+  ],
+  "lean_statement": "theorem BooleanTerm.eval_relabel {S : Type u} {T : Type v} {B : Type w}\n    [BooleanAlgebra B] (t : BooleanTerm S) (f : S → T) (b : T → B) :\n    (t.relabel f).eval b = t.eval (b ∘ f)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelabelEvaluation",
+    "declaration": "Paper.BooleanTerm.eval_relabel",
+    "declarations": [
+      "Paper.BooleanTerm.eval_relabel"
+    ],
+    "statement": "theorem BooleanTerm.eval_relabel {S : Type u} {T : Type v} {B : Type w}\n    [BooleanAlgebra B] (t : BooleanTerm S) (f : S → T) (b : T → B) :\n    (t.relabel f).eval b = t.eval (b ∘ f)",
+    "imports": [
+      "Paper.BooleanAlgebra.PresentationTermRelabel"
+    ]
+  },
+  "edge_cases": [
+    "The Boolean algebra may be trivial.",
+    "No finiteness or injectivity assumption on either symbol type or f is used."
+  ],
+  "formalization_notes": "No existing declaration is redefined or changed. This helper is separately named, sourced and represented by its own node and module.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w005/s3-paper-3.14/Combined.lean",
+    "result": "Passed exact delivered source concatenation in dependency order; all new external imports are retained, internal imports are replaced by their exact delivered source. Also verified each module with only its transitive delivery dependencies.",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

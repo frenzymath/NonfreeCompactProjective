@@ -1,0 +1,83 @@
+{
+  "id": "paper-3.7-restriction-value-nonroot",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Every normalized restriction value of a nonroot is nonroot.",
+  "statement": "Every normalized restriction value of a nonroot is nonroot.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definitions 3.3–3.5 and Lemma 4.14; exact local source in declaration docstring",
+    "pages": [
+      11,
+      12,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof_deps": [
+    "paper-3.3-restrict-nonroot",
+    "paper-3.7-restriction-test-data"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "the unchanged value is nonroot by hypothesis; a single restriction is nonroot by the explicit restriction constructor cases.",
+      "uses": [
+        "paper-3.3-restrict-nonroot",
+        "paper-3.7-restriction-test-data"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definitions 3.3–3.5, pp. 11–12; Lemma 4.14, pp. 29–30",
+    "note": "The declaration docstring gives the complete constructor/record proof. The counting record omits q because equality of earlier restriction names recovers its prefix; absent exit names are padded with the root. Every proof is complete and checked by Lean."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg; direct project/DAG and pinned Mathlib source inspection",
+      "query": "RawNode prefixes and entries; terminal and sibling shape; least larger cut sibling; WellFounded.min/min_mem/not_lt_min; restriction composition; finite list cancellation and ofFn",
+      "results": "No accepted project or Mathlib theorem already states these RawNode/Tree specializations. Reused restriction length, fixed-point and composition APIs. Mathlib Order.WellFounded supplies the minimum and its membership/order properties; list lookup, map/constructor injectivity and ordinal natural-cast comparison supply the elementary constructor proofs. No new axioms are used."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.RestrictionValueNonroot",
+  "declaration": "Paper.Tree.Node.restrictionValue_ne_root",
+  "lean": {
+    "module": "Paper.Tree.RestrictionValueNonroot",
+    "declaration": "Paper.Tree.Node.restrictionValue_ne_root",
+    "declarations": [
+      "Paper.Tree.Node.restrictionValue_ne_root"
+    ],
+    "statement": "namespace Paper\n\ntheorem {L : Set (Ordinal.{u})} {I : Tree L} {w : I.Node} (hw : w ≠ I.root) (s : Tree.RestrictionIndex) : w.restrictionValue s ≠ I.root\n\nend",
+    "imports": [
+      "Paper.Tree.RestrictNonroot",
+      "Paper.Tree.RestrictionTestData"
+    ]
+  },
+  "edge_cases": [
+    "The label set may be empty; the tree may contain only its root.",
+    "Terminal nodes may have no triples; restrictions at scalar or missing positions fix their node.",
+    "The cut or outside subtype may be empty; no inhabited scalar type is assumed.",
+    "Repeated parameters and absent sibling parameters are retained without identifying list slots."
+  ],
+  "verification": {
+    "method": "Independent single-module compiles in assigned sandbox through tools/compile_slot.py; exact-source combined check and axiom audit through tools/lean_file.sh",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "2d35d6f00cd73ba52058423b942a012cba8ace32fe84902cc6d63d5ef9acb6aa"
+  }
+}

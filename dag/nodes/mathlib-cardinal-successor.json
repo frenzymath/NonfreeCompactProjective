@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-cardinal-successor",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "The cardinal successor",
+  "statement": "For a cardinal kappa, its cardinal successor kappa^+ is the least cardinal strictly greater than kappa. Thus a cardinal mu is below kappa^+ exactly when mu <= kappa. This is the successor in the well-order of cardinals, not the ordinal successor of the initial ordinal representing kappa.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Order.succ (on Cardinal)",
+    "line": 381,
+    "paper_use": "Definitions 4.2, 4.4, 4.6 and the proof of Lemma 4.9, pp. 22–25"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "SuccOrder Cardinal; Order.succ; lt_succ_iff; existing DAG cardinal-successor definitions",
+      "results": "Cardinal/Order.lean defines the SuccOrder Cardinal instance at line 381; its module documentation explicitly specifies Order.succ c as the least cardinal above c. Order.lt_succ_iff gives the displayed comparison. No existing DAG definition of cardinal successor was found."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Order.succ",
+    "match": "exact",
+    "specialization": "Specialize Order.succ to Cardinal using the SuccOrder Cardinal instance at line 381. Order.lt_succ_iff gives mu < Order.succ kappa iff mu <= kappa."
+  },
+  "edge_cases": [
+    "For infinite kappa, kappa^+ is different from the ordinal kappa.ord + 1.",
+    "No continuum hypothesis is involved."
+  ]
+}

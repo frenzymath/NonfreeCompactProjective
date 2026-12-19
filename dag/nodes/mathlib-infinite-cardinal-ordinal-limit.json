@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-infinite-cardinal-ordinal-limit",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An infinite initial ordinal is a limit ordinal",
+  "statement": "For any infinite cardinal kappa, its initial ordinal kappa.ord is a nonzero limit ordinal. In particular b+1 < kappa.ord whenever b < kappa.ord.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Regularity paragraph on p. 23 and proof of Lemma 4.5",
+    "pages": [
+      23,
+      24
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "isSuccLimit_ord in Mathlib/SetTheory/Ordinal/Arithmetic.lean and its add_one_lt uses in Mathlib/SetTheory/Cardinal/Regular.lean; infinite initial ordinals in dag/nodes",
+      "results": "Cardinal.isSuccLimit_ord is defined at Ordinal/Arithmetic.lean line 996; Regular.lean line 86 applies its add_one_lt consequence exactly as required. No existing DAG node states this limit property."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "declaration": "Cardinal.isSuccLimit_ord",
+    "match": "exact",
+    "statement": "{kappa : Cardinal} (h : aleph_0 <= kappa) : Order.IsSuccLimit kappa.ord",
+    "specialization": "Take kappa = lambda; use the IsSuccLimit.add_one_lt consequence at b or at a member of a cofinal subset."
+  },
+  "edge_cases": [
+    "The infinitude hypothesis excludes finite nonzero initial ordinals, which are successors."
+  ]
+}

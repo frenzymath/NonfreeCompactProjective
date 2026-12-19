@@ -1,0 +1,102 @@
+{
+  "id": "paper-4.15-qf-type-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "QF truth-record bound for at most continuum many slots",
+  "statement": "For any type alpha in universe u with |alpha|<=continuum, the cardinality of Tree.QFType alpha Empty is at most theta=2^continuum.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "QF truth-record bound for at most continuum many slots",
+    "pages": [
+      30,
+      31
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.6",
+    "paper-4.4-cardinals"
+  ],
+  "proof_deps": [
+    "paper-3.6",
+    "paper-4.4-cardinals",
+    "paper-4.15-language-countable",
+    "mathlib-first-order-syntax-cardinality",
+    "mathlib-cardinal-powerset"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.5 and proof of Lemma 4.15, pp. 12–13 and 30–31",
+    "note": "The finite-syntax count and name relabeling details are made explicit in the formal proof."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The tree-language symbols are countable and aleph0<=continuum. The slot-name set plus the lifted symbol set therefore has cardinality at most continuum, including empty or finite slot sets.",
+      "uses": [
+        "paper-4.15-language-countable",
+        "paper-4.4-cardinals"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Inject each ordinary formula into bounded-formula syntax with bound context zero. Apply Mathlib's finite-syntax cardinal estimate. Thus there are at most continuum formulas, and the subtype of quantifier-free formulas satisfies the same bound.",
+      "uses": [
+        "mathlib-first-order-syntax-cardinality",
+        "paper-3.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "A QF type record is a subset of the QF formulas. Its cardinality is bounded by 2^continuum=theta, by monotonicity of cardinal exponentiation.",
+      "uses": [
+        "mathlib-cardinal-powerset",
+        "paper-4.4-cardinals"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted DAG, project modules, and pinned Mathlib sources",
+      "query": "Countable tree language symbols; BoundedFormula.card_le; quantifier-free types over parameters determined by singleton and parameter-free types",
+      "results": "No existing project or Mathlib declaration gives these paper-specific countability, QF record, or type-determination results. Mathlib.ModelTheory.Encoding supplies the generic finite-syntax cardinal bound, now recorded as a Mathlib leaf. Reused qftpWith_pullback_names, atomicTest_usesAtMostTwo, and realize_iff_of_freeNameSupport_eqOn; qftp_sum_of_singletons adjoins fixed entries to a varying tuple and is a different assertion."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.QFTypeCardinality",
+  "declaration": "Paper.Tree.qfType_card_le_theta",
+  "lean": {
+    "module": "Paper.Tree.QFTypeCardinality",
+    "declaration": "Paper.Tree.qfType_card_le_theta",
+    "declarations": [
+      "Paper.Tree.qfType_card_le_theta"
+    ],
+    "statement": "theorem qfType_card_le_theta (α : Type u) (hα : Cardinal.mk α ≤ Cardinal.continuum.{u}) :\n    Cardinal.mk (Tree.QFType α Empty) ≤ Cardinals.theta.{u}",
+    "imports": [
+      "Mathlib.ModelTheory.Encoding",
+      "Paper.SetTheory.Cardinals",
+      "Paper.Tree.LanguageCountable",
+      "Paper.Tree.QuantifierFreeType"
+    ]
+  },
+  "verification": {
+    "method": "Exact-source sandbox single-file compilation with tools/lean_file.sh; #print axioms",
+    "compile_result": "Passed; no sorry in this module",
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "The slot type can be empty, finite, countably infinite, or have cardinality continuum.",
+    "The record includes every QF formula, and the upper bound counts all subsets, including inconsistent records.",
+    "No continuum hypothesis or regularity assumption is used."
+  ]
+}

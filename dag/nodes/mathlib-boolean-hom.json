@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-boolean-hom",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 2.5 (Boolean homomorphism)",
+  "statement": "For Boolean algebras A and B, a Boolean homomorphism A -> B preserves 0, 1, finite meets, finite joins and complement. An embedding is an injective Boolean homomorphism; no preservation of infinite joins is required.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.5 (Boolean homomorphism)",
+    "pages": [
+      4
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "structure BoundedLatticeHom; map_compl",
+      "results": "Mathlib/Order/Hom/BoundedLattice.lean:56 provides BoundedLatticeHom; map_compl' at line 163 proves preservation of complement.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Hom.BoundedLattice",
+    "declaration": "BoundedLatticeHom",
+    "supporting_declarations": [
+      "map_compl'"
+    ],
+    "adaptation": "A bounded lattice hom between Boolean algebras automatically preserves complement; embeddings add Function.Injective."
+  }
+}

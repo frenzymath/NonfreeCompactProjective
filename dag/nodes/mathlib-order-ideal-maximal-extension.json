@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-order-ideal-maximal-extension",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Every proper order ideal extends to a maximal proper ideal",
+  "statement": "In an ordered type with a top element, every proper order ideal I is contained in a maximal proper order ideal J.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Order/Ideal.lean",
+    "label": "Order.Ideal.IsProper.exists_le_maximal",
+    "line": 642,
+    "paper_use": "Lemma 2.13, maximal proper filter extension, p. 7"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources",
+      "query": "IsProper.exists_le_maximal; IsCoatomic (Ideal P)",
+      "results": "Mathlib.Order.Ideal proves the exact maximal-extension theorem via its coatomic ideal lattice and Zorn. No existing DAG Mathlib leaf records it.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Ideal",
+    "declaration": "Order.Ideal.IsProper.exists_le_maximal",
+    "statement": "theorem Order.Ideal.IsProper.exists_le_maximal [LE P] [OrderTop P] {I : Order.Ideal P} (hI : I.IsProper) : ∃ J, I ≤ J ∧ J.IsMaximal",
+    "match": "exact",
+    "specialization": "Apply to F.dual in Bᵒᵈ. Bottom absence in B is top absence in Bᵒᵈ and implies ideal properness via Order.Ideal.isProper_of_notMem. Wrap the resulting ideal J as Order.PFilter.mk J; inclusion and maximality are unchanged."
+  }
+}

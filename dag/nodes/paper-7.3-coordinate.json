@@ -1,0 +1,178 @@
+{
+  "id": "paper-7.3-coordinate",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Coordinate structure of one insertion",
+  "statement": "For u > 0 in Definition 7.1, put K = (C restricted to u) * G and C+ = (C restricted to complement(u)) times the completion of K. The intervals below u and complement(u) in C+ are respectively the completion of K and the old interval C restricted to complement(u). The old map C -> C+ is a Boolean embedding preserving arbitrary joins. The canonical copy of G embeds into the interval below u.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, proof: The complete algebras",
+    "pages": [
+      43,
+      44
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.7",
+    "paper-2.16",
+    "paper-6.1-completion",
+    "mathlib-complete-boolean-algebra",
+    "paper-6.12"
+  ],
+  "proof_deps": [
+    "paper-2.17",
+    "paper-6.6",
+    "paper-6.12",
+    "paper-2.6-interval-split",
+    "paper-6.5-interval",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": "Positivity of b makes A = BooleanInterval b nontrivial. Give A its identity completion using the inherited complete Boolean algebra. Apply regular_factor_embedding to the old factor of the chosen coproduct and regularEmbedding_completionExtension to this identity completion and insertionCompletion. Obtain an injective join-preserving bounded lattice homomorphism F with F a equal to the specified completion image of the old factor.",
+      "uses": [
+        "paper-6.5-interval",
+        "paper-6.6",
+        "paper-6.12",
+        "paper-6.1-completion",
+        "paper-7.1"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, proof: The complete algebras",
+        "pages": [
+          43,
+          44
+        ]
+      }
+    },
+    {
+      "step": "Use interval_split for the disjoint pair complement(b), b, and identify the interval below their join with C. The resulting order isomorphism decomp has coordinates c meet complement(b) and c meet b. The product map (x,a) maps to (x,F a), is injective and preserves every set supremum, by the coordinatewise product supremum formulas and preservation for F. The commuting equation identifies its composite with decomp with positiveInsertionOldHom. Consequently that old map is injective and preserves every set supremum, including the empty one.",
+      "uses": [
+        "paper-2.6-interval-split",
+        "paper-6.12",
+        "mathlib-complete-boolean-algebra",
+        "paper-7.1"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, proof: The complete algebras",
+        "pages": [
+          43,
+          44
+        ]
+      }
+    },
+    {
+      "step": "The old images of b and its complement are (bottom,top) and (top,bottom), by the bounded lattice homomorphism laws and the complementary meet identities. An element below the first image has first coordinate bottom, so second projection is an order isomorphism to the completion, with inverse d mapped to (bottom,d). Similarly first projection is an order isomorphism below the second image onto the old complementary interval. Its inverse is c mapped to (c,bottom), which equals the old map on c because c is below complement(b). These arguments permit the complementary interval to be trivial.",
+      "uses": [
+        "paper-7.1",
+        "paper-2.7",
+        "paper-6.12"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, proof: The complete algebras",
+        "pages": [
+          43,
+          44
+        ]
+      }
+    },
+    {
+      "step": "Apply rectangleTest to the coproduct, using pointwise nontriviality, to obtain injectivity of the G factor. Compose it with the injective completion embedding and place bottom in the first coordinate. This gives a bounded lattice homomorphism into the interval below the old image of b: its relative top is (bottom,top), its relative bottom is (bottom,bottom), and both finite operations are coordinatewise. The resulting map is injective and its values are exactly positiveInsertionInserted.",
+      "uses": [
+        "paper-2.17",
+        "paper-6.1-completion",
+        "paper-7.1"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 7.3, proof: The complete algebras",
+        "pages": [
+          43,
+          44
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg in Mathlib/Order/CompleteBooleanAlgebra.lean and lean_leansearch",
+      "query": "finite product of complete Boolean algebras coordinatewise joins; interval of complete Boolean algebra",
+      "results": "Mathlib has Prod.instCompleteBooleanAlgebra and generic complete-lattice product instances, but no paper-specific insertion coordinate map or completion of a Boolean coproduct.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project library",
+      "query": "Iic product coordinates; OrderIso.IicTop; regular Boolean completion extension; positiveInsertionOldHom",
+      "results": "Mathlib supplies Set.Iic_prod_Iic, Set.Iic_prod_eq, OrderIso.IicTop and product complete Boolean instances. The paper-specific maps already exist in Insertion.lean, and CompletionExtension.lean defines the exact IsJoinPreservingEmbedding predicate; these are reused. No insertion-coordinate theorem exists in Mathlib or the project.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the existing project and pinned Mathlib; lean_local_search unavailable because its server PATH lacks rg",
+      "query": "Boolean complementary-interval decomposition; interval_split; product supremum projections; join-preserving order isomorphism",
+      "results": "Reuse Paper.BooleanAlgebra.interval_split from Paper.BooleanAlgebra.IntervalSplit and the existing Mathlib OrderIso.map_sSup, Prod.fst_sSup and Prod.snd_sSup APIs. No new decomposition lemma is introduced.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.CompleteBooleanAlgebra",
+    "declarations": [
+      "Prod.instCompleteBooleanAlgebra",
+      "CompleteBooleanAlgebra.inf_iSup_eq"
+    ],
+    "adaptation": "These generic declarations justify the coordinatewise completeness and finite-meet/joins calculations; the insertion map and interval identifications remain paper-specific."
+  },
+  "module": "Paper.BooleanAlgebra.InsertionCoordinates",
+  "declaration": "Paper.positiveInsertion_coordinates",
+  "declarations": [
+    "Paper.positiveInsertion_coordinates"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionCoordinates",
+    "declaration": "Paper.positiveInsertion_coordinates",
+    "declarations": [
+      "Paper.positiveInsertion_coordinates"
+    ],
+    "statement": "universe u\n\nnamespace Paper\n\ntheorem positiveInsertion_coordinates {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G] [Nontrivial G]\n    (b : C) (hb : ⊥ < b) :\n    let old := positiveInsertionOldHom C G b\n    BooleanAlgebra.IsJoinPreservingEmbedding old ∧\n      old b = (⊥, ⊤) ∧\n      old bᶜ = (⊤, ⊥) ∧\n      (∃ e : BooleanInterval (old b) ≃o (insertionCompletion C G b).Carrier,\n        ∀ x, e x = x.val.2) ∧\n      (∃ e : BooleanInterval (old bᶜ) ≃o BooleanInterval bᶜ,\n        (∀ x, e x = x.val.1) ∧\n        ∀ c : BooleanInterval bᶜ, (e.symm c).val = old (c : C)) ∧\n      (∃ j : BoundedLatticeHom G (BooleanInterval (old b)),\n        Function.Injective j ∧\n        ∀ g : G, (j g).val = positiveInsertionInserted C G b g)\n\nend Paper\n",
+    "imports": [
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.CompletionExtension",
+      "Paper.BooleanAlgebra.FactorRegularity",
+      "Paper.BooleanAlgebra.IntervalSplit"
+    ],
+    "supporting_declarations": [
+      "Paper.positiveInsertionOldHom",
+      "Paper.positiveInsertionInserted",
+      "Paper.positiveInsertionCarrier",
+      "Paper.insertionCompletion",
+      "Paper.BooleanInterval",
+      "Paper.BooleanAlgebra.IsJoinPreservingEmbedding"
+    ]
+  },
+  "formalization_notes": "The frozen theorem signature, universe and namespace commands, definitions and docstrings are unchanged. The sole proof hole Paper.positiveInsertion_coordinates is filled. The old-factor complete embedding is obtained from regular_factor_embedding and regularEmbedding_completionExtension applied to the identity completion of the old interval. The already proved interval_split is reused for the complementary decomposition. The two interval order isomorphisms and the inserted-factor bounded lattice homomorphism are constructed with the exact required coordinate values. The proof includes b = top and preservation of the supremum of the empty set without additional assumptions. FactorRegularity and IntervalSplit are the two added, used imports; both original imports remain used. The former direct proof dependency on paper-6.5 is removed: the already defined insertionCompletion supplies the chosen completion, retaining that dependency through paper-7.1. The interval-completeness dependency is retained for booleanIntervalCompleteBooleanAlgebra. No new nodes or helper declarations are needed. The earlier rejected namespace open command is removed and the two affected theorem names are fully qualified. submit_frozen.frozen_changes returns an empty list. The final production source and its exact-copy axiom audit each compile through tools/lean_file.sh in 6.3 seconds, with no warnings or errors. #print axioms for Paper.positiveInsertion_coordinates reports only propext, Classical.choice and Quot.sound.",
+  "edge_cases": [
+    "b = top is included: BooleanInterval (complement b) is trivial, its isomorphism is still defined, and the old image of complement b is bottom = (top_of_trivial_factor, bottom).",
+    "b = bottom is deliberately excluded, as in the nonzero branch of Definition 7.1; with a trivial old factor the coproduct collapses, so injectivity of the displayed positive-branch old map would fail for a nontrivial C.",
+    "G must be nontrivial: a trivial G would collapse the coproduct and destroy the old-factor embedding for a positive b.",
+    "For a two-element C the only positive b is top; the construction reduces to the completion of G up to the trivial first coordinate.",
+    "For C the product of two two-element algebras and b a coordinate atom, both old intervals are two-element; the specified complementary inverse sends c to (c, bottom), while the inserted unit is (bottom, top).",
+    "The empty set is included in arbitrary-join preservation, and all isomorphisms and homomorphisms preserve the correct relative interval units.",
+    "No global Nontrivial C assumption is added, since bottom < b already entails it; no chain condition or dense algebra is required."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "frozen_interface_changes": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w007/s3-paper-7.3-coordinate/lean/Paper/BooleanAlgebra/InsertionCoordinates.lean",
+    "result": "Passed in 6.3 s, without warnings or errors.",
+    "axiom_check": "tools/lean_file.sh lean/.sandbox/w007/s3-paper-7.3-coordinate/lean/Axioms.lean; exact-copy production proof with #print axioms, passed in 6.3 s with only the three allowed axioms."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "paper-7.14-source-factor-entry-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Factor entry transfer for source compatibility data",
+  "statement": "For StageCodeSourceCompatibility on an interval, removing an active literal tag preserves the node tuple type, and equal tagged types at two active stages transfer every selected finite signed product in their actual factor algebras.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15; Definition 7.11; Lemma 7.13; proof of Proposition 7.14",
+    "place": "printed pp.8,49–52; shift and tree-factor tests use pp.26–27 and 16–17"
+  },
+  "stmt_deps": [
+    "paper-7.11-source-compatibility",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.11-shift-types",
+    "paper-3.14-signed-product-transfer"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "proof of Proposition 7.14, printed p.52",
+    "note": "Formal elaboration of the source substitution, old-entry or copied-factor argument."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use taggedNode_eq to identify each tagged node map with the literal fixed-tag shift of nodeEquiv. Apply TaggedSum.qftp_shift to reflect the type on each side.",
+      "uses": [
+        "paper-4.11-shift-types",
+        "paper-3.14-signed-product-transfer"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Compose the two type identities with the hypothesis. Apply the tree signed-product transfer indexed by the subtype of the selected finite set and use inf_attach to remove that subtype. Each source algebraEquiv preserves finite meets and complements and reflects bottom; generator_eq identifies the actual generators. This proves the stated factor equivalence without assumptions on repetition or signs.",
+      "uses": [
+        "paper-4.11-shift-types",
+        "paper-3.14-signed-product-transfer"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of accepted library, DAG and pinned Mathlib",
+      "query": "BooleanTerm substitute/bind, finite list inf/sup evaluation; matching insertion tests; StageCodeSourceCompatibility copied-factor transfer; mixed old/new insertion expansion",
+      "results": "Reused insertion_zero_iff, TaggedSum.qftp_shift, Tree.signedProduct_zero_iff_of_qftp_eq, the insertion subcode selectors, BooleanTerm.eval_hom and eval_relabel, Fin.append_comp_sumElim, Finset.forall_mem_image, inf_attach, sup_image, map_finset_inf, map_compl', and List.foldr_inf/sup_eq_inf/sup_toFinset. The existing TreeStageTypeTransfer theorem is for the concrete InsertionTreeFamily.codeParameters API, not an arbitrary assignment with StageCodeSourceCompatibility. No existing declaration supplies the common mixed-tuple expansion or the project-syntax substitution."
+    }
+  ],
+  "module": "Paper.Codes.SourceFactorComparison",
+  "declaration": "Paper.StageCodeSourceCompatibility.signedProduct_zero_iff",
+  "lean": {
+    "module": "Paper.Codes.SourceFactorComparison",
+    "declaration": "Paper.StageCodeSourceCompatibility.signedProduct_zero_iff",
+    "declarations": [
+      "Paper.StageCodeSourceCompatibility.taggedNode_qftp",
+      "Paper.StageCodeSourceCompatibility.signedProduct_zero_iff"
+    ],
+    "statement": "theorem signedProduct_zero_iff (source : StageCodeSourceCompatibility C hlam ζ δ H₀ H hH₀ hH includeNode P) (α κ : F.Index) (hζα : ζ ≤ (α : InsertionChainIndex F)) (hαδ : InsertionChainIndex.succ F α ≤ δ) (hζκ : ζ ≤ (κ : InsertionChainIndex F)) (hκδ : InsertionChainIndex.succ F κ ≤ δ) (hu : (C.successor α).parameters.element ≠ ⊥) (hv : (C.successor κ).parameters.element ≠ ⊥) {ι : Type v} (a : ι → P.Node α) (b : ι → P.Node κ) (h : Tree.qftp (fun i ↦ P.taggedNode α (a i)) = Tree.qftp (fun i ↦ P.taggedNode κ (b i))) (slots : Finset ι) (eps : ι → Bool) : slots.inf (fun i ↦ if eps i then P.generator α (a i) else (P.generator α (a i))ᶜ) = ⊥ ↔ slots.inf (fun i ↦ if eps i then P.generator κ (b i) else (P.generator κ (b i))ᶜ) = ⊥",
+    "context": [
+      "universe u v x y",
+      "set_option backward.isDefEq.respectTransparency false",
+      "variable {F : TestFamily.{u}} {C : InsertionChain F} {hlam : F.lam = Cardinals.lam.{u}} {ζ δ : InsertionChainIndex F} {H₀ H : Set (Ordinal.{u})} {hH₀ : H₀ ⊆ Set.Iio (Cardinals.lam.{u}).ord} {hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord} {includeNode : (stationaryTaggedSum H₀ hH₀).Node → (stationaryTaggedSum H hH).Node} {P : StageCodeParameters.{u, u + 1, y} C (stationaryTaggedSum H hH).Node}"
+    ],
+    "imports": [
+      "Paper.Codes.SourceStage",
+      "Paper.Tree.CellTypeTransfer",
+      "Paper.Tree.ShiftTypes"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-paired-successor-comparison/check.py Paper.BooleanAlgebra.TermSubstitution Paper.BooleanAlgebra.InsertionComparison Paper.Codes.SourceFactorComparison Paper.Codes.StageDescriptionComparison Paper.Codes.SourceSuccessorExpansion Paper.Codes.SourceSuccessorComparison Paper.Codes.SourceStageComparison Paper.Codes.SourceStageOrdinary Verification",
+    "scope": "Exact candidate sources and current downstream SourceStageComparison and SourceStageOrdinary sources compiled into a sandbox artifact mirror; combined imports, finite empty/repeated-input checks and #print axioms.",
+    "compiler_gate": "Every Lean CLI uses tools/compile_slot.py, timeout 60, two threads.",
+    "local_sorry_count": 0,
+    "sorry": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_sha256": "ceed30a73b3b91c18f5f71b4df57b44e3dfaadff24a3b8f5688df62c30db3352",
+    "frozen_interface_changes": []
+  },
+  "edge_cases": [
+    "Empty old, piece and new blocks; constant terms",
+    "Repeated old elements, piece labels, copy labels and generator nodes",
+    "Opposite signs on equal generator nodes; empty signed products",
+    "Different successor indices and arbitrary restart intervals"
+  ],
+  "formalization_notes": "Both the tagged-type theorem and factor signed-product theorem have only the three allowed axioms. This adapts the already proved concrete InsertionTreeFamily factor argument to the arbitrary StageCodeSourceCompatibility API used by this task."
+}

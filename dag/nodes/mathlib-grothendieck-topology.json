@@ -1,0 +1,26 @@
+{
+  "id": "mathlib-grothendieck-topology",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Mathlib Grothendieck topologies",
+  "statement": "Mathlib defines a Grothendieck topology on a category, providing the covering-sieve notion used to form a site and its sheaves.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.GrothendieckTopology"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"structure GrothendieckTopology|def GrothendieckTopology\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites",
+      "results": "Found CategoryTheory.GrothendieckTopology in Mathlib/CategoryTheory/Sites/Grothendieck.lean.",
+      "date": "2026-11-15",
+      "match": "CategoryTheory.GrothendieckTopology"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Sites/Grothendieck.lean",
+    "declaration": "CategoryTheory.GrothendieckTopology"
+  }
+}

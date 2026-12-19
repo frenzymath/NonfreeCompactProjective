@@ -1,0 +1,133 @@
+{
+  "id": "paper-7.14-marker-stage-pattern",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Literal marker types recover the finite stage pattern and matching maximum",
+  "statement": "Literal stage markers are nonroot nodes of length one, including at tag zero. Their equality and sibling order reflect tag equality and order. Equal marker tuple types therefore have identical equality/order patterns, equal numbers of distinct tags in every finite selection, and a matching maximal slot for every nonempty finite tuple. Canonical address (0,false,[0]) reads an insertion marker, and common address selection from similar code tuples preserves qftp, including repetitions.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the proof of Proposition 7.14",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14"
+  },
+  "stmt_deps": [
+    "paper-7.11-tree-parameters",
+    "paper-7.11",
+    "paper-3.5",
+    "paper-3.6",
+    "paper-3.20"
+  ],
+  "proof_deps": [
+    "paper-3.5-terminal-sibling-order",
+    "mathlib-ordinal-positive-left-mul-normal",
+    "mathlib-finset-max-image",
+    "paper-3.8"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "printed pp.49–50 and p.52; tuple restriction from Lemma 3.8, p.14",
+    "note": "Explicit expansion of the source Base case, marker tests, and finite-stage induction; the remaining positive comparison is identified separately rather than claimed proved."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Unfold the literal shifted terminal marker. It is a terminal node with no preceding triples and scalar lambda*xi+0, so has length one and is different from the common root, even for xi=0.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Equality of the terminal scalar values gives equality of lambda*xi and lambda*eta. Positive ordinal left multiplication is strictly increasing and injective. The terminal sibling-order characterization similarly reduces sibling order to lambda*xi<lambda*eta and hence xi<eta.",
+      "uses": [
+        "paper-3.5-terminal-sibling-order",
+        "mathlib-ordinal-positive-left-mul-normal"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For any two slots, equality of qftp records gives agreement on the atomic equality formula and the binary sibling-order formula. Reflect both tests by the preceding marker facts to obtain equal tag equality and order patterns.",
+      "uses": [
+        "paper-3.6"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Induct over a finite selection of slots. A newly selected tag is already in the image on one side exactly when its mate is already in the other image, by equality-pattern reflection. Thus the finite image cardinalities agree, including the empty selection.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Choose a maximizing slot for the first nonempty finite marker tuple by exists_max_image. If its mate were exceeded on the second side, strict-order reflection would contradict maximality on the first.",
+      "uses": [
+        "mathlib-finset-max-image"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "Evaluate the insertion code at the first application argument through the ordered Fin.append blocks; it is exactly the marker node, including when the remaining blocks are empty.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "The joint parameter tuple records all canonical addresses. Apply qftp restriction along any common address-selection function, with all repetitions retained.",
+      "uses": [
+        "paper-3.8"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and pinned source inspection; Lean LSP local_search attempted",
+      "query": "stageCodeMarker injectivity sibling order; marker pattern cardinality; matching maximum; insertion marker address; qftp address selection",
+      "results": "No matching stage-marker facts exist in the project or Mathlib. TerminalSiblingOrder supplies the terminal sibling characterization. Exact Mathlib matches are Ordinal.isNormal_mul_right and Finset.exists_max_image. The finite distinct-count argument is elementary image-cardinality induction."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.StageMarkerOrder",
+    "declaration": "Paper.stageCodeMarker_pattern_of_qftp",
+    "declarations": [
+      "Paper.stageCodeMarker_length",
+      "Paper.stageCodeMarker_ne_root",
+      "Paper.stageCodeMarker_injective",
+      "Paper.stageCodeMarker_siblingLess_iff",
+      "Paper.stageCodeMarker_pattern_of_qftp",
+      "Paper.stageCodeMarker_distinct_count_eq",
+      "Paper.stageCodeMarker_exists_common_maximal_slot",
+      "Paper.stageCodeInsertion_marker_parameterAt",
+      "Paper.CodeTupleSimilarFin.qftp_selected_parameters"
+    ],
+    "statement": "(H : Set (Ordinal.{u})) (hH : H ⊆ Set.Iio (Cardinals.lam.{u}).ord) {ι : Type v} (a b : ι → H) (h : Tree.qftp (fun i ↦ stageCodeMarker H hH (a i)) = Tree.qftp (fun i ↦ stageCodeMarker H hH (b i))) : (∀ i j, a i = a j ↔ b i = b j) ∧ ∀ i j, (a i).val < (a j).val ↔ (b i).val < (b j).val",
+    "imports": [
+      "Mathlib.Data.Finset.Max",
+      "Paper.Codes.Similarity",
+      "Paper.Codes.Stage",
+      "Paper.Tree.TerminalSiblingOrder",
+      "Paper.Tree.TypeRestriction"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w019/s3-paper-7.14-source-compatible-transfer/check.py Paper/Codes/StageBaseTuples.lean Paper/Codes/StageMarkerOrder.lean Paper/Codes/SourceStageComparison.lean Paper/Codes/SourceStageOrdinary.lean Verification.lean",
+    "scope": "Exact sandbox source set, fresh private mirror of the current compiled library, then an importing edge-case and axiom check. Every Lean invocation is gated by tools/compile_slot.py, with two threads and a 60-second timeout. No full-library build.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": [],
+    "source_sha256": "b8d579caa07f25ee355b676a30525cbdb2d846c702a481167f721f9d42514c06",
+    "log_sha256": "76665c0651c2894d094bd9fc1a15da8f3bc2cadb0954393a0a91d1801f5bf9dd"
+  },
+  "edge_cases": [
+    "tag zero",
+    "empty selections",
+    "repeated marker tags",
+    "nonempty assumption required only for a maximum",
+    "insertions with r=s=0",
+    "empty and infinite common address selections"
+  ],
+  "formalization_notes": "All listed declarations are proved without sorry or new axioms. Existing declarations and definitions are unchanged. The disputed unrestricted stage_codes_ordinary is neither imported nor used."
+}

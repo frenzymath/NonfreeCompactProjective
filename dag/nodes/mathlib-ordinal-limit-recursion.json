@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-ordinal-limit-recursion",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Transfinite recursion on ordinals with zero, successor and limit clauses",
+  "statement": "For any ordinal o and a motive over ordinals, data at zero, a rule extending data from α to α+1, and a rule producing data at a limit ordinal from all earlier data define the data at o. This is Mathlib’s Ordinal.limitRecOn, a well-founded transfinite recursion principle.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+    "label": "Ordinal.limitRecOn",
+    "line": 154,
+    "paper_use": "Proof of Lemma 6.17, p.42: recursively selecting one new index for each stage below ω₁."
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection in local pinned Mathlib v4.35.0",
+      "query": "def limitRecOn in Mathlib/SetTheory/Ordinal/Arithmetic.lean",
+      "results": "Verified Ordinal.limitRecOn with zero, successor and limit clauses, together with its computation rules.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Arithmetic",
+    "declaration": "Ordinal.limitRecOn",
+    "match": "exact",
+    "statement": "(o : Ordinal) (zero : motive 0) (add_one : ∀ o, motive o → motive (o+1)) (limit : ∀ o, IsSuccLimit o → (∀ o' < o, motive o') → motive o) : motive o",
+    "specialization": "Take the motive to carry the selected-index function on each initial segment together with its pairwise-disjointness and avoidance invariants, and recurse through ω₁."
+  },
+  "edge_cases": [
+    "The zero clause starts the recursion with no previously selected indices.",
+    "The limit clause receives all earlier values, which is exactly what is needed to form the prior-support union."
+  ]
+}

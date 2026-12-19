@@ -1,0 +1,117 @@
+{
+  "id": "paper-7-chain-index-facts",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Stage-index induction, size, and countable bounds",
+  "statement": "For F a test family, the explicit zero index is least in WithTop F.Index; a predicate holding there, preserved by every proper successor, and preserved at each nonzero limit from all earlier cases holds everywhere. The entire stage index has cardinality at most F.lam. Every Nat-indexed family in F.Index has a common upper bound in F.Index.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Stage-index induction, size, and countable bounds",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.5",
+    "paper-7.6",
+    "mathlib-succ-order-limit-induction",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-ordinal-small-family-bound",
+    "mathlib-infinite-cardinal-add-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Transport the ordinal-zero comparison through Ordinal.ToType.mk to see zero is below every proper index; it is also below top.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply SuccOrder.limitRecOn. A minimal index equals zero. A nonmaximal index is not top, hence is a proper index gamma, whose successor is exactly the recorded successor. The limit case is the supplied limit hypothesis.",
+      "uses": [
+        "mathlib-succ-order-limit-induction"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Represent a sequence of proper indices by their ordinals. Index the supremum by ULift Nat so the family and ordinal have the same universe. The index cardinal is aleph_0<F.lam=(F.lam.ord).cof. Thus the supremum is below F.lam.ord. Transport it back through ToType.mk, and every sequence member is below it.",
+      "uses": [
+        "mathlib-ordinal-small-family-bound",
+        "paper-7.5"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "The proper index has cardinality F.lam; adjoining top gives F.lam+1<=F.lam, since F.lam is infinite.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-infinite-cardinal-add-bound"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Stage-index induction, size, and countable bounds",
+    "pages": [
+      46,
+      47,
+      48,
+      49,
+      60
+    ],
+    "note": "The cited proof is expanded into the displayed steps, with carrier transports explicit."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the pinned Mathlib, project sources and DAG; direct source inspection",
+      "query": "BooleanSubalgebra closure/cardinality; countable dense joins; coproduct generation; SuccOrder.limitRecOn; mk_option/mk_sigma/sum_le_mk_mul_iSup; ordinal cofinality bounds; insertion-chain join preservation",
+      "results": "Reused the existing generated-size, countable-dense-join, insertion and cardinal/cofinality nodes. Mathlib has no paper-specific insertion-chain size, appearance or universal join-preservation theorem. BooleanSubalgebra has closure induction, but no matching cardinal bound. Local Lean LSP search could not run because rg is absent from the server PATH; shell rg and the installed sources supplied the searches. All new statements were checked by Lean."
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainIndexFacts",
+    "declaration": "Paper.InsertionChainIndex.cardinal_mk_le",
+    "declarations": [
+      "Paper.InsertionChainIndex.zero_le",
+      "Paper.InsertionChainIndex.induction",
+      "Paper.InsertionChainIndex.exists_upper_bound",
+      "Paper.InsertionChainIndex.cardinal_mk_le"
+    ],
+    "statement": "theorem InsertionChainIndex.zero_le (F : TestFamily.{u}) :\n    ∀ α : InsertionChainIndex F, (InsertionChainIndex.zero F : InsertionChainIndex F) ≤ α\n\ntheorem InsertionChainIndex.induction (F : TestFamily.{u}) (P : InsertionChainIndex F → Prop)\n    (h0 : P (InsertionChainIndex.zero F))\n    (hs : ∀ γ : F.Index, P γ → P (InsertionChainIndex.succ F γ))\n    (hl : ∀ δ, Order.IsSuccLimit δ → (∀ α < δ, P α) → P δ) : ∀ α, P α\n\ntheorem InsertionChainIndex.exists_upper_bound (F : TestFamily.{u}) (f : ℕ → F.Index) :\n    ∃ β : F.Index, ∀ n, f n ≤ β\n\ntheorem InsertionChainIndex.cardinal_mk_le (F : TestFamily.{u}) :\n    Cardinal.mk (InsertionChainIndex F) ≤ F.lam",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal"
+    ]
+  },
+  "edge_cases": [
+    "The statement adds no nontriviality assumption; trivial Boolean algebras, bottom, finite or empty families are included whenever applicable."
+  ],
+  "formalization_notes": "New supporting theorem, fully proved; no existing declaration, definition or hypothesis changes.",
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w024/s3-paper-8.6/check_modules.py",
+    "result": "Passed as individual modules against their actual imports; each compile under two seconds."
+  }
+}

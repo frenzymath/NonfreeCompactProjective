@@ -1,0 +1,107 @@
+{
+  "id": "paper-7.21-rebased-interval-insertion-step",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A reconstructed old stage isomorphic to an actual old interval admits literal insertion parameters using its own dense algebra and the prescribed generators, with an output isomorphism to the actual next interval commuting with its old map.",
+  "statement": "A reconstructed old stage isomorphic to an actual old interval admits literal insertion parameters using its own dense algebra and the prescribed generators, with an output isomorphism to the actual next interval commuting with its old map.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      55,
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-7.1",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.1-insertion-congr",
+    "paper-7.1-parameters-existence",
+    "paper-7.21-interval-insertion-step",
+    "paper-7.3-ccc-pullback"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Map the reconstructed dense algebra into the actual interval along the comparison isomorphism. Its image is dense because the isomorphism and its inverse preserve positivity and order. Apply the relative-interval successor theorem there.",
+      "uses": [
+        "paper-7.21-interval-insertion-step"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The reconstructed complete carrier is ccc by its injective bottom/meet-preserving map into the old original carrier. Choose insertion parameters there at the inverse image of the relative point, with exactly its own dense algebra and the prescribed generators.",
+      "uses": [
+        "paper-7.3-ccc-pullback",
+        "paper-7.1-parameters-existence"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "The two insertion points correspond under the comparison isomorphism. Apply insertion congruence and compose the resulting output isomorphism with the actual-interval isomorphism. Their two old-map equations give the claimed commuting square.",
+      "uses": [
+        "paper-7.1-insertion-congr"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      55,
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Zero bounds and zero relative insertion points are included.",
+    "The reconstructed carrier need only be isomorphic to the original interval."
+  ],
+  "module": "Paper.BooleanAlgebra.RebasedIntervalInsertionStep",
+  "declaration": "Paper.exists_rebased_interval_insertion_step",
+  "lean_statement": "theorem exists_rebased_interval_insertion_step {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (c : C)\n    (S : InsertionStage.{u}) (E : S.Carrier ≃o BooleanInterval c)\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (q : BooleanInsertionParameters S.Carrier G)\n      (e : (booleanInsertion q).Carrier ≃o BooleanInterval ((booleanInsertion p).old c)),\n      q.oldDense = S.dense ∧ q.generators = p.generators ∧\n        q.element = E.symm (⟨c ⊓ p.element, inf_le_left⟩ : BooleanInterval c) ∧\n        ∀ a : S.Carrier,\n          (e ((booleanInsertion q).old a) : (booleanInsertion p).Carrier) =\n            (booleanInsertion p).old (E a : C)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RebasedIntervalInsertionStep",
+    "declaration": "Paper.exists_rebased_interval_insertion_step",
+    "declarations": [
+      "Paper.exists_rebased_interval_insertion_step"
+    ],
+    "statement": "theorem exists_rebased_interval_insertion_step {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (c : C)\n    (S : InsertionStage.{u}) (E : S.Carrier ≃o BooleanInterval c)\n    (hS : IsDenseSubalgebra S.dense) :\n    ∃ (q : BooleanInsertionParameters S.Carrier G)\n      (e : (booleanInsertion q).Carrier ≃o BooleanInterval ((booleanInsertion p).old c)),\n      q.oldDense = S.dense ∧ q.generators = p.generators ∧\n        q.element = E.symm (⟨c ⊓ p.element, inf_le_left⟩ : BooleanInterval c) ∧\n        ∀ a : S.Carrier,\n          (e ((booleanInsertion q).old a) : (booleanInsertion p).Carrier) =\n            (booleanInsertion p).old (E a : C)",
+    "imports": [
+      "Paper.BooleanAlgebra.IntervalInsertionStep",
+      "Paper.BooleanAlgebra.InsertionCongr",
+      "Paper.BooleanAlgebra.InsertionChain"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

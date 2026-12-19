@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-cardinal-infinite-fiber",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "A map to fewer colors has an infinite fiber",
+  "statement": "For types A and B in the same universe, an infinite domain A, and f:A -> B with |B|<|A|, some fiber f^(-1)({b}) is infinite.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Pigeonhole.lean",
+    "label": "Cardinal.exists_infinite_fiber",
+    "line": 80,
+    "paper_use": "Color selection in proof of Lemma 4.16, printed page 31"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg, direct pinned-source inspection and Lean declaration checks",
+      "query": "exists_infinite_fiber; cardinal pigeonhole; existing DAG fiber and pigeonhole nodes",
+      "results": "Cardinal.exists_infinite_fiber exactly supplies an infinite fiber when the infinite domain has larger cardinality than the codomain. The existing mathlib-cardinal-fibre-bound is a different uniform upper bound and is not the theorem used here."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Pigeonhole",
+    "declaration": "Cardinal.exists_infinite_fiber",
+    "match": "exact",
+    "statement": "theorem Cardinal.exists_infinite_fiber {β α : Type u} (f : β → α) (h : Cardinal.mk α < Cardinal.mk β) [Infinite β] : ∃ a : α, Infinite (f ⁻¹' {a})",
+    "specialization": "Use the lifted lambda scalar type as the domain and the disjoint sum of actual tuple colors with singleton colors for the initial segment through beta as codomain. Singleton colors cannot carry the infinite fiber, which yields at least three candidates above beta of one actual tuple color."
+  }
+}

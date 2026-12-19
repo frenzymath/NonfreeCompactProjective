@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-kernel-map-iso",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A commuting square of isomorphisms identifies kernels",
+  "statement": "Given arrows f : X → Y and g : X′ → Y′ with kernels, isomorphisms p : X ≅ X′ and q : Y ≅ Y′ satisfying f ≫ q.hom = p.hom ≫ g induce an isomorphism kernel f ≅ kernel g.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean",
+    "label": "CategoryTheory.Limits.kernel.mapIso"
+  },
+  "stmt_deps": [
+    "mathlib-categorical-kernel"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "date": "2026-11-15",
+      "query": "freeCondensedExtensionComparison; freeCondensedHomEquiv_naturality_left; freeCondensedMap_bracket; PreservesKernel.iso; kernel.mapIso; globalBoundedExtension",
+      "scope": "accepted project sources, dag/nodes, and pinned Mathlib CategoryTheory",
+      "results": "The existing comparison has canonical components but no naturality theorem in the generator space. Free evaluation and the bracket formula prove naturality. Mathlib supplies preservation and commuting-square kernel isomorphisms; no existing project declaration identifies the chosen global extension of this free split kernel."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+    "declaration": "CategoryTheory.Limits.kernel.mapIso"
+  },
+  "edge_cases": [
+    "No nonzeroness or nonemptiness is assumed; kernels of identity and zero morphisms are included."
+  ]
+}

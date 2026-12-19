@@ -1,0 +1,105 @@
+{
+  "id": "paper-2.17-grouped-meet",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "coproduct_finset_inf_zero_iff",
+  "statement": "In a countable coproduct of copies of a nontrivial Boolean algebra, the meet of finitely many tagged inputs is bottom iff some used copy label has bottom as the meet of the inputs with that label.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13, proof: finite restrictions and grouped rectangles",
+    "pages": [
+      51
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.16",
+    "mathlib-boolean-algebra",
+    "mathlib-finset-inf-fold"
+  ],
+  "proof_deps": [
+    "paper-7.13-meet-fibers",
+    "paper-2.17",
+    "mathlib-boolean-hom",
+    "mathlib-finset-inf-fold"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Group the finite meet by its copy-label map using finset_inf_fibers. In each fiber the copy index is constant; preservation of finite meets moves that fiber meet inside the corresponding factor inclusion.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-7.13-meet-fibers",
+        "paper-2.17",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The result is exactly booleanRectangle with support equal to the finite image of the copy map and one factor entry for each fiber. Finset.inf_attach identifies the two representations of the support.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-7.13-meet-fibers",
+        "paper-2.17",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "If the rectangle is bottom and no fiber entry is bottom, every entry is nonzero, so rectangleTest makes the rectangle nonzero, a contradiction. If a fiber entry is bottom, the rectangle lies below its zero canonical image and is bottom.",
+      "uses": [
+        "paper-2.16",
+        "mathlib-boolean-algebra",
+        "mathlib-finset-inf-fold",
+        "paper-7.13-meet-fibers",
+        "paper-2.17",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Elementary details of the interval and finite-meet calculations in the proof of Lemma 7.13, p. 51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CoproductMeetZero",
+    "declaration": "Paper.coproduct_finset_inf_zero_iff",
+    "statement": "lemma coproduct_finset_inf_zero_iff {E : Type u} [BooleanAlgebra E] [Nontrivial E]\n    (copies : BooleanCoproductData.{0,u,u} (fun _ : ℕ ↦ E))\n    {α : Type v} (F : Finset α) (copy : α → ℕ) (g : α → E) :\n    F.inf (fun j ↦ copies.inclusion (copy j) (g j)) = ⊥ ↔\n      ∃ m ∈ F.image copy, (F.filter (fun j ↦ copy j = m)).inf g = ⊥",
+    "imports": [
+      "Paper.BooleanAlgebra.RectangleTest",
+      "Paper.BooleanAlgebra.FiniteMeetFibers"
+    ]
+  },
+  "edge_cases": [
+    "An empty support gives the nonzero unit and no existential witness.",
+    "Repeated labels and repeated values remain within their indicated fiber.",
+    "Input values may be bottom, top, or arbitrary."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "Single-file compilation in import order in the assigned sandbox overlay; every compiler is gated through tools/compile_slot.py. Separate #print axioms audit passed."
+  }
+}

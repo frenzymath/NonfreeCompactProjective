@@ -1,0 +1,48 @@
+{
+  "id": "paper-10.16-left-kan",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Extension to the larger site by left Kan extension and sheafification",
+  "statement": "For a sheaf F on Cκ, regard F as a presheaf and form the left Kan extension F′ = Lan_{jᵒᵖ}(F) to Cκ′. Define LF to be the sheafification of F′ on Cκ′. The canonical map F → (LF)|Cκ is the unit considered below.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Proposition 10.16, first paragraph",
+    "location": "p.72"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.16-bounded-smallness",
+    "mathlib-pointwise-left-kan",
+    "mathlib-sheafification-adjunction"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "pointwiseLeftKanExtension; pointwiseLeftKanExtensionUnit; Functor.lan; presheafToSheaf; sheafificationAdjunction; HasSheafify",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/{Functor/KanExtension, Sites, Limits} and existing Paper.CategoryTheory modules",
+      "results": "Mathlib supplies pointwise Kan extension and its unit, the functorial Kan extension, and sheafification as a left adjoint. The bounded-site composite and its canonical per-object unit are paper-specific. Essential-small-site transport supplies the required existence instances once the named bounded-site smallness theorem is available.",
+      "date": "2026-11-15",
+      "match": "Functor.pointwiseLeftKanExtension, Functor.pointwiseLeftKanExtensionUnit, Functor.lan, CategoryTheory.presheafToSheaf, CategoryTheory.toSheafify, CategoryTheory.sheafificationAdjunction"
+    }
+  ],
+  "module": "Paper.CategoryTheory.BoundedLeftKan",
+  "declaration": "Paper.boundedPresheafExtension, Paper.boundedPresheafExtensionUnit, Paper.boundedSiteExtension, Paper.boundedSiteExtensionUnit",
+  "declarations": [
+    "Paper.boundedPresheafExtension",
+    "Paper.boundedPresheafExtensionUnit",
+    "Paper.boundedSiteExtension",
+    "Paper.boundedSiteExtensionUnit"
+  ],
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedLeftKan",
+    "declaration": "Paper.boundedPresheafExtension, Paper.boundedPresheafExtensionUnit, Paper.boundedSiteExtension, Paper.boundedSiteExtensionUnit",
+    "statement": "noncomputable def Paper.boundedPresheafExtension {κ κ' : Cardinal.{u}} (hκκ' : κ ≤ κ') :\n    Paper.AbelianPresheaf κ ⥤ Paper.AbelianPresheaf κ'\n\nnoncomputable def Paper.boundedPresheafExtensionUnit {κ κ' : Cardinal.{u}} (hκκ' : κ ≤ κ') :\n    𝟭 (Paper.AbelianPresheaf κ) ⟶\n      Paper.boundedPresheafExtension hκκ' ⋙ Paper.boundedPresheafRestriction hκκ'\n\nnoncomputable def Paper.boundedSiteExtension\n    {κ κ' : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ') (hκκ' : κ < κ') :\n    Paper.CondensedAbelianGroups κ hκ ⥤ Paper.CondensedAbelianGroups κ' hκ'\n\nnoncomputable def Paper.boundedSiteExtensionUnit\n    {κ κ' : Cardinal.{u}} (hκ : Paper.IsUncountableStrongLimit κ)\n    (hκ' : Paper.IsUncountableStrongLimit κ') (hκκ' : κ < κ')\n    (F : Paper.CondensedAbelianGroups κ hκ) :\n    F ⟶ (Paper.boundedSiteRestriction hκ hκ' hκκ').obj\n      ((Paper.boundedSiteExtension hκ hκ' hκκ').obj F)"
+  },
+  "formalization_notes": [
+    "The pointwise Kan extension is along `(boundedSiteInclusion hκκ').op`, which has the correct covariant direction between opposite site categories. The functorial `lan` is obtained from the pointwise construction and its universal unit.",
+    "The sheafification is `presheafToSheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat`, and restriction is the already stated `boundedSiteRestriction`. The canonical unit declaration records its per-sheaf component as the Kan unit followed by the restricted sheafification unit.",
+    "`boundedTestSpaceCategory_essentiallySmall` is the only deferred named theorem. No hollow definition is used; every extension definition is built from Mathlib operations and the previously stated site-pair construction."
+  ]
+}

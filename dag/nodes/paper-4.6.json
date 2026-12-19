@@ -1,0 +1,58 @@
+{
+  "id": "paper-4.6",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 4.6 (Club and stationary sets)",
+  "statement": "For an uncountable regular cardinal kappa, a subset C of the ordinals below kappa is closed when it contains the supremum of every nonempty subset whose supremum remains below kappa, and is club when it is closed and unbounded. A set S is stationary when it meets every club. S is nonstationary when some club misses it. Write S_omega^lambda={delta<lambda:cf(delta)=aleph0}.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.6 (Club and stationary sets)",
+    "pages": [
+      24
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.2",
+    "paper-3.2-ordinals"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "DirSupClosed and ordinal cofinality on initial ordinals",
+      "scope": [
+        "Mathlib/Order/DirSupClosed.lean",
+        "Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.lean"
+      ],
+      "results": "DirSupClosed exactly expresses closure under every nonempty subset with a least upper bound in the ambient order. Ordinal.cof (re-exported here through Paper.cofinality from Definition 4.2) supplies the cofinality used in S_omega."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of pinned Mathlib v4.35.0",
+      "query": "IsClub and IsStationary in Mathlib.SetTheory.Cardinal.Cofinality.Club",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Cofinality/Club.lean"
+      ],
+      "results": "Mathlib provides generic IsClub and IsStationary predicates. The paper-specific declarations here retain the strict unboundedness condition explicitly through Paper.IsUnboundedIn; on the uncountable regular initial ordinals of the paper this agrees with Mathlib IsClub."
+    }
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.ClubStationary",
+    "declaration": "Paper.IsClosedIn, Paper.IsClubIn, Paper.IsStationaryIn, Paper.IsNonstationaryIn, Paper.S_omega",
+    "statement": "def Paper.IsClosedIn (κ : Cardinal.{u}) (C : Set κ.ord.ToType) : Prop :=\n  DirSupClosed C\n\ndef Paper.IsClubIn (κ : Cardinal.{u}) (C : Set κ.ord.ToType) : Prop :=\n  Paper.IsClosedIn κ C ∧ Paper.IsUnboundedIn κ.ord C\n\ndef Paper.IsStationaryIn (κ : Cardinal.{u}) (S : Set κ.ord.ToType) : Prop :=\n  ∀ C : Set κ.ord.ToType, Paper.IsClubIn κ C → (S ∩ C).Nonempty\n\ndef Paper.IsNonstationaryIn (κ : Cardinal.{u}) (S : Set κ.ord.ToType) : Prop :=\n  ∃ C : Set κ.ord.ToType, Paper.IsClubIn κ C ∧ Disjoint S C\n\ndef Paper.S_omega (lam : Cardinal.{u}) : Set lam.ord.ToType :=\n  {δ | Paper.cofinality (δ : Ordinal.{u}) = Cardinal.aleph0}"
+  },
+  "formalization_notes": [
+    "All ambient sets use κ.ord.ToType, the canonical type of ordinals strictly below the initial ordinal κ. Thus the paper’s “δ<κ” condition is built into the carrier.",
+    "Paper.IsClosedIn is DirSupClosed. Paper.IsClubIn is closure together with the paper’s strict unboundedness condition, delegated to Paper.IsUnboundedIn from Definition 4.2. The strict condition is retained rather than silently replacing it by ≤ cofinality; for the uncountable regular cardinals in the source the two coincide.",
+    "Paper.IsStationaryIn says every Paper.IsClubIn set meets S. Paper.IsNonstationaryIn records the source’s explicit witness: a club disjoint from S. Paper.S_omega is exactly the set of ordinals below the ambient cardinal initial ordinal whose Paper.cofinality is aleph_0.",
+    "The module imports Mathlib.SetTheory.Cardinal.Cofinality.Ordinal for DirSupClosed and ordinal primitives and Paper.Ordinal.BoundsCofinality for the Definition 4.2 notions. It has no sorry, axioms, or hollow definitions. tools/lean_file.sh compiled the module successfully; sandbox edge checks cover universal closure/club, stationarity of the universal set, nonstationarity of the empty set, and the exact S_omega membership equation."
+  ],
+  "edge_cases": [
+    "At an empty ambient ordinal, closure and the strict-unbounded quantifier are vacuous, but the intended Definition 4.6 context assumes an uncountable regular cardinal.",
+    "A strict tail uses b<c, matching the paper’s distinction between unbounded and cofinal on successor ordinals.",
+    "The empty set is nonstationary whenever the ambient univ set is a club; the universal set is stationary whenever the ambient order is nonempty and has clubs.",
+    "S_omega contains exactly countable-cofinality ordinals; zero and successor ordinals are excluded because their cofinalities are 0 and 1 respectively."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "paper-6.15-refinement",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Prepared nonzero cells below positive tree-algebra elements",
+  "statement": "For every tree I and every b≠bottom in its algebra, there are finite P,N and a natural k such that IsPrepared P N k, c(P,N)≠bottom, and c(P,N)≤b.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Preparation paragraph following Definition 6.15 and the opening reduction in Lemma 6.17",
+    "pages": [
+      41,
+      42
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.13",
+    "paper-6.15"
+  ],
+  "proof_deps": [
+    "paper-2.10-generating-cells",
+    "paper-6.15-cutoff",
+    "paper-3.3-branch-restriction-data",
+    "paper-3.10",
+    "paper-3.13",
+    "paper-6.15",
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-sets-and-functions",
+    "mathlib-choice"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply exists_finiteSignedCell_below to the distinguished generators and the presentation generation field. Obtain a finite support S and a homomorphism f such that its signed cylinder is nonzero and below b. Obtain a common positive cutoff k for S from exists_preparation_cutoff.",
+      "uses": [
+        "paper-2.10-generating-cells",
+        "paper-3.10",
+        "paper-6.15-cutoff"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For each branch in S and each i<k, adjoin all three restrictions to S, forming the finite enlarged support T. Each added node has length i+1≤k and is not a branch. Consequently all branches of T were already in S, finite-length bounds hold, distinct support branches retain their separated prefixes, and every branch of T has all required restrictions in T.",
+      "uses": [
+        "paper-3.3-branch-restriction-data",
+        "paper-6.15-cutoff",
+        "paper-6.15",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Let P be the nodes of T whose generator value is sent by f to true and N those sent to false. They are disjoint and their union is T. Thus the preceding geometric conditions prove IsPrepared P N k. Every signed factor of c(P,N) maps to true, so its finite meet maps to true and is nonzero.",
+      "uses": [
+        "paper-3.13",
+        "paper-6.15",
+        "mathlib-boolean-hom",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Each factor of the original cylinder is retained with the same sign. Finite-meet bounds show that c(P,N) lies below that cylinder, hence below b. This realizes the source satisfying-assignment refinement without using the still-unproved cell test.",
+      "uses": [
+        "paper-3.13",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Preparation paragraph following Definition 6.15 and the opening reduction in Lemma 6.17",
+    "pages": [
+      41,
+      42
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP local search attempted, then shell rg and direct installed-source inspection",
+      "query": "exists prepared cell; IsPrepared; nonzero refinement; finiteSignedCell_below; twoValuedPoints; branch restriction data",
+      "results": "No prepared-refinement theorem existed. Reused the accepted algebra presentation, signed-cell and preparedness definitions. The new generic finite-cylinder lemma and finite-cutoff lemma isolate the two reusable constructions; the proof needs no new semantic assignment definition and no use of Tree.cell_nonzero_iff."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The enlarged support is finite even when the tree and its branch set are arbitrarily large.",
+    "There may be no support branches, and the support may be empty.",
+    "All support branches, including negative ones, receive their required restrictions.",
+    "A trivial algebra is covered vacuously by b≠bottom.",
+    "The axiom audit contains only the three allowed axioms, independent of the cell-test sorry."
+  ],
+  "module": "Paper.Tree.PreparedCellRefinement",
+  "declaration": "Paper.Tree.exists_prepared_cell_le",
+  "declarations": [
+    "Paper.Tree.exists_prepared_cell_le"
+  ],
+  "lean_statement": "theorem Tree.exists_prepared_cell_le {L : Set (Ordinal.{u})} (I : Tree L)\n    (b : I.Algebra) (hb : b ≠ ⊥) :\n    ∃ (P N : Finset I.Node) (k : ℕ),\n      I.IsPrepared P N k ∧ I.signedCell P N ≠ ⊥ ∧ I.signedCell P N ≤ b",
+  "lean": {
+    "module": "Paper.Tree.PreparedCellRefinement",
+    "declaration": "Paper.Tree.exists_prepared_cell_le",
+    "declarations": [
+      "Paper.Tree.exists_prepared_cell_le"
+    ],
+    "statement": "namespace Paper\n\ntheorem Tree.exists_prepared_cell_le {L : Set (Ordinal.{u})} (I : Tree L)\n    (b : I.Algebra) (hb : b ≠ ⊥) :\n    ∃ (P N : Finset I.Node) (k : ℕ),\n      I.IsPrepared P N k ∧ I.signedCell P N ≠ ⊥ ∧ I.signedCell P N ≤ b\n\nend Paper",
+    "imports": [
+      "Paper.Tree.PreparedCells",
+      "Paper.BooleanAlgebra.GeneratingCells",
+      "Paper.Tree.PreparationCutoff",
+      "Paper.Tree.BranchRestrictionData"
+    ]
+  },
+  "formalization_notes": "The complete proof is delivered without sorry, axioms, new definitions, or changes to frozen statements. Every reusable helper is recorded in the DAG and has its own module. The LSP search backend lacked rg; shell rg and direct pinned-source inspection supplied the searches.",
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w013/s3-paper-6.17/RefinementCheck.lean",
+    "exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_sorry": []
+  }
+}

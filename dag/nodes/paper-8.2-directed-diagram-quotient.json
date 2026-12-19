@@ -1,0 +1,97 @@
+{
+  "id": "paper-8.2-directed-diagram-quotient",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Extend compatible quotients along an injective directed cone",
+  "statement": "Given a nonempty directed diagram of Boolean algebras, compatible quotients to a complete target, and a compatible injective cone into an ambient Boolean algebra, there is one quotient on the ambient algebra whose composite with every cone map is the specified stage quotient.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Extend compatible quotients along an injective directed cone",
+    "pages": [
+      62
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-8.2-directed-quotient-extension",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Form the range Boolean subalgebra of each cone map. Choose a preimage of each range element. Injectivity proves that the preimage map preserves bottom, top, meets and joins; compose it with the old quotient.",
+      "uses": [
+        "mathlib-boolean-hom",
+        "mathlib-boolean-subalgebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Cone compatibility makes the image subalgebras directed. For any inclusion of two images, choose a common upper stage. Injectivity of its cone map identifies the two representatives there, and compatibility of the old quotients identifies their values.",
+      "uses": [
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply the directed subalgebra extension theorem. Evaluate the resulting ambient map on a cone image; injectivity identifies the chosen preimage with the original element, giving the desired homomorphism equation.",
+      "uses": [
+        "paper-8.2-directed-quotient-extension"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Extend compatible quotients along an injective directed cone",
+    "pages": [
+      62
+    ],
+    "note": "Expands the explicit directed-union/limit argument with dependent carriers and bundled Boolean maps."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, DAG, and project sources",
+      "query": "Extend compatible quotients along an injective directed cone; DirectLimit; AsBoolRing; regular cone; directed quotient",
+      "results": "No theorem with this Boolean diagram interface exists in Mathlib or the project. Reused the exact dependencies listed above.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The index, stages, ambient algebra, and target may lie in independent universes.",
+    "The ambient algebra need not be complete, ccc, or covered by stage images.",
+    "No completeness of the quotients as maps is claimed.",
+    "Compatibility is checked even for image inclusions not induced by an ordered pair of indices."
+  ],
+  "module": "Paper.BooleanAlgebra.DirectedDiagramQuotient",
+  "declaration": "Paper.BooleanAlgebra.exists_extension_of_directed_diagram",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.DirectedDiagramQuotient",
+    "declaration": "Paper.BooleanAlgebra.exists_extension_of_directed_diagram",
+    "declarations": [
+      "Paper.BooleanAlgebra.exists_extension_of_directed_diagram"
+    ],
+    "statement": "theorem exists_extension_of_directed_diagram {ι : Type u} [Preorder ι] [Nonempty ι]\n    [IsDirectedOrder ι] (A : ι → Type v) [∀ i, BooleanAlgebra (A i)]\n    {C : Type w} [BooleanAlgebra C] {Q : Type z} [CompleteBooleanAlgebra Q]\n    (f : ∀ i j, i ≤ j → BoundedLatticeHom (A i) (A j))\n    (j : ∀ i, BoundedLatticeHom (A i) C)\n    (hinj : ∀ i, Function.Injective (j i))\n    (hj : ∀ i k h, (j k).comp (f i k h) = j i)\n    (q : ∀ i, BoundedLatticeHom (A i) Q)\n    (hq : ∀ i k h, (q k).comp (f i k h) = q i) :\n    ∃ r : BoundedLatticeHom C Q, ∀ i, r.comp (j i) = q i",
+    "imports": [
+      "Paper.BooleanAlgebra.DirectedQuotientExtension"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "single_file_compile": "Passed through tools/lean_file.sh in the assigned sandbox; combined import and axiom audit uses tools/compile_slot.py.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

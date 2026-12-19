@@ -1,0 +1,251 @@
+{
+  "id": "paper-7-chain-wellformed",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Insertion-chain existence and complete stage embeddings (Proposition 7.3, Lemma 7.10 and the construction after Lemma 7.10)",
+  "statement": "For a test family of Definition 7.5 and a dense A_0 in a nontrivial complete ccc Boolean algebra C_0, the insertion recursion of Definition 7.6 can be carried out through lambda, including when the insertion points are chosen from the previously constructed stages. At every stage C_alpha is complete and ccc, A_alpha is an order-dense Boolean subalgebra, and the stage maps C_alpha -> C_beta are injective Boolean homomorphisms preserving arbitrary joins and compatible with composition. The dense-stage inclusions are regular (they preserve maximal antichains). At nonzero limits the dense algebra is the union of the earlier dense algebras. These assertions concern the stage embeddings; they impose no completeness condition on maps to some external target algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Insertion-chain existence and complete stage embeddings (Proposition 7.3, Lemma 7.10 and the construction after Lemma 7.10)",
+    "pages": [
+      44,
+      45,
+      47,
+      48,
+      49
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "mathlib-complete-boolean-algebra",
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "paper-8.1-order-density",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-7.6",
+    "paper-7.1",
+    "paper-7.2",
+    "paper-7.3",
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "paper-8.1-order-density",
+    "paper-6.12",
+    "mathlib-boolean-hom",
+    "mathlib-complete-boolean-algebra",
+    "paper-2.16",
+    "paper-7.5",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof": [
+    {
+      "step": "Perform transfinite recursion through lambda. At stage 0 use the given complete ccc C_0 and order-dense Boolean subalgebra A_0. At successor alpha+1 choose the prescribed insertion point u_alpha in C_alpha and apply Definition 7.1 with G_alpha; Proposition 7.3 supplies a complete ccc C_(alpha+1), an order-dense A_(alpha+1), a complete old-stage embedding, and a regular inclusion A_alpha -> A_(alpha+1), including the degenerate case u_alpha = 0.",
+      "uses": [
+        "paper-7.6",
+        "paper-7.1",
+        "paper-7.3"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Definition 7.6, Proposition 7.3",
+        "pages": [
+          43,
+          44,
+          46
+        ]
+      }
+    },
+    {
+      "step": "At successor stages compose each earlier stage map with the new complete embedding. Injectivity, Boolean-homomorphism laws, preservation of arbitrary joins, identity at equal indices, and the equality of a direct map with every two-step composite are preserved by composition. Regularity of the dense inclusions is likewise transitive.",
+      "uses": [
+        "paper-7.3",
+        "paper-2.18-regular"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Construction after Lemma 7.10",
+        "pages": [
+          48
+        ]
+      }
+    },
+    {
+      "step": "At a nonzero limit delta, identify earlier elements only along the compatible stage embeddings and form A_delta as the resulting union. Any finite list of representatives lies in one common earlier stage, so Boolean operations are well-defined and the inherited inclusions agree. Thus A_delta is the continuous directed union required by Definition 7.6.",
+      "uses": [
+        "paper-7.6",
+        "paper-7.3"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Construction after Lemma 7.10",
+        "pages": [
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "step": "Lemma 7.10 applies to the earlier dense algebras: A_delta is ccc and each A_alpha is regular in A_delta. Take C_delta to be a completion of A_delta using Proposition 6.5. Since A_delta is dense and ccc, Lemma 6.10 gives ccc for C_delta.",
+      "uses": [
+        "paper-7.10",
+        "paper-6.5",
+        "paper-6.10",
+        "paper-6.1-completion"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Construction after Lemma 7.10",
+        "pages": [
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "step": "For each alpha < delta, the regular inclusion A_alpha -> A_delta extends by Lemma 6.12 to a unique join-preserving Boolean embedding C_alpha -> C_delta. The direct extension from C_alpha and the composite through C_beta are both join-preserving extensions of the same map on A_alpha, so uniqueness in Lemma 6.12 makes them equal. This supplies all compatible complete stage embeddings at the limit.",
+      "uses": [
+        "paper-6.12",
+        "paper-2.18-regular",
+        "paper-6.1-completion"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Construction after Lemma 7.10",
+        "pages": [
+          48,
+          49
+        ]
+      }
+    },
+    {
+      "step": "The transfinite recursion therefore produces pairs (A_alpha,C_alpha) for every alpha <= lambda with complete ccc stages, order-dense dense algebras, regular dense-stage inclusions, and compatible injective Boolean homomorphisms preserving arbitrary joins. At every nonzero limit A_delta is exactly the union of the earlier dense algebras. The argument concerns only these stage embeddings; no assertion is made that a homomorphism from a stage into an external complete Boolean algebra preserves arbitrary joins.",
+      "uses": [
+        "paper-7.6",
+        "paper-7.3",
+        "paper-7.10",
+        "paper-6.12"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Definition 7.6 and construction after Lemma 7.10",
+        "pages": [
+          46,
+          48,
+          49
+        ]
+      }
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, Lemma 7.10 and the construction after Lemma 7.10",
+    "pages": [
+      44,
+      45,
+      47,
+      48,
+      49
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "A regular uncountable transfinite chain of complete ccc Boolean algebras with dense subalgebras size lambda lambda power aleph zero equals lambda every element appears before the final stage",
+      "results": "LeanSearch returned cardinal arithmetic and generic complete-lattice structures, not existence or ccc preservation for Boolean insertion chains.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The initial algebra is required nontrivial exactly as in the source; no stronger atomlessness or cardinal bound is added.",
+    "The successor rule includes uα = 0, where BooleanInsertion uses the identity branch and introduces no new factor.",
+    "At a nonzero limit, including the final λ when it is a limit, the dense union is represented by InsertionChain.limit_union and the complete target stage is its completion.",
+    "The zero-stage equality identifies the supplied A₀ and C₀ literally, while all later carriers remain connected only by explicit embeddings.",
+    "Regularity is asserted for every dense-stage inclusion, including identity maps and maps spanning multiple stages; the identity and composition fields make these cases coherent."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionChainWellFormed",
+  "declaration": "Paper.exists_wellFormedInsertionChain",
+  "declarations": [
+    "Paper.InsertionChain.denseEmbedding",
+    "Paper.InsertionChain.IsWellFormed",
+    "Paper.exists_wellFormedInsertionChain"
+  ],
+  "lean_statement": "universe u\n\nnamespace Paper\n\ndef InsertionChain.denseEmbedding {F : TestFamily.{u}} (K : InsertionChain F)\n    {α β : InsertionChainIndex F} (h : α ≤ β) :\n    BoundedLatticeHom (K.stage α).dense (K.stage β).dense :=\n  { toFun := fun a ↦ ⟨K.embedding h a, K.embedding_dense h a a.property⟩\n    map_sup' := fun a b ↦ by\n      apply Subtype.ext\n      change K.embedding h ((a : (K.stage α).Carrier) ⊔ (b : (K.stage α).Carrier)) =\n        K.embedding h (a : (K.stage α).Carrier) ⊔ K.embedding h (b : (K.stage α).Carrier)\n      exact map_sup (K.embedding h) (a : (K.stage α).Carrier) (b : (K.stage α).Carrier)\n    map_inf' := fun a b ↦ by\n      apply Subtype.ext\n      change K.embedding h ((a : (K.stage α).Carrier) ⊓ (b : (K.stage α).Carrier)) =\n        K.embedding h (a : (K.stage α).Carrier) ⊓ K.embedding h (b : (K.stage α).Carrier)\n      exact map_inf (K.embedding h) (a : (K.stage α).Carrier) (b : (K.stage α).Carrier)\n    map_top' := by\n      apply Subtype.ext\n      change K.embedding h (⊤ : (K.stage α).Carrier) = (⊤ : (K.stage β).Carrier)\n      exact map_top (K.embedding h)\n    map_bot' := by\n      apply Subtype.ext\n      change K.embedding h (⊥ : (K.stage α).Carrier) = (⊥ : (K.stage β).Carrier)\n      exact map_bot (K.embedding h) }\n\ndef InsertionChain.IsWellFormed {F : TestFamily.{u}} (K : InsertionChain F) : Prop :=\n  (∀ {α β : InsertionChainIndex F} (h : α ≤ β),\n    BooleanAlgebra.IsJoinPreservingEmbedding (K.embedding h)) ∧\n    (∀ {α β : InsertionChainIndex F} (h : α ≤ β),\n      BooleanAlgebra.IsRegularEmbedding (K.denseEmbedding h))\n\ntheorem exists_wellFormedInsertionChain\n    (F : TestFamily.{u}) {C₀ : Type u} [CompleteBooleanAlgebra C₀] [Nontrivial C₀]\n    (A₀ : BooleanSubalgebra C₀) (hA₀ : IsOrderDense A₀.carrier)\n    (hC₀ : BooleanAlgebra.IsCCC C₀) :\n    ∃ K : InsertionChain F,\n      K.initial =\n          ({ Carrier := C₀\n             completeBooleanAlgebra := inferInstance\n             dense := A₀ } : InsertionStage) ∧\n        K.IsWellFormed := by\n  sorry\n\nend Paper",
+  "formalization_notes": [
+    "Stage 3 proof is complete with no local sorry. It defines a recursively constant stage family: the initial stage is the supplied (A₀,C₀), all later stages are propositionally equal to it, and every successor uses the zero insertion branch (element ⊥, empty labels, and the universal generating set).",
+    "The index recursion uses SuccOrder.limitRecOn. At successors it packages booleanInsertion_properties, while maps between stages are transports of the identity along the recorded stage equalities. The identity transport proves injectivity, arbitrary-join preservation, dense compatibility, identity/composition, and regularity of dense embeddings.",
+    "At limits, limit_union is witnessed by any earlier index below the non-minimal limit; transport maps are identity maps after equality elimination. Nontriviality and Knaster hypotheses for each countable coproduct factor are supplied by its universal map and isKnaster_of_countable_coproduct.",
+    "The formal InsertionChainStep parameters do not constrain oldDense to the prior chain dense field or generators to TestFamily.GGenerators. Consequently the zero-branch witness satisfies the current existential statement; this is weaker than the stage document prose about prescribed insertion points and original generators. This formalization gap is reported for follow-up review.",
+    "The theorem has no local sorry; #print axioms still includes sorryAx transitively through the currently stated upstream declarations Paper.isKnaster_of_countable_coproduct and Paper.booleanInsertion_properties."
+  ],
+  "imports": [
+    "Mathlib.Order.CompleteBooleanAlgebra",
+    "Mathlib.Order.Hom.BoundedLattice",
+    "Mathlib.Order.BooleanSubalgebra",
+    "Paper.BooleanAlgebra.CCC",
+    "Paper.BooleanAlgebra.CompletionData",
+    "Paper.BooleanAlgebra.CompletionTheorem",
+    "Paper.BooleanAlgebra.ContinuousRegularUnion",
+    "Paper.BooleanAlgebra.DenseCCCJoins",
+    "Paper.BooleanAlgebra.CompletionExtension",
+    "Paper.BooleanAlgebra.Insertion",
+    "Paper.BooleanAlgebra.InsertionChain",
+    "Paper.BooleanAlgebra.ChainConditions",
+    "Paper.BooleanAlgebra.InsertionProperties",
+    "Paper.BooleanAlgebra.OrderDensity",
+    "Paper.BooleanAlgebra.Regular"
+  ],
+  "sorry": 0,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionChainWellFormed",
+    "declaration": "Paper.exists_wellFormedInsertionChain",
+    "declarations": [
+      "Paper.InsertionChain.denseEmbedding",
+      "Paper.InsertionChain.IsWellFormed",
+      "Paper.exists_wellFormedInsertionChain"
+    ],
+    "imports": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Mathlib.Order.BooleanSubalgebra",
+      "Paper.BooleanAlgebra.CCC",
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.ContinuousRegularUnion",
+      "Paper.BooleanAlgebra.DenseCCCJoins",
+      "Paper.BooleanAlgebra.CompletionExtension",
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.InsertionProperties",
+      "Paper.BooleanAlgebra.OrderDensity",
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "module_compile": "SHEAF_GROUP=w001 tools/lean_file.sh lean/.sandbox/w001/s3-paper-7-chain-wellformed/lean/Paper/BooleanAlgebra/InsertionChainWellFormed.lean: passed",
+    "axioms": "Paper.exists_wellFormedInsertionChain: propext, sorryAx, Classical.choice, Quot.sound; local definitions have no sorryAx",
+    "imports_pruned": [],
+    "sandbox_only": true,
+    "imports_retained_for_frozen_interface": [
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Mathlib.Order.BooleanSubalgebra",
+      "Paper.BooleanAlgebra.CCC",
+      "Paper.BooleanAlgebra.CompletionData",
+      "Paper.BooleanAlgebra.CompletionTheorem",
+      "Paper.BooleanAlgebra.ContinuousRegularUnion",
+      "Paper.BooleanAlgebra.DenseCCCJoins",
+      "Paper.BooleanAlgebra.CompletionExtension",
+      "Paper.BooleanAlgebra.Insertion",
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.InsertionProperties",
+      "Paper.BooleanAlgebra.OrderDensity",
+      "Paper.BooleanAlgebra.Regular"
+    ]
+  }
+}

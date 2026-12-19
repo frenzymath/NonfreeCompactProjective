@@ -1,0 +1,96 @@
+{
+  "id": "paper-2.15-substitution-and-folds",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Substitution and finite folds of Boolean syntax",
+  "statement": "Substituting Boolean terms for symbols commutes with evaluation. Syntactic list meets and joins evaluate to the corresponding list or finite-set folds, with empty values top and bottom.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15; Definition 7.11; Lemma 7.13; proof of Proposition 7.14",
+    "place": "printed pp.8,49–52; shift and tree-factor tests use pp.26–27 and 16–17"
+  },
+  "stmt_deps": [
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [
+    "paper-2.15-term-syntax"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "proof of Proposition 7.14, printed p.52",
+    "note": "Formal elaboration of the source substitution, old-entry or copied-factor argument."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Define substitution by the six existing syntax constructors and induct on the substituted term. A symbol evaluates the selected replacement; each operation follows from the induction hypotheses.",
+      "uses": [
+        "paper-2.15-term-syntax"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Define list meet and join recursively with empty values top and bottom. List induction commutes evaluation with each fold. For a finite-set enumeration, commute mapping and folding, replace the idempotent list fold by the fold on its toFinset, and use inf_image or sup_image to recover the original finite set.",
+      "uses": [
+        "paper-2.15-term-syntax"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of accepted library, DAG and pinned Mathlib",
+      "query": "BooleanTerm substitute/bind, finite list inf/sup evaluation; matching insertion tests; StageCodeSourceCompatibility copied-factor transfer; mixed old/new insertion expansion",
+      "results": "Reused insertion_zero_iff, TaggedSum.qftp_shift, Tree.signedProduct_zero_iff_of_qftp_eq, the insertion subcode selectors, BooleanTerm.eval_hom and eval_relabel, Fin.append_comp_sumElim, Finset.forall_mem_image, inf_attach, sup_image, map_finset_inf, map_compl', and List.foldr_inf/sup_eq_inf/sup_toFinset. The existing TreeStageTypeTransfer theorem is for the concrete InsertionTreeFamily.codeParameters API, not an arbitrary assignment with StageCodeSourceCompatibility. No existing declaration supplies the common mixed-tuple expansion or the project-syntax substitution."
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.TermSubstitution",
+  "declaration": "Paper.BooleanTerm.eval_substitute",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TermSubstitution",
+    "declaration": "Paper.BooleanTerm.eval_substitute",
+    "declarations": [
+      "Paper.BooleanTerm.substitute",
+      "Paper.BooleanTerm.eval_substitute",
+      "Paper.BooleanTerm.infList",
+      "Paper.BooleanTerm.supList",
+      "Paper.BooleanTerm.eval_infList",
+      "Paper.BooleanTerm.eval_supList",
+      "Paper.BooleanTerm.eval_infList_finset",
+      "Paper.BooleanTerm.eval_supList_finset"
+    ],
+    "statement": "theorem eval_substitute {S : Type u} {T : Type v} {B : Type w} [BooleanAlgebra B] (f : S → BooleanTerm T) (t : BooleanTerm S) (b : T → B) : (t.substitute f).eval b = t.eval (fun s ↦ (f s).eval b)",
+    "context": [
+      "universe u v w"
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Paper.BooleanAlgebra.TermSyntax"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-paired-successor-comparison/check.py Paper.BooleanAlgebra.TermSubstitution Paper.BooleanAlgebra.InsertionComparison Paper.Codes.SourceFactorComparison Paper.Codes.StageDescriptionComparison Paper.Codes.SourceSuccessorExpansion Paper.Codes.SourceSuccessorComparison Paper.Codes.SourceStageComparison Paper.Codes.SourceStageOrdinary Verification",
+    "scope": "Exact candidate sources and current downstream SourceStageComparison and SourceStageOrdinary sources compiled into a sandbox artifact mirror; combined imports, finite empty/repeated-input checks and #print axioms.",
+    "compiler_gate": "Every Lean CLI uses tools/compile_slot.py, timeout 60, two threads.",
+    "local_sorry_count": 0,
+    "sorry": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_sha256": "4a920e549395e3ec8864b1db4dc19a30fbd35d2d69fab7307d8a0a3633308cb7",
+    "frozen_interface_changes": []
+  },
+  "edge_cases": [
+    "Empty old, piece and new blocks; constant terms",
+    "Repeated old elements, piece labels, copy labels and generator nodes",
+    "Opposite signs on equal generator nodes; empty signed products",
+    "Different successor indices and arbitrary restart intervals"
+  ],
+  "formalization_notes": "All data are explicit and all five evaluation theorems are proved. No sorry or nonstandard axiom."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "paper-7.6-insertion-step-dense",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A source-compatible recorded step preserves its designated dense algebra",
+  "statement": "If a recorded insertion step uses exactly the designated old dense algebra, its old stage map carries every designated old dense element into the designated new dense algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, old dense inclusion",
+    "pages": [
+      44,
+      45
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.3"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Substitute the literal successor output and old-map equalities of the recorded step.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Proposition 7.3 supplies a homomorphism from the parameter old dense algebra to the output dense algebra, with commuting ambient inclusions. Rewrite membership using source compatibility and evaluate this commuting equation at the given dense element.",
+      "uses": [
+        "paper-7.3"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.3, old dense inclusion",
+    "pages": [
+      44,
+      45
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The insertion point can be zero."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionStepDense",
+  "declaration": "Paper.InsertionChainStep.map_dense",
+  "lean_statement": "theorem InsertionChainStep.map_dense {F : TestFamily.{u}}\n    {A B : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom A.Carrier B.Carrier} (step : InsertionChainStep A B γ f)\n    (hD : step.parameters.oldDense = A.dense) (a : A.Carrier) (ha : a ∈ A.dense) :\n    f a ∈ B.dense",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionStepDense",
+    "declaration": "Paper.InsertionChainStep.map_dense",
+    "declarations": [
+      "Paper.InsertionChainStep.map_dense"
+    ],
+    "statement": "theorem InsertionChainStep.map_dense {F : TestFamily.{u}}\n    {A B : InsertionStage.{u}} {γ : F.Index}\n    {f : BoundedLatticeHom A.Carrier B.Carrier} (step : InsertionChainStep A B γ f)\n    (hD : step.parameters.oldDense = A.dense) (a : A.Carrier) (ha : a ∈ A.dense) :\n    f a ∈ B.dense",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.InsertionProperties"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "65d1b9633787cccc9352d6b01083ce5c52cc0ed3a2060dd0be70f1168ac37199"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

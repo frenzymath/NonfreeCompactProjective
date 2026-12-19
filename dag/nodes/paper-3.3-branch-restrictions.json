@@ -1,0 +1,95 @@
+{
+  "id": "paper-3.3-branch-restrictions",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite length and joint injectivity of restrictions of a branch",
+  "statement": "For any branch η of any tree I, every restriction Res_i^m(η) has length below omega. The map (i,m) ↦ Res_i^m(η) from Nat × Fin 3 to I is injective: equality of two restrictions forces equality of both their levels and their choices.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3 and the restriction-distinctness argument in the proof of Corollary 3.17",
+    "pages": [
+      11,
+      17
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [
+    "paper-3.3"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.3, p. 11, and proof of Corollary 3.17, p. 17; the argument is written out for all three choices"
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "The root has length zero and a terminal node has a natural-number length, both strictly below omega. Thus a node whose length is omega must be a branch. Write its triple sequence as f.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "By the restriction definition, Res_i^m(η) is the terminal node whose preceding triples are the first i triples of f and whose last scalar is f(i)(m). Its ordinal length is the natural number i+1, strictly below omega.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "If restrictions at (i,m) and (j,n) are equal, injectivity of the terminal constructor gives equality of their triple-prefix lists and of their last scalars. Taking list lengths gives i=j. At that common level the increasing triple f(i) is an order embedding, so equality of its m-th and n-th entries gives m=n. Hence the pair of level and choice is unique.",
+      "uses": [
+        "paper-3.3"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_local_search attempted, then rg and installed-source inspection",
+      "query": "branch restriction finite length; restriction injective level choice; restrict.*length.*omega; List.length_ofFn; OrderEmbedding.injective; Ordinal.natCast_lt_omega0",
+      "results": "No theorem for the paper-specific RawNode/Tree total restriction operations occurs in the existing library or DAG. Mathlib supplies List.length_ofFn, order-embedding injectivity and Ordinal.natCast_lt_omega0; the proof combines those primitives with the explicit terminal and branch constructors. The LSP local-search backend could not find rg; shell rg worked.",
+      "match": null
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The label set may be empty and a tree may have no branches; the theorem assumes a branch explicitly.",
+    "The level may be zero; its restriction is a scalar-only terminal of length one.",
+    "At equal levels all three choices remain distinct by order-embedding injectivity.",
+    "At different levels restrictions remain distinct even if some labels repeat between triples.",
+    "No comparison of labels at different levels, or nonemptiness assumption on the label set, is used."
+  ],
+  "module": "Paper.Tree.BranchRestrictions",
+  "declaration": "Paper.Tree.branch_restriction_properties",
+  "lean_statement": "theorem Paper.Tree.branch_restriction_properties {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) :\n    (∀ (i : ℕ) (m : Fin 3), (η.restrict i m).length < Ordinal.omega0) ∧\n      Function.Injective (fun p : ℕ × Fin 3 ↦ η.restrict p.1 p.2)",
+  "lean": {
+    "module": "Paper.Tree.BranchRestrictions",
+    "declaration": "Paper.Tree.branch_restriction_properties",
+    "statement": "theorem Paper.Tree.branch_restriction_properties {L : Set (Ordinal.{u})} (I : Tree L)\n    (η : I.Node) (hη : η.length = Ordinal.omega0) :\n    (∀ (i : ℕ) (m : Fin 3), (η.restrict i m).length < Ordinal.omega0) ∧\n      Function.Injective (fun p : ℕ × Fin 3 ↦ η.restrict p.1 p.2)",
+    "imports": [
+      "Paper.Tree.Basic",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "formalization_notes": "This extracts the reusable restriction fact needed by Corollary 3.17, without changing any existing declaration. The proof excludes root and terminal inputs using ordinal length bounds, then computes both assertions directly on a branch. It has no sorry, no new definition, and no nonstandard axiom. Its imports are exactly the tree definition and the ordinal arithmetic lemmas used for finite length bounds.",
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w007/s3-paper-3.17/lean/Paper/Tree/BranchRestrictions.lean",
+    "result": "passed in 1.7 seconds; no warnings",
+    "lsp": "lean_diagnostic_messages success=true, no diagnostics",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "delivery_validation": "Read-only accept.check_nodes passed: all node dependencies exist and the combined DAG is acyclic. The frozen corollary signature and docstring are preserved exactly. Both delivered Lean sources contain zero sorry and no new axiom declarations; all lines fit 100 characters."
+  }
+}

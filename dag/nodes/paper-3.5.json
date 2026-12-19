@@ -1,0 +1,168 @@
+{
+  "id": "paper-3.5",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Definition 3.5 (Tree language)",
+  "statement": "For trees over ordinal labels as in Definition 3.3, use a common language having a root constant o, a unary function symbol Res_i^m for every i in Nat and m < 3, a unary predicate Lev_i for every finite ordinal i and for omega, and the binary predicates initial-segment, Eq_i (i in Nat), sibling order <_1, and Suc_i,m (i in Nat, m < 3), together with logical equality. Interpret o and Res_i^m by the root and total restrictions. Interpret Lev_i(v) by length(v) = i. The initial-segment relation v initial-segment-of w means length(v) <= length(w) and agreement at every position of v. Interpret Eq_i(v,w) by equality of their raw prefixes truncated at i (including the whole node if it is shorter than i). Interpret v <_1 w by v and w having the same finite positive length, agreeing at all positions before the last, and the last scalar of v being strictly smaller than the last scalar of w. Interpret Suc_i,m(v,w) by position i of w being a triple and v = Res_i^m(w). Equality is equality of nodes. Thus length predicates are unary, the other predicates and equality are binary, and every nonconstant function symbol is unary.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.5 and the arity discussion following Definition 3.6",
+    "pages": [
+      12,
+      13
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3",
+    "mathlib-first-order-language",
+    "mathlib-first-order-structure"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection of Mathlib/ModelTheory/Basic.lean, LanguageMap.lean, Syntax.lean and Semantics.lean",
+      "query": "structure Language|class Structure|Constants|withConstants|inductive Term|def realize|def Realize; qftp|Resm|sibling|triple",
+      "results": "FirstOrder.Language specifies function and relation symbols by arity; Language.Structure interprets them, Term and Formula provide generic expressions, and withConstants can name parameters. No installed language has these specific root, restriction, level, prefix, sibling and successor symbols with the paper's interpretations. The generic language/structure API is an implementation primitive, not this custom definition."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, followed by local source inspection",
+      "query": "First order language with root constant unary restriction functions and binary relations, quantifier free formulas and realization of formulas with free variables and named parameters",
+      "results": "Returned FirstOrder.Language, FirstOrder.Language.mk, FirstOrder.Language.Structure, Formula.Realize and BoundedFormula.Realize. No specific language of the paper's triple/scalar trees."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and installed-source inspection with rg/sed",
+      "query": "FirstOrder.Language first order language consists of function symbols and relation symbols for every natural number arity; FirstOrder.Language.Structure interpretation function symbols and relation symbols indexed by arity; rg tree.*language|language.*tree|Res_i|sibling order|truncated.prefix in ModelTheory and Descriptive/Tree.lean",
+      "results": "Semantic search returned FirstOrder.Language, Language.mk, Language.Structure and its interpretation fields. Basic.lean lines 59-64 and 149-161 verify the generic constructors. No paper-specific tree language occurs in the searched installed Mathlib sources. Syntax.lean lines 309-312 has a separate BoundedFormula.equal constructor, confirming that logical equality need not be included in Relations 2. The new generic API nodes are exact Mathlib leaves; Definition 3.3 is already an existing DAG node and is reused. lean_local_search was attempted first but its service reported rg missing on its PATH, so local verification used the working shell rg directly."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection of pinned local Mathlib and the accepted project library",
+      "query": "FirstOrder.Language and Structure.funMap/RelMap in ModelTheory/Basic.lean; indexed function/relation symbol constructors in ModelTheory/Order.lean and Algebra/Ring/Basic.lean; BoundedFormula.equal in Syntax.lean; tree language and predicates in the project",
+      "results": "Verified the existing arity-indexed Mathlib language and interpretation API and its separate logical equality constructor. Indexed inductives are the established Mathlib representation of symbols. No existing paper-specific tree language or matching prefix/sibling/successor test occurs in the library or searched Mathlib tree/model-theory modules. Reused the accepted Tree, its Node subtype and observations without modification; the generic language and structure dependencies remain the exact existing Mathlib leaves."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Eq_0(v,w) is true for every pair, since both raw prefixes are empty; for i greater than a finite node's length its raw prefix is the entire node.",
+    "The sibling relation is false on the root, on branches, and between nodes of different lengths; strictness makes v <_1 v false.",
+    "If position i of w is scalar or absent, Res_i^m(w) = w but Suc_i,m(w,w) is false. The successor predicate must retain the actual-triple test.",
+    "Length-omega tests apply to branches; no arbitrary larger ordinal level is part of this language.",
+    "Logical equality needs no extra relation symbol when using Mathlib's first-order syntax.",
+    "A tree may consist only of the root, even when L is empty: the root constant is still interpreted, every restriction fixes it, Lev_0 holds, Eq_i(o,o) holds for all finite i, and every successor or sibling-order test is false.",
+    "If v is shorter than w and i exceeds length(v), Eq_i(v,w) may be false because the raw prefix lengths differ even when every entry of v agrees with w. Eq_i is equality of truncated sequences, not just agreement on their common positions.",
+    "Sibling order at length one has an empty prefix comparison and compares the two single scalar entries directly.",
+    "For a branch w every position contains a triple; Suc_i,m(Res_i^m(w),w) is true, and the reversed argument order is not the intended successor test."
+  ],
+  "scope_note": "Stage 1 split is complete. The custom carrier, root, lengths, raw entries, prefixes and total restrictions are all supplied by the existing paper-3.3 node; generic symbol families and their interpretation are supplied by the two exact Mathlib leaves. The construction introduces no replacement node type and no prefix-closure assumption on I. The comments in the paper that InitialSegment(v,w) is equivalent to v=o or v=w and that a triple at i is equivalent to length(w)>i+1 are consequences of Definition 3.3, not additional prerequisites: the predicates are defined directly as above, so no unproved simplification is used. No Lean code or theorem proof is introduced in this stage 1 delivery.",
+  "construction": [
+    {
+      "step": 1,
+      "text": "Specify the common symbol families independently of the label set and the tree. Functions of arity zero have exactly the root tag o; functions of arity one have the tags Res(i,m), with i in Nat and m in Fin 3; all other function arities have no symbols. Relations of arity one have the tags Lev(n) for n in Nat together with Lev(omega). Relations of arity two have disjoint tags InitialSegment, Eq(i) for i in Nat, SiblingLess, and Suc(i,m) for i in Nat and m in Fin 3. All other relation arities have no symbols. These tagged families define a first-order language. In particular there is one fixed language for comparisons between different trees, not a separate syntax depending on their carriers.",
+      "uses": [
+        "mathlib-first-order-language"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Fix a set L of ordinals and a tree I over L as in Definition 3.3, and use the type of nodes belonging to I as the carrier. Interpret the zero-argument root symbol by the empty node o, which belongs to I. Interpret the unary tag Res(i,m) by the total restriction Res_i^m on I. Closure of I under restrictions supplies the carrier membership of each output. This also specifies the function interpretation on tuples of inputs in the generic structure API: ignore the empty input tuple at arity zero and use its sole entry at arity one; there are no symbols at other arities.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-first-order-structure"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For each finite level n interpret Lev(n)(v) by length(v) = n, and interpret Lev(omega)(v) by length(v) = omega. Thus the root is at level zero, each finite list of n triples followed by a scalar is at level n+1, and each branch is at level omega. These predicates use the lengths of Definition 3.3 and are unary.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-first-order-structure"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Interpret InitialSegment(v,w) by length(v) <= length(w) and equality of the raw entries at every position of v. Interpret Eq(i)(v,w) by equality of the raw prefixes of v and w truncated at i, keeping the entire finite node when its length is at most i. Prefix equality includes equality of prefix lengths and equality of entries, with scalar and triple entries distinguished. It is a comparison of raw sequences and does not require those sequences to be nodes of I.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-first-order-structure"
+      ]
+    },
+    {
+      "step": 5,
+      "text": "Interpret SiblingLess(v,w) by the existence of a natural number n such that both nodes have length n+1, their first n entries agree, and their final scalar entries at position n are a and b with a < b in the ordinal order. Finite positive nodes have final scalars by their definition, so this is exactly the sibling order of Definition 3.5. This predicate is false if either node is the root or a branch, or if the lengths differ.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-first-order-structure"
+      ]
+    },
+    {
+      "step": 6,
+      "text": "Interpret Suc(i,m)(v,w), in this argument order, by the conjunction that the entry of w at position i is a triple and that v = Res_i^m(w). Test the actual entry of w, rather than just equality with the total restriction: a scalar or missing entry makes this predicate false even when the restriction fixes w. The binary predicates in steps 4-6 supply RelMap on their ordered pairs of inputs; there are no further relation symbols.",
+      "uses": [
+        "paper-3.3",
+        "mathlib-first-order-structure"
+      ]
+    },
+    {
+      "step": 7,
+      "text": "Together the function and predicate assignments give the interpreted tree language. Equality in the paper means equality of the two node values and is logical equality, rather than another independently interpreted relation symbol. Every nonconstant function has one input, the level predicates have one input, and every other test, including logical equality, has two inputs. This is the arity information used by Definition 3.6 and the later atomic-test arguments.",
+      "uses": [
+        "mathlib-first-order-language",
+        "mathlib-first-order-structure"
+      ]
+    }
+  ],
+  "construction_source": {
+    "kind": "literature",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Definition 3.5, page 12; arity and interpretation discussion following Definition 3.6, page 13; node conventions in Definition 3.3, page 11",
+    "note": "The predicate meanings and arities follow the supplied paper. The explicit arity-indexed symbol tags and funMap/RelMap packaging spell out this definition using the installed Mathlib API."
+  },
+  "module": "Paper.Tree.Language",
+  "declaration": "Paper.Tree.language",
+  "lean": {
+    "module": "Paper.Tree.Language",
+    "declaration": "Paper.Tree.language",
+    "declarations": [
+      "Paper.Tree.FunctionSymbol",
+      "Paper.Tree.FunctionSymbol.root",
+      "Paper.Tree.FunctionSymbol.restrict",
+      "Paper.Tree.RelationSymbol",
+      "Paper.Tree.RelationSymbol.finiteLevel",
+      "Paper.Tree.RelationSymbol.omegaLevel",
+      "Paper.Tree.RelationSymbol.initialSegment",
+      "Paper.Tree.RelationSymbol.equalPrefix",
+      "Paper.Tree.RelationSymbol.siblingLess",
+      "Paper.Tree.RelationSymbol.successor",
+      "Paper.Tree.language",
+      "Paper.Tree.Node.IsInitialSegment",
+      "Paper.Tree.Node.EqualPrefix",
+      "Paper.Tree.Node.SiblingLess",
+      "Paper.Tree.Node.IsSuccessor",
+      "Paper.Tree.languageStructure"
+    ],
+    "statement": "namespace Paper\n\nuniverse u\n\ninductive Tree.FunctionSymbol : ℕ → Type\n  \n  | root : Tree.FunctionSymbol 0\n  \n  | restrict (i : ℕ) (m : Fin 3) : Tree.FunctionSymbol 1\n\ninductive Tree.RelationSymbol : ℕ → Type\n  \n  | finiteLevel (n : ℕ) : Tree.RelationSymbol 1\n  \n  | omegaLevel : Tree.RelationSymbol 1\n  \n  | initialSegment : Tree.RelationSymbol 2\n  \n  | equalPrefix (i : ℕ) : Tree.RelationSymbol 2\n  \n  | siblingLess : Tree.RelationSymbol 2\n  \n  | successor (i : ℕ) (m : Fin 3) : Tree.RelationSymbol 2\n\ndef Tree.language : FirstOrder.Language.{0, 0} where\n  Functions := Tree.FunctionSymbol\n  Relations := Tree.RelationSymbol\n\ndef Tree.Node.IsInitialSegment {L : Set (Ordinal.{u})} {I : Tree L} (v w : I.Node) : Prop :=\n  v.length ≤ w.length ∧ ∀ i : ℕ, (i : Ordinal.{u}) < v.length → v.entry i = w.entry i\n\ndef Tree.Node.EqualPrefix {L : Set (Ordinal.{u})} {I : Tree L} (i : ℕ) (v w : I.Node) : Prop :=\n  v.rawPrefix i = w.rawPrefix i\n\ndef Tree.Node.SiblingLess {L : Set (Ordinal.{u})} {I : Tree L} (v w : I.Node) : Prop :=\n  ∃ n : ℕ, v.length = (n + 1 : ℕ) ∧ w.length = (n + 1 : ℕ) ∧\n    v.rawPrefix n = w.rawPrefix n ∧\n    ∃ a b : Scalar L, v.entry n = some (Sum.inr a) ∧\n      w.entry n = some (Sum.inr b) ∧ a < b\n\ndef Tree.Node.IsSuccessor {L : Set (Ordinal.{u})} {I : Tree L} (i : ℕ) (m : Fin 3)\n    (v w : I.Node) : Prop :=\n  (∃ t : Triple L, w.entry i = some (Sum.inl t)) ∧ v = w.restrict i m\n\ninstance Tree.languageStructure {L : Set (Ordinal.{u})} (I : Tree L) :\n    Tree.language.Structure I.Node where\n  funMap {_} f :=\n    match f with\n    | .root => fun _ ↦ I.root\n    | .restrict i m => fun args ↦ (args 0).restrict i m\n  RelMap {_} r :=\n    match r with\n    | .finiteLevel n => fun args ↦ (args 0).length = (n : Ordinal.{u})\n    | .omegaLevel => fun args ↦ (args 0).length = Ordinal.omega0\n    | .initialSegment => fun args ↦ Tree.Node.IsInitialSegment (args 0) (args 1)\n    | .equalPrefix i => fun args ↦ Tree.Node.EqualPrefix i (args 0) (args 1)\n    | .siblingLess => fun args ↦ Tree.Node.SiblingLess (args 0) (args 1)\n    | .successor i m => fun args ↦ Tree.Node.IsSuccessor i m (args 0) (args 1)\n\nend Paper",
+    "imports": [
+      "Mathlib.ModelTheory.Basic",
+      "Paper.Tree.Basic"
+    ],
+    "notion_map": {
+      "root o": "Tree.FunctionSymbol.root : Tree.FunctionSymbol 0, interpreted by I.root",
+      "Res_i^m": "Tree.FunctionSymbol.restrict i m : Tree.FunctionSymbol 1, interpreted by the sole input node restricted at i,m",
+      "Lev_n for n finite": "Tree.RelationSymbol.finiteLevel n : Tree.RelationSymbol 1, interpreted by length = (n : Ordinal)",
+      "Lev_omega": "Tree.RelationSymbol.omegaLevel : Tree.RelationSymbol 1, interpreted by length = Ordinal.omega0",
+      "v initial-segment-of w": "Tree.Node.IsInitialSegment v w",
+      "Eq_i(v,w)": "Tree.Node.EqualPrefix i v w",
+      "v <_1 w": "Tree.Node.SiblingLess v w",
+      "Suc_i,m(v,w)": "Tree.Node.IsSuccessor i m v w",
+      "v = w": "Logical equality in Mathlib first-order syntax; no extra relation symbol",
+      "carrier of I": "The existing membership subtype I.Node from Definition 3.3",
+      "first/second binary argument": "args 0 / args 1 in Tree.languageStructure"
+    }
+  },
+  "formalization_notes": "Checked Definition 3.5 and the arity/interpretation discussion directly on supplied PDF pages 12-13. Tree.FunctionSymbol is an indexed inductive with exactly the arity-zero root and arity-one restrict(i,m) constructors. Tree.RelationSymbol has exactly finiteLevel(n) and omegaLevel at arity one and initialSegment, equalPrefix(i), siblingLess and successor(i,m) at arity two. Tree.language is FirstOrder.Language.{0,0} and has no label-set or tree parameter, so syntax is common to different trees and different ordinal universes. The interpretation instance Tree.languageStructure uses the existing I.Node subtype, I.root, and node restrictions. Finite and omega levels are literal equalities with ordinal lengths. Initial segments use length inequality and entry equality at every natural i strictly below the first length, including its terminal scalar; branches have every natural position below their omega length. EqualPrefix compares complete truncated raw-prefix lists, including entry tags and lengths, rather than only common positions. SiblingLess requires both lengths n+1 for a natural n, equality of raw prefixes at n, explicit final scalars a,b at n and a<b in the inherited scalar order. IsSuccessor i m v w requires a triple at position i of w and v = w.restrict i m, preserving the source argument order and excluding scalar/missing fixed points. Mathlib logical equality supplies the equality test; no independently interpreted equality relation is added. All data and predicates are explicit; no extra closure, size, label nonemptiness or inter-position order condition is assumed. There are no sorry declarations, hollow data, unnamed proof obligations or new axioms. The language itself has no axiom dependencies; the predicates and interpretation list only propext, Classical.choice and Quot.sound. The delivered module compiled in 1.3 seconds with tools/lean_file.sh. Combined sandbox-only checks compiled in 2.3 seconds: allowed arities and the sole root constant; function and level interpretations; universal Eq_0; root/self initial segments; root and self exclusion from sibling order; branch exclusion from sibling order; scalar and missing-position exclusion from successor; positive branch successor and false reversed relation; positive length-one sibling order; unequal root/scalar prefixes at i=1 and whole scalar prefixes thereafter; the empty-label root-only structure. Additional checks connect all four binary RelMap branches to their ordered node meanings, including positive successor and sibling cases. The sandbox check file alone imports Ordinal.Arithmetic for supporting ordinal proof lemmas; the delivered definitions need only Mathlib.ModelTheory.Basic and Paper.Tree.Basic. No existing statement, construction or dependency was changed."
+}

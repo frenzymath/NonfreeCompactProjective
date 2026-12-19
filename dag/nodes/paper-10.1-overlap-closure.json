@@ -1,0 +1,136 @@
+{
+  "id": "paper-10.1-overlap-closure",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Pairwise overlaps remain bounded compact Hausdorff test spaces",
+  "statement": "If q_j:U_j→U and q_k:U_k→U are maps in Cκ, their fiber product U_j×_U U_k, realized as {(x,y)∈U_j×U_k | q_j(x)=q_k(y)}, is a closed compact Hausdorff subspace of U_j×U_k. Its cardinality is <κ, and the two projections are morphisms in Cκ. Hence every pairwise overlap used in the sheaf condition is again a test space.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65,
+      66
+    ],
+    "label": "Definition 10.1, overlap paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-compact-hausdorff",
+    "mathlib-continuous-map",
+    "mathlib-cardinal-product-lt",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-comphaus-explicit-pullback"
+  ],
+  "proof_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-compact-hausdorff",
+    "mathlib-continuous-map",
+    "mathlib-comphaus-explicit-pullback",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-cardinal-product-lt"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-compact-hausdorff",
+        "mathlib-continuous-map"
+      ],
+      "text": "Apply isClosed_eq to the continuous maps f.hom composed with Prod.fst and g.hom composed with Prod.snd. The target U.obj is Hausdorff, so their equal-image locus is closed."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-comphaus-explicit-pullback"
+      ],
+      "text": "Use the existing CompactSpace and T2Space instances of Mathlib's explicit CompHausLike.pullback; its underlying space and topology are exactly the equal-image subtype of the product."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-cardinal-injection-bound",
+        "mathlib-cardinal-product-lt",
+        "paper-10.1-test-space-category"
+      ],
+      "text": "Unfold the bounded-object predicate to the strict cardinal inequality for the concrete subtype. Cardinal.mk_le_of_injective Subtype.val_injective bounds its cardinality by Cardinal.mk (V.obj × W.obj). Cardinal.mul_def identifies this with the product of the factor cardinalities, and Cardinal.mul_lt_of_lt hκ V.property W.property proves the strict bound. This uses only aleph0 ≤ κ and works for empty factors and singular κ."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.1-test-space-category",
+        "mathlib-comphaus-explicit-pullback"
+      ],
+      "text": "The unchanged bounded-object definition packages the Mathlib pullback with the now-proved cardinal bound. The unchanged projection definitions wrap Mathlib's coordinate morphisms with ObjectProperty.homMk, so both projections are morphisms of Cκ."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "isClosed_eq; IsCompact.prod; IsCompact.isClosed; Cardinal.mul_lt_of_lt; Cardinal.mk_le_of_injective",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology and SetTheory/Cardinal",
+      "results": "isClosed_eq gives closed equalizers into Hausdorff spaces; compact Hausdorff products and closed-subspace instances are available; Cardinal.mul_lt_of_lt and Cardinal.mk_le_of_injective give the strict finite-product bound.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompHausLike.pullback; pullback.fst; pullback.snd; pullback.condition; pullback.isLimit; Cardinal.mk_prod",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/Category/{CompHaus,CompHausLike}/Limits.lean and SetTheory/Cardinal",
+      "results": "Found the exact concrete compact Hausdorff fiber-product definition, built using the closed equalizer of coordinate maps. Both coordinate projections and the universal property are already implemented. Reused them rather than creating a second overlap definition. The arbitrary strict cardinal bound is paper-specific.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_local_search; shell rg and direct source inspection",
+      "query": "Cardinal.mul_lt_of_lt; Cardinal.mk_le_of_injective; Cardinal.mul_def; isClosed_eq; CompHausLike.pullback",
+      "scope": "Mathlib/SetTheory/Cardinal/{Arithmetic,Order,Defs}.lean; Mathlib/Topology/Separation/Hausdorff.lean; Mathlib/Topology/Category/CompHausLike/Limits.lean",
+      "results": "Verified the exact hypotheses of the product-bound and injection-bound lemmas, the same-universe definitional product-cardinality equality, and the explicit pullback's compact/Hausdorff instances. LSP local search failed because its server PATH lacks rg; shell source inspection succeeded.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "An empty factor forces an empty overlap. Empty subtypes remain compact Hausdorff and have cardinality zero, strictly below any κ with aleph0 ≤ κ. No nonemptiness is assumed.",
+    "Even with nonempty factors the overlap can be empty: two distinct point inclusions into a discrete two-point base have disjoint images. Neither projection is asserted surjective.",
+    "For identity maps of a test space, the overlap is the diagonal and its two coordinate maps recover the original space. No diagonal collapse to a point is imposed.",
+    "The cardinal proof is valid for singular κ because it uses a product of two fixed smaller cardinals, not an infinite union or regularity.",
+    "The theorem is also valid at κ = aleph0: both factors are finite and so is their overlap. The paper supplies a strictly stronger cardinal assumption.",
+    "An infinite-bound hypothesis cannot simply be omitted for arbitrary κ: at κ = 3, two discrete two-point spaces mapping to a singleton have a four-point overlap, exceeding the strict bound.",
+    "No extremal-disconnectedness assumption is made on factors, base, or overlaps. The overlap has exactly the product-subspace topology, not a discrete topology."
+  ],
+  "module": "Paper.Topology.TestSpaceOverlap",
+  "declaration": "Paper.testSpaceOverlap_properties, Paper.testSpaceOverlap, Paper.testSpaceOverlapFst, Paper.testSpaceOverlapSnd",
+  "lean": {
+    "module": "Paper.Topology.TestSpaceOverlap",
+    "declaration": "Paper.testSpaceOverlap_properties, Paper.testSpaceOverlap, Paper.testSpaceOverlapFst, Paper.testSpaceOverlapSnd",
+    "statement": "theorem Paper.testSpaceOverlap_properties {κ : Cardinal.{u}}\n    {U V W : Paper.TestSpaceCategory κ} (hκ : Cardinal.aleph0 ≤ κ)\n    (f : V ⟶ U) (g : W ⟶ U) :\n    IsClosed {p : V.obj × W.obj | f.hom p.1 = g.hom p.2} ∧\n      CompactSpace (CompHausLike.pullback f.hom g.hom) ∧\n      T2Space (CompHausLike.pullback f.hom g.hom) ∧\n      Paper.BoundedTestSpace κ (CompHausLike.pullback f.hom g.hom)\n\ndef Paper.testSpaceOverlap {κ : Cardinal.{u}} {U V W : Paper.TestSpaceCategory κ}\n    (hκ : Cardinal.aleph0 ≤ κ) (f : V ⟶ U) (g : W ⟶ U) :\n    Paper.TestSpaceCategory κ :=\n  ⟨CompHausLike.pullback f.hom g.hom, (Paper.testSpaceOverlap_properties hκ f g).2.2.2⟩\n\ndef Paper.testSpaceOverlapFst {κ : Cardinal.{u}} {U V W : Paper.TestSpaceCategory κ}\n    (hκ : Cardinal.aleph0 ≤ κ) (f : V ⟶ U) (g : W ⟶ U) :\n    Paper.testSpaceOverlap hκ f g ⟶ V :=\n  CategoryTheory.ObjectProperty.homMk (CompHausLike.pullback.fst f.hom g.hom)\n\ndef Paper.testSpaceOverlapSnd {κ : Cardinal.{u}} {U V W : Paper.TestSpaceCategory κ}\n    (hκ : Cardinal.aleph0 ≤ κ) (f : V ⟶ U) (g : W ⟶ U) :\n    Paper.testSpaceOverlap hκ f g ⟶ W :=\n  CategoryTheory.ObjectProperty.homMk (CompHausLike.pullback.snd f.hom g.hom)"
+  },
+  "formalization_notes": [
+    "Stage 3 proves Paper.testSpaceOverlap_properties with no remaining sorry, new declarations, or auxiliary lemmas. The closure, bounded-object, and projection signatures and all existing docstrings are unchanged. leanindex.interface_changes reports no frozen-interface changes.",
+    "The proof uses isClosed_eq for closedness, inferInstance for compactness and Hausdorffness of the explicit CompHaus pullback, Cardinal.mk_le_of_injective Subtype.val_injective for the subtype bound, Cardinal.mul_def for product cardinality, and Cardinal.mul_lt_of_lt with the two bounded-object properties for the strict inequality. Only aleph0 ≤ κ is assumed; no regularity, strong-limit, nonemptiness, or surjectivity hypothesis is added.",
+    "All three original imports remain needed: Mathlib.SetTheory.Cardinal.Arithmetic supplies the strict product bound; Mathlib.Topology.Category.CompHaus.Limits supplies the explicit pullback, projections, and instances; Paper.Topology.TestSpaceCategory supplies the bounded category and object predicates. No import or original dependency node is pruned. Added the existing test-space-category and continuous-map leaves to proof_deps to reflect what the Lean proof uses.",
+    "tools/lean_file.sh compiled the exact delivered source in 2.3 seconds. A sandbox copy with #print axioms for the theorem and all three definitions compiled in 1.8 seconds and reported exactly propext, Classical.choice, and Quot.sound for each declaration. No sorry remains. The maximum source line width is 85 characters.",
+    "The earlier stale-group-mirror problem is repaired in the current tools/lean_file.sh, and compilation in the assigned w016 group succeeded without a workaround. Lean LSP local search still reports that rg is absent from its server PATH, so shell rg and direct Mathlib source inspection were used for search; the actual compiler and axiom checks were run through the project compile-slot wrapper."
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w016/s3-paper-10.1-overlap-closure/lean/Paper/Topology/TestSpaceOverlap.lean",
+    "result": "passed",
+    "seconds": 2.3,
+    "axiom_command": "tools/lean_file.sh lean/.sandbox/w016/s3-paper-10.1-overlap-closure/CheckAxioms.lean",
+    "axiom_check_seconds": 1.8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_checked_declarations": [
+      "Paper.testSpaceOverlap_properties",
+      "Paper.testSpaceOverlap",
+      "Paper.testSpaceOverlapFst",
+      "Paper.testSpaceOverlapSnd"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "docstrings_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true
+  }
+}

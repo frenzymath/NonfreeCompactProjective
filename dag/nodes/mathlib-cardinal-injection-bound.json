@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-cardinal-injection-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "An injection bounds the cardinality of its domain",
+  "statement": "For types A and B in the same universe and an injective function f : A -> B, Cardinal.mk A <= Cardinal.mk B.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Order.lean",
+    "label": "Cardinal.mk_le_of_injective",
+    "line": 106,
+    "paper_use": "Both cardinal bounds after Definition 4.11, p. 27"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "mk_le_of_injective in Mathlib/SetTheory/Cardinal and dag/nodes",
+      "results": "Found and inspected Cardinal.mk_le_of_injective at SetTheory/Cardinal/Order.lean line 106. It is exactly the required injection bound. No existing DAG node had this statement or Mathlib match; mathlib-cardinal-range-le instead bounds a range for an arbitrary function."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "declaration": "Cardinal.mk_le_of_injective",
+    "match": "exact",
+    "statement": "{A B : Type u} {f : A -> B} (hf : Function.Injective f) : Cardinal.mk A <= Cardinal.mk B",
+    "specialization": "Apply to the tag-length-label encoding for the upper bound and to the length-one scalar family for the lower bound. It also applies to the inclusion of theta.ord into beta."
+  },
+  "edge_cases": [
+    "Either type may be empty; the injectivity hypothesis governs whether the indicated function can exist."
+  ]
+}

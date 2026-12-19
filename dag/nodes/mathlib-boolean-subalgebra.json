@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-boolean-subalgebra",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 2.5 (Boolean subalgebra)",
+  "statement": "A Boolean subalgebra D of a Boolean algebra B is a subset containing 0 and 1 and closed under finite meets, finite joins and complement, with the inherited Boolean operations.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.5 (Boolean subalgebra)",
+    "pages": [
+      4
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "structure BooleanSubalgebra; def subtype; def map",
+      "results": "Mathlib/Order/BooleanSubalgebra.lean:25,133,261 supplies the structure, inclusion homomorphism and image subalgebra.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.BooleanSubalgebra",
+    "declaration": "BooleanSubalgebra",
+    "supporting_declarations": [
+      "BooleanSubalgebra.subtype",
+      "BooleanSubalgebra.map"
+    ],
+    "adaptation": "Exact notion of subalgebra, without requiring closure under ambient arbitrary suprema."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mathlib-categorical-kernel",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Categorical kernel and its universal property",
+  "statement": "In a category with zero morphisms, for a morphism f : M → N having a kernel, ker(f) is the equalizer of f and zero. Its inclusion j : ker(f) → M is monic and satisfies f ∘ j = 0. Every k : W → M with f ∘ k = 0 factors uniquely as j ∘ l = k. For the target theorem this definition is used in its abelian sheaf category, where kernels exist.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      70
+    ],
+    "label": "Paragraph on split epimorphisms preceding Theorem 10.14"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "abbrev kernel; kernel.ι; kernel.lift; kernel.lift_ι; kernelIsKernel",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Found the categorical kernel, inclusion, and universal lift exactly in CategoryTheory/Limits/Shapes/Kernels.lean, lines 272–297.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Limits.Shapes.Kernels",
+    "declarations": [
+      "CategoryTheory.Limits.kernel",
+      "CategoryTheory.Limits.kernel.ι",
+      "CategoryTheory.Limits.kernel.lift",
+      "CategoryTheory.Limits.kernel.lift_ι",
+      "CategoryTheory.Limits.kernelIsKernel"
+    ],
+    "specialization": "Use the kernel in the bounded abelian sheaf category."
+  }
+}

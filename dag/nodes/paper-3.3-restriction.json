@@ -1,0 +1,94 @@
+{
+  "id": "paper-3.3-restriction",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Total three-choice restrictions of raw nodes",
+  "statement": "Fix a set L of ordinals, a natural number i, and a choice m in Fin 3. Define a total map Res_i^m on the raw nodes over L as follows. If entry i of v is a triple T, keep the i earlier triples, append the scalar T(m), and discard the remainder of v. If entry i is a scalar or missing, return v unchanged. In particular the root is fixed, and the result of restricting at an actual triple is a terminal node of length i + 1.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3, displayed restriction formula and the scalar/missing-position convention",
+    "pages": [
+      11
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3-node-data",
+    "paper-3.3-triple"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "construction": [
+    {
+      "step": 1,
+      "text": "Set Res_i^m(root) = root. This covers the missing-entry case without assuming that L has a member.",
+      "uses": [
+        "paper-3.3-node-data"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For terminal(t,a), write n = t.length. If i < n, the entry is the triple t[i]. Return terminal(t.take i, t[i](m)). If n <= i, return terminal(t,a). The equality case i = n is the final scalar; the strict case n < i is a missing position. In the first case every member of t.take i is already a valid increasing triple and t[i](m) is a scalar of L by the triple's codomain, so the constructor is well defined without an additional existence argument.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-triple"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For branch(f), return terminal(the list f(0),...,f(i-1), f(i)(m)). Form the list of earlier triples by List.ofFn on Fin i. Thus the result has exactly i triples and one scalar, even when i = 0. Each datum comes directly from f and the evaluation map of an increasing triple.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-triple"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "These constructor cases exhaust the node type. Whenever entry i is a triple, all preceding entries are triples; the displayed terminal constructor therefore represents precisely the raw prefix of length i followed by the chosen scalar. When entry i is scalar or missing the original node is returned. This describes a total node-valued map, while raw prefixes alone may fail to be nodes.",
+      "uses": [
+        "paper-3.3-node-data",
+        "paper-3.3-triple"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "Res_i|Resm|restriction.*triple|triple.*restriction|scalar.*triple|triple.*scalar throughout Mathlib, and restriction/node declarations in the three generic tree modules",
+      "results": "No definition uses the paper's three-component selection followed by scalar termination, with identity at scalar or absent entries. The generic tree modules have different node carriers and different operations. List.take and List.ofFn provide the finite-prefix data for the explicit cases."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Nodes consisting of a root, a finite list of increasing triples followed by a final scalar, or an infinite sequence of triples, with restrictions choosing a triple component",
+      "results": "Returned Ordnode, Tree.node.inj and RootedTree; none supplies these restrictions. The existing paper-3.6-restriction-composition node is a theorem about these maps, not their definition, so it is not a dependency of the construction."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and pinned local source inspection",
+      "query": "RawNode/restrict/restriction in the project library and DAG; scalar/triple/restriction in Mathlib generic tree modules; List.ofFn and List.take",
+      "results": "No duplicate of the paper-specific restriction is present in the library. The existing DAG composition and shift-commutation nodes are theorems about this operation, not alternative definitions. The generic descriptive, binary and rooted-tree modules have no scalar/triple selection operation. List.take, bounded List.get, List.ofFn and order-embedding evaluation give all explicit constructor data; Paper.Tree.NodeData already imports their primitives."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "Every restriction fixes root and every scalar-only node.",
+    "For terminal(t,a), the scalar position i = t.length is fixed for all choices, and every larger index is fixed too.",
+    "For a branch, every restriction is finite and at i = 0 it has no preceding triples.",
+    "For terminal(t,a) and i < t.length, the old final scalar a and all triples at or after i are discarded, with only the chosen component of t[i] retained as the new scalar.",
+    "m is always in Fin 3, so there is no unspecified fourth choice."
+  ],
+  "scope_note": "Define these maps on the whole raw node type first. Closure for a chosen tree subset then restricts them to self-maps of its subtype. Their composition identity is already recorded separately in paper-3.6-restriction-composition and is not required to define them.",
+  "module": "Paper.Tree.Restriction",
+  "declaration": "Paper.RawNode.restrict",
+  "lean": {
+    "module": "Paper.Tree.Restriction",
+    "declaration": "Paper.RawNode.restrict",
+    "statement": "def Paper.RawNode.restrict {L : Set (Ordinal.{u})} (v : Paper.RawNode L)\n    (i : ℕ) (m : Fin 3) : Paper.RawNode L :=\n  match v with\n  | .root => .root\n  | .terminal triples scalar =>\n      if h : i < triples.length then\n        .terminal (triples.take i) ((triples.get ⟨i, h⟩) m)\n      else\n        .terminal triples scalar\n  | .branch triples =>\n      .terminal (List.ofFn (fun j : Fin i => triples j)) (triples i m)",
+    "imports": [
+      "Paper.Tree.NodeData"
+    ]
+  },
+  "formalization_notes": "Definition 3.3 was checked directly on supplied PDF pages 11-12. Paper.RawNode.restrict is universe-polymorphic and defined by the three existing raw-node constructors. A terminal is changed exactly when i is strictly smaller than its number of triples, using the same proof for bounded list lookup; the selected scalar lies in L by the triple codomain. The equality boundary i = triples.length is its final scalar, so it is fixed, as are every larger index and every scalar-only terminal. A branch produces a terminal with List.ofFn over Fin i for precisely its earlier triples; all choices use Fin 3. No Inhabited, Nonempty, finiteness, downward-closure or inter-position ordering hypothesis is introduced, and the root exists and is fixed even for empty L. The sole import Paper.Tree.NodeData covers both statement dependencies; no extra proof imports are needed. The definition has explicit data and contains no sorry or deferred proof obligation. Sandbox-only checks verify all constructor equations, scalar-only and terminal-boundary identity, the empty-label root, length i+1 for restrictions at actual terminal triples and branches, and the final scalar at position i for branches. #print axioms Paper.RawNode.restrict reports only propext, Classical.choice and Quot.sound. tools/lean_file.sh compiled the delivered module in 1.2 seconds and the combined sandbox checks in 1.3 seconds. The separate existing paper-3.6-restriction-composition node remains responsible for the composition theorem; it is not a definition dependency."
+}

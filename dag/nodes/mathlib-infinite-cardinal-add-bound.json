@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-infinite-cardinal-add-bound",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Adding two cardinals bounded by an infinite cardinal preserves the bound",
+  "statement": "For cardinals a, b and c, if aleph_0 <= c, a <= c and b <= c, then a + b <= c.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Arithmetic.lean",
+    "label": "Cardinal.add_le_of_le",
+    "line": 256,
+    "paper_use": "Finite-expression count after Definition 7.5 and in Lemma 8.6, pp. 46 and 60"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and existing DAG",
+      "query": "add_le_of_le in Mathlib/SetTheory/Cardinal/Arithmetic.lean and dag/nodes",
+      "results": "Found and inspected the exact declaration at the recorded source location. No existing DAG node has this statement or Mathlib match.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+    "declaration": "Cardinal.add_le_of_le",
+    "match": "exact",
+    "statement": "{a b c : Cardinal} (hc : Cardinal.aleph0 ≤ c) (ha : a ≤ c) (hb : b ≤ c) : a + b ≤ c",
+    "specialization": "Use a = |S|, b = lift |Option Bool| and c = κ. The second summand is finite and hence at most aleph_0 <= κ. mk_sum identifies their sum with the expression-label cardinal."
+  }
+}

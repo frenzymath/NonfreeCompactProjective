@@ -1,0 +1,174 @@
+{
+  "id": "paper-8.7-pair-reservation",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Pair reservation injection dominating the first coordinate",
+  "statement": "If lambda is an uncountable initial ordinal (in particular an infinite cardinal), there is an injection tau from lambda times lambda into lambda such that tau(beta,xi) is at least beta for every beta,xi < lambda. The injection is fixed before any insertion chain is constructed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of the scheduling assertion preceding Definition 8.7",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-initial-ordinal"
+  ],
+  "proof_deps": [
+    "mathlib-infinite-cardinal-square",
+    "mathlib-cardinal-range-le"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Work on the small well-ordered representative L = κ.ord.ToType, whose cardinality is κ. Cardinal.mk_Iio_lt and Ordinal.type_toType show that every proper initial segment of L has cardinality strictly less than κ. Cardinal.mul_eq_self, Cardinal.mk_prod and Cardinal.eq give an equivalence e : L ≃ L × L, fixed independently of every insertion chain.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-infinite-cardinal-square"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For position i in L and any proposed earlier outputs g : Set.Iio i → L, let S be the union of the initial segment below the first coordinate of e i and Set.range g. The first part is smaller than κ by initiality, and the second part is smaller than κ because its cardinality is at most that of Set.Iio i. Cardinal.mk_union_le and Cardinal.add_lt_of_lt show that S is smaller than L. Cardinal.sdiff_nonempty_of_mk_lt_mk therefore supplies an element y outside S. It is at least the required first coordinate and unequal to every earlier output.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-cardinal-range-le"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Choose such a y at each position using Classical.choose and define f : L → L with WellFounded.fix on the inherited strict well-order. Its fixpoint equation gives both the lower-bound property and f i ≠ f j whenever j < i. Trichotomy then proves that f is injective. Compose f with e.symm to obtain an embedding σ : L × L ↪ L whose value is at least the first coordinate.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Transport both input coordinates and the output along the Mathlib order isomorphism Ordinal.ToType.mk : Set.Iio κ.ord ≃o L. Composing its product equivalence with σ and its inverse yields the exact embedding τ required by the frozen statement. Monotonicity of the inverse order isomorphism transports the lower bound. No construction depends on an insertion chain or assumes regularity.",
+      "uses": [
+        "mathlib-cardinal-initial-ordinal"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "For every infinite cardinal lambda, an injection lambda times lambda to lambda whose value dominates the first coordinate",
+      "results": "No exact dominated pairing theorem. LeanSearch returned Cardinal.mul_eq_self and generic embedding facts; the domination requirement is supplied by the transfinite recursion in this node.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "For an ordinal below an initial ordinal lambda, its cardinality is less than lambda",
+      "results": "Exact ordinal support includes Cardinal.lt_ord and Ordinal.IsInitial.card_lt_card; these justify the tail and prior-output cardinal comparisons, but no one-line schedule theorem was found.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Cardinal.mul_eq_self, Cardinal.mk_prod, Cardinal.lt_ord, initial ordinal in pinned Mathlib",
+      "results": "Verified Cardinal.mul_eq_self in SetTheory/Cardinal/Arithmetic.lean and Cardinal.lt_ord in SetTheory/Ordinal/Basic.lean. No definition combining a pairing bijection with a lower-bound condition was found.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; shell rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Injection of an infinite initial ordinal squared into itself dominating its first coordinate; Cardinal.ord; Cardinal.lt_ord; Cardinal.mk_Iio_ordinal; Cardinal.add_lt_of_lt",
+      "results": "LeanSearch returns Cardinal.mul_eq_self, Cardinal.mk_le_of_injective and Cardinal.le_def, but no dominated pairing theorem. The installed sources verify Cardinal.ord, lt_ord and mk_Iio_ordinal in Ordinal.Basic, and add_lt_of_lt in Cardinal.Arithmetic. Arithmetic transitively imports Ordinal.Basic, so its single import supplies both the initial-ordinal statement dependency and the infinite-square proof dependency. LSP lean_local_search failed because its server could not find rg on PATH; shell rg was available.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct pinned Mathlib/Lean source inspection",
+      "query": "Ordinal pairing above its coordinates; Cardinal.mul_eq_self; Cardinal.mk_ord_toType; Cardinal.mk_Iio_lt; Cardinal.eq; Cardinal.mk_union_le; Cardinal.add_lt_of_lt; Cardinal.mk_range_le; WellFounded.fix_eq",
+      "results": "No exact dominated pairing function was found. The installed Mathlib declarations provide the small representative and proper-initial-segment bound, pair enumeration, and forbidden-set cardinal estimate. Lean Init.WF supplies WellFounded.fix and its equation. All infrastructure is available through the existing sole import Mathlib.SetTheory.Cardinal.Arithmetic.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The recursion includes beta = 0, where the eligible tail is all of lambda.",
+    "The output at a position may be any unused eligible ordinal; choosing the least one makes the construction canonical once the enumeration is fixed.",
+    "Uncountability is stronger than needed for the pairing recursion but is part of the paper's cardinal hypothesis.",
+    "The condition lambda^aleph_0 = lambda is not needed for this particular product count once lambda is infinite; it is retained in the surrounding test-family hypotheses.",
+    "Both inputs and the output are subtypes Set.Iio κ.ord, so the upper bounds are built into the types; the displayed lower bound is the inherited ordinal comparison, not a comparison of cardinalities.",
+    "An arbitrary ordinal with the same cardinality cannot replace κ.ord. For example ω+1 has a greatest element, and the row with first coordinate ω would have only one eligible output. A sandbox Lean proof establishes the general obstruction for any nontrivial ordered type with a greatest element.",
+    "Neither regularity nor κ^aleph0 = κ is needed. At each recursion position only one initial segment, whose cardinal is strictly below κ, has been used; the argument applies even to singular infinite cardinals.",
+    "Countable κ is outside the retained source hypothesis, although the same reservation argument works there. Finite κ >= 2 cannot admit an injection of its square into itself; κ = 0 and κ = 1 are degenerate cases excluded by the uncountability hypothesis."
+  ],
+  "module": "Paper.Ordinal.PairReservation",
+  "lean": {
+    "module": "Paper.Ordinal.PairReservation",
+    "declaration": "Paper.exists_pair_reservation",
+    "statement": "theorem Paper.exists_pair_reservation {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ) :\n    ∃ τ : (Set.Iio κ.ord × Set.Iio κ.ord) ↪ Set.Iio κ.ord,\n      ∀ β ξ : Set.Iio κ.ord, β ≤ τ (β, ξ)"
+  },
+  "mathlib_match": null,
+  "formalization_notes": [
+    "Proved the exact accepted Paper.exists_pair_reservation statement. The theorem signature, universe, source docstrings and original sole import are unchanged; no frozen declaration or other module was edited.",
+    "The proof carries out recursion on L = κ.ord.ToType to keep cardinal estimates in universe u, then transports the resulting embedding through Ordinal.ToType.mk to the literal subtype Set.Iio κ.ord in the accepted statement.",
+    "Every recursion position uses the union of two sets of cardinality less than κ as its forbidden set. A finite sum of smaller cardinals is smaller than an infinite κ even when κ is singular, so no regularity assumption is introduced.",
+    "The recursion step chooses any unused eligible output using Classical.choose. The least-unused choice described in the source docstring is one valid choice; canonicity is not asserted by the theorem.",
+    "Added the already-existing mathlib-cardinal-range-le node as an actual proof dependency. Retained mathlib-infinite-cardinal-square and the statement dependency mathlib-cardinal-initial-ordinal. No nodes or imports became unnecessary, and no auxiliary global declaration was needed.",
+    "The delivered module has no sorry, new axiom, or data definition. The exact source followed by #print axioms Paper.exists_pair_reservation compiled successfully, listing only propext, Classical.choice, and Quot.sound."
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Printed page 60, the reservation argument immediately before Definition 8.7",
+    "note": "The implementation excludes the union of the forbidden lower segment and earlier outputs rather than separately computing the eligible tail cardinality. It chooses an arbitrary fresh eligible output, which suffices for the same existence conclusion."
+  },
+  "lean_proof_uses": [
+    "Cardinal.mk_ord_toType",
+    "Cardinal.mk_Iio_lt",
+    "Ordinal.type_toType",
+    "Cardinal.eq",
+    "Cardinal.mk_prod",
+    "Cardinal.lift_id",
+    "Cardinal.mul_eq_self",
+    "Cardinal.mk_union_le",
+    "Cardinal.add_lt_of_lt",
+    "Cardinal.mk_range_le",
+    "Cardinal.sdiff_nonempty_of_mk_lt_mk",
+    "Cardinal.mk_univ",
+    "Classical.choose",
+    "Classical.choose_spec",
+    "WellFounded.fix",
+    "WellFounded.fix_eq",
+    "wellFounded_lt",
+    "Ordinal.ToType.mk",
+    "OrderIso.monotone"
+  ],
+  "statement_validation": {
+    "module_command": "tools/lean_file.sh lean/.sandbox/w038/s2-paper-8.7-pair-reservation/lean/Paper/Ordinal/PairReservation.lean",
+    "module_exit_code": 0,
+    "module_compile_seconds": 1.2,
+    "warnings": [
+      "The named theorem Paper.exists_pair_reservation uses sorry, as required for stage 2."
+    ],
+    "edge_case_command": "tools/lean_file.sh lean/.sandbox/w038/s2-paper-8.7-pair-reservation/EdgeCases.lean",
+    "edge_case_exit_code": 0,
+    "edge_case_compile_seconds": 1.3,
+    "edge_case_sorry_count": 0,
+    "edge_case_checks": [
+      "Uncountability in Cardinal order implies Ordinal.omega0 < κ.ord.",
+      "The subtype lower bound is ordinal comparison and the codomain forces the output below κ.ord.",
+      "At β = 0 every possible output satisfies the lower bound.",
+      "No such dominated pairing embedding exists on a nontrivial ordered type with a greatest element."
+    ]
+  },
+  "proof_verification": {
+    "command": "SHEAF_GROUP=w024 tools/lean_file.sh lean/.sandbox/w024/s3-paper-8.7-pair-reservation/lean/Paper/Ordinal/PairReservation.lean",
+    "exit_code": 0,
+    "compile_seconds": 1.9,
+    "axiom_command": "SHEAF_GROUP=w024 tools/lean_file.sh lean/.sandbox/w024/s3-paper-8.7-pair-reservation/CheckAxioms.lean",
+    "axiom_checked_source": "Exact delivered module followed only by #print axioms Paper.exists_pair_reservation",
+    "axiom_exit_code": 0,
+    "axiom_compile_seconds": 2.2,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "warnings": [],
+    "frozen_signature_and_docstrings_unchanged": true
+  }
+}

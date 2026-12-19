@@ -1,0 +1,30 @@
+{
+  "id": "mathlib-infinite-nat-embedding",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Natural numbers embed into every infinite type",
+  "statement": "For any infinite type K, Infinite.natEmbedding K is an embedding Nat->K.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Fintype/EquivFin.lean",
+    "label": "Infinite.natEmbedding",
+    "line": 548,
+    "paper_use": "Finite records in Lemma 4.14, p. 30"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Fintype.EquivFin",
+    "declaration": "Infinite.natEmbedding",
+    "match": "exact"
+  }
+}

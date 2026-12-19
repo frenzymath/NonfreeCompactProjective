@@ -1,0 +1,49 @@
+{
+  "id": "paper-7.11-tree-parameters",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Literal tagged generator nodes and stage markers",
+  "statement": "For a retained stationary-tree tag xi in H, map each node of I_xi into stationaryTaggedSum H by the existing first-coordinate shift. The root maps to the common root. The stage marker is the shifted terminal node (0), hence has length one and scalar lambda*xi.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 (Stage codes), §7.4",
+    "pages": [
+      49,
+      50
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [],
+  "proof": [
+    {
+      "step": "The root shifts to root and is in the explicit carrier. For any other source node, its tag and the node itself witness membership in the displayed tagged carrier. Package this literal value with the proved membership. Apply it to the existing length-one terminal zero node of I_xi to define the marker.",
+      "uses": [
+        "paper-4.11"
+      ]
+    }
+  ],
+  "module": "Paper.Codes.StageTreeParameters",
+  "declaration": "Paper.stageCodeMarker",
+  "lean": {
+    "module": "Paper.Codes.StageTreeParameters",
+    "declaration": "Paper.stageCodeMarker",
+    "declarations": [
+      "Paper.stageCodeMarker",
+      "Paper.stageCodeTaggedNode",
+      "Paper.stageCode_shift_mem"
+    ],
+    "statement": "import Paper.Tree.StationarySum\n\n/-!\n# Tagged node parameters for stage codes\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, Definition 7.11, p. 49,\nusing the literal tagged-sum construction of Definition 4.11, pp. 26–27.\nThe maps include the root and every finite or infinite generator node; the\nstage marker is the shifted length-one zero node.\n-/\n\nuniverse v\n\nnamespace Paper\n\n/-- The explicit shift of a node in `I_xi` belongs to the stationary tagged sum.\n\nSource: Definition 4.11, pp. 26–27, used in Definition 7.11, p. 49.\nProof: the root shifts to the common root. Every nonroot shifted node is a\nmember of the displayed carrier, witnessed by its tag and original node.\n-/\ntheorem stageCode_shift_mem (H : Set (Ordinal.{v}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{v}).ord) (xi : H)\n    (node : (stationarySummands H hH xi).Node) :\n    TaggedSum.shift (Cardinals.lam.{v}).ord H xi node.val ∈ stationaryTaggedSum H hH := by\n  change _ = RawNode.root ∨ _\n  by_cases h : node.val = .root\n  · left\n    simp [h, TaggedSum.shift]\n  · exact Or.inr ⟨xi, node.val, node.property, h, rfl⟩\n\n/-- The literal tagged generator node `η♯` of Definition 7.11, p. 49, including\nthe common root when `η` is the root. Only coordinate zero is shifted. -/\nnoncomputable def stageCodeTaggedNode (H : Set (Ordinal.{v}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{v}).ord) (xi : H)\n    (node : (stationarySummands H hH xi).Node) : (stationaryTaggedSum H hH).Node :=\n  ⟨TaggedSum.shift (Cardinals.lam.{v}).ord H xi node.val,\n    stageCode_shift_mem H hH xi node⟩\n\n/-- The marker `t_xi = (lambda * xi)` in Definition 7.11, p. 49. It is the\ntagged image of the length-one scalar node `(0)` in `I_xi`. -/\nnoncomputable def stageCodeMarker (H : Set (Ordinal.{v}))\n    (hH : H ⊆ Set.Iio (Cardinals.lam.{v}).ord) (xi : H) :\n    (stationaryTaggedSum H hH).Node :=\n  stageCodeTaggedNode H hH xi\n    ⟨.terminal [] ⟨0, Cardinal.ord_pos.mpr (Cardinal.succ_pos _)⟩,\n      terminal_mem_stationaryTree _ _ _⟩\n\nend Paper\n"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of project and pinned Mathlib sources",
+      "date": "2026-11-15",
+      "query": "stage codes, Base, insertion symbols; BooleanTerm countability; Fin.append; Finset.sort; tagged stationary shift",
+      "results": "No existing stage-code assignment or alphabet. Reuse Paper.FiniteCode (Mathlib first-order terms), canonical Paper.BooleanTerm from Presentation, Mathlib DeriveCountable, Fin.append and Finset.sort, and the canonical TaggedSum.shift/stationaryTaggedSum APIs. Do not import the independently named conflicting finite-slot Terms module."
+    }
+  ],
+  "formalization_notes": "The actual accepted stationarySummands, stationaryTaggedSum and TaggedSum.shift are reused, with no alternate carrier or tree language. stageCode_shift_mem is fully proved and supplies only the subtype membership proof; stageCodeTaggedNode and stageCodeMarker have fully explicit raw-node data. The marker is only requested for a tag that is present, so omitted and zero-insertion summands need not be added."
+}

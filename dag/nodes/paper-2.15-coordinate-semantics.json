@@ -1,0 +1,104 @@
+{
+  "id": "paper-2.15-coordinate-semantics",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Coordinate interpretation of Boolean terms",
+  "statement": "Let X be the satisfying assignments S -> 2 for a relation set R, and let x_s={a in X : a(s)=1} as subsets of X. For every finite Boolean term t, its interpretation in the power-set Boolean algebra P(X), obtained by substituting x_s for its variables, is exactly {a in X : evaluation of t at a in 2 equals 1}.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Concrete construction immediately after Definition 2.15; the assertion that a satisfying assignment belongs to the term subset exactly according to term evaluation",
+    "pages": [
+      8
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.15-term-syntax",
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [
+    "paper-2.15-term-syntax",
+    "mathlib-boolean-algebra",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Coordinate subset construction in the paragraph after Definition 2.15",
+    "pages": [
+      8
+    ],
+    "note": "The paper uses this fact implicitly when it says that a separating satisfying assignment belongs to exactly one of the two term subsets."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use set extensionality and structural induction on t at a fixed satisfying assignment a. The symbol case is definitional. Bottom and top reduce to false = true and true = true, respectively, so simp proves both cases.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "mathlib-boolean-algebra",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "For complement, rewrite membership using Set.mem_compl_iff and the induction hypothesis, then split the two possible Bool evaluation values. For meet and join, change set membership and Boolean evaluation definitionally to conjunction versus Bool.and and disjunction versus Bool.or, and conclude from the induction hypotheses using Bool.and_eq_true and Bool.or_eq_true.",
+      "uses": [
+        "paper-2.15-term-syntax",
+        "mathlib-boolean-algebra",
+        "mathlib-sets-and-functions"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection (local pinned Mathlib v4.35.0)",
+      "query": "evaluation of Boolean expressions in Set (power set) BooleanAlgebra; term truth-set induction",
+      "results": "Mathlib supplies the Boolean algebra structure on sets and its operation laws, but no theorem packaging this paper-specific coordinate truth-set induction. The result is proved by structural induction here.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection of the existing library and pinned Mathlib",
+      "query": "coordinate; SatisfyingAssignment; eval_set; truth set; BooleanAlgebra Bool; Mathlib.Order.BooleanAlgebra.Set",
+      "results": "No existing coordinate-semantics theorem or satisfying-assignment coordinate definitions were found for Paper.BooleanTerm. Bool.instBooleanAlgebra is in Mathlib.Order.BooleanAlgebra.Defs; Mathlib.Order.BooleanAlgebra.Set supplies the BooleanAlgebra instance on Set with intersection, union and complement. Paper.BooleanAlgebra.TermSyntax supplies the required syntax and satisfaction.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection; Lean LSP local search attempted",
+      "query": "Bool.and_eq_true; Bool.or_eq_true; Set.mem_compl_iff; Bool BooleanAlgebra instance; Set BooleanAlgebra instance",
+      "results": "The Boolean algebra instances on Bool and Set interpret the six constructors as expected. The proof uses Set.mem_compl_iff, Bool.and_eq_true and Bool.or_eq_true with structural induction; no separate reusable helper is needed. The LSP local-search service lacks rg on its PATH, so local shell rg was used.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "If R is inconsistent, the satisfying-assignment type X is empty. Both sides are then the unique subset of X for every term, including top and complement terms.",
+    "The bottom term evaluates to the empty set; no Bool assignment makes false = true.",
+    "The top term evaluates to all of X; every Bool assignment has true = true. When X is empty this universal subset is itself empty.",
+    "If S and R are empty, there is exactly one assignment from S into Bool. The constants and their finite Boolean combinations retain their ordinary truth sets.",
+    "When R is empty and S is arbitrary, X consists of all assignments, and the same truth-set identity holds without a satisfaction restriction.",
+    "Terms may repeat symbols, and S and R may be infinite; the theorem concerns each finite term and imposes no further cardinality restriction."
+  ],
+  "module": "Paper.BooleanAlgebra.CoordinateSemantics",
+  "declaration": "Paper.BooleanTerm.eval_booleanCoordinate",
+  "declarations": [
+    "Paper.BooleanSatisfyingAssignment",
+    "Paper.booleanCoordinate",
+    "Paper.BooleanTerm.eval_booleanCoordinate"
+  ],
+  "lean_statement": "import Paper.BooleanAlgebra.TermSyntax\nimport Mathlib.Order.BooleanAlgebra.Set\n\n/-!\n# Coordinate semantics of Boolean terms\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, Definition 2.15 and the concrete\nconstruction immediately following it, p. 8.\n\nThe paper's two-element algebra is Mathlib's Boolean algebra on `Bool`, with zero\n`false` and unit `true`. The points of the coordinate space are exactly the assignments\nsatisfying the given relations. Each symbol determines the subset where its value is\n`true`. Evaluating a finite term in these subsets gives its truth set on those points.\n-/\n\nuniverse u\n\nnamespace Paper\n\n/-- The assignments into the two-element Boolean algebra that satisfy all the relations.\n\nSource: the concrete construction after Definition 2.15, p. 8 of\n`literature/nonfree_tree_algebra_lecture.pdf`. This type may be empty; no consistency\nassumption is imposed on the relation set.\n-/\nabbrev BooleanSatisfyingAssignment {S : Type u} (R : Set (BooleanEquation S)) : Type u :=\n  {a : S → Bool // SatisfiesBooleanRelations R a}\n\n/-- The coordinate subset on which a specified symbol has value one.\n\nSource: the subsets `x_s` in the concrete construction after Definition 2.15, p. 8 of\n`literature/nonfree_tree_algebra_lecture.pdf`.\n-/\ndef booleanCoordinate {S : Type u} (R : Set (BooleanEquation S)) (s : S) :\n    Set (BooleanSatisfyingAssignment R) :=\n  {a | a.val s = true}\n\n/-- Evaluation of a finite Boolean term in the coordinate subsets is its truth set\namong the satisfying assignments.\n\nSource: the concrete construction after Definition 2.15, p. 8 of\n`literature/nonfree_tree_algebra_lecture.pdf`; this is the term-membership fact used\nwhen a separating assignment belongs to exactly one of two term subsets.\n\nProof: use set extensionality and structural induction on the term. For a symbol,\nmembership is its defining coordinate condition. For bottom, membership in the empty\nset and the equality `false = true` are both false. For top, membership in the universal\nset and the equality `true = true` are both true. A meet is interpreted as intersection,\nso its membership condition is the conjunction of the two induction hypotheses; Boolean\nmeet is true exactly when both operands are true. A join is interpreted as union and\nBoolean join is true exactly when at least one operand is true. Finally, complement\nis interpreted as set complement; a Boolean complement is true exactly when the original\nvalue is not true. These equivalences and the induction hypotheses establish each case.\nThe argument also applies when there are no satisfying assignments.\n-/\ntheorem BooleanTerm.eval_booleanCoordinate {S : Type u} (R : Set (BooleanEquation S))\n    (t : BooleanTerm S) :\n    t.eval (booleanCoordinate R) =\n      {a : BooleanSatisfyingAssignment R | t.eval a.val = true} := by\n  ext a\n  change a ∈ t.eval (booleanCoordinate R) ↔ t.eval a.val = true\n  induction t with\n  | symbol s =>\n      rfl\n  | bot =>\n      simp [BooleanTerm.eval]\n  | top =>\n      simp [BooleanTerm.eval]\n  | compl t ih =>\n      simp only [BooleanTerm.eval, Set.mem_compl_iff, ih]\n      cases t.eval a.val <;> simp\n  | inf t₁ t₂ ih₁ ih₂ =>\n      change (a ∈ t₁.eval (booleanCoordinate R) ∧ a ∈ t₂.eval (booleanCoordinate R)) ↔\n        (t₁.eval a.val && t₂.eval a.val) = true\n      simp only [ih₁, ih₂, Bool.and_eq_true]\n  | sup t₁ t₂ ih₁ ih₂ =>\n      change (a ∈ t₁.eval (booleanCoordinate R) ∨ a ∈ t₂.eval (booleanCoordinate R)) ↔\n        (t₁.eval a.val || t₂.eval a.val) = true\n      simp only [ih₁, ih₂, Bool.or_eq_true]\n\nend Paper\n",
+  "formalization_notes": "The paper's two-element Boolean algebra is Mathlib Bool with bottom false and top true, consistently with Paper.twoValuedPoints. BooleanSatisfyingAssignment R is the subtype of all S -> Bool assignments satisfying R, using the existing SatisfiesBooleanRelations. booleanCoordinate R s is exactly the subset of that type where s evaluates to true. The theorem is equality of subsets of this satisfying-assignment type, not a statement about all assignments. Its left side uses the existing finite-term evaluation in Mathlib's Boolean algebra of sets; its right side evaluates the same term in Bool. Neither finiteness nor consistency of R, nor inhabitedness of S or of the satisfying-assignment type, is assumed. Stage 3: the coordinate theorem is now proved by extensionality and structural induction, with no sorry remaining. The proof imposes no additional hypotheses and introduces no helper declarations. The actual proof dependencies include the finite-term syntax, Boolean algebra structures on Bool/Set, and set membership/extensionality. Lean LSP checked the final source without diagnostics, and the theorem uses only the three permitted standard axioms.",
+  "verification": {
+    "method": "Lean LSP lean_diagnostic_messages: success=true, no diagnostics; lean_verify for Paper.BooleanTerm.eval_booleanCoordinate",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry": 0,
+    "scope": "Assigned sandbox module; no statement or definition changed. Both imports are required for the paper syntax/satisfaction and the Boolean algebra instance on sets.",
+    "command_line_check": "tools/lean_file.sh was attempted, but the w037 private mirror lacks Presentation.olean and TermSyntax.olean even though both already exist in the shared build. The refresh_mirror shortcut compares only the build root directory mtime with .stamp and misses files added within existing module directories. No script or shared library artifact was changed."
+  }
+}

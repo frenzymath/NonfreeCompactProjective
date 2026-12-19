@@ -1,0 +1,118 @@
+{
+  "id": "paper-10.2",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Category of abelian sheaves on the fixed bounded test site",
+  "statement": "Fix an uncountable strong-limit cardinal κ. Let Cκ have compact Hausdorff spaces U with |U| < κ as objects and continuous maps as morphisms. Covering families are finite jointly surjective families of maps of these spaces, including the empty covering family of the empty space. A presheaf of abelian groups is a contravariant functor from Cκ to abelian groups; its morphisms are natural transformations of group homomorphisms. It is a sheaf if, for every covering family (q_j : U_j → U), every family of sections m_j whose restrictions to all fiber products U_j ×_U U_k agree has a unique glued section in M(U). The category of κ-condensed abelian groups is the full subcategory of these presheaves consisting of sheaves. There is no additional bound < κ on the cardinalities of the value groups M(U). All these objects and maps are taken at the same fixed κ.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65,
+      66
+    ],
+    "label": "Definition 10.2, with its test spaces and coverings from Definition 10.1"
+  },
+  "stmt_deps": [
+    "paper-10.1-strong-limit-cardinal",
+    "paper-10.1-test-space-category",
+    "paper-10.1-covering-family",
+    "paper-10.1-overlap-closure",
+    "paper-10.1-covering-coverage",
+    "paper-10.1-generated-topology",
+    "paper-10.2-presheaf",
+    "paper-10.2-presheaf-morphism",
+    "paper-10.2-sheaf-equalizer",
+    "paper-10.2-condensed-category",
+    "paper-10.2-empty-cover-zero"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "formalization_requirements": [
+    "Split this definition into the test-site construction of Definition 10.1 and the generic presheaf/sheaf constructions; verify that the finite-cover equalizer condition is the condition for the generated Grothendieck topology.",
+    "Use a set of representatives or an appropriate full subcategory of CompHaus with its strict cardinal predicate. Record the universe choices needed for presheaves and abelian sheafification; an auxiliary universe enlargement must not replace κ or restrict the allowed test spaces.",
+    "The fiber products in the sheaf condition are closed subspaces of finite products, hence are compact Hausdorff and still have cardinality < κ, as explained on page 66. This closure must be supplied when constructing the site.",
+    "Do not assume that a strong-limit cardinal is regular or inaccessible. Do not identify this category with Mathlib CondensedAb without a proved comparison."
+  ],
+  "construction": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.1-strong-limit-cardinal",
+        "paper-10.1-test-space-category"
+      ],
+      "text": "Fix one uncountable strong-limit κ and form the full bounded compact-Hausdorff category Cκ. The strict cardinal predicate is on spaces only."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-covering-family",
+        "paper-10.1-overlap-closure",
+        "paper-10.1-covering-coverage",
+        "paper-10.1-generated-topology"
+      ],
+      "text": "Declare finite jointly-surjective families to be covers, use the bounded overlap pullbacks, form the Coverage Kκ, and use Jκ=Kκ.toGrothendieck."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.2-presheaf",
+        "paper-10.2-presheaf-morphism"
+      ],
+      "text": "Describe abelian presheaves as functors Cκᵒᵖ⥤AddCommGrpCat and their maps as natural transformations."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "paper-10.2-sheaf-equalizer",
+        "mathlib-coverage-sheaf-criterion"
+      ],
+      "text": "Use the overlap restriction maps; the sheaf condition is exactly the equalizer/gluing condition for every finite cover and hence the Mathlib sheaf condition for Jκ."
+    },
+    {
+      "step": 5,
+      "uses": [
+        "paper-10.2-condensed-category",
+        "paper-10.2-empty-cover-zero"
+      ],
+      "text": "Specialize the full sheaf category to the fixed strong-limit κ and retain the empty-cover zero consequence. No value-group cardinality restriction is introduced."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompHaus; Cardinal.IsStrongLimit; Coverage.toGrothendieck; Presieve.isSheaf_coverage; Presheaf.IsSheaf; Sheaf",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/Category/CompHaus, SetTheory/Cardinal, and CategoryTheory/Sites",
+      "results": "Mathlib supplies the compact-Hausdorff category, cardinal strong-limit predicate, coverage/topology generation, and generic sheaf APIs. No exact fixed-cardinal bounded test site or strong-limit-indexed κ-condensed abelian category exists; the component declarations are specialized in the Paper namespace.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "The component nodes supply the test site, finite-cover coverage, generated topology, abelian presheaves and maps, equalizer criterion, full sheaf category, and empty-cover consequence. This parent declaration specializes them at one fixed uncountable strong-limit cardinal κ without adding regularity or value-group bounds.",
+  "edge_cases": [
+    "The empty family covers the empty space and the imported sheaf_isZero_of_isEmpty theorem forces the value there to be a zero object.",
+    "A one-element identity family is a cover, including for the empty test space.",
+    "Spaces of cardinality exactly κ are excluded by BoundedTestSpace κ; spaces need not be profinite or extremally disconnected.",
+    "Fiber products are the bounded compact-Hausdorff overlap objects from TestSpaceOverlap and remain κ-small.",
+    "Value groups M(U) are unrestricted in cardinality, and no regularity or inaccessibility assumption is hidden in the construction."
+  ],
+  "module": "Paper.CategoryTheory.BoundedCondensed",
+  "declaration": "Paper.CondensedAbelianGroups",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedCondensed",
+    "declaration": "Paper.CondensedAbelianGroups",
+    "statement": "abbrev Paper.CondensedAbelianGroups (κ : Cardinal.{u})\n    (hκ : Paper.IsUncountableStrongLimit κ) :=\n  Paper.CondensedAbelianCategory κ hκ.1.le"
+  },
+  "formalization_notes": [
+    "The parent declaration is a transparent specialization of Paper.CondensedAbelianCategory at hκ : IsUncountableStrongLimit κ. Its topology parameter is hκ.1.le : Cardinal.aleph0 ≤ κ, exactly the lower bound required by bounded overlap construction.",
+    "The category is not redefined: all test-space objects, covers, overlap maps, presheaf values, natural-transformation morphisms, sheaf/equalizer condition, and empty-cover consequence come from the stated component modules. This specialization exposes one fixed strong-limit bound as required by Definition 10.2.",
+    "The module imports every statement dependency listed by the node, plus Mathlib coverage/sheaf APIs transitively. It contains no proof placeholder, hollow data, or custom axiom."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w010 tools/lean_file.sh lean/.sandbox/w010/s2-paper-10.2/lean/Paper/CategoryTheory/BoundedCondensed.lean",
+    "result": "passed",
+    "seconds": 1.7,
+    "sorry_count": 0,
+    "axioms": "The abbreviation is transparent and introduces no theorem or axiom; it inherits only the component definitions' standard axioms.",
+    "edge_checks": "A sandbox-only file typechecked the sheaf-property projection from an arbitrary CondensedAbelianGroups object, applied the empty-cover zero theorem to an empty test object, and extracted aleph0 ≤ κ from the strong-limit hypothesis."
+  }
+}

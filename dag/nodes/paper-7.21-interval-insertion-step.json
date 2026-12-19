@@ -1,0 +1,115 @@
+{
+  "id": "paper-7.21-interval-insertion-step",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Any dense Boolean subalgebra of an old interval can be used for its restricted insertion, keeping the original factor generators and obtaining an isomorphism to the actual next interval that commutes with the old interval map.",
+  "statement": "Any dense Boolean subalgebra of an old interval can be used for its restricted insertion, keeping the original factor generators and obtaining an isomorphism to the actual next interval that commutes with the old interval map.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.1, Lemma 7.19, and Proposition 7.21 (relative-chain construction)",
+    "pages": [
+      55,
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.1",
+    "paper-7.1-parameters-existence",
+    "paper-7.19",
+    "paper-7.3-ccc-pullback"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "The old relative interval inherits ccc by its injective meet- and bottom-preserving inclusion into the old complete algebra.",
+      "uses": [
+        "paper-7.3-ccc-pullback"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Choose parameters with precisely the new dense algebra, the original generator set, and the relative element c meet u.",
+      "uses": [
+        "paper-7.1-parameters-existence"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "When the relative element is zero the chosen insertion is idle. At positive c, the first assertion of Lemma 7.19 gives the desired output isomorphism and map equation. When c itself is zero, both sides are singletons and the equation is bottom preservation.",
+      "uses": [
+        "paper-7.1",
+        "paper-7.19"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "When the relative element is positive, c is positive. The second assertion of Lemma 7.19 identifies the actual interval with the identical positive carrier used by the chosen insertion. Invert that isomorphism and its old-map equation.",
+      "uses": [
+        "paper-7.19"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Relative insertion and reconstruction of the complementary interval",
+    "pages": [
+      55,
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "Insertion congruence; interval insertion with new dense algebra; directed dense union; idle source-compatible chain",
+      "results": "Reused existing insertion parameter choice, coproduct congruence, completion congruence, interval restriction, ccc pullback, and Mathlib subtype/order-isomorphism APIs. No existing complete reconstruction theorem was found."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "c=0 and c meet u=0 are included.",
+    "No membership of c in the old dense algebra is assumed."
+  ],
+  "module": "Paper.BooleanAlgebra.IntervalInsertionStep",
+  "declaration": "Paper.exists_interval_insertion_step",
+  "lean_statement": "theorem exists_interval_insertion_step {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (c : C)\n    (D : BooleanSubalgebra (BooleanInterval c)) (hD : IsDenseSubalgebra D) :\n    ∃ (q : BooleanInsertionParameters (BooleanInterval c) G)\n      (e : (booleanInsertion q).Carrier ≃o\n        BooleanInterval ((booleanInsertion p).old c)),\n      q.oldDense = D ∧ q.generators = p.generators ∧\n        q.element = (⟨c ⊓ p.element, inf_le_left⟩ : BooleanInterval c) ∧\n        ∀ a : BooleanInterval c,\n          (e ((booleanInsertion q).old a) : (booleanInsertion p).Carrier) =\n            (booleanInsertion p).old (a : C)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.IntervalInsertionStep",
+    "declaration": "Paper.exists_interval_insertion_step",
+    "declarations": [
+      "Paper.exists_interval_insertion_step"
+    ],
+    "statement": "theorem exists_interval_insertion_step {C G : Type u}\n    [CompleteBooleanAlgebra C] [BooleanAlgebra G]\n    (p : BooleanInsertionParameters C G) (c : C)\n    (D : BooleanSubalgebra (BooleanInterval c)) (hD : IsDenseSubalgebra D) :\n    ∃ (q : BooleanInsertionParameters (BooleanInterval c) G)\n      (e : (booleanInsertion q).Carrier ≃o\n        BooleanInterval ((booleanInsertion p).old c)),\n      q.oldDense = D ∧ q.generators = p.generators ∧\n        q.element = (⟨c ⊓ p.element, inf_le_left⟩ : BooleanInterval c) ∧\n        ∀ a : BooleanInterval c,\n          (e ((booleanInsertion q).old a) : (booleanInsertion p).Carrier) =\n            (booleanInsertion p).old (a : C)",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionInterval",
+      "Paper.BooleanAlgebra.InsertionParametersExistence",
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w007/s3-paper-7.21-complementary-interval-restart/axioms.log"
+  },
+  "formalization_notes": "New declaration; no frozen statements or definitions changed. Fully proved, with no local sorry and only the three permitted axioms, independently checked by #print axioms."
+}

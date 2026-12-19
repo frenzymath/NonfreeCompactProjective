@@ -1,0 +1,115 @@
+{
+  "id": "paper-7.21-relative-interval-diagram",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The clipped relative interval diagram and its limit density",
+  "statement": "For an insertion chain C, eta<=zeta, and c at eta, restrict every original stage map to the intervals below the image of c at max(zeta,alpha). These maps are injective bounded lattice homomorphisms, satisfy identity and composition, and their carriers are complete and ccc. At any successor limit delta>zeta, arbitrary dense subalgebras on just the proper predecessor relative carriers have order-dense union of their images in the relative carrier at delta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.6",
+    "paper-2.7",
+    "paper-3.28"
+  ],
+  "proof_deps": [
+    "paper-7.6",
+    "paper-6.5-interval",
+    "paper-7.3-ccc-pullback"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Restrict C.embedding between the two clipped indices. The original composition equation sends the old interval bound to the new bound, so restriction preserves relative top as well as bottom, meet and join. Identity, composition and injectivity descend by subtype extensionality.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Each carrier is an actual interval in a complete original stage. Its subtype inclusion is injective and preserves bottom and meet, so ccc pulls back.",
+      "uses": [
+        "paper-6.5-interval",
+        "paper-7.3-ccc-pullback"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For positive x at the limit, original density supplies positive a<=x and original limit_union supplies a proper earlier representative. Raise its index to max(zeta,alpha). This remains proper. Composition identifies its final image with a and transports the bound; injectivity reflects the bound and positivity. Approximate this representative in the specified new dense algebra and send the approximation to the limit. Injectivity preserves positivity, giving the required dense-union witness.",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 7.21, relative successor and limit construction",
+    "pages": [
+      56,
+      57
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of project, DAG and pinned Mathlib",
+      "query": "relative interval maps; rebased chain steps; source-compatible idle insertion; BooleanSubalgebra closure_le; SuccOrder.limitRecOn and its successor/limit equations",
+      "results": "Reused the existing rebased interval insertion, insertion properties, interval completeness, ccc pullback and stage-index facts. Mathlib supplies BooleanSubalgebra.map/closure/closure_le, Set.orderIsoOfEq, and the well-founded successor-limit recursor. No existing relative-chain reconstruction or matching clipped interval density theorem was found. The existing interval_union_orderDense requires dense algebras at every later index; the new clipped version accepts only proper predecessor algebras, matching the recursion. Lean LSP local search was unavailable because rg is missing on its server PATH; shell rg supplied the search."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The bound can be zero.",
+    "The limit may be the final top index.",
+    "Only predecessor dense algebras are required; no later recursive choices are assumed."
+  ],
+  "module": "Paper.BooleanAlgebra.RelativeIntervalDiagram",
+  "declaration": "Paper.InsertionChain.relative_union_orderDense",
+  "lean_statement": "theorem relative_union_orderDense {δ : InsertionChainIndex F} (hζδ : ζ < δ)\n    (hδ : Order.IsSuccLimit δ)\n    (D : ∀ β, β < δ → BooleanSubalgebra (C.relativeCarrier hηζ c β))\n    (hD : ∀ β (hβ : β < δ), IsDenseSubalgebra (D β hβ)) :\n    IsOrderDense {x : C.relativeCarrier hηζ c δ |\n      ∃ (β : InsertionChainIndex F) (hβ : β < δ) (d : C.relativeCarrier hηζ c β),\n        d ∈ D β hβ ∧ C.relativeMap hηζ c hβ.le d = x}",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RelativeIntervalDiagram",
+    "declaration": "Paper.InsertionChain.relative_union_orderDense",
+    "declarations": [
+      "Paper.InsertionChain.relativeCarrier",
+      "Paper.InsertionChain.intervalIndexIso",
+      "Paper.InsertionChain.intervalMap",
+      "Paper.InsertionChain.intervalMap_indexIso",
+      "Paper.InsertionChain.relativeMap",
+      "Paper.InsertionChain.relativeMap_injective",
+      "Paper.InsertionChain.relativeMap_id",
+      "Paper.InsertionChain.relativeMap_comp",
+      "Paper.InsertionChain.relativeCarrier_ccc",
+      "Paper.InsertionChain.relative_union_orderDense"
+    ],
+    "statement": "theorem relative_union_orderDense {δ : InsertionChainIndex F} (hζδ : ζ < δ)\n    (hδ : Order.IsSuccLimit δ)\n    (D : ∀ β, β < δ → BooleanSubalgebra (C.relativeCarrier hηζ c β))\n    (hD : ∀ β (hβ : β < δ), IsDenseSubalgebra (D β hβ)) :\n    IsOrderDense {x : C.relativeCarrier hηζ c δ |\n      ∃ (β : InsertionChainIndex F) (hβ : β < δ) (d : C.relativeCarrier hηζ c β),\n        d ∈ D β hβ ∧ C.relativeMap hηζ c hβ.le d = x}",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChain",
+      "Paper.BooleanAlgebra.CompletionInterval",
+      "Paper.BooleanAlgebra.CCCEmbedding",
+      "Paper.BooleanAlgebra.DenseSubalgebra"
+    ]
+  },
+  "verification": {
+    "compiler_gate": "tools/compile_slot.py; timeout 60; LEAN_NUM_THREADS=2; sandbox-only output overlay",
+    "compile_exit_code": 0,
+    "local_sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "lean/.sandbox/w004/s3-paper-7.21-relative-interval-recursion/Verify.log",
+    "source_sha256": "fc4503fdda7c63c651c0d6dfd9a1828ebcf65251eb6543bf4f1b5b83bbdc773b"
+  },
+  "formalization_notes": "New declarations only. All definitions carry actual data; all proofs are complete. No existing frozen statement or definition is changed."
+}

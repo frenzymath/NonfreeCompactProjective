@@ -1,0 +1,188 @@
+{
+  "id": "paper-8.7",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Definition 8.7 and its preceding paragraph (Scheduling every element)",
+  "statement": "For an uncountable regular cardinal lambda with lambda^aleph_0 = lambda there exists an injection tau : lambda times lambda -> lambda such that tau(beta,xi) >= beta. Given any progressively constructed insertion chain with |A_0| <= lambda as in Lemma 8.6, at stage beta the elements of C_beta not belonging to an earlier complete stage can be indexed injectively by ordinals xi < lambda. Assign such an element its turn tau(beta,xi). The indexing can be chosen as soon as C_beta has been constructed; each turn has at most one assigned element, every assigned element already exists at its turn, and every element of C_lambda has a turn below lambda. Unused turns are allowed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 8.7 and its preceding paragraph (Scheduling every element)",
+    "pages": [
+      60
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6",
+    "paper-8.7-stage-indexing"
+  ],
+  "proof_deps": [
+    "paper-7.6",
+    "paper-8.6",
+    "paper-8.7-pair-reservation",
+    "paper-8.7-stage-indexing",
+    "paper-8.7-first-appearance"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Transport the dominated pair reservation through the standard order isomorphism from ordinals below F.lam.ord to F.Index. Its monotonicity gives beta <= tau(beta,xi). This choice precedes the chain.",
+      "uses": [
+        "paper-8.7-pair-reservation"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "For a chain and its initial bound apply cardinal_mk_le_and_appears. Restrict the size bound to proper stages. Apply newElements_final_bijective to the appearance conclusion and use Equiv.ofBijective to identify the disjoint union of new-element subtypes with the final carrier.",
+      "uses": [
+        "paper-8.6",
+        "paper-8.7-first-appearance"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Embed a first-appearance pair (beta,x) into the pair of beta and indexStageSubset F.lam (K.newElements beta) (hsize beta) x. Equality of pairs first identifies beta, then injectivity of indexStageSubset identifies x. Compose the inverse first-appearance equivalence, this pair embedding, and tau to define turn. The inverse-equivalence identity gives the required exact assignment formula.",
+      "uses": [
+        "paper-8.7-stage-indexing",
+        "paper-8.7-first-appearance"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For a final x take its inverse-equivalence pair p. Domination of tau gives p.1 <= turn x. Embed p.2 into that stage; embedding_comp and the equivalence identity show that its final image is x. For compatible functions q, compatibility with this final embedding and that equality give q(turn x)(y)=q(top)(x).",
+      "uses": [
+        "paper-7.6"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "document",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of the scheduling assertion and Definition 8.7",
+    "pages": [
+      60
+    ],
+    "note": "The pair reservation is expanded from the paper's 'choose an unused stage at least beta' recursion; the online indexing, unused turns, and final-stage coverage follow the paragraph immediately before Definition 8.7."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "lean_leansearch",
+      "query": "For an infinite cardinal kappa there exists an injection from kappa times kappa to kappa assigning each pair beta xi an ordinal greater than or equal to beta",
+      "results": "LeanSearch found Cardinal.mul_eq_self, which supplies the pair count but does not give the required domination or online scheduling; the full scheduling result is not a Mathlib leaf.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "For a set of cardinality at most lambda there is an injection into the initial ordinal lambda",
+      "results": "LeanSearch returned Cardinal.le_def and Cardinal.lift_mk_le' for the generic embedding step; no theorem packages the first-appearance indexing and online choices for an insertion chain.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Cardinal.mul_eq_self, Cardinal.mk_prod, Cardinal.lt_ord, Cardinal.le_def in pinned Mathlib",
+      "results": "The cardinal product and cardinal-to-embedding primitives are present, but no exact schedule or transfinite-reservation declaration exists in Mathlib.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "Lean LSP lean_leansearch; rg and direct inspection of pinned Mathlib and the project library",
+      "query": "Dominated ordinal pairing; Cardinal.le_def; Cardinal.mk_ord_toType; WellFounded.min; first appearances and scheduling in InsertionChain",
+      "results": "Reused the proved Paper.exists_pair_reservation, the common indexStageSubset rule and InsertionChain.newElements, and cardinal_mk_le_and_appears. No matching complete scheduling theorem exists. The shared local indexing rule uses Cardinal.le_def and mk_ord_toType independently of chains. LSP local search reports rg missing on its backend PATH; shell rg is available and was used instead.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "At beta = 0, every element of C_0 is new and receives an index; the domination inequality is vacuous because every turn is >= 0.",
+    "A stage with no new elements contributes no assigned turns, so unused reserved turns are allowed.",
+    "An element appearing in several stages is indexed only at its least first-appearance stage and receives one turn.",
+    "Lemma 8.6 excludes first appearance at the final index lambda, so every element of C_lambda receives a turn strictly below lambda.",
+    "The schedule is fixed before the chain, while each iota_beta is chosen online after its stage is constructed.",
+    "Compatibility of later stage maps is needed only for the final-image recognition observation; the injection and coverage assertions do not require maps to preserve arbitrary joins.",
+    "A uniform indexing rule exists for all small Type-u carriers, including empty carriers, and its value is independent of the proof of the cardinal bound; both facts were checked by sandbox Lean proofs.",
+    "The order-isomorphic transport of the literal-subtype pair reservation to F.Index preserves its domination inequality; the complete transport was checked in Lean.",
+    "Every final element, including bottom in a trivial chain, is in the domain of the turn embedding. No positivity or nontriviality hypothesis is imposed on the chain.",
+    "The final-image observation is stated for compatible functions, so it does not impose any infinite-supremum preservation requirement on q."
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionSchedule",
+  "declaration": "Paper.exists_insertionChain_schedule",
+  "declarations": [
+    "Paper.exists_insertionChain_schedule"
+  ],
+  "lean_statement": "universe u v\n\nnamespace Paper\n\ntheorem exists_insertionChain_schedule (F : TestFamily.{u}) :\n    ∃ τ : (F.Index × F.Index) ↪ F.Index,\n      (∀ β ξ : F.Index, β ≤ τ (β, ξ)) ∧\n        ∀ (K : InsertionChain F) (_hA0 : Cardinal.mk K.initial.dense ≤ F.lam),\n          ∃ hsize : ∀ β : F.Index,\n            Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam,\n            ∃ turn : (K.stage ⊤).Carrier ↪ F.Index,\n              (∀ (β : F.Index) (x : K.newElements β),\n                turn (K.embedding le_top x.val) =\n                  τ (β, indexStageSubset F.lam (K.newElements β) (hsize β) x)) ∧\n              ∀ x : (K.stage ⊤).Carrier,\n                ∃ y : (K.stage (turn x : InsertionChainIndex F)).Carrier,\n                  K.embedding le_top y = x ∧\n                    ∀ (Q : Type v) (q : ∀ α, (K.stage α).Carrier → Q),\n                      (∀ {α β} (h : α ≤ β) (a : (K.stage α).Carrier),\n                        q β (K.embedding h a) = q α a) →\n                      q (turn x : InsertionChainIndex F) y = q ⊤ x\n\nend Paper",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionSchedule",
+    "declaration": "Paper.exists_insertionChain_schedule",
+    "declarations": [
+      "Paper.exists_insertionChain_schedule"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\ntheorem exists_insertionChain_schedule (F : TestFamily.{u}) :\n    ∃ τ : (F.Index × F.Index) ↪ F.Index,\n      (∀ β ξ : F.Index, β ≤ τ (β, ξ)) ∧\n        ∀ (K : InsertionChain F) (_hA0 : Cardinal.mk K.initial.dense ≤ F.lam),\n          ∃ hsize : ∀ β : F.Index,\n            Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam,\n            ∃ turn : (K.stage ⊤).Carrier ↪ F.Index,\n              (∀ (β : F.Index) (x : K.newElements β),\n                turn (K.embedding le_top x.val) =\n                  τ (β, indexStageSubset F.lam (K.newElements β) (hsize β) x)) ∧\n              ∀ x : (K.stage ⊤).Carrier,\n                ∃ y : (K.stage (turn x : InsertionChainIndex F)).Carrier,\n                  K.embedding le_top y = x ∧\n                    ∀ (Q : Type v) (q : ∀ α, (K.stage α).Carrier → Q),\n                      (∀ {α β} (h : α ≤ β) (a : (K.stage α).Carrier),\n                        q β (K.embedding h a) = q α a) →\n                      q (turn x : InsertionChainIndex F) y = q ⊤ x\n\nend Paper",
+    "imports": [
+      "Paper.BooleanAlgebra.FirstAppearance",
+      "Paper.Ordinal.PairReservation"
+    ]
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and all existing module/declaration docstrings are unchanged. The original theorem sorry is replaced by a complete proof. No definition or other existing module is changed.",
+    "The reusable first-appearance bijection is proved in the new module Paper.BooleanAlgebra.FirstAppearance, with its own new node paper-8.7-first-appearance. The proof uses only chain compatibility/injectivity and the supplied appearance hypothesis; its axiom check lists only propext, Classical.choice, Quot.sound.",
+    "The proof applies indexStageSubset directly; it does not call exists_stage_indexing, whose existential packaging is unnecessary. The stage-indexing node remains a dependency because it supplies the actual indexing rule and newElements definition.",
+    "Four redundant direct imports (TestFamily, InsertionChain, InsertionChainSize, StageIndexing) are replaced by FirstAppearance, which transitively imports all four through StageIndexing. PairReservation is retained. The frozen-interface check confirms that no old public import is lost.",
+    "Both delivered modules contain no sorry. The schedule theorem still inherits sorryAx from the existing Paper.InsertionChain.cardinal_mk_le_and_appears in its imported dependency, which this task does not own. This is not a completed target axiom check. No new sorry, axiom, or hollow definition is introduced.",
+    "The source scheduling paragraphs and Definition 8.7 were reread in the local page-60 text. Empty new subsets and unused turns are handled by embeddings without surjectivity; no nontriviality assumption on the chain is used. The turn formula uses the exact frozen local indexing rule and compatible-map clause."
+  ],
+  "statement_validation": {
+    "module_command": "tools/lean_file.sh lean/.sandbox/w022/s2-paper-8.7/lean/Paper/BooleanAlgebra/InsertionSchedule.lean",
+    "module_exit_code": 0,
+    "module_compile_seconds": 1.3,
+    "module_warnings": [
+      "Paper.exists_insertionChain_schedule uses sorry, as required for stage 2."
+    ],
+    "statement_checks_command": "tools/lean_file.sh lean/.sandbox/w022/s2-paper-8.7/StatementChecks.lean",
+    "statement_checks_exit_code": 0,
+    "statement_checks_compile_seconds": 1.5,
+    "statement_checks_note": "Exact candidate module prefix, followed by six examples with no additional sorry. The only warning is the candidate theorem sorry.",
+    "edge_cases_command": "tools/lean_file.sh lean/.sandbox/w022/s2-paper-8.7/EdgeCases.lean",
+    "edge_cases_exit_code": 0,
+    "edge_cases_compile_seconds": 1.9,
+    "edge_cases_sorry_count": 0,
+    "read_only_node_validation_errors": [],
+    "lean_lsp": "No errors or failed dependencies; exactly one expected declaration-uses-sorry warning at the named scheduling theorem."
+  },
+  "lean_proof_uses": [
+    "Paper.exists_pair_reservation",
+    "Ordinal.ToType.mk",
+    "Paper.InsertionChain.cardinal_mk_le_and_appears",
+    "Paper.InsertionChain.newElements_final_bijective",
+    "Equiv.ofBijective",
+    "Paper.indexStageSubset",
+    "Paper.InsertionChain.embedding_comp"
+  ],
+  "verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w027/s3-paper-8.7/ProofCheck.lean",
+    "checked_source": "Exact delivered helper and schedule modules concatenated, with imports collected and the duplicate universe u declaration removed, followed by axiom checks.",
+    "exit_code": 0,
+    "compile_seconds": 1.5,
+    "local_sorry_count": 0,
+    "warnings": [],
+    "axioms": {
+      "Paper.InsertionChain.newElements_final_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Paper.exists_insertionChain_schedule": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "sorryAx"
+      ]
+    },
+    "inherited_sorry": "Paper.InsertionChain.cardinal_mk_le_and_appears (paper-8.6)",
+    "helper_command": "tools/lean_file.sh lean/.sandbox/w027/s3-paper-8.7/lean/Paper/BooleanAlgebra/FirstAppearance.lean",
+    "helper_exit_code": 0,
+    "helper_compile_seconds": 1.4,
+    "frozen_interface_changes": [],
+    "node_validation_errors": [],
+    "lean_lsp": "No errors, warnings or failed dependencies; only the requested axiom-print informational messages."
+  }
+}

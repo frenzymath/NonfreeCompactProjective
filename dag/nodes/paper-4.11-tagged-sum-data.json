@@ -1,0 +1,106 @@
+{
+  "id": "paper-4.11-tagged-sum-data",
+  "kind": "definition",
+  "target": false,
+  "status": "stated",
+  "label": "Explicit data of the ordinal-block tagged sum",
+  "statement": "For an ordinal lambda and set H of ordinal tags, let L_H be the union of all ordinals below lambda and all values lambda*xi+a with xi in H and a<lambda. The inclusion of original scalars into L_H preserves their ordinal values. For xi in H, the block embedding maps a<lambda to lambda*xi+a and is strictly increasing. Define the shift on Definition 3.3 raw nodes by fixing the root, translating the scalar in a scalar-only terminal, translating all three entries of the first triple of a longer terminal or branch, and transporting every later ordinal unchanged into L_H. For K : H -> Tree (Iio lambda), define the tagged carrier to contain the root and exactly the shifts of the nonroot members of the K_xi. No closure, uniqueness, length or commutation property is taken as assumed data.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 4.11, ordinal-block realization and common-root carrier",
+    "pages": [
+      26,
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-3.3"
+  ],
+  "proof_deps": [],
+  "construction": [
+    {
+      "step": 1,
+      "text": "Define L_H as Iio lambda union the displayed ordinal-block values.",
+      "uses": [
+        "paper-3.3"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Define the scalar inclusion by the identity on underlying ordinals; membership is the first union injection. Define the block order embedding by the literal ordinal expression lambda*xi+a; membership is the second union injection and strict monotonicity is Mathlib ordinal addition monotonicity.",
+      "uses": [
+        "paper-3.3"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Compose increasing triples with these order embeddings. On a terminal with no triples translate its final scalar. On a terminal with a nonempty triple list translate its head, map its tail by the inclusion and include the final scalar. On a branch use the block embedding exactly at index zero and the inclusion at every other index; fix root.",
+      "uses": [
+        "paper-3.3"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "Define the carrier as the explicit set comprehension consisting of root or an existential tag and nonroot member of its chosen summand whose shift is the given node. Do not bundle tree closure until it is proved.",
+      "uses": [
+        "paper-3.3"
+      ]
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Ordinal addition on the left is strictly monotone in the right argument; translating finite triples of ordinals gives an order embedding",
+      "results": "Found Ordinal.instAddLeftStrictMono in Mathlib.SetTheory.Ordinal.Arithmetic. Use add_lt_add_right and OrderEmbedding.ofStrictMono for the actual data."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct local-source inspection",
+      "query": "shiftFirst|blockShift|tagged in lean/Paper/Tree; map and order embeddings in Mathlib/Order/Hom/Basic; trees in Mathlib/SetTheory/Descriptive/Tree",
+      "results": "No existing ordinal first-coordinate shift or tagged carrier. OrderEmbedding.ofStrictMono and composition provide increasing triples; Descriptive.tree is prefix-closed finite lists and has a different carrier. lean_local_search failed because the MCP backend lacks rg; shell rg is available."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "H empty leaves the carrier exactly the singleton common root.",
+    "The root is fixed by every shift and is never assigned a unique tag.",
+    "A scalar-only terminal shifts its scalar; longer terminals leave the final scalar unchanged.",
+    "Every entry of a first triple shifts; every later ordinal retains its exact value.",
+    "A branch still uses Nat-indexed triples, changing only its index-zero triple.",
+    "Shifted ordinals may exceed lambda and remain valid labels in L_H.",
+    "The data also make sense for lambda=0, where only root nodes exist; the validity theorem records the source's stronger lambda>0 hypothesis."
+  ],
+  "module": "Paper.Tree.TaggedSumData",
+  "declaration": "Paper.TaggedSum.shift",
+  "lean": {
+    "module": "Paper.Tree.TaggedSumData",
+    "declaration": "Paper.TaggedSum.shift",
+    "declarations": [
+      "Paper.TaggedSum.labels",
+      "Paper.TaggedSum.inclusion",
+      "Paper.TaggedSum.blockEmbedding",
+      "Paper.TaggedSum.shift",
+      "Paper.TaggedSum.carrier"
+    ],
+    "statement": "def Paper.TaggedSum.shift (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) (xi : H) :\n    RawNode (Set.Iio lam) → RawNode (labels lam H)\n  | .root => .root\n  | .terminal [] a => .terminal [] (blockEmbedding lam H xi a)\n  | .terminal (t :: ts) a =>\n      .terminal ((t.trans (blockEmbedding lam H xi)) ::\n        ts.map (fun s ↦ s.trans (inclusion lam H))) (inclusion lam H a)\n  | .branch f =>\n      .branch (fun i ↦ if i = 0 then (f i).trans (blockEmbedding lam H xi)\n        else (f i).trans (inclusion lam H))",
+    "supporting_statements": {
+      "Paper.TaggedSum.labels": "def Paper.TaggedSum.labels (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) : Set (Ordinal.{u}) := Set.Iio lam ∪ {b | ∃ xi ∈ H, ∃ a < lam, b = lam * xi + a}",
+      "Paper.TaggedSum.inclusion": "def Paper.TaggedSum.inclusion (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) : Scalar (Set.Iio lam) ↪o Scalar (Paper.TaggedSum.labels lam H)",
+      "Paper.TaggedSum.blockEmbedding": "def Paper.TaggedSum.blockEmbedding (lam : Ordinal.{u}) (H : Set (Ordinal.{u})) (xi : H) : Scalar (Set.Iio lam) ↪o Scalar (Paper.TaggedSum.labels lam H)",
+      "Paper.TaggedSum.carrier": "def Paper.TaggedSum.carrier (lam : Ordinal.{u}) (H : Set (Ordinal.{u}))\n    (K : H → Tree (Set.Iio lam)) : Set (RawNode (labels lam H)) :=\n  {w | w = .root ∨ ∃ xi : H, ∃ v : RawNode (Set.Iio lam),\n    v ∈ K xi ∧ v ≠ .root ∧ shift lam H xi v = w}"
+    },
+    "imports": [
+      "Paper.Tree.Basic",
+      "Mathlib.SetTheory.Ordinal.Arithmetic"
+    ]
+  },
+  "formalization_notes": "All data are explicit and all proof fields are proved directly; there are no sorry declarations, axioms, arbitrary shift parameters or arbitrary carrier parameters. The scalar subtype and increasing-triple order embeddings are exactly the existing Definition 3.3 API. H is a subtype tag, so its membership witness is proof-irrelevant. This independent node prevents a circular dependency between construction-validity and the component verification statements, which must all use the same shift and carrier.",
+  "verification": {
+    "method": "Lean LSP diagnostics on TaggedSumData.lean and sandbox-only CheckAll.lean",
+    "result": "Data module: no diagnostics. Combined delivered statements and edge checks: no errors; only intended construction_validity sorry warning.",
+    "edge_checks": "Root fixation, scalar-only terminal shift, literal shifted scalar value, unchanged later scalar value, first-triple terminal formula, later branch triple inclusion, empty-tag carrier exactly root, scalar-only restriction commutation for all i and m, level-zero restriction commutation on a nonempty triple list.",
+    "axioms": "labels, inclusion, blockEmbedding, shift and carrier each depend only on propext, Classical.choice and Quot.sound. The named theorem construction_validity intentionally remains sorry at stage 2.",
+    "compile_script_issue": "tools/lean_file.sh was invoked on the data module and on CheckAll.lean, but both stop at import Paper.Tree.Basic because local/build/w022/Paper/Tree/Basic.olean is absent even though lean/.lake/build/lib/lean/Paper/Tree/Basic.olean exists. The group .stamp is newer than the shared build root mtime, so refresh_mirror skips newly added nested files. No script, mirror, or shared build was edited."
+  }
+}

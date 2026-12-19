@@ -1,0 +1,86 @@
+{
+  "id": "paper-7.5-factor-nontrivial",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Nontriviality of each countable coproduct factor",
+  "statement": "For every test-family index gamma, the countable coproduct factor G_gamma is nontrivial.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Nontriviality of each countable coproduct factor",
+    "pages": [
+      8,
+      46
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5"
+  ],
+  "proof_deps": [
+    "paper-2.16"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Use the coproduct universal property with the identity map from each copy to E_gamma to obtain a homomorphism G_gamma -> E_gamma.",
+      "uses": [
+        "paper-2.16"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "If bottom equaled top in G_gamma, applying this homomorphism would give bottom=top in the nontrivial E_gamma, a contradiction.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Nontriviality of each countable coproduct factor",
+    "pages": [
+      8,
+      46
+    ],
+    "note": "Expands the source construction with explicit dependent carriers and transports."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, project sources, and DAG",
+      "query": "Boolean insertion recursion; local history; online schedule; copied factor generators; bounded lattice homomorphisms; Boolean direct limit",
+      "results": "No matching generic simultaneous recursion or online-policy theorem was found. Reused the existing insertion parameter, extension, property, size, directed quotient extension, and ordinal recursion APIs. Mathlib BooleanSubalgebra and BoundedLatticeHom supply the finite Boolean operations; dependent sums and subtype proof irrelevance handle local histories.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+  "declaration": "Paper.TestFamily.G_nontrivial",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.TestFamilyFactorProperties",
+    "declaration": "Paper.TestFamily.G_nontrivial",
+    "declarations": [
+      "Paper.TestFamily.G_nontrivial"
+    ],
+    "statement": "theorem Paper.TestFamily.G_nontrivial (F : TestFamily.{u}) (γ : F.Index) : Nontrivial (F.G γ)",
+    "imports": [
+      "Paper.BooleanAlgebra.ChainConditions",
+      "Paper.BooleanAlgebra.TestFamily"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed in the assigned sandbox through tools/compile_slot.py, two Lean threads, 60-second limit.",
+    "statement_unchanged": null
+  },
+  "formalization_notes": "No global instance is added; the theorem supplies a local Nontrivial value when needed. Only standard axioms.",
+  "edge_cases": [
+    "Each E_gamma is nontrivial; the natural-number copy index is nonempty.",
+    "The specified generating sets may be empty or redundant; no freeness assumption is added."
+  ]
+}

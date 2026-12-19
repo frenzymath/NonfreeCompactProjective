@@ -1,0 +1,119 @@
+{
+  "id": "paper-4.14-first-exit-singleton-control",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Bounded singleton control at a supplied first-exit level",
+  "statement": "Let theta<=beta<=lambda, w be outside J_gamma[beta], and k be a supplied first-exit level: some Res_k^m(w) is outside the cut and every Res_i^m(w) for i<k is inside. There exists a list P of cut nodes, of length at most 3k+4, such that for any cut nodes x,x-prime, equality of their singleton types over P implies equality of the parameter-free joint types (w,x) and (w,x-prime).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, pp. 29–30, first-exit construction and mixed atomic checks",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-mixed-definability",
+    "paper-3.7-definable-mixed-control",
+    "paper-4.11-cut-closure"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose the bounded list and uniform QF definitions of all normalized mixed comparisons from first-exit mixed definability.",
+      "uses": [
+        "paper-4.14-first-exit-mixed-definability"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The support cut contains the root and is closed under every restriction.",
+      "uses": [
+        "paper-4.11-cut-closure"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply the generic finite-control theorem for definable mixed comparisons. It handles arbitrary singleton terms by substitution and all joint formulas by normalization and induction on quantifier-freeness. Retain the supplied list-length bound.",
+      "uses": [
+        "paper-3.7-definable-mixed-control"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29–30, first-exit construction and mixed atomic checks",
+    "note": "The source argument is expanded explicitly in the declaration docstring and the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg over accepted Lean sources, DAG, pinned Mathlib ModelTheory; source text inspection",
+      "query": "qftp singleton pointwise control; atomicTest_usesAtMostTwo; freeNameSupport; qftpWith_pullback_names; first exit",
+      "results": "No existing theorem transfers control of each varying singleton to a varying tuple. qftp_sum_of_singletons varies the whole tuple and adjoins many fixed entries, so it is a different statement. Reused atomicTest_usesAtMostTwo, realize_iff_of_freeNameSupport_eqOn and qftpWith_pullback_names. Read the first-exit construction and mixed atomic tests in the supplied paper, pp. 29-30. The current omittedTree_exists_first_exit is already proved and is reused without editing its node."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "term normal form; IsQF.subst; BoundedFormula.realize_subst; qftpWith evaluating terms; first-exit mixed comparisons; cut closure",
+      "results": "Reused restriction_composition and the newly accepted omittedTreeCut_root_mem/omittedTreeCut_restrict_mem. Mathlib supplies term induction, BoundedFormula.subst and realize_subst, but no IsQF.subst theorem or qftpWith closure-under-term-evaluation theorem. Existing AtomicRestrictionTests compares two fixed outside nodes over an unchanged cut; it does not control a varying cut singleton. FirstExitMixedRecord states equality of mixed tests for two outside nodes whose complete records are identical; it does not provide the defining formulas needed when the cut singleton varies. No duplicate of any new statement was found."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitSingletonControl",
+  "declaration": "Paper.omittedTree_first_exit_singleton_control",
+  "lean": {
+    "module": "Paper.Tree.FirstExitSingletonControl",
+    "declaration": "Paper.omittedTree_first_exit_singleton_control",
+    "declarations": [
+      "Paper.omittedTree_first_exit_singleton_control"
+    ],
+    "statement": "namespace Paper\nuniverse u\n\ntheorem omittedTree_first_exit_singleton_control\n    (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u})\n    (hθ : (Cardinals.theta.{u}).ord ≤ β) (hβ : β ≤ (Cardinals.lam.{u}).ord)\n    (w : (omittedStationaryTree γ).Node) (hw : w ∉ omittedTreeCut γ β)\n    (k : ℕ) (hk : (∃ m : Fin 3, w.restrict k m ∉ omittedTreeCut γ β) ∧\n      ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ omittedTreeCut γ β) :\n    ∃ P : List (omittedTreeCut γ β), P.length ≤ 3 * k + 4 ∧\n      ∀ x x' : omittedTreeCut γ β,\n        Tree.qftpOverList (fun _ : Unit ↦ x.val) (P.map Subtype.val) =\n          Tree.qftpOverList (fun _ : Unit ↦ x'.val) (P.map Subtype.val) →\n        Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x.val)) =\n          Tree.qftp (Sum.elim (fun _ : Unit ↦ w) (fun _ : Unit ↦ x'.val))\nend Paper",
+    "imports": [
+      "Paper.Tree.FirstExitMixedDefinability",
+      "Paper.Tree.DefinableMixedControl",
+      "Paper.Tree.OmittedCutClosure"
+    ]
+  },
+  "edge_cases": [
+    "The supplied first-exit level may be zero; its list bound is four.",
+    "A scalar exit makes all exit restrictions equal; repeated names remain distinct list positions.",
+    "Infinite outside nodes and finite nodes fixed by later restrictions are included.",
+    "No assumption gamma<beta or cardinal bound on the cut is introduced.",
+    "The generic control theorem allows empty lists, repeated parameters, root-valued terms and parameter-only terms; the cut supplies root membership and closure.",
+    "At beta=lambda the outside hypothesis is impossible."
+  ],
+  "verification": {
+    "method": "Dependency-ordered single-file compilation through tools/compile_slot.py, timeout 60; separate #print axioms and boundary checks in assigned sandbox",
+    "compile": "Passed. Five general helper theorems compile without sorry or warnings. The sole intended sorry warning belongs to the new geometric theorem.",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "source_sha256": "254d044311fd65e81dd840d688699a6b1b0838989c8e312059c42196abbcb536",
+    "remaining_obligation": "Paper.omittedTree_first_exit_mixed_definability",
+    "frozen_interface": "Original theorem signature and original docstring unchanged; original imports remain publicly reachable through the new direct imports.",
+    "static_checks": "Read-only accept.check_nodes passed with no missing dependency or cycle. Frozen interface check returned no changes; original signature and docstring match exactly. No duplicate library statement was found; new source lines are at most 100 columns.",
+    "boundary_checks": "CheckAxioms.lean passed: empty free-name type; root-only tree over an empty label set; empty parameter list; repeated parameters and an empty original tuple under term substitution."
+  },
+  "scope_note": "The original theorem now has a checked proof from an explicit source geometric obligation and a fully proved generic logical reduction. It remains dependent on sorryAx through the one new named geometric theorem. Five reusable helper theorems (including general IsQF term substitution) are proved with only standard axioms, in their own modules and DAG nodes. No existing node other than this item was modified."
+}

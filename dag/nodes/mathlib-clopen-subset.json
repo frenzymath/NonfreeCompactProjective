@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-clopen-subset",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Clopen subset",
+  "statement": "A subset A of a topological space X is clopen if it is both closed and open in X.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Topology/Defs/Basic.lean",
+    "label": "IsClopen, lines 109–111"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "def IsClopen; clopen subset",
+      "scope": "lean/.lake/packages/mathlib/Mathlib",
+      "results": "Topology/Defs/Basic.lean defines IsClopen A as IsClosed A ∧ IsOpen A. Existing DAG nodes mention clopens but there is no existing node for this definition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Topology.Defs.Basic",
+    "declaration": "IsClopen",
+    "specialization": "Use IsClopen C in S and IsClopen V in T. The underlying domain and codomain of a map C → V are the corresponding subtypes with induced topologies."
+  },
+  "edge_cases": [
+    "Both the empty set and the whole space are clopen; nonemptiness of C and V must be imposed separately.",
+    "V is clopen in T, not required to be open in S after identifying T with the section image."
+  ]
+}

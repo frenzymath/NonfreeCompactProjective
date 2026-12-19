@@ -1,0 +1,36 @@
+CondensedAb : Type (u + 2)
+Condensed.freeAb : CondensedSet ⥤ CondensedAb
+Stonean.toCondensed : Stonean → CondensedSet
+Paper.GlobalCondensedCategory : Type (u + 2)
+Condensed.StoneanCompHaus.equivalence.{u, v_1, u_1} (A : Type u_1) [Category.{v_1, u_1} A]
+  [∀ (X : CompHausᵒᵖ), HasLimitsOfShape (StructuredArrow X Stonean.toCompHaus.op) A] :
+  Sheaf (coherentTopology Stonean) A ≌ Condensed A
+CategoryTheory.Presheaf.coherentExtensiveEquivalence.{v₃, u₃, v_1, u_1} {C : Type u_1} [Category.{v_1, u_1} C]
+  {A : Type u₃} [Category.{v₃, u₃} A] [Preregular C] [FinitaryExtensive C] [∀ (X : C), Projective X] :
+  Sheaf (coherentTopology C) A ≌ Sheaf (extensiveTopology C) A
+CondensedMod.epi_iff_surjective_on_stonean.{u} (R : Type (u + 1)) [Ring R] {X Y : CondensedMod R} (f : X ⟶ Y) :
+  Epi f ↔ ∀ (S : Stonean), Function.Surjective ⇑(ConcreteCategory.hom (f.hom.app (Opposite.op S.compHaus)))
+ObjectProperty.FullSubcategory.category (Presheaf.IsSheaf (coherentTopology CompHaus))
+instHasColimitsCondensedMod (ULift.{u + 1, 0} ℤ)
+Sheaf.hasFilteredColimitsOfSize (coherentTopology CompHaus)
+'Paper.boundedCompHaus_largeComparisonAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.fullFreeComparisonNatIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.boundedCompHaus_freeKernelIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.freeAb_compact_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.exists_nonfree_compact_projective_condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.Tree.conditional_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.adjoin_fixed_external_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.three_similar_successors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.no_embedding_of_ordinaryRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.exists_ordinary_tree_stage_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.treeAlgebra_not_embeddable_complementary_interval_of_sourceCompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Paper.exists_booleanRetractionObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.finiteBranchRepresentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.topologicalCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.boundedSite_comparison_sameFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.exists_retractClopenObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.exists_nonfree_compact_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.exists_nonfree_compact_projective_global' depends on axioms: [propext, Classical.choice, Quot.sound]

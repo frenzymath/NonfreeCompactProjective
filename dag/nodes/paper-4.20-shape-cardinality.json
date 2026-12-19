@@ -1,0 +1,99 @@
+{
+  "id": "paper-4.20-shape-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Code shapes have cardinality at most the continuum",
+  "statement": "For every countable finite-arity code alphabet A, Cardinal.mk (CodeShape A) <= continuum.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Shape-count paragraph after Definition 3.20, printed p. 19",
+    "place": "pp. 18-19 and 34"
+  },
+  "stmt_deps": [
+    "paper-3.19"
+  ],
+  "proof_deps": [
+    "mathlib-first-order-term-countable",
+    "mathlib-countable-injection",
+    "mathlib-cardinal-function-space",
+    "mathlib-continuum-countable-arithmetic"
+  ],
+  "proof": [
+    {
+      "step": "Send each finite shape to the term with the same symbols and every slot replaced by the unique Unit variable. Constructor injectivity and induction on subshapes prove this map injective.",
+      "uses": [],
+      "kind": "elementary"
+    },
+    {
+      "step": "The term type is countable because Unit and the arity-indexed alphabet symbols are countable. Pull countability back along the shape-to-term injection.",
+      "uses": [
+        "mathlib-first-order-term-countable",
+        "mathlib-countable-injection"
+      ]
+    },
+    {
+      "step": "Pairs of finite shapes are countable. The cardinality of their Nat-indexed sequences is at most aleph0^aleph0 = continuum.",
+      "uses": [
+        "mathlib-cardinal-function-space",
+        "mathlib-continuum-countable-arithmetic"
+      ]
+    },
+    {
+      "step": "Countable shapes inject into their pair sequences, and all shapes inject into the disjoint sum of finite and countable shapes. Its cardinality is at most aleph0 + continuum = continuum.",
+      "uses": [
+        "mathlib-continuum-countable-arithmetic"
+      ]
+    }
+  ],
+  "proof_origin": "Agent-written formal details of the source argument; no additional mathematical hypothesis.",
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib and existing DAG nodes",
+      "query": "code shape cardinality; Countable (Term); Cardinal.mk_arrow; aleph0_power_aleph0; existing DAG",
+      "results": "No exact Mathlib code-shape bound exists. Reused the existing countable-injection and cardinal-function-space leaves and added exact leaves for the term Countable instance and continuum arithmetic.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.Codes.ShapeCardinality",
+    "declaration": "Paper.ShapePaddingCardinality.shape_count",
+    "declarations": [
+      "Paper.ShapePaddingCardinality.shapeAsTerm",
+      "Paper.ShapePaddingCardinality.shapeAsTerm_injective",
+      "Paper.ShapePaddingCardinality.finite_shape_count",
+      "Paper.ShapePaddingCardinality.shape_pair_count",
+      "Paper.ShapePaddingCardinality.shape_fun_count",
+      "Paper.ShapePaddingCardinality.shape_count"
+    ],
+    "statement": "(A : CodeAlphabet.{u}) : Cardinal.mk (CodeShape A) ≤ Cardinal.continuum",
+    "imports": [
+      "Mathlib.ModelTheory.Encoding",
+      "Mathlib.SetTheory.Cardinal.Continuum",
+      "Paper.Codes.Shape"
+    ]
+  },
+  "formalization_notes": "The finite/countable outer tags are retained in the sum injection. Cardinal lifts are explicit where Nat has universe zero. This is a cardinal bound without CH or regularity assumptions.",
+  "edge_cases_checked": [
+    "Empty alphabets still admit the slot shape.",
+    "Nullary symbols and repeated identical shapes are permitted.",
+    "An arbitrary countable pair sequence is counted; no injectivity of the sequence is assumed."
+  ],
+  "verification": {
+    "command": "SHEAF_GROUP=w028 tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.20-shape-padding/lean/Verify.lean",
+    "result": "Combined sandbox verification passed in 1.9 seconds, no errors or warnings; all new module bodies precede the unchanged main statement in import order.",
+    "sha256": "5a9c9f8d1e88efe552433c1d175b2292d9d350f1cbcf410f87867eefc8f21987",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "additional_checks": {
+      "FinitePrefix": "Standalone module compile passed in 1.6 seconds.",
+      "ShapeCardinality": "Standalone module compile passed in 1.4 seconds.",
+      "ShapeLengths": "Dependency-minimal combined ShapeCardinality+ShapeLengths compile passed in 1.4 seconds.",
+      "ShapeSlotRanks": "Dependency-minimal combined FinitePrefix+ShapeSlotRanks compile passed in 1.8 seconds."
+    }
+  }
+}

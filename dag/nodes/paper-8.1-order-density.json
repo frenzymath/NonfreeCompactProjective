@@ -1,0 +1,45 @@
+{
+  "id": "paper-8.1-order-density",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 8.1 (Order density)",
+  "statement": "For a Boolean algebra B and a subset K of B, K is order dense if for every x in B with 0 < x there is b in K with 0 < b <= x. This does not mean that between every two ordered elements lies a third, and it does not refer to a topology.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 8.1 (Order density)",
+    "pages": [
+      58
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "orderdense|order_dense in Mathlib/Order and Mathlib/SetTheory",
+      "results": "No matching positive-element density predicate was found.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "lean_leansearch",
+      "query": "Boolean algebra order dense subset every nonzero element has a nonzero element below it in the subset",
+      "results": "LeanSearch returned topological Dense.exists_le, with a different meaning; use the explicit quantified predicate.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources), source inspection",
+      "query": "OrderDense|order_dense|order dense|order-dense|IsOrderDense in Mathlib/Order and Mathlib/SetTheory; Definition 8.1 in the local paper text",
+      "results": "No matching positive-element density predicate. The local paper text at Definition 8.1 explicitly says that each x > 0 has b in K with 0 < b <= x. BooleanAlgebra supplies bottom and its partial order, so the predicate uses bottom rather than a separate Zero instance.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.OrderDensity",
+    "declaration": "Paper.IsOrderDense",
+    "statement": "def Paper.IsOrderDense {B : Type*} [BooleanAlgebra B] (K : Set B) : Prop :=\n  ∀ x : B, ⊥ < x → ∃ b ∈ K, ⊥ < b ∧ b ≤ x"
+  },
+  "formalization_notes": "The paper zero is Mathlib bottom. The definition quantifies over every element of the ambient Boolean algebra and requires both strict positivity of the witness and the nonstrict bound b <= x. No Nontrivial, completeness, topology, subalgebra, ideal, or infinite-join assumptions are added. Sandbox-only Lean edge checks prove that the universal subset and the subset of all strictly positive elements are order dense; in a subsingleton Boolean algebra every subset is order dense; in a nontrivial Boolean algebra neither the empty set nor the singleton containing bottom is order dense. The definition is explicit, contains no sorry, and #print axioms reports no axioms."
+}

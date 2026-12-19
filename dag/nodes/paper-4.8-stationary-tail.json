@@ -1,0 +1,135 @@
+{
+  "id": "paper-4.8-stationary-tail",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Lemma 4.8: every tail of a stationary set remains stationary",
+  "statement": "Let kappa be an uncountable regular cardinal, S a stationary subset of kappa.ord and b<kappa.ord. Then {delta in S : b<delta} is stationary in kappa.ord. In particular deletion from S of any subset bounded by b preserves stationarity.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Example 4.7 (tails) and Lemma 4.8, last two sentences of the proof",
+    "pages": [
+      24,
+      25
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-stationary",
+    "mathlib-cardinal-regular"
+  ],
+  "proof_deps": [
+    "mathlib-cardinal-regular",
+    "mathlib-ordinal-cofinality",
+    "mathlib-club",
+    "mathlib-small-club-intersection",
+    "mathlib-stationary"
+  ],
+  "proof_origin": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Example 4.7, p. 24; proof of Lemma 4.8, p. 25",
+    "note": "The proof follows the source tail-club/intersection argument. The code obtains the needed absence of a maximum directly from regularity and cofinality greater than one, rather than invoking the infinite-initial-ordinal limit theorem."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Ordinal.cof_toType and regularity give Order.cof kappa.ord.ToType = kappa. The endpoint b supplies a Nonempty instance. Since 1 < aleph_0 < kappa, Order.one_lt_cof_iff and noTopOrder_iff_noMaxOrder give NoMaxOrder for the ambient type.",
+      "uses": [
+        "mathlib-cardinal-regular",
+        "mathlib-ordinal-cofinality"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Put T = Set.Ioi b. The upper-set lemma isUpperSet_Ioi and IsUpperSet.dirSupClosed give its closure. For every ambient a, NoMaxOrder supplies c > max(a,b), so b < c and a <= c; these witnesses prove that T is cofinal. Thus T is a club.",
+      "uses": [
+        "mathlib-club"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "The order cofinality equals kappa and differs from aleph_0 by uncountability. For each club D, IsClub.inter therefore makes D intersect T a club. Apply the given stationarity of S and rearrange the intersection witness to obtain stationarity of S intersect T.",
+      "uses": [
+        "mathlib-small-club-intersection",
+        "mathlib-stationary",
+        "mathlib-ordinal-cofinality"
+      ]
+    },
+    {
+      "step": 4,
+      "text": "For A subset Set.Iic b, a member x of S intersect T satisfies b < x. If x were in A, the bound would give x <= b, a contradiction. Therefore S intersect T is a subset of S minus A, and IsStationary.mono gives the deletion conclusion.",
+      "uses": [
+        "mathlib-stationary"
+      ],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 sources and existing DAG nodes",
+      "query": "bounded stationary; stationary tail; IsClub Ioi; IsStationary intersection club; full Club.lean inspection",
+      "results": "No direct stationary-tail or bounded-deletion theorem was found in the installed stationary-set module. IsClub.inter supplies the only non-elementary step and is recorded by mathlib-small-club-intersection. The tail club verification is exactly Example 4.7 and is written out here."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP lean_local_search (unavailable); shell rg and direct pinned-source inspection",
+      "query": "IsStationary; stationary tail; stationary bounded deletion; IsClub Ioi; Cardinal.IsRegular; Ordinal.ToType.mk; cof_toType",
+      "results": "The LSP search backend could not find rg on its PATH; shell rg works. No exact tail or bounded-deletion theorem was found. Reused IsStationary, IsClub.inter and IsStationary.mono from Mathlib.SetTheory.Cardinal.Cofinality.Club. Cardinal.IsRegular already has node mathlib-cardinal-regular and is now an explicit statement dependency. Ordinal.ToType.mk identifies the small ambient type with the actual ordinals below kappa.ord. Existing mathlib-infinite-cardinal-ordinal-limit and mathlib-ordinal-cofinality supply the infinitude and cofinality facts in the documented proof."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "shell rg and pinned-source inspection (LSP local search is unavailable in this session)",
+      "query": "Order.one_lt_cof_iff; noTopOrder_iff_noMaxOrder; isUpperSet_Ioi; IsUpperSet.dirSupClosed; Ordinal.cof_toType; IsClub.inter; IsStationary.mono",
+      "results": "These Mathlib lemmas prove the existing statement directly. No auxiliary theorem or new node is needed. The NoMaxOrder argument removes the mathlib-infinite-cardinal-ordinal-limit proof dependency. All compiles used tools/lean_file.sh, respecting the project compile slots."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The tail uses b<delta, so it removes the bound itself as required in Lemma 4.9.",
+    "The bound must be strictly below the ambient ordinal.",
+    "The ambient type kappa.ord.ToType is order-isomorphic to Set.Iio kappa.ord, with no change to stationarity, and keeps universe u rather than introducing a universe lift in the statement.",
+    "The deletion hypothesis A subset Set.Iic b permits A to contain b, so the whole closed initial segment through b may be deleted.",
+    "For A empty the second clause recovers the given stationarity of S; for A = Set.Iic b it agrees with the strict tail.",
+    "For b corresponding to ordinal zero, the first clause deletes zero itself and preserves stationarity.",
+    "An empty S cannot meet the stationary hypothesis; S = Set.univ recovers stationarity of every strict tail.",
+    "The bound cannot equal or exceed the ambient initial ordinal because it has type kappa.ord.ToType. Both uncountability and regularity are explicit source hypotheses."
+  ],
+  "lean": {
+    "module": "Paper.Ordinal.StationaryTail",
+    "declaration": "Paper.stationary_tail",
+    "statement": "theorem Paper.stationary_tail {κ : Cardinal.{u}} (hκ : Cardinal.IsRegular κ)\n    (hκ_uncountable : Cardinal.aleph0 < κ) {S : Set κ.ord.ToType}\n    (hS : IsStationary S) (b : κ.ord.ToType) :\n    IsStationary (S ∩ Set.Ioi b) ∧\n      ∀ A : Set κ.ord.ToType, A ⊆ Set.Iic b → IsStationary (S \\ A)"
+  },
+  "formalization_notes": "Stage 3 proves Paper.stationary_tail with the exact frozen statement and source/proof docstring unchanged. The actual proof identifies the ambient order cofinality with kappa, obtains NoMaxOrder from cofinality greater than one, constructs the strict tail club using upper-set closure and an element above max(a,b), intersects it with arbitrary clubs, and applies IsStationary.mono for deletion. No sorry remains and no auxiliary declaration or new node is introduced. The unused infinite-initial-ordinal-limit proof dependency is removed from proof_deps and all proof-step uses. All original imports are retained: removing the transitively redundant Mathlib.SetTheory.Ordinal.Basic passed the import-pruning check and compiled, but leanindex.interface_changes reported (imports removed), which submit_frozen.py refuses. Retaining this import leaves the frozen interface unchanged; the mismatch with stage-3 import pruning is reported for the main agent. Only this module and its own DAG node are delivered. The scratch verification file is lean/.sandbox/w028/s3-paper-4.8-stationary-tail/CheckAxioms.lean; it is the exact final source followed solely by #print axioms Paper.stationary_tail. No scratch files outside the assigned sandbox were created.",
+  "lean_proof_uses": [
+    "Ordinal.cof_toType",
+    "Cardinal.IsRegular.cof_ord",
+    "Cardinal.one_lt_aleph0",
+    "Order.one_lt_cof_iff",
+    "noTopOrder_iff_noMaxOrder",
+    "isUpperSet_Ioi",
+    "IsUpperSet.dirSupClosed",
+    "exists_gt",
+    "IsClub.inter",
+    "IsStationary.mono"
+  ],
+  "proof_verification": {
+    "command": "tools/lean_file.sh lean/.sandbox/w028/s3-paper-4.8-stationary-tail/CheckAxioms.lean",
+    "checked_source": "Exact final delivered module followed only by #print axioms Paper.stationary_tail",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "statement_unchanged": true,
+    "frozen_interface_changes": [],
+    "original_imports_retained": true,
+    "import_prune_check": "passed",
+    "compile_seconds": 1.3
+  }
+}

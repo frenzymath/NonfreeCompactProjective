@@ -1,0 +1,1141 @@
+⚠ [397/401] Replayed Paper
+warning: Paper.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [475/922] Replayed Paper.BooleanAlgebra.AnnihilatorClosure
+warning: Paper/BooleanAlgebra/AnnihilatorClosure.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/AnnihilatorClosure.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [770/922] Replayed Paper.BooleanAlgebra.AnnihilatorDensity
+warning: Paper/BooleanAlgebra/AnnihilatorDensity.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/AnnihilatorDensity.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/AnnihilatorDensity.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [771/922] Replayed Paper.BooleanAlgebra.AnnihilatorIdeal
+warning: Paper/BooleanAlgebra/AnnihilatorIdeal.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/AnnihilatorIdeal.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/AnnihilatorIdeal.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [772/922] Replayed Paper.BooleanAlgebra.Presentation
+warning: Paper/BooleanAlgebra/Presentation.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Presentation.lean: imports `Mathlib.Data.Set.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Presentation.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [831/922] Replayed Paper.BooleanAlgebra.GeneratedTermRepresentation
+warning: Paper/BooleanAlgebra/GeneratedTermRepresentation.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedTermRepresentation.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [832/922] Replayed Paper.BooleanAlgebra.CoordinateSemantics
+warning: Paper/BooleanAlgebra/CoordinateSemantics.lean: imports `Mathlib.Order.BooleanAlgebra.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [833/922] Replayed Paper.BooleanAlgebra.TermHomCompatibility
+warning: Paper/BooleanAlgebra/TermHomCompatibility.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [836/922] Replayed Paper.BooleanAlgebra.TwoValuedPoints
+warning: Paper/BooleanAlgebra/TwoValuedPoints.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TwoValuedPoints.lean: imports `Mathlib.Order.PFilter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TwoValuedPoints.lean: imports `Mathlib.Order.PrimeIdeal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [837/922] Replayed Paper.BooleanAlgebra.TwoValuedSeparation
+warning: Paper/BooleanAlgebra/TwoValuedSeparation.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TwoValuedSeparation.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [839/922] Replayed Paper.BooleanAlgebra.PresentationExistence
+warning: Paper/BooleanAlgebra/PresentationExistence.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [840/922] Replayed Paper.BooleanAlgebra.Coproduct
+warning: Paper/BooleanAlgebra/Coproduct.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [841/922] Replayed Paper.BooleanAlgebra.FiniteTerms
+warning: Paper/BooleanAlgebra/FiniteTerms.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteTerms.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [842/922] Replayed Paper.BooleanAlgebra.FiniteCellRestriction
+warning: Paper/BooleanAlgebra/FiniteCellRestriction.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [848/922] Replayed Paper.BooleanAlgebra.FiniteExpansion
+warning: Paper/BooleanAlgebra/FiniteExpansion.lean: imports `Mathlib.Data.Finset.Lattice.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteExpansion.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [849/922] Replayed Paper.BooleanAlgebra.PointRectangle
+warning: Paper/BooleanAlgebra/PointRectangle.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [850/922] Replayed Paper.BooleanAlgebra.RectangleTest
+warning: Paper/BooleanAlgebra/RectangleTest.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [860/922] Replayed Paper.BooleanAlgebra.CCC
+warning: Paper/BooleanAlgebra/CCC.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CCC.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CCC.lean: imports `Mathlib.Data.Set.Pairwise.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [863/922] Replayed Paper.BooleanAlgebra.Hom
+warning: Paper/BooleanAlgebra/Hom.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [864/922] Replayed Paper.BooleanAlgebra.OrderDensity
+warning: Paper/BooleanAlgebra/OrderDensity.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [866/922] Replayed Paper.BooleanAlgebra.CCCTransfer
+warning: Paper/BooleanAlgebra/CCCTransfer.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [867/922] Replayed Paper.BooleanAlgebra.Terms
+warning: Paper/BooleanAlgebra/Terms.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Terms.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Terms.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [868/922] Replayed Paper.BooleanAlgebra.CellRestriction
+warning: Paper/BooleanAlgebra/CellRestriction.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [869/922] Replayed Paper.BooleanAlgebra.Knaster
+warning: Paper/BooleanAlgebra/Knaster.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Knaster.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Knaster.lean: imports `Mathlib.Logic.Pairwise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [871/922] Replayed Paper.BooleanAlgebra.DirectProduct
+warning: Paper/BooleanAlgebra/DirectProduct.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [994/1613] Replayed Paper.Codes.Basic
+warning: Paper/Codes/Basic.lean: imports `Mathlib.ModelTheory.Syntax` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1003/1613] Replayed Paper.Tree.NodeData
+warning: Paper/Tree/NodeData.lean: imports `Mathlib.Order.Hom.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/NodeData.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1006/1613] Replayed Paper.Tree.Language
+warning: Paper/Tree/Language.lean: imports `Mathlib.ModelTheory.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1115/1613] Replayed Paper.Tree.QuantifierFreeType
+warning: Paper/Tree/QuantifierFreeType.lean: imports `Mathlib.ModelTheory.Complexity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1124/1613] Replayed Paper.Cardinal.Bounds
+warning: Paper/Cardinal/Bounds.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1126/1613] Replayed Paper.Ordinal.CountableCofinalityStationary
+warning: Paper/Ordinal/CountableCofinalityStationary.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/CountableCofinalityStationary.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1127/1613] Replayed Paper.Ordinal.StationaryTail
+warning: Paper/Ordinal/StationaryTail.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/StationaryTail.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/StationaryTail.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1129/1613] Replayed Paper.SetTheory.Cardinals
+warning: Paper/SetTheory/Cardinals.lean: imports `Mathlib.SetTheory.Cardinal.Continuum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/SetTheory/Cardinals.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1130/1613] Replayed Paper.SetTheory.DisjointStationary
+warning: Paper/SetTheory/DisjointStationary.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1132/1613] Replayed Paper.Tree.TaggedSumData
+warning: Paper/Tree/TaggedSumData.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1133/1613] Replayed Paper.Tree.ShiftedNodeValidity
+warning: Paper/Tree/ShiftedNodeValidity.lean:31:51: Variable name `hlam` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlam
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/ShiftedNodeValidity.lean:32:29: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1135/1613] Replayed Paper.Tree.TaggedTreeClosure
+warning: Paper/Tree/TaggedTreeClosure.lean:32:5: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1136/1613] Replayed Paper.Ordinal.BlockSeparation
+warning: Paper/Ordinal/BlockSeparation.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/BlockSeparation.lean:36:54: Variable name `hlam` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlam
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1142/1613] Replayed Paper.BooleanAlgebra.TestFamily
+warning: Paper/BooleanAlgebra/TestFamily.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TestFamily.lean: imports `Mathlib.SetTheory.Cardinal.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TestFamily.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/TestFamily.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1143/1613] Replayed Paper.BooleanAlgebra.CompletionData
+warning: Paper/BooleanAlgebra/CompletionData.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CompletionData.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1144/1613] Replayed Paper.BooleanAlgebra.RegularIdeal
+warning: Paper/BooleanAlgebra/RegularIdeal.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/RegularIdeal.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/RegularIdeal.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1146/1613] Replayed Paper.BooleanAlgebra.RegularIdealIntersections
+warning: Paper/BooleanAlgebra/RegularIdealIntersections.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1147/1613] Replayed Paper.BooleanAlgebra.GeneratedIdeal
+warning: Paper/BooleanAlgebra/GeneratedIdeal.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedIdeal.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1148/1613] Replayed Paper.BooleanAlgebra.GeneratedRegularJoin
+warning: Paper/BooleanAlgebra/GeneratedRegularJoin.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedRegularJoin.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1149/1613] Replayed Paper.BooleanAlgebra.RegularIdealCompleteLattice
+warning: Paper/BooleanAlgebra/RegularIdealCompleteLattice.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1151/1613] Replayed Paper.BooleanAlgebra.RegularIdealJoinTest
+warning: Paper/BooleanAlgebra/RegularIdealJoinTest.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/RegularIdealJoinTest.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/RegularIdealJoinTest.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1152/1613] Replayed Paper.BooleanAlgebra.RegularIdealDistributivity
+warning: Paper/BooleanAlgebra/RegularIdealDistributivity.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/RegularIdealDistributivity.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1153/1613] Replayed Paper.BooleanAlgebra.RegularIdealBooleanStructure
+warning: Paper/BooleanAlgebra/RegularIdealBooleanStructure.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1154/1613] Replayed Paper.BooleanAlgebra.RegularIdealComplete
+warning: Paper/BooleanAlgebra/RegularIdealComplete.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1157/1613] Replayed Paper.BooleanAlgebra.CompletionTheorem
+warning: Paper/BooleanAlgebra/CompletionTheorem.lean: imports `Mathlib.Order.Concept` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CompletionTheorem.lean: imports `Mathlib.Order.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1158/1613] Replayed Paper.BooleanAlgebra.Interval
+warning: Paper/BooleanAlgebra/Interval.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Interval.lean: imports `Mathlib.Order.LatticeIntervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1160/1613] Replayed Paper.BooleanAlgebra.CompletionInterval
+warning: Paper/BooleanAlgebra/CompletionInterval.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CompletionInterval.lean: imports `Mathlib.Order.CompleteLatticeIntervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1161/1613] Replayed Paper.BooleanAlgebra.Insertion
+warning: Paper/BooleanAlgebra/Insertion.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Insertion.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1162/1613] Replayed Paper.BooleanAlgebra.InsertionChain
+warning: Paper/BooleanAlgebra/InsertionChain.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionChain.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionChain.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1164/1613] Replayed Paper.BooleanAlgebra.TermCountable
+warning: Paper/BooleanAlgebra/TermCountable.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1168/1613] Replayed Paper.Codes.Stage
+warning: Paper/Codes/Stage.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Codes/Stage.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1171/1613] Replayed Paper.BooleanAlgebra.FiniteMeetFibers
+warning: Paper/BooleanAlgebra/FiniteMeetFibers.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1173/1613] Replayed Paper.BooleanAlgebra.FiniteCoverZero
+warning: Paper/BooleanAlgebra/FiniteCoverZero.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1174/1613] Replayed Paper.BooleanAlgebra.FiniteMeetCongruence
+warning: Paper/BooleanAlgebra/FiniteMeetCongruence.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1175/1613] Replayed Paper.BooleanAlgebra.FiniteMeetFilter
+warning: Paper/BooleanAlgebra/FiniteMeetFilter.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1176/1613] Replayed Paper.BooleanAlgebra.Regular
+warning: Paper/BooleanAlgebra/Regular.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Regular.lean: imports `Mathlib.Data.Set.Pairwise.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1177/1613] Replayed Paper.BooleanAlgebra.Reduction
+warning: Paper/BooleanAlgebra/Reduction.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Reduction.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1178/1613] Replayed Paper.BooleanAlgebra.OneElementExtension
+warning: Paper/BooleanAlgebra/OneElementExtension.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/OneElementExtension.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/OneElementExtension.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/OneElementExtension.lean:47:26: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1179/1613] Replayed Paper.BooleanAlgebra.Sikorski
+warning: Paper/BooleanAlgebra/Sikorski.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Sikorski.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Sikorski.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Sikorski.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1180/1613] Replayed Paper.BooleanAlgebra.CompletionExtension
+warning: Paper/BooleanAlgebra/CompletionExtension.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CompletionExtension.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CompletionExtension.lean:404:37: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1187/1613] Replayed Paper.BooleanAlgebra.IntervalCellCoe
+warning: Paper/BooleanAlgebra/IntervalCellCoe.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1188/1613] Replayed Paper.BooleanAlgebra.PresentationCellZero
+warning: Paper/BooleanAlgebra/PresentationCellZero.lean: imports `Mathlib.Data.Finset.Lattice.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/PresentationCellZero.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1191/1613] Replayed Paper.BooleanAlgebra.InsertionZeroTest
+warning: Paper/BooleanAlgebra/InsertionZeroTest.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1193/1613] Replayed Paper.Tree.Cells
+warning: Paper/Tree/Cells.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1194/1613] Replayed Paper.Tree.CellCriterion
+warning: Paper/Tree/CellCriterion.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1198/1613] Replayed Paper.BooleanAlgebra.FinitePresentationTerms
+warning: Paper/BooleanAlgebra/FinitePresentationTerms.lean: imports `Mathlib.Data.Fintype.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1200/1613] Replayed Paper.Tree.CellTest
+warning: Paper/Tree/CellTest.lean:49:27: Variable name `hPN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1201/1613] Replayed Paper.ModelTheory.QFRestriction
+warning: Paper/ModelTheory/QFRestriction.lean: imports `Mathlib.ModelTheory.Complexity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1204/1613] Replayed Paper.BooleanAlgebra.InsertionChainIndexFacts
+warning: Paper/BooleanAlgebra/InsertionChainIndexFacts.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1210/1613] Replayed Paper.Tree.TerminalSiblingOrder
+warning: Paper/Tree/TerminalSiblingOrder.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1211/1613] Replayed Paper.Codes.StageMarkerOrder
+warning: Paper/Codes/StageMarkerOrder.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1216/1613] Replayed Paper.Tree.PrefixEntry
+warning: Paper/Tree/PrefixEntry.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1220/1613] Replayed Paper.BooleanAlgebra.TermSubstitution
+warning: Paper/BooleanAlgebra/TermSubstitution.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1232/1613] Replayed Paper.BooleanAlgebra.IntervalCodeTerms
+warning: Paper/BooleanAlgebra/IntervalCodeTerms.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/IntervalCodeTerms.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1233/1613] Replayed Paper.BooleanAlgebra.FiniteIntervalCodeRepresentation
+warning: Paper/BooleanAlgebra/FiniteIntervalCodeRepresentation.lean:62:13: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1240/1613] Replayed Paper.BooleanAlgebra.FiniteSumTerms
+warning: Paper/BooleanAlgebra/FiniteSumTerms.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1253/1613] Replayed Paper.BooleanAlgebra.CoproductInterval
+warning: Paper/BooleanAlgebra/CoproductInterval.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CoproductInterval.lean:55:17: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1258/1613] Replayed Paper.BooleanAlgebra.InsertionInterval
+warning: Paper/BooleanAlgebra/InsertionInterval.lean:66:50: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1259/1613] Replayed Paper.BooleanAlgebra.CountableDenseJoins
+warning: Paper/BooleanAlgebra/CountableDenseJoins.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CountableDenseJoins.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CountableDenseJoins.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1266/1613] Replayed Paper.BooleanAlgebra.DenseEmbeddingCCC
+warning: Paper/BooleanAlgebra/DenseEmbeddingCCC.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1269/1613] Replayed Paper.BooleanAlgebra.GeneratedRestriction
+warning: Paper/BooleanAlgebra/GeneratedRestriction.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1271/1613] Replayed Paper.BooleanAlgebra.InsertionProperties
+warning: Paper/BooleanAlgebra/InsertionProperties.lean:102:46: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hu]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Paper/BooleanAlgebra/InsertionProperties.lean:122:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1278/1613] Replayed Paper.BooleanAlgebra.RelativeIntervalRecursion
+warning: Paper/BooleanAlgebra/RelativeIntervalRecursion.lean:93:7: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1280/1613] Replayed Paper.BooleanAlgebra.ComplementaryIntervalRestart
+warning: Paper/BooleanAlgebra/ComplementaryIntervalRestart.lean:70:7: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1283/1613] Replayed Paper.Tree.BranchRestrictions
+warning: Paper/Tree/BranchRestrictions.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1286/1613] Replayed Paper.BooleanAlgebra.GeneratingCells
+warning: Paper/BooleanAlgebra/GeneratingCells.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1287/1613] Replayed Paper.Tree.PreparationCutoff
+warning: Paper/Tree/PreparationCutoff.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/PreparationCutoff.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/PreparationCutoff.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1288/1613] Replayed Paper.Tree.BranchRestrictionData
+warning: Paper/Tree/BranchRestrictionData.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/BranchRestrictionData.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1305/1613] Replayed Paper.SetTheory.DeltaSystem
+warning: Paper/SetTheory/DeltaSystem.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/SetTheory/DeltaSystem.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/SetTheory/DeltaSystem.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1307/1613] Replayed Paper.Tree.Knaster
+warning: Paper/Tree/Knaster.lean: imports `Mathlib.SetTheory.Cardinal.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1309/1613] Replayed Paper.Tree.BoundedSupportCardinality
+warning: Paper/Tree/BoundedSupportCardinality.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1315/1613] Replayed Paper.BooleanAlgebra.GeneratedSize
+warning: Paper/BooleanAlgebra/GeneratedSize.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedSize.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedSize.lean: imports `Mathlib.Data.W.Cardinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/GeneratedSize.lean:51:50: Variable name `hpow` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hpow
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1317/1613] Replayed Paper.BooleanAlgebra.KnasterOrderIso
+warning: Paper/BooleanAlgebra/KnasterOrderIso.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1318/1613] Replayed Paper.BooleanAlgebra.SmallModel
+warning: Paper/BooleanAlgebra/SmallModel.lean: imports `Mathlib.Order.BooleanAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/SmallModel.lean: imports `Mathlib.SetTheory.Ordinal.Univ` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1321/1613] Replayed Paper.BooleanAlgebra.InsertionChainRedenseStep
+warning: Paper/BooleanAlgebra/InsertionChainRedenseStep.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1324/1613] Replayed Paper.BooleanAlgebra.MaximalFamily
+warning: Paper/BooleanAlgebra/MaximalFamily.lean: imports `Mathlib.Data.Set.Pairwise.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/MaximalFamily.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/MaximalFamily.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/MaximalFamily.lean:29:31: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1325/1613] Replayed Paper.BooleanAlgebra.DenseCCCJoins
+warning: Paper/BooleanAlgebra/DenseCCCJoins.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/DenseCCCJoins.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1327/1613] Replayed Paper.BooleanAlgebra.FiniteJoinDistribution
+warning: Paper/BooleanAlgebra/FiniteJoinDistribution.lean: imports `Mathlib.Data.Finset.Insert` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteJoinDistribution.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteJoinDistribution.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1339/1613] Replayed Paper.Tree.TripleLength
+warning: Paper/Tree/TripleLength.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1340/1613] Replayed Paper.Tree.RestrictionShape
+warning: Paper/Tree/RestrictionShape.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1345/1613] Replayed Paper.Tree.TerminalOfLength
+warning: Paper/Tree/TerminalOfLength.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1347/1613] Replayed Paper.Tree.RestrictEarlierEntry
+warning: Paper/Tree/RestrictEarlierEntry.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1355/1613] Replayed Paper.Tree.ScalarEntryShape
+warning: Paper/Tree/ScalarEntryShape.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1362/1613] Replayed Paper.Tree.CutOrderRecord
+warning: Paper/Tree/CutOrderRecord.lean: imports `Mathlib.Order.WellFounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1365/1613] Replayed Paper.Tree.FirstExitPrimitiveDefinitions
+warning: Paper/Tree/FirstExitPrimitiveDefinitions.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1366/1613] Replayed Paper.Tree.FirstExitPrimitiveDefinability
+warning: Paper/Tree/FirstExitPrimitiveDefinability.lean:64:42: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1367/1613] Replayed Paper.Tree.InitialSegmentShape
+warning: Paper/Tree/InitialSegmentShape.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1368/1613] Replayed Paper.ModelTheory.QuantifierFreeSubstitution
+warning: Paper/ModelTheory/QuantifierFreeSubstitution.lean: imports `Mathlib.ModelTheory.Complexity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1371/1613] Replayed Paper.Tree.TermNormalForm
+warning: Paper/Tree/TermNormalForm.lean: imports `Mathlib.ModelTheory.Semantics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1437/1613] Replayed Paper.Tree.SingletonControlTransfer
+warning: Paper/Tree/SingletonControlTransfer.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/SingletonControlTransfer.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1448/1613] Replayed Paper.Tree.FirstExitRecordPacking
+warning: Paper/Tree/FirstExitRecordPacking.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1449/1613] Replayed Paper.Tree.FirstExitMixedRecord
+warning: Paper/Tree/FirstExitMixedRecord.lean:82:23: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/FirstExitMixedRecord.lean:83:5: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1450/1613] Replayed Paper.Tree.PureRestrictionTests
+warning: Paper/Tree/PureRestrictionTests.lean:20:54: This simp argument is unused:
+  List.getElem?_take
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RawNode.rawPrefix, RawNode.entry, List.getElem?_append, List.getElem?_map, hik, hit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:21:28: This simp argument is unused:
+  List.getElem?_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RawNode.rawPrefix, RawNode.entry, List.getElem?_take, List.getElem?_append, hik, hit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:33:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:145:33: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:145:45: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:164:62: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hlen, hi', hki, hke, hyki, hyke, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:164:66: This simp argument is unused:
+  hi'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hlen, hi, hki, hke, hyki, hyke, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:164:71: This simp argument is unused:
+  hki
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hlen, hi, hi', hke, hyki, hyke, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:164:76: This simp argument is unused:
+  hke
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hlen, hi, hi', hki, hyki, hyke, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:165:32: This simp argument is unused:
+  Nat.min_eq_left hi.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hlen, hi, hi', hki, hke, hyki, hyke, List.length_take, Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:166:66: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hke, hk', hkl, hlen, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:166:75: This simp argument is unused:
+  hkl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hke, hk, hk', hlen, List.length_take, Nat.min_eq_left hi.le,
+    Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:167:32: This simp argument is unused:
+  Nat.min_eq_left hi.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hke, hk, hk', hkl, hlen, List.length_take, Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:184:35: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:184:47: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:187:8: This simp argument is unused:
+  Nat.min_eq_left hi.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [entryTest, entryLess, List.length_take, Nat.min_eq_left hi'.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:192:31: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/PureRestrictionTests.lean:192:33: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/PureRestrictionTests.lean:192:48: Variable name `hlen` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlen
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/PureRestrictionTests.lean:207:52: This simp argument is unused:
+  hji
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hkj, hkej]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:211:52: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hkj, hkei]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:217:58: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hkj, hkei, hkej, hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:217:63: This simp argument is unused:
+  hji
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [entryTest, entryLess, hki, hkj, hkei, hkej, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Paper/Tree/PureRestrictionTests.lean:242:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:242:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:242:35: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:242:47: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:247:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:247:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:247:35: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:247:47: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:252:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:252:22: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:252:35: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:252:47: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/Tree/PureRestrictionTests.lean:309:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Paper/Tree/PureRestrictionTests.lean:330:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [1454/1613] Replayed Paper.Tree.LengthCode
+warning: Paper/Tree/LengthCode.lean: imports `Mathlib.SetTheory.Ordinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1455/1613] Replayed Paper.FiniteRecordEncoding
+warning: Paper/FiniteRecordEncoding.lean: imports `Mathlib.Logic.Encodable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1457/1613] Replayed Paper.Tree.FiniteControl
+warning: Paper/Tree/FiniteControl.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1458/1613] Replayed Paper.Tree.LanguageCountable
+warning: Paper/Tree/LanguageCountable.lean: imports `Mathlib.Data.Nat.Pairing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1459/1613] Replayed Paper.Tree.QFTypeCardinality
+warning: Paper/Tree/QFTypeCardinality.lean: imports `Mathlib.ModelTheory.Encoding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1460/1613] Replayed Paper.Tree.TypeFromSingletonsOver
+warning: Paper/Tree/TypeFromSingletonsOver.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/TypeFromSingletonsOver.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1461/1613] Replayed Paper.SetTheory.CardinalParameters
+warning: Paper/SetTheory/CardinalParameters.lean: imports `Mathlib.SetTheory.Cardinal.Continuum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/SetTheory/CardinalParameters.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1463/1613] Replayed Paper.Tree.FiniteScalarSupport
+warning: Paper/Tree/FiniteScalarSupport.lean: imports `Mathlib.Data.Fintype.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1465/1613] Replayed Paper.Tree.OneStep
+warning: Paper/Tree/OneStep.lean: imports `Mathlib.SetTheory.Cardinal.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/OneStep.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1466/1613] Replayed Paper.Ordinal.BoundsCofinality
+warning: Paper/Ordinal/BoundsCofinality.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/BoundsCofinality.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1467/1613] Replayed Paper.Tree.CutExhaustion
+warning: Paper/Tree/CutExhaustion.lean: imports `Mathlib.Data.Fintype.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/CutExhaustion.lean:52:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1468/1613] Replayed Paper.Ordinal.ClubStationary
+warning: Paper/Ordinal/ClubStationary.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1469/1613] Replayed Paper.Ordinal.ClubMathlib
+warning: Paper/Ordinal/ClubMathlib.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1471/1613] Replayed Paper.Ordinal.TailClub
+warning: Paper/Ordinal/TailClub.lean:37:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Ordinal/TailClub.lean:28:5: Variable name `hκ_uncountable` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ_uncountable
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1475/1613] Replayed Paper.Tree.JointTypeFromSingletons
+warning: Paper/Tree/JointTypeFromSingletons.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Tree/JointTypeFromSingletons.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1476/1613] Replayed Targets.ExternalParameters
+warning: Targets/ExternalParameters.lean: imports `Mathlib.Data.Set.Finite.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1477/1613] Replayed Paper.Codes.ShapeCardinality
+warning: Paper/Codes/ShapeCardinality.lean: imports `Mathlib.ModelTheory.Encoding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Codes/ShapeCardinality.lean: imports `Mathlib.SetTheory.Cardinal.Continuum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1504/1613] Replayed Paper.Order.FinitePrefix
+warning: Paper/Order/FinitePrefix.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Order/FinitePrefix.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1505/1613] Replayed Paper.Codes.ShapeSlotRanks
+warning: Paper/Codes/ShapeSlotRanks.lean: imports `Mathlib.Data.List.Lex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Codes/ShapeSlotRanks.lean: imports `Mathlib.SetTheory.Ordinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1514/1613] Replayed Paper.BooleanAlgebra.ComplementaryOmission
+warning: Paper/BooleanAlgebra/ComplementaryOmission.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1515/1613] Replayed Paper.BooleanAlgebra.OrdinaryRepresentation
+warning: Paper/BooleanAlgebra/OrdinaryRepresentation.lean: imports `Mathlib.Order.BooleanAlgebra.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1516/1613] Replayed Paper.BooleanAlgebra.Expansion
+warning: Paper/BooleanAlgebra/Expansion.lean: imports `Mathlib.Data.Finset.Lattice.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/Expansion.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1519/1613] Replayed Paper.BooleanAlgebra.FixingDenseSubalgebra
+warning: Paper/BooleanAlgebra/FixingDenseSubalgebra.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FixingDenseSubalgebra.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1521/1613] Replayed Paper.BooleanAlgebra.CountableCofinalUnion
+warning: Paper/BooleanAlgebra/CountableCofinalUnion.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/CountableCofinalUnion.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1522/1613] Replayed Paper.BooleanAlgebra.CountableDisjointCover
+warning: Paper/BooleanAlgebra/CountableDisjointCover.lean: imports `Mathlib.Order.Zorn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1523/1613] Replayed Paper.Ordinal.LimitClub
+warning: Paper/Ordinal/LimitClub.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1525/1613] Replayed Paper.Ordinal.ContinuousCofinal
+warning: Paper/Ordinal/ContinuousCofinal.lean: imports `Mathlib.SetTheory.Ordinal.FundamentalSequence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Ordinal/ContinuousCofinal.lean: imports `Mathlib.Order.IsNormal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1526/1613] Replayed Paper.BooleanAlgebra.ContinuousRegularUnion
+warning: Paper/BooleanAlgebra/ContinuousRegularUnion.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/ContinuousRegularUnion.lean: imports `Mathlib.SetTheory.Cardinal.Cofinality.Club` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/ContinuousRegularUnion.lean: imports `Mathlib.SetTheory.Cardinal.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/ContinuousRegularUnion.lean:85:23: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1533/1613] Replayed Paper.BooleanAlgebra.DenseCompletionSize
+warning: Paper/BooleanAlgebra/DenseCompletionSize.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1663/2121] Replayed Paper.BooleanAlgebra.DirectedBooleanLimit
+warning: Paper/BooleanAlgebra/DirectedBooleanLimit.lean: imports `Mathlib.Algebra.Colimit.DirectLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/DirectedBooleanLimit.lean: imports `Mathlib.Algebra.Ring.BooleanRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/DirectedBooleanLimit.lean: imports `Mathlib.SetTheory.Cardinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1666/2121] Replayed Paper.BooleanAlgebra.FiniteCofiniteDense
+warning: Paper/BooleanAlgebra/FiniteCofiniteDense.lean: imports `Mathlib.Data.Set.Countable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteCofiniteDense.lean: imports `Mathlib.SetTheory.Cardinal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FiniteCofiniteDense.lean:37:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hx
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [1667/2121] Replayed Paper.BooleanAlgebra.LegacyIntervalTerms
+warning: Paper/BooleanAlgebra/LegacyIntervalTerms.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/LegacyIntervalTerms.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1668/2121] Replayed Paper.BooleanAlgebra.FiniteIntervalRepresentation
+warning: Paper/BooleanAlgebra/FiniteIntervalRepresentation.lean:59:13: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1678/2121] Replayed Paper.BooleanAlgebra.FreeUltrafilter
+warning: Paper/BooleanAlgebra/FreeUltrafilter.lean: imports `Mathlib.Data.Set.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FreeUltrafilter.lean: imports `Mathlib.Data.Set.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FreeUltrafilter.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/FreeUltrafilter.lean: imports `Mathlib.Order.PFilter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1681/2121] Replayed Paper.BooleanAlgebra.InitialScheduledStage
+warning: Paper/BooleanAlgebra/InitialScheduledStage.lean: imports `Mathlib.Order.Hom.CompleteLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1682/2121] Replayed Paper.BooleanAlgebra.InsertionChainWellFormed
+warning: Paper/BooleanAlgebra/InsertionChainWellFormed.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionChainWellFormed.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionChainWellFormed.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionChainWellFormed.lean:159:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Paper/BooleanAlgebra/InsertionChainWellFormed.lean:244:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [1683/2121] Replayed Paper.BooleanAlgebra.Kernel
+warning: Paper/BooleanAlgebra/Kernel.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1684/2121] Replayed Paper.BooleanAlgebra.InsertionExtension
+warning: Paper/BooleanAlgebra/InsertionExtension.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionExtension.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionExtension.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanAlgebra/InsertionExtension.lean:89:29: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [he] at hq_u
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Paper/BooleanAlgebra/InsertionExtension.lean:142:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/BooleanAlgebra/InsertionExtension.lean:367:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1685/2121] Replayed Paper.Ordinal.PairReservation
+warning: Paper/Ordinal/PairReservation.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1688/2121] Replayed Paper.BooleanAlgebra.KernelJoinDensity
+warning: Paper/BooleanAlgebra/KernelJoinDensity.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1690/2121] Replayed Paper.Order.CoherentRecursion
+warning: Paper/Order/CoherentRecursion.lean: imports `Mathlib.Order.WellFounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1702/2121] Replayed Paper.BooleanRetraction
+warning: Paper/BooleanRetraction.lean: imports `Mathlib.Order.Hom.BoundedLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/BooleanRetraction.lean: imports `Mathlib.Order.BooleanSubalgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1703/2121] Replayed Paper.BooleanAlgebra.SplitQuotientRetraction
+warning: Paper/BooleanAlgebra/SplitQuotientRetraction.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1706/2121] Replayed Paper.SetTheory.StrongLimit
+warning: Paper/SetTheory/StrongLimit.lean: imports `Mathlib.SetTheory.Cardinal.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2375/2635] Replayed Paper.Topology.TestSpaceCategory
+warning: Paper/Topology/TestSpaceCategory.lean: imports `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/TestSpaceCategory.lean: imports `Mathlib.Topology.Category.CompHaus.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/TestSpaceCategory.lean: imports `Mathlib.Topology.ContinuousMap.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2376/2635] Replayed Paper.Topology.CoveringFamily
+warning: Paper/Topology/CoveringFamily.lean: imports `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/CoveringFamily.lean: imports `Mathlib.Topology.Category.CompHaus.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/CoveringFamily.lean: imports `Mathlib.Topology.ContinuousMap.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2421/2635] Replayed Paper.Topology.TestSpaceOverlap
+warning: Paper/Topology/TestSpaceOverlap.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/TestSpaceOverlap.lean: imports `Mathlib.Topology.Category.CompHaus.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2453/2635] Replayed Paper.Topology.CoveringCoverage
+warning: Paper/Topology/CoveringCoverage.lean: imports `Mathlib.CategoryTheory.Sites.Coverage` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2454/2635] Replayed Paper.Topology.GeneratedTopology
+warning: Paper/Topology/GeneratedTopology.lean: imports `Mathlib.CategoryTheory.Sites.Coverage` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2457/2635] Replayed Paper.CategoryTheory.Presheaf
+warning: Paper/CategoryTheory/Presheaf.lean: imports `Mathlib.Algebra.Category.Grp.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2458/2635] Replayed Paper.CategoryTheory.PresheafMorphism
+warning: Paper/CategoryTheory/PresheafMorphism.lean: imports `Mathlib.CategoryTheory.NatTrans` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2461/2635] Replayed Paper.CategoryTheory.AddCommGrpSheafForget
+warning: Paper/CategoryTheory/AddCommGrpSheafForget.lean: imports `Mathlib.Algebra.Category.Grp.ForgetCorepresentable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/AddCommGrpSheafForget.lean: imports `Mathlib.CategoryTheory.Sites.Sheaf` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2462/2635] Replayed Paper.CategoryTheory.OverlapCompatibility
+warning: Paper/CategoryTheory/OverlapCompatibility.lean: imports `Mathlib.CategoryTheory.Sites.IsSheafFor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2465/2635] Replayed Paper.CategoryTheory.CondensedAbelian
+warning: Paper/CategoryTheory/CondensedAbelian.lean: imports `Mathlib.CategoryTheory.Sites.Sheaf` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/CondensedAbelian.lean: imports `Mathlib.CategoryTheory.Sites.Coverage` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2467/2635] Replayed Paper.CategoryTheory.EmptyCoverZero
+warning: Paper/CategoryTheory/EmptyCoverZero.lean: imports `Mathlib.Algebra.Category.Grp.Zero` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2468/2635] Replayed Paper.CategoryTheory.BoundedCondensed
+warning: Paper/CategoryTheory/BoundedCondensed.lean: imports `Mathlib.CategoryTheory.Sites.Coverage` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedCondensed.lean: imports `Mathlib.CategoryTheory.Sites.Sheaf` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2529/2635] Replayed Paper.CategoryTheory.AbelianSheafification
+warning: Paper/CategoryTheory/AbelianSheafification.lean: imports `Mathlib.CategoryTheory.Sites.Sheafification` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/AbelianSheafification.lean: imports `Mathlib.CategoryTheory.Sites.LeftExact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/AbelianSheafification.lean: imports `Mathlib.Algebra.Category.Grp.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/AbelianSheafification.lean: imports `Mathlib.Algebra.Category.Grp.FilteredColimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/AbelianSheafification.lean: imports `Mathlib.Algebra.Category.Grp.Colimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2530/2635] Replayed Paper.CategoryTheory.SitePair
+warning: Paper/CategoryTheory/SitePair.lean: imports `Mathlib.CategoryTheory.Functor.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SitePair.lean: imports `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SitePair.lean: imports `Mathlib.CategoryTheory.Sites.Sheaf` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SitePair.lean: imports `Mathlib.Topology.Category.CompHausLike.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SitePair.lean:39:28: Variable name `U` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _U
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2532/2635] Replayed Paper.Topology.TestSpaceSmall
+warning: Paper/Topology/TestSpaceSmall.lean: imports `Mathlib.CategoryTheory.ObjectProperty.Small` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/TestSpaceSmall.lean: imports `Mathlib.Topology.Homeomorph.TransferInstance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2582/2635] Replayed Paper.CategoryTheory.BoundedLeftKan
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.Algebra.Category.Grp.Colimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.Algebra.Category.Grp.FilteredColimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.Algebra.Category.Grp.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.CategoryTheory.Comma.StructuredArrow.Small` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.CategoryTheory.Functor.KanExtension.Adjunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.CategoryTheory.Limits.EssentiallySmall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedLeftKan.lean: imports `Mathlib.CategoryTheory.Sites.Equivalence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2587/2635] Replayed Paper.Topology.SmallCoverRefinement
+warning: Paper/Topology/SmallCoverRefinement.lean:60:5: Variable name `hκ'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2588/2635] Replayed Paper.CategoryTheory.BoundedSiteCocontinuous
+warning: Paper/CategoryTheory/BoundedSiteCocontinuous.lean: imports `Mathlib.CategoryTheory.Sites.CoverLifting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2589/2635] Replayed Paper.CategoryTheory.BoundedSiteLargeAdjunction
+warning: Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean: imports `Mathlib.CategoryTheory.Adjunction.FullyFaithful` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean: imports `Mathlib.CategoryTheory.Adjunction.Restrict` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean: imports `Mathlib.CategoryTheory.Functor.KanExtension.Adjunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean: imports `Mathlib.CategoryTheory.Sites.LocallyBijective` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean: imports `Mathlib.CategoryTheory.Sites.PreservesLocallyBijective` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2594/2635] Replayed Paper.CategoryTheory.FreeCondensed
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.CategoryTheory.Sites.Sheafification` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.CategoryTheory.Sites.LeftExact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.Algebra.Category.Grp.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.Algebra.Category.Grp.FilteredColimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.Algebra.Category.Grp.Adjunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.CategoryTheory.Yoneda` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensed.lean: imports `Mathlib.CategoryTheory.Whiskering` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2595/2635] Replayed Paper.CategoryTheory.FreeEvaluation
+warning: Paper/CategoryTheory/FreeEvaluation.lean: imports `Mathlib.CategoryTheory.Adjunction.Whiskering` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2600/2635] Replayed Paper.CategoryTheory.SplitKernel
+warning: Paper/CategoryTheory/SplitKernel.lean: imports `Mathlib.Algebra.Category.Grp.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SplitKernel.lean: imports `Mathlib.CategoryTheory.Preadditive.Biproducts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SplitKernel.lean: imports `Mathlib.CategoryTheory.Sites.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2602/2635] Replayed Paper.CategoryTheory.SplitKernelPreservation
+warning: Paper/CategoryTheory/SplitKernelPreservation.lean: imports `Mathlib.CategoryTheory.Adjunction.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/SplitKernelPreservation.lean: imports `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2635] Replayed Paper.CategoryTheory.BoundedSiteFullyFaithful
+warning: Paper/CategoryTheory/BoundedSiteFullyFaithful.lean: imports `Mathlib.CategoryTheory.Adjunction.FullyFaithful` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/BoundedSiteFullyFaithful.lean: imports `Mathlib.CategoryTheory.Adjunction.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2635] Replayed Paper.CategoryTheory.ColimitPreservation
+warning: Paper/CategoryTheory/ColimitPreservation.lean: imports `Mathlib.CategoryTheory.Adjunction.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2653/3044] Replayed Paper.CategoryTheory.CompactnessCommonImage
+warning: Paper/CategoryTheory/CompactnessCommonImage.lean: imports `Mathlib.CategoryTheory.Presentable.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2655/3044] Replayed Paper.CategoryTheory.LocalSheafification
+warning: Paper/CategoryTheory/LocalSheafification.lean: imports `Mathlib.Algebra.Category.Grp.Colimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalSheafification.lean: imports `Mathlib.Algebra.Category.Grp.FilteredColimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalSheafification.lean: imports `Mathlib.Algebra.Category.Grp.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalSheafification.lean: imports `Mathlib.CategoryTheory.Sites.LocallySurjective` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2710/3044] Replayed Paper.CategoryTheory.LocalLift
+warning: Paper/CategoryTheory/LocalLift.lean: imports `Mathlib.Algebra.Category.Grp.Abelian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalLift.lean: imports `Mathlib.Algebra.Category.Grp.EpiMono` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalLift.lean: imports `Mathlib.CategoryTheory.Sites.Abelian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/LocalLift.lean: imports `Mathlib.CategoryTheory.Sites.EpiMono` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2712/3044] Replayed Paper.Topology.FiniteCoverPartition
+warning: Paper/Topology/FiniteCoverPartition.lean: imports `Mathlib.Topology.ExtremallyDisconnected` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/FiniteCoverPartition.lean: imports `Mathlib.Topology.ContinuousMap.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/FiniteCoverPartition.lean: imports `Mathlib.Topology.Defs.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/FiniteCoverPartition.lean: imports `Mathlib.Topology.Clopen` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2713/3044] Replayed Paper.Topology.ClopenTestSpace
+warning: Paper/Topology/ClopenTestSpace.lean: imports `Mathlib.Topology.Sets.Closeds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/ClopenTestSpace.lean: imports `Mathlib.SetTheory.Cardinal.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2714/3044] Replayed Paper.CategoryTheory.ExtremallyDisconnectedEvaluation
+warning: Paper/CategoryTheory/ExtremallyDisconnectedEvaluation.lean: imports `Mathlib.CategoryTheory.Sites.Sheaf` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/ExtremallyDisconnectedEvaluation.lean:73:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/CategoryTheory/ExtremallyDisconnectedEvaluation.lean:113:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2715/3044] Replayed Paper.Topology.ClopenMapExtension
+warning: Paper/Topology/ClopenMapExtension.lean: imports `Mathlib.Topology.ContinuousMap.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/ClopenMapExtension.lean: imports `Mathlib.Topology.Clopen` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2716/3044] Replayed Paper.Topology.LocallyClosedNowhereDense
+warning: Paper/Topology/LocallyClosedNowhereDense.lean: imports `Mathlib.Topology.GDelta.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2717/3044] Replayed Paper.Topology.FiniteLocallyClosedCover
+warning: Paper/Topology/FiniteLocallyClosedCover.lean: imports `Mathlib.Basic.Finite.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/FiniteLocallyClosedCover.lean: imports `Mathlib.Topology.Defs.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2718/3044] Replayed Paper.Topology.FiniteBranchClopenSurjection
+warning: Paper/Topology/FiniteBranchClopenSurjection.lean: imports `Mathlib.Topology.InductiveDimension.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/FiniteBranchClopenSurjection.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2720/3044] Replayed Paper.CategoryTheory.FiniteBranch
+warning: Paper/CategoryTheory/FiniteBranch.lean: imports `Mathlib.Topology.Defs.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FiniteBranch.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2721/3044] Replayed Paper.Topology.ExtremallyDisconnected
+warning: Paper/Topology/ExtremallyDisconnected.lean: imports `Mathlib.Topology.ExtremallyDisconnected` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2722/3044] Replayed Paper.Topology.PointMaps
+warning: Paper/Topology/PointMaps.lean: imports `Mathlib.Topology.ContinuousMap.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2723/3044] Replayed Paper.CategoryTheory.FreeCondensedPoint
+warning: Paper/CategoryTheory/FreeCondensedPoint.lean: imports `Mathlib.GroupTheory.FreeAbelianGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensedPoint.lean: imports `Mathlib.Algebra.Category.Grp.Adjunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensedPoint.lean:127:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2725/3044] Replayed Paper.CategoryTheory.FiniteBranchExistence
+warning: Paper/CategoryTheory/FiniteBranchExistence.lean:117:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2737/3044] Replayed Paper.Topology.RetractClopenObstruction
+warning: Paper/Topology/RetractClopenObstruction.lean: imports `Mathlib.Topology.Category.Stonean.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/RetractClopenObstruction.lean: imports `Mathlib.Topology.ContinuousMap.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/RetractClopenObstruction.lean: imports `Mathlib.Topology.Defs.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/RetractClopenObstruction.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2738/3044] Replayed Paper.CategoryTheory.FactorizationClopen
+warning: Paper/CategoryTheory/FactorizationClopen.lean: imports `Mathlib.CategoryTheory.Limits.Shapes.Kernels` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FactorizationClopen.lean: imports `Mathlib.CategoryTheory.Preadditive.Biproducts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FactorizationClopen.lean: imports `Mathlib.CategoryTheory.Sites.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2739/3044] Replayed Paper.CategoryTheory.FilteredColimitFiniteEqualities
+warning: Paper/CategoryTheory/FilteredColimitFiniteEqualities.lean: imports `Mathlib.CategoryTheory.Limits.Types.Filtered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2740/3044] Replayed Paper.CategoryTheory.FilteredColimitFiniteRepresentatives
+warning: Paper/CategoryTheory/FilteredColimitFiniteRepresentatives.lean: imports `Mathlib.CategoryTheory.Limits.Types.Filtered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2741/3044] Replayed Paper.CategoryTheory.FilteredEvaluation
+warning: Paper/CategoryTheory/FilteredEvaluation.lean: imports `Mathlib.CategoryTheory.Limits.Filtered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2742/3044] Replayed Paper.CategoryTheory.GlobalCondensedPresentation
+warning: Paper/CategoryTheory/GlobalCondensedPresentation.lean: imports `Mathlib.CategoryTheory.Localization.Construction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2745/3044] Replayed Paper.CategoryTheory.FreeCompactProjective
+warning: Paper/CategoryTheory/FreeCompactProjective.lean: imports `Mathlib.CategoryTheory.Preadditive.Projective.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCompactProjective.lean: imports `Mathlib.CategoryTheory.Presentable.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCompactProjective.lean: imports `Mathlib.Topology.ExtremallyDisconnected` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2746/3044] Replayed Paper.CategoryTheory.FreeCondensedFiniteCoproducts
+warning: Paper/CategoryTheory/FreeCondensedFiniteCoproducts.lean: imports `Mathlib.CategoryTheory.Preadditive.Biproducts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeCondensedFiniteCoproducts.lean: imports `Mathlib.CategoryTheory.Sites.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2750/3044] Replayed Paper.CategoryTheory.FreeKernelBranchCover
+warning: Paper/CategoryTheory/FreeKernelBranchCover.lean: imports `Mathlib.Algebra.FreeAbelianGroup.Finsupp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2751/3044] Replayed Paper.CategoryTheory.FreeKernelFactorization
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.CategoryTheory.Limits.Shapes.Kernels` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.CategoryTheory.Preadditive.Biproducts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.CategoryTheory.Sites.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.SetTheory.Cardinal.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.Topology.ExtremallyDisconnected` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/CategoryTheory/FreeKernelFactorization.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2754/3044] Replayed Paper.CategoryTheory.LocalizationMultiplicativeClosure
+warning: Paper/CategoryTheory/LocalizationMultiplicativeClosure.lean: imports `Mathlib.CategoryTheory.Localization.Predicate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2755/3044] Replayed Paper.SetTheory.LargerStrongLimit
+warning: Paper/SetTheory/LargerStrongLimit.lean: imports `Mathlib.SetTheory.Cardinal.Aleph` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2757/3044] Replayed Paper.CategoryTheory.GlobalCondensedFractions
+warning: Paper/CategoryTheory/GlobalCondensedFractions.lean: imports `Mathlib.CategoryTheory.Localization.CalculusOfFractions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2778/3044] Replayed Paper.CategoryTheory.GlobalCondensedProjective
+warning: Paper/CategoryTheory/GlobalCondensedProjective.lean: imports `Mathlib.CategoryTheory.Preadditive.Projective.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2779/3044] Replayed Paper.CategoryTheory.GlobalCondensedComparison
+warning: Paper/CategoryTheory/GlobalCondensedComparison.lean: imports `Mathlib.Topology.Category.Stonean.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9530/9556] Replayed Targets.TopologicalCriterion
+warning: Targets/TopologicalCriterion.lean: imports `Mathlib.CategoryTheory.Presentable.Retracts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9531/9556] Replayed Targets.BooleanRetractionObstruction
+warning: Targets/BooleanRetractionObstruction.lean: imports `Mathlib.Order.Hom.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9532/9556] Replayed Paper.Topology.Stone
+warning: Paper/Topology/Stone.lean: imports `Mathlib.Topology.Category.Profinite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/Stone.lean: imports `Mathlib.Topology.Sets.Closeds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9533/9556] Replayed Paper.Topology.StoneRepresentation
+warning: Paper/Topology/StoneRepresentation.lean: imports `Mathlib.Topology.Compactness.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9538/9556] Replayed Paper.Topology.StoneCompleteness
+warning: Paper/Topology/StoneCompleteness.lean: imports `Mathlib.Order.CompleteBooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Paper/Topology/StoneCompleteness.lean:74:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Topology/StoneCompleteness.lean:206:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Topology/StoneCompleteness.lean:207:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Topology/StoneCompleteness.lean:208:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Topology/StoneCompleteness.lean:209:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Paper/Topology/StoneCompleteness.lean:229:10: Unused tactic linter: `change (c.1 : Set X) ⊆ (V : Set X)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9540/9556] Replayed Paper.Tree.TaggedSum
+warning: Paper/Tree/TaggedSum.lean:210:29: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/TaggedSum.lean:213:5: Variable name `hxi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/TaggedSum.lean:213:20: Variable name `hxi'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxi'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/TaggedSum.lean:214:5: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Paper/Tree/TaggedSum.lean:214:21: Variable name `hv'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9542/9556] Replayed Targets.PassageToLargerSite
+warning: Targets/PassageToLargerSite.lean:71:7: Variable name `adj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _adj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Targets/PassageToLargerSite.lean:81:9: Variable name `adj'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _adj'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Targets/PassageToLargerSite.lean:82:9: Variable name `hR'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9545/9556] Replayed Paper.Condensed.Coefficients
+warning: Paper/Condensed/Coefficients.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9546/9556] Replayed Challenge
+warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:7:8: declaration uses `sorry`
+✔ [9548/9556] Built Paper.Condensed.Free (5.6s)
+⚠ [9549/9556] Built Paper.Condensed.BoundedSite (6.3s)
+warning: Paper/Condensed/BoundedSite.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9550/9556] Built Paper.Condensed.CompactProjective (5.4s)
+✔ [9551/9556] Built Paper.Condensed.FreeComparison (6.0s)
+✔ [9552/9556] Built Paper.Condensed.KernelComparison (7.9s)
+✔ [9553/9556] Built Paper.Condensed.NonfreeCompactProjective (7.0s)
+✔ [9555/9556] Built TargetsCheck (3.9s)
+Build completed successfully (9556 jobs).

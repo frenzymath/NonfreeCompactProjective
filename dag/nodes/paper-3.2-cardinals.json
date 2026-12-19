@@ -1,0 +1,35 @@
+{
+  "id": "paper-3.2-cardinals",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Definition 3.2 (Cardinality)",
+  "statement": "Cardinal numbers classify sets up to bijection; cardinal products count Cartesian products, cardinal powers count functions, and the successor cardinal is the least larger cardinal. A cardinal used as an ordinal bound means its initial ordinal.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.2 (Cardinality)",
+    "pages": [
+      10,
+      11
+    ]
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Defs",
+    "declaration": "Cardinal",
+    "relationship": "Exact cardinality, initial ordinal and successor primitives."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and source inspection",
+      "query": "cardinal cardinality initial ordinal successor and powers",
+      "scope": [
+        "Mathlib/SetTheory/Cardinal/Defs.lean",
+        "Mathlib/SetTheory/Cardinal/Arithmetic.lean"
+      ],
+      "results": "Exact Mathlib support for Cardinal, Cardinal.mk, Cardinal.ord, Cardinal.succ and cardinal exponentiation; the paper-specific package c, theta, lambda is not one declaration."
+    }
+  ]
+}

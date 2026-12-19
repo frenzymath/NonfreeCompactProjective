@@ -1,0 +1,110 @@
+{
+  "id": "paper-10.2-sheaf-equalizer",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Finite-cover equalizer criterion for bounded abelian sheaves",
+  "statement": "For a presheaf M on Cκ and a finite covering family q_j:U_j→U, the restriction map M(U)→∏_j M(U_j) together with the two projection-restriction maps ∏_j M(U_j)⇒∏_{j,k}M(U_j×_U U_k) has the sheaf property exactly when it identifies M(U) with the equalizer. Equivalently, every compatible family of sections on the U_j has a unique glued section on U. Checking this condition for all finite jointly-surjective families is equivalent to M being a sheaf for Jκ=Kκ.toGrothendieck.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      66
+    ],
+    "label": "Definition 10.2, equalizer display and sheaf paragraph"
+  },
+  "stmt_deps": [
+    "paper-10.1-covering-family",
+    "paper-10.1-overlap-closure",
+    "paper-10.1-generated-topology",
+    "paper-10.2-presheaf",
+    "mathlib-coverage-sheaf-criterion"
+  ],
+  "proof_deps": [
+    "aux-addcommgrp-sheaf-forget",
+    "paper-10.2-finite-cover-type-sheaf"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "aux-addcommgrp-sheaf-forget"
+      ],
+      "text": "Apply Paper.addCommGrpSheaf_iff_forget, which identifies categorical abelian-group sheafhood with underlying-set sheafhood without a site-size constraint."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.2-finite-cover-type-sheaf"
+      ],
+      "text": "Apply Paper.finiteCoverTypeSheafCriterion to M followed by forget AddCommGrpCat. Its object types and map functions are definitionally the section types and restriction homomorphisms in the frozen statement, so this is exactly the required finite-cover equalizer condition, including empty covers."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Presieve.IsSheafFor; Presieve.isSheaf_coverage; Presheaf.IsSheaf; Equalizer.Presieve.Arrows.sheaf_condition",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/{Coverage,EqualizerSheafCondition,Sheaf,IsSheafFor,PrecoverageToGrothendieck}.lean",
+      "results": "Mathlib defines the compatible-family/gluing condition Presieve.IsSheafFor and proves its equivalence with a fork equalizer for finite arrow families in Equalizer.Presieve.Arrows.sheaf_condition. Presieve.isSheaf_coverage transfers the condition from a Coverage to its generated Grothendieck topology, while Presheaf.IsSheaf handles AddCommGrpCat coefficients through hom-valued type presheaves.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "isSheaf_iff_isSheaf_forget; coyonedaObjIsoForget; isSheafFor_arrows_iff; ofArrows_comp_eq_of_surjective",
+      "scope": "Mathlib/CategoryTheory/Sites/{Sheaf,IsSheafFor,Coverage,Sieves/Presieve}.lean; Algebra/Category/Grp/ForgetCorepresentable.lean",
+      "results": "Used three proved bridge lemmas: concrete-overlap matching, finite-cover type sheafhood with arbitrary index universe, and unrestricted-universe underlying-set detection for abelian sheaves. No statement or definition changed. LSP local search is unavailable because the server PATH lacks rg; shell rg and direct source inspection were used.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "For the empty cover of the empty test space, the matching-family clause has one empty family and therefore forces M(∅) to have a unique element, hence to be the zero abelian group.",
+    "A one-element identity cover has the identity restriction and tautological overlap compatibility, so the criterion reduces to uniqueness of the original section.",
+    "Pairwise overlaps may be empty test spaces; the same two restriction maps and compatibility equation still apply.",
+    "The coefficient groups M(U) are unrestricted in cardinality; only the test spaces and the cover index are bounded/finite."
+  ],
+  "module": "Paper.CategoryTheory.SheafEqualizer",
+  "declaration": "Paper.sheafEqualizerCriterion",
+  "lean": {
+    "module": "Paper.CategoryTheory.SheafEqualizer",
+    "declaration": "Paper.sheafEqualizerCriterion",
+    "statement": "theorem Paper.sheafEqualizerCriterion\n    {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)\n    (M : Paper.AbelianPresheaf κ) :\n    CategoryTheory.Presheaf.IsSheaf (Paper.generatedTopology κ hκ) M ↔\n      ∀ {J : Type v} [Fintype J]\n        (U : Paper.TestSpaceCategory κ)\n        (Uj : J → Paper.TestSpaceCategory κ)\n        (q : ∀ j, Uj j ⟶ U),\n        Paper.IsCoveringFamily U Uj q →\n        ∀ (m : ∀ j, M.obj (CategoryTheory.Opposite.op (Uj j))),\n          (∀ j k,\n            M.map (Paper.testSpaceOverlapFst hκ (q j) (q k)).op (m j) =\n              M.map (Paper.testSpaceOverlapSnd hκ (q j) (q k)).op (m k)) →\n          ∃! s : M.obj (CategoryTheory.Opposite.op U), ∀ j, M.map (q j).op s = m j"
+  },
+  "formalization_notes": [
+    "Paper.sheafEqualizerCriterion is proved without any sorry. Its frozen statement and original docstring are unchanged.",
+    "Reusable results are in their own modules and DAG nodes: Paper.overlapCompatibility_iff, Paper.finiteCoverTypeSheafCriterion, and Paper.addCommGrpSheaf_iff_forget.",
+    "The proof uses the finite-cover type criterion and the abelian-group underlying-set criterion. No categorical equalizer construction is needed for the existing pointwise unique-gluing statement.",
+    "The old direct imports are transitively redundant and replaced by the two helper modules and Paper.CategoryTheory.Presheaf. All removed imports remain publicly reachable, preserving the frozen interface.",
+    "Each of the four exact delivered module files compiles separately in dependency order against a private sandbox artifact mirror. Every Lean invocation goes through tools/compile_slot.py with the standard 60-second limit. Shared library sources and artifacts are untouched.",
+    "A combined sandbox check also compiles in 2.0 seconds. Both that check and a separate check importing the compiled delivery print only propext, Classical.choice, and Quot.sound for all four declarations.",
+    "Fin reindexing and ULift preserve arbitrary index universes, including empty covers. The argument also permits empty overlaps and arbitrary coefficient-group cardinalities."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/preflight.py",
+    "result": "passed",
+    "seconds": 1.74,
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_checked_declarations": [
+      "Paper.overlapCompatibility_iff",
+      "Paper.finiteCoverTypeSheafCriterion",
+      "Paper.addCommGrpSheaf_iff_forget",
+      "Paper.sheafEqualizerCriterion"
+    ],
+    "statement_unchanged": true,
+    "definitions_unchanged": true,
+    "docstrings_unchanged": true,
+    "edge_checks": "Fin reindexing and ULift work with empty families; arbitrary index and value universes are retained; no nonemptiness, regularity, or value-cardinality assumption is introduced.",
+    "frozen_interface_changes": [],
+    "removed_imports_publicly_reachable": true,
+    "maximum_line_width": 95,
+    "module_compile_result": "passed",
+    "module_compile_gate": "tools/compile_slot.py timeout 60",
+    "axiom_log": "lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/axioms.log",
+    "module_check_log": "lean/.sandbox/w020/s3-paper-10.2-sheaf-equalizer/module-check.json"
+  },
+  "proof_author": "agent"
+}

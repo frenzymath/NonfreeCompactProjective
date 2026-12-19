@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-category-localization-construction",
+  "kind": "definition",
+  "status": "mathlib",
+  "label": "Explicit localization of a category at a morphism property",
+  "statement": "For a category C and a morphism property W, W.Localization is the quotient of the path category obtained by adding formal inverses to arrows in W. Its functor W.Q preserves bounded identities and composition, and wIso gives the specified inverse of every W-arrow. No existence axiom for category data is required.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory/Localization/Construction.lean"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing DAG",
+      "date": "2026-11-15",
+      "query": "MorphismProperty.Localization; MorphismProperty.Q; Localization.Construction.wIso",
+      "results": "Exact explicit path-quotient construction found in Mathlib.CategoryTheory.Localization.Construction."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.CategoryTheory.Localization.Construction",
+    "declarations": [
+      "CategoryTheory.MorphismProperty.Localization",
+      "CategoryTheory.MorphismProperty.Q",
+      "CategoryTheory.Localization.Construction.wIso"
+    ],
+    "specialization": "Apply to globalCondensedTransitions on BoundedCondensedRepresentative."
+  }
+}

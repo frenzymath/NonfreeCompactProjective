@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-essentially-small-local-bijections",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Transport the local-bijection characterization from a small site model",
+  "statement": "For an essentially w-small category C with topology J and a concrete coefficient category A, suppose the required limits indexed by StructuredArrow X (equivSmallModel C).inverse.op exist. If the topology induced on the w-small model satisfies WEqualsLocallyBijective A, then J satisfies WEqualsLocallyBijective A as well. Thus the local properties of sheafification can be used without making the values as large as the original object universe of C.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.Sites.Equivalence; Mathlib.CategoryTheory.Limits.EssentiallySmall"
+  },
+  "stmt_deps": [
+    "mathlib-sheafification-local-properties"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.Equivalence",
+      "Mathlib.CategoryTheory.Limits.EssentiallySmall"
+    ],
+    "declarations": [
+      "CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall",
+      "CategoryTheory.Limits.hasLimitsOfShape_of_essentiallySmall"
+    ]
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall; CategoryTheory.Limits.hasLimitsOfShape_of_essentiallySmall",
+      "scope": "Current DAG and Mathlib/CategoryTheory",
+      "results": "Sites.Equivalence directly transports the characterization from the chosen small model. The requisite structured-arrow categories are essentially u-small here, and AddCommGrpCat.{u} has their limits. The exact bounded-site specialization compiled in Probe.lean; no new generic Lean theorem is needed.",
+      "date": "2026-11-15"
+    }
+  ]
+}

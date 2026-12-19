@@ -1,0 +1,50 @@
+{
+  "id": "paper-6.1-completion",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 6.1 (Completion)",
+  "statement": "For a Boolean algebra A, a completion is a complete Boolean algebra C together with a Boolean embedding A -> C whose image is order dense: every positive c in C lies above the image of a positive a in A. The embedding is part of the completion data.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.1 (Completion)",
+    "pages": [
+      35
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-algebra",
+    "mathlib-boolean-hom",
+    "mathlib-complete-boolean-algebra",
+    "paper-8.1-order-density"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Boolean.*[Cc]ompletion|[Cc]ompletion.*Boolean in Mathlib",
+      "results": "No Boolean-algebra completion with an order-dense embedding was found; uniform and additive-group completions are different objects.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and source inspection (pinned local Mathlib v4.35.0)",
+      "query": "Boolean.*Completion|Completion.*Boolean throughout Mathlib; BoundedLatticeHom, map_compl', CompleteBooleanAlgebra; existing project declarations",
+      "results": "No matching bundled Boolean completion data was found. BoundedLatticeHom together with Function.Injective gives the required Boolean embedding; map_compl' supplies complement preservation. CompleteBooleanAlgebra shares its complete-lattice and Boolean structures. Reused Paper.IsOrderDense on Set.range embedding.",
+      "date": "2026-11-15"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CompletionData",
+    "declaration": "Paper.BooleanCompletionData",
+    "declarations": [
+      "Paper.BooleanCompletionData",
+      "Paper.BooleanCompletionData.Carrier",
+      "Paper.BooleanCompletionData.completeBooleanAlgebra",
+      "Paper.BooleanCompletionData.embedding",
+      "Paper.BooleanCompletionData.embedding_injective",
+      "Paper.BooleanCompletionData.orderDense"
+    ],
+    "statement": "universe u v\n\nnamespace Paper\n\n/-- A completion of a Boolean algebra `A` (Definition 6.1, p. 35 of\n`literature/nonfree_tree_algebra_lecture.pdf`), including the specified embedding.\n\nThe range of an injective Boolean homomorphism is the copy of `A` contained in the completion.\nDensity means that every positive element of the completion bounds a positive element of that\nrange, exactly as in Definitions 3.28 and 8.1. -/\nstructure BooleanCompletionData (A : Type u) [BooleanAlgebra A] where\n  /-- The underlying type of the complete algebra in Definition 6.1. -/\n  Carrier : Type v\n  /-- All subsets of the completion have joins, as required in Definition 6.1. -/\n  [completeBooleanAlgebra : CompleteBooleanAlgebra Carrier]\n  /-- The specified Boolean homomorphism identifying `A` with a subalgebra (Definition 6.1). -/\n  embedding : BoundedLatticeHom A Carrier\n  /-- The specified homomorphism is an embedding (Definition 6.1). -/\n  embedding_injective : Function.Injective embedding\n  /-- The copy of `A` is order dense in the complete algebra (Definitions 6.1 and 3.28). -/\n  orderDense : IsOrderDense (Set.range embedding)\n\nattribute [instance] BooleanCompletionData.completeBooleanAlgebra\n\nend Paper"
+  },
+  "formalization_notes": "BooleanCompletionData bundles a carrier in an independent universe, one CompleteBooleanAlgebra instance on it, a specified BoundedLatticeHom from A, its injectivity, and IsOrderDense of its range. The instance projection is registered. Injectivity identifies A with the image subalgebra. Range density is exactly the paper density condition: each positive c has a positive image element below it, and a witness preimage is positive because the homomorphism preserves bottom. The source positivity condition therefore matches the Lean field. No Nontrivial or ccc assumptions are added. The carrier and embedding are explicit record data; no existence theorem, choice of a concrete completion, or sorry is hidden in the definition. Sandbox-only checks construct the identity completion for any complete Boolean algebra, including PUnit, infer the complete Boolean algebra structure from the record, recover positive source witnesses, verify complement preservation, and show that a subsingleton completion carrier forces A to be subsingleton. Axiom checks of the structure and its constructor list only propext, Classical.choice and Quot.sound."
+}

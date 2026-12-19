@@ -1,0 +1,95 @@
+{
+  "id": "paper-7.13-matching-insertion-tests",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Positive insertions with matching old and factor tests",
+  "statement": "A common term has the same zero status in two positive insertions if the combined old-and-used-piece tuples have the same Boolean zero tests, piece-label equality patterns agree, and all corresponding finite signed factor products vanish together.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 2.15; Definition 7.11; Lemma 7.13; proof of Proposition 7.14",
+    "place": "printed pp.8,49–52; shift and tree-factor tests use pp.26–27 and 16–17"
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.16",
+    "paper-2.15-term-syntax"
+  ],
+  "proof_deps": [
+    "paper-7.13",
+    "paper-2.15-substitution-and-folds"
+  ],
+  "proof_origin": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "proof of Proposition 7.14, printed p.52",
+    "note": "Formal elaboration of the source substitution, old-entry or copied-factor argument."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Form the off-piece test by substituting bottom for new variables in the original term and meeting with the complement of the syntactic join of used piece variables. Form each old rectangle as its piece variable met with the syntactic signed old meet. The combined old zero-test hypothesis transfers all of these tests.",
+      "uses": [
+        "paper-7.13",
+        "paper-2.15-substitution-and-folds"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Apply insertion_zero_iff to both insertions. Rewrite sup_image to express the used-piece join by new-slot indices, and forall_mem_image to express the piece quantifier by a representative new slot. The label equality pattern identifies truth assignments and the selected piece and copy filters. The factor hypothesis transfers each signed copy entry, so quantifier, implication, disjunction and conjunction congruence identify the two criteria.",
+      "uses": [
+        "paper-7.13",
+        "paper-2.15-substitution-and-folds"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of accepted library, DAG and pinned Mathlib",
+      "query": "BooleanTerm substitute/bind, finite list inf/sup evaluation; matching insertion tests; StageCodeSourceCompatibility copied-factor transfer; mixed old/new insertion expansion",
+      "results": "Reused insertion_zero_iff, TaggedSum.qftp_shift, Tree.signedProduct_zero_iff_of_qftp_eq, the insertion subcode selectors, BooleanTerm.eval_hom and eval_relabel, Fin.append_comp_sumElim, Finset.forall_mem_image, inf_attach, sup_image, map_finset_inf, map_compl', and List.foldr_inf/sup_eq_inf/sup_toFinset. The existing TreeStageTypeTransfer theorem is for the concrete InsertionTreeFamily.codeParameters API, not an arbitrary assignment with StageCodeSourceCompatibility. No existing declaration supplies the common mixed-tuple expansion or the project-syntax substitution."
+    }
+  ],
+  "module": "Paper.BooleanAlgebra.InsertionComparison",
+  "declaration": "Paper.insertion_zero_iff_of_matching_tests",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionComparison",
+    "declaration": "Paper.insertion_zero_iff_of_matching_tests",
+    "declarations": [
+      "Paper.insertion_zero_iff_of_matching_tests"
+    ],
+    "statement": "theorem insertion_zero_iff_of_matching_tests {C D E K : Type u} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D] [BooleanAlgebra E] [Nontrivial E] [BooleanAlgebra K] [Nontrivial K] (copies : BooleanCoproductData.{0, u, u} (fun _ : ℕ ↦ E)) (copies' : BooleanCoproductData.{0, u, u} (fun _ : ℕ ↦ K)) (p : BooleanInsertionParameters C copies.Carrier) (q : BooleanInsertionParameters D copies'.Carrier) (hp : ⊥ < p.element) (hq : ⊥ < q.element) {r s : ℕ} (t : BooleanTerm (Fin r ⊕ Fin s)) (z : Fin r → p.oldDense) (w : Fin r → q.oldDense) (label : Fin s → p.labels) (label' : Fin s → q.labels) (copy : Fin s → ℕ) (x : Fin s → E) (y : Fin s → K) (hlabel : ∀ i j, label i = label j ↔ label' i = label' j) (hold : ∀ f : BooleanTerm (Fin r ⊕ Fin s), f.eval (Sum.elim (fun i ↦ (z i : C)) (fun j ↦ p.pieces (label j))) = ⊥ ↔ f.eval (Sum.elim (fun i ↦ (w i : D)) (fun j ↦ q.pieces (label' j))) = ⊥) (hfactor : ∀ (slots : Finset (Fin s)) (eps : Fin s → Bool), slots.inf (fun j ↦ if eps j then x j else (x j)ᶜ) = ⊥ ↔ slots.inf (fun j ↦ if eps j then y j else (y j)ᶜ) = ⊥) : t.eval (Sum.elim (fun i ↦ (booleanInsertion p).old (z i : C)) (fun j ↦ (booleanInsertion p).old (p.pieces (label j)) ⊓ (booleanInsertion p).inserted (copies.inclusion (copy j) (x j)))) = ⊥ ↔ t.eval (Sum.elim (fun i ↦ (booleanInsertion q).old (w i : D)) (fun j ↦ (booleanInsertion q).old (q.pieces (label' j)) ⊓ (booleanInsertion q).inserted (copies'.inclusion (copy j) (y j)))) = ⊥",
+    "context": [
+      "universe u"
+    ],
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionZeroTest",
+      "Paper.BooleanAlgebra.TermSubstitution"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w001/s3-paper-7.14-paired-successor-comparison/check.py Paper.BooleanAlgebra.TermSubstitution Paper.BooleanAlgebra.InsertionComparison Paper.Codes.SourceFactorComparison Paper.Codes.StageDescriptionComparison Paper.Codes.SourceSuccessorExpansion Paper.Codes.SourceSuccessorComparison Paper.Codes.SourceStageComparison Paper.Codes.SourceStageOrdinary Verification",
+    "scope": "Exact candidate sources and current downstream SourceStageComparison and SourceStageOrdinary sources compiled into a sandbox artifact mirror; combined imports, finite empty/repeated-input checks and #print axioms.",
+    "compiler_gate": "Every Lean CLI uses tools/compile_slot.py, timeout 60, two threads.",
+    "local_sorry_count": 0,
+    "sorry": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "sorryAx"
+    ],
+    "source_sha256": "63cc1be367e6992c23dfe567644caf2e2c7573a686d210ac52938e0e8bc8e370",
+    "frozen_interface_changes": []
+  },
+  "edge_cases": [
+    "Empty old, piece and new blocks; constant terms",
+    "Repeated old elements, piece labels, copy labels and generator nodes",
+    "Opposite signs on equal generator nodes; empty signed products",
+    "Different successor indices and arbitrary restart intervals"
+  ],
+  "formalization_notes": "The comparison is proved with no local sorry. It currently inherits sorryAx from the existing, separately assigned Paper.insertion_zero_iff. Only equality patterns of labels are needed."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-cardinal-smallness",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "A cardinal bounded by a lifted small cardinal is small",
+  "statement": "If B is a type and κ is a cardinal in universe u, and lift #B ≤ lift κ in the common universe, then B has a representative in Type u.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Ordinal/Univ.lean",
+    "label": "Cardinal.small_of_lift_mk_le_lift",
+    "line": 187,
+    "paper_use": "Universe resizing for Proposition 7.22, p. 57"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0 and the accepted library/DAG",
+      "query": "Cardinal.small_of_lift_mk_le_lift; existing nodes mentioning smallness, carrier transport and countable injections",
+      "results": "No existing smallness leaf was found. The exact criterion supplies Small; equivShrink and Cardinal.lift_mk_shrink' then implement the representative and its cardinal equality using the existing Mathlib small-type API."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Ordinal.Univ",
+    "declaration": "Cardinal.small_of_lift_mk_le_lift",
+    "match": "exact",
+    "statement": "{B : Type v} {κ : Cardinal.{u}} (h : Cardinal.lift.{u} (Cardinal.mk B) ≤ Cardinal.lift.{v} κ) : Small.{u} B",
+    "specialization": "No existing smallness leaf was found. The exact criterion supplies Small; equivShrink and Cardinal.lift_mk_shrink' then implement the representative and its cardinal equality using the existing Mathlib small-type API."
+  }
+}

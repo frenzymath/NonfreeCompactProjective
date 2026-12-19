@@ -1,0 +1,102 @@
+{
+  "id": "paper-4.14-first-exit-prefix-sibling-definitions",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "First-exit names define prefix and sibling comparisons",
+  "statement": "At a supplied first-exit level k, a list of at most 3k+4 cut nodes names all inside restrictions through k and gives QF definitions of prefix equality and both sibling-order orientations for every normalized value of the fixed outside node.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, mixed atomic checks; Definitions 3.3 and 3.6",
+    "pages": [
+      11,
+      13,
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.14-first-exit-prefix-witness",
+    "paper-4.14-first-exit-primitive-definitions",
+    "paper-4.11-cut-closure"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Construct a cut node q of length k+1 with the prefix w|k by omittedTree_first_exit_prefix_witness. This includes k=0 and the scalar-zero retained-block construction.",
+      "uses": [
+        "paper-4.14-first-exit-prefix-witness"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "The omitted cut contains the root and is closed under every restriction. Apply the general first-exit prefix/sibling definability theorem to K=J_gamma[beta], w, k and q. Its padded list has 3k+4 entries, names every inside restriction through k, and provides all required formulas for every normalized value.",
+      "uses": [
+        "paper-4.14-first-exit-primitive-definitions",
+        "paper-4.11-cut-closure"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29–30; Definitions 3.3 and 3.6, pp. 11, 13",
+    "note": "The frozen statement and existing docstring are unchanged. The proof factors through a support-cut prefix witness and a general restriction-closed-set formula construction, with absent sibling parameters padded by the root."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg over the project, DAG and pinned Mathlib; direct source inspection; Lean LSP local search",
+      "query": "IsInitialSegment; first-exit cut values; mixed definitions; IsQF substitution and Boolean closure; realize_subst; list named equality",
+      "results": "No duplicate project statement found. Reused restriction_composition, isSuccessor_iff, omittedTreeCut_root_mem, omittedTreeCut_restrict_mem and IsQF.subst. Mathlib supplies IsQF.inf/sup/not, realize_subst, and List.mem_iff_get. Lean LSP local search failed because its server PATH lacks rg; shell rg and direct source reads were used."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of the project, DAG and pinned Mathlib; Lean LSP local search attempted",
+      "query": "first-exit prefix witness; support_shift; terminal_mem_stationaryTree; scalar support of restrictions; QF atomic formulas and Boolean closure; boundedFormula₂ realization; sibling cut records",
+      "results": "No existing declaration states either new helper. Reused firstExit_shape, inside_normalized_value_before_exit, exists_siblingCutRecord, restriction prefix/length/recovery APIs, support_shift and shift/restriction commutation. Mathlib provides List.ofFn/get membership and length, atomic quantifier-freeness, realization of Boolean operations, and scalar trichotomy. Lean LSP search reports rg missing from its server PATH; shell rg was used successfully."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitPrimitiveDefinability",
+  "declaration": "Paper.omittedTree_first_exit_prefix_sibling_definitions",
+  "lean": {
+    "module": "Paper.Tree.FirstExitPrimitiveDefinability",
+    "declaration": "Paper.omittedTree_first_exit_prefix_sibling_definitions",
+    "declarations": [
+      "Paper.omittedTree_first_exit_prefix_sibling_definitions"
+    ],
+    "statement": "namespace Paper\n\ntheorem omittedTree_first_exit_prefix_sibling_definitions\n    (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u})\n    (hθ : (Cardinals.theta.{u}).ord ≤ β) (hβ : β ≤ (Cardinals.lam.{u}).ord)\n    (w : (omittedStationaryTree γ).Node) (hw : w ∉ omittedTreeCut γ β)\n    (k : ℕ) (hk : (∃ m : Fin 3, w.restrict k m ∉ omittedTreeCut γ β) ∧\n      ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ omittedTreeCut γ β) :\n    ∃ P : List (omittedTreeCut γ β), P.length ≤ 3 * k + 4 ∧\n      (∀ i ≤ k, ∀ m : Fin 3, w.restrict i m ∈ omittedTreeCut γ β →\n        w.restrict i m ∈ P.map Subtype.val) ∧\n      ∀ s : (omittedStationaryTree γ).Node,\n        (s = w ∨ ∃ i m, s = w.restrict i m) →\n        (∀ i, ∃ F : Tree.QFFormula Unit (Fin (P.map Subtype.val).length),\n          ∀ y : omittedTreeCut γ β, s.EqualPrefix i y.val ↔\n            F.val.Realize\n              (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get)) ∧\n        (∃ F G : Tree.QFFormula Unit (Fin (P.map Subtype.val).length),\n          ∀ y : omittedTreeCut γ β,\n            (s.SiblingLess y.val ↔ F.val.Realize\n              (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get)) ∧\n            (y.val.SiblingLess s ↔ G.val.Realize\n              (Sum.elim (fun _ : Unit ↦ y.val) (P.map Subtype.val).get)))\n\nend Paper",
+    "imports": [
+      "Paper.Tree.FirstExitPrefixWitness",
+      "Paper.Tree.FirstExitPrimitiveDefinitions"
+    ]
+  },
+  "edge_cases": [
+    "At k=0 q may lie in another retained block.",
+    "At a scalar exit the three exit restrictions can coincide; names retain slots.",
+    "Prefix equality at zero is true.",
+    "The case with no larger cut sibling is included.",
+    "At beta=lambda the outside hypothesis has no witnesses."
+  ],
+  "verification": {
+    "method": "Single-file dependency-ordered sandbox compilation via tools/compile_slot.py, 60-second limit and two Lean threads; separate CheckAxioms.lean; immediate mixed-definability caller recompiled against the candidate.",
+    "source_sha256": "a926ef25bbf311f9e9bd1186d3eba7d260c1278df3819888bebe691e9e755e4f",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed. The unchanged hβ binder in the original theorem produces an unused-variable warning; there are no proof holes or errors.",
+    "boundary_checks": "The proofs cover k=0, finite scalar exits, branch exits, repeated names, absent larger cut siblings, infinite normalized values, prefix cutoff zero, and arbitrary restriction-closed cuts for the general helper.",
+    "frozen_interface": "Read-only submit_frozen.frozen_changes returned []; existing statement and public reachability are preserved."
+  }
+}

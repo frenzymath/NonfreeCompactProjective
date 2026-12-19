@@ -1,0 +1,88 @@
+{
+  "id": "paper-10-global-free",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Global free condensed abelian group on a compact Hausdorff space",
+  "statement": "For every compact Hausdorff space X, choose an uncountable strong-limit cardinal κ with |X| < κ and regard the bounded free object Z[X] of Definition 10.4 as an object of the global category. Under the transition functors of Proposition 10.16, the image of this object at every larger bound is canonically the bounded free object on the same X. Consequently the resulting global object, denoted Z[X], is independent up to canonical isomorphism of the chosen bound. A continuous map X → Y induces the global morphism obtained from the bounded maps Z[X] → Z[Y]. The definition places no size restriction on X beyond the auxiliary choice of a bound above it.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Section 10.5, comparison paragraph after Proposition 10.16 and Theorem 10.18",
+    "pages": [
+      73,
+      74
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category",
+    "paper-10.4",
+    "paper-10-bounded-comparison-witness",
+    "paper-10-global-free-naturality",
+    "paper-10-global-free-empty"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "Condensed.freeAb; Condensed.free; free-forgetful adjunction; CompHaus.toCondensed",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Condensed",
+      "results": "Mathlib contains universe-indexed Condensed.freeAb and the free-forgetful adjunction, but these do not define the paper’s free object in the global category assembled from strong-limit bounds. Proposition 10.16’s free-object preservation is the needed paper-specific comparison.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of pinned Mathlib, the existing DAG and paper",
+      "date": "2026-11-15",
+      "query": "Condensed.freeAb; freeCondensedHomEquiv; freeCondensedExtensionIso; ObjectProperty.homMk; globalCondensedExtensionIso; finite empty coproduct",
+      "results": "The bounded free functor and the identity-generator-normalized extension comparison already exist. Compose their actual data with the global inclusion. Mathlib Condensed.freeAb does not provide the requested arbitrary strong-limit global construction. The coherence and global empty-space statements are paper-specific and receive their own reachable nodes."
+    }
+  ],
+  "formalization_constraint": "The construction must prove existence of a strong-limit bound above |X|, use the bounded Definition 10.4 object there, and prove independence under further enlargement via Proposition 10.16. Do not impose |X| < one fixed global bound or silently replace the global category by Mathlib CondensedAb.",
+  "edge_cases": [
+    "The empty compact Hausdorff space is allowed and its free object is the zero object at every bound.",
+    "The initial bound is auxiliary; the global definition has no hypothesis that X is small for a predetermined κ.",
+    "Maps and compositions are inherited from the bounded free-object functor and are independent of the chosen bounds."
+  ],
+  "module": "Paper.CategoryTheory.GlobalFreeCondensed",
+  "declaration": "Paper.globalFreeCondensedAbelian",
+  "lean": {
+    "module": "Paper.CategoryTheory.GlobalFreeCondensed",
+    "declaration": "Paper.globalFreeCondensedAbelian",
+    "statement": "import Paper.CategoryTheory.GlobalFreeNaturality\nimport Paper.CategoryTheory.GlobalFreeEmpty\n\n/-!\n# The global free condensed abelian group functor\n\nSource: `literature/nonfree_tree_algebra_lecture.pdf`, Definition 10.4 and\n§10.5, pp. 67 and 73--74. The domain is all of `CompHaus`, with a separate\nadmissible strong-limit bound chosen for each object. The bounded free sheaf\nand bounded maps give the explicit data. Their comparison theorem supplies\nfunctoriality and a natural isomorphism at every admissible bound.\n-/\n\nuniverse u\n\nopen CategoryTheory\n\nnamespace Paper\n\nnoncomputable section\n\nset_option backward.isDefEq.respectTransparency false in\n/-- The global free functor of §10.5, p. 73, constructed from Definition 10.4.\nIts laws follow by transporting the bounded functor laws through the specified\ncomparison at a bound containing the finitely many spaces involved. -/\ndef globalFreeCondensedFunctor : CompHaus.{u} ⥤ GlobalCondensedCategory.{u} where\n  obj := globalFreeObject\n  map := globalFreeMap\n  map_id X := by\n    let hκ := globalFreeBound_strongLimit X\n    let Xκ := globalFreeBoundedSpace X\n    apply (cancel_mono (globalFreeComparison hκ Xκ).hom).mp\n    have h := globalFreeMap_comparison hκ (𝟙 Xκ)\n    dsimp only [Xκ, globalFreeBoundedSpace] at h ⊢\n    simpa only [CategoryTheory.Functor.map_id, ObjectProperty.FullSubcategory.id_hom,\n      Category.comp_id, Category.id_comp] using h\n  map_comp {X Y Z} f g := by\n    let κ := globalFreeCommonBound (Cardinal.mk X) (max (Cardinal.mk Y) (Cardinal.mk Z))\n    let hκ := globalFreeCommonBound_strongLimit\n      (Cardinal.mk X) (max (Cardinal.mk Y) (Cardinal.mk Z))\n    let Xκ : TestSpaceCategory κ := ⟨X, globalFreeCommonBound_left _ _⟩\n    let Yκ : TestSpaceCategory κ := ⟨Y, lt_of_le_of_lt (le_max_left _ _)\n      (globalFreeCommonBound_right (Cardinal.mk X) (max (Cardinal.mk Y) (Cardinal.mk Z)))⟩\n    let Zκ : TestSpaceCategory κ := ⟨Z, lt_of_le_of_lt (le_max_right _ _)\n      (globalFreeCommonBound_right (Cardinal.mk X) (max (Cardinal.mk Y) (Cardinal.mk Z)))⟩\n    let fκ : Xκ ⟶ Yκ := ObjectProperty.homMk f\n    let gκ : Yκ ⟶ Zκ := ObjectProperty.homMk g\n    have hf := globalFreeMap_comparison hκ fκ\n    have hg := globalFreeMap_comparison hκ gκ\n    have hfg := globalFreeMap_comparison hκ (fκ ≫ gκ)\n    change globalFreeMap f ≫ (globalFreeComparison hκ Yκ).hom =\n      (globalFreeComparison hκ Xκ).hom ≫ (globalFreeAtBound κ hκ).map fκ at hf\n    change globalFreeMap g ≫ (globalFreeComparison hκ Zκ).hom =\n      (globalFreeComparison hκ Yκ).hom ≫ (globalFreeAtBound κ hκ).map gκ at hg\n    apply (cancel_mono (globalFreeComparison hκ Zκ).hom).mp\n    calc\n      globalFreeMap (f ≫ g) ≫ (globalFreeComparison hκ Zκ).hom =\n          (globalFreeComparison hκ Xκ).hom ≫ (globalFreeAtBound κ hκ).map (fκ ≫ gκ) := hfg\n      _ = (globalFreeComparison hκ Xκ).hom ≫\n          ((globalFreeAtBound κ hκ).map fκ ≫ (globalFreeAtBound κ hκ).map gκ) := by\n        rw [CategoryTheory.Functor.map_comp]\n      _ = (globalFreeMap f ≫ (globalFreeComparison hκ Yκ).hom) ≫\n          (globalFreeAtBound κ hκ).map gκ := by rw [← Category.assoc, ← hf]\n      _ = (globalFreeMap f ≫ globalFreeMap g) ≫\n          (globalFreeComparison hκ Zκ).hom := by rw [Category.assoc, ← hg, Category.assoc]\n\n/-- The global free condensed abelian group `Z[X]`, for every compact Hausdorff\nspace `X`; Definition 10.4 and §10.5, pp. 67 and 73. There is no fixed-bound\nhypothesis, and its representative is the actual bounded free sheaf. -/\nabbrev globalFreeCondensedAbelian (X : CompHaus.{u}) : GlobalCondensedCategory.{u} :=\n  globalFreeCondensedFunctor.obj X\n\n/-- The induced global map; Definition 10.4 and §10.5, pp. 67 and 73. -/\nabbrev globalFreeCondensedMap {X Y : CompHaus.{u}} (f : X ⟶ Y) :\n    globalFreeCondensedAbelian X ⟶ globalFreeCondensedAbelian Y :=\n  globalFreeCondensedFunctor.map f\n\nset_option backward.isDefEq.respectTransparency false in\n/-- The global free functor restricts to the actual bounded free functor at\nany uncountable strong-limit bound; source: Proposition 10.16 and §10.5,\np. 73. Its components are the specified generator-normalized comparisons.\nNaturality is exactly `globalFreeMap_comparison`. -/\ndef globalFreeCondensedAtBoundIso {κ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) :\n    (BoundedTestSpace κ).ι ⋙ globalFreeCondensedFunctor ≅ globalFreeAtBound κ hκ :=\n  NatIso.ofComponents (globalFreeComparison hκ)\n    (fun f => globalFreeMap_comparison hκ f)\n\n/-- Identify `Z[X]` with its bounded free representative at any admissible\nbound; Proposition 10.16 and §10.5, p. 73. This includes the empty space. -/\ndef globalFreeCondensedIso {κ : Cardinal.{u}} (hκ : IsUncountableStrongLimit κ)\n    (X : CompHaus.{u}) (hX : Cardinal.mk X < κ) :\n    globalFreeCondensedAbelian X ≅\n      (globalCondensedInclusion κ hκ).obj (freeCondensedAbelian hκ ⟨X, hX⟩) :=\n  (globalFreeCondensedAtBoundIso hκ).app ⟨X, hX⟩\n\n/-- Any two bounded free representatives are canonically identified, by\ncomparison with the same global free object; source: §10.5, p. 73.\nThe comparison is natural because both constituent comparisons are natural. -/\ndef globalFreeCondensedBoundIndependence {κ μ : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ) (hμ : IsUncountableStrongLimit μ)\n    (X : CompHaus.{u}) (hXκ : Cardinal.mk X < κ) (hXμ : Cardinal.mk X < μ) :\n    (globalCondensedInclusion κ hκ).obj (freeCondensedAbelian hκ ⟨X, hXκ⟩) ≅\n      (globalCondensedInclusion μ hμ).obj (freeCondensedAbelian hμ ⟨X, hXμ⟩) :=\n  (globalFreeCondensedIso hκ X hXκ).symm ≪≫ globalFreeCondensedIso hμ X hXμ\n\n/-- The empty-space edge case of the global free object; Definitions 10.2--10.4\nand §10.5, pp. 66--67 and 73. Proof: the underlying object is the explicit\nrepresentative of `globalFreeObject_isZero_of_isEmpty`. -/\ntheorem globalFreeCondensed_isZero_of_isEmpty (X : CompHaus.{u}) [IsEmpty X] :\n    CategoryTheory.Limits.IsZero (globalFreeCondensedAbelian X) :=\n  globalFreeObject_isZero_of_isEmpty X\n\nend\n\nend Paper\n"
+  },
+  "declarations": [
+    "Paper.globalFreeCondensedFunctor",
+    "Paper.globalFreeCondensedAbelian",
+    "Paper.globalFreeCondensedMap",
+    "Paper.globalFreeCondensedAtBoundIso",
+    "Paper.globalFreeCondensedIso",
+    "Paper.globalFreeCondensedBoundIndependence",
+    "Paper.globalFreeCondensed_isZero_of_isEmpty"
+  ],
+  "formalization_notes": [
+    "The object and map data are the explicit bounded constructions in paper-10-global-free-data. The input is all CompHaus in the auxiliary universe, with no fixed-bound premise.",
+    "globalFreeCondensedFunctor proves identity and composition laws from the named comparison theorem at a bound containing the finitely many spaces.",
+    "globalFreeCondensedAtBoundIso is a natural isomorphism with the actual bounded free functor at every admissible bound. Its components give globalFreeCondensedIso and globalFreeCondensedBoundIndependence.",
+    "The empty-space edge is explicitly stated by its own reachable helper theorem and exposed as globalFreeCondensed_isZero_of_isEmpty.",
+    "Every new sorry is a named theorem in its own module and node, with source and complete natural-language proof. Existing frozen statements and shared sources were not changed.",
+    "Import-isolation proposal: direct mathematical dependency on the comparison certificate now names paper-10-bounded-comparison-witness; statements and meanings are unchanged by proof irrelevance."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s2-paper-10-global-free/preflight.py (four modules) and GlobalFreeCheck.lean",
+    "result": "passed; object/map/enlargement data use only standard axioms",
+    "sorry_count_in_module": 0,
+    "new_sorry_in_dependencies": [
+      "Paper.globalFreeMap_comparison",
+      "Paper.globalFreeObject_isZero_of_isEmpty"
+    ],
+    "edge_checks": [
+      "unrestricted CompHaus input",
+      "empty space and strict bound",
+      "empty free object IsZero statement",
+      "natural bounded comparison",
+      "two arbitrary admissible bounds",
+      "identity maps",
+      "composite maps"
+    ],
+    "node_preflight": "accept.check_nodes passed for four nodes and four Lean modules"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mathlib-sets-and-functions",
+  "kind": "statement",
+  "status": "mathlib",
+  "statement": "Mathlib's sets, functions, finite and countable lists, and ordinal primitives used to form trees and code lists.",
+  "source": {
+    "document": "Mathlib.Data.Set; Mathlib.SetTheory.Ordinal",
+    "label": "Set/function/list/ordinal primitives"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "sets, functions, lists and ordinal/tree primitives in lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib provides Set, Function, List and ordinal foundations; no exact paper-specific tree node type.",
+      "date": "2026-11-15",
+      "mathlib_match": "Mathlib.Data.Set and Mathlib.SetTheory.Ordinal"
+    }
+  ]
+}

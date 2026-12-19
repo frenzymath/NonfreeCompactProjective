@@ -1,0 +1,48 @@
+{
+  "id": "paper-3.3-triple",
+  "kind": "definition",
+  "target": false,
+  "status": "mathlib",
+  "label": "Increasing ordinal triples",
+  "statement": "Fix a universe of ordinals and a set L of ordinals. The scalar type is the subtype of ordinals belonging to L, with its inherited linear order. An increasing triple over L is an order embedding from Fin 3 into this scalar type. Its m-th component is its value at m. Thus its three scalar components a_0,a_1,a_2 satisfy exactly a_0 < a_1 < a_2; there is no requirement that L itself be an ordinal or an initial segment.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.3, first two sentences; Definition 3.2 for the ordinal convention",
+    "pages": [10, 11]
+  },
+  "stmt_deps": ["mathlib-sets-and-functions"],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "Strictly increasing triples of elements of a linear order as strictly monotone functions Fin 3 into the order",
+      "results": "Found StrictMono, Fin.strictMono_iff_lt_succ, List.sortedLT_ofFn_iff and Fin.orderIsoTriple. The finite-domain monotonicity criterion identifies the triple condition with the two adjacent strict inequalities."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch, rg and installed-source inspection",
+      "query": "OrderEmbedding order preserving and reflecting embedding between preorders strictly increasing maps Fin 3 linear order; abbrev OrderEmbedding|ofStrictMono|strictMono in Mathlib/Order/Hom/Basic.lean",
+      "results": "Verified OrderEmbedding at line 92, OrderEmbedding.strictMono at line 645, and OrderEmbedding.ofStrictMono at line 682. Taking the domain to be Fin 3 and codomain to be the ordinal-label subtype is a direct specialization of the existing bundled object. Fin.strictMono_iff_lt_succ at Mathlib/Order/Fin/Basic.lean:149 verifies that only the two adjacent inequalities are required."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "def Ordinal|instance : LinearOrder Ordinal|def omega0 in Mathlib/SetTheory/Ordinal/Basic.lean; triple and ordinal declarations in dag/nodes and lean/Paper.lean",
+      "results": "Verified Ordinal at line 104, its linear order at line 283, and omega0 at line 787. Reused the existing mathlib-sets-and-functions node for these foundations. No existing node defines the increasing triple object."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Order.Hom.Basic",
+    "declaration": "OrderEmbedding",
+    "match": "adapt",
+    "specialization": "Use OrderEmbedding (Fin 3) {a : Ordinal.{u} // a belongs to L}. Evaluation at m gives the m-th scalar. Mathlib.SetTheory.Ordinal.Basic supplies Ordinal and the inherited order. An order embedding is strictly increasing; conversely, the function with values a_0,a_1,a_2 is strictly increasing precisely when a_0 < a_1 and a_1 < a_2, and OrderEmbedding.ofStrictMono bundles it. No custom triple structure is necessary."
+  },
+  "edge_cases": [
+    "The scalar type and the type of increasing triples may be empty; neither receives an Inhabited assumption.",
+    "If L has fewer than three elements, no increasing triple exists, but scalars may still exist.",
+    "Three increasing ordinals need not be consecutive, and L need not be downward closed.",
+    "Different triples in a sequence may overlap or repeat; this definition imposes only the order within each triple."
+  ]
+}

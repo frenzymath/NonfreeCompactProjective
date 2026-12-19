@@ -1,0 +1,125 @@
+{
+  "id": "paper-9.4",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Proposition 9.4 (Completeness on the space side)",
+  "statement": "If C is a complete Boolean algebra, then [⋁ i b_i] = closure(⋃ i [b_i]) in Stone(C), so Stone(C) is extremally disconnected; conversely, in an extremally disconnected compact Hausdorff space, the clopen algebra is complete and its Stone space recovers the space.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.4",
+    "pages": [
+      64,
+      65
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "paper-9.3",
+    "mathlib-complete-boolean-algebra"
+  ],
+  "proof_deps": [
+    "mathlib-complete-boolean-algebra",
+    "paper-2.13",
+    "paper-9.1",
+    "paper-9.2",
+    "paper-9.3"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For a complete Boolean algebra C, let c be the join of the family b_i. Each basic clopen [b_i] lies in [c], so their union and then its closure lie in [c]. If a point lies in [c] and [d] is a basic neighborhood of it, then that point lies in [d meet c], so d meet c is nonzero. Lemma 6.2 identifies d meet c with the join of the d meet b_i. At least one term is nonzero, since otherwise the join would be zero. Lemma 2.13 supplies a point of [d meet b_i], proving that every basic neighborhood meets the union. Hence [c] equals the closure of the union. The clopenness and basic-set formulas used here come from Proposition 9.2.",
+      "uses": [
+        "paper-6.2",
+        "paper-9.1",
+        "paper-9.2",
+        "paper-2.13"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 9.4"
+      }
+    },
+    {
+      "step": 2,
+      "text": "Every open subset of Stone(C) is a union of basic clopens. By Step 1, the closure of every such union is clopen, so Stone(C) is extremally disconnected in the sense of Definition 9.3.",
+      "uses": [
+        "paper-9.1",
+        "paper-9.2",
+        "paper-9.3"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 9.4"
+      }
+    },
+    {
+      "step": 3,
+      "text": "Conversely, let X be extremally disconnected, compact, and Hausdorff. For each point x of an open set V, separate x from the compact complement of V by finitely many disjoint neighborhoods; intersect the neighborhoods around x to obtain W with closure contained in V. Extremal disconnectedness makes closure W clopen, so clopens form a basis. The closure of any union of clopens is then clopen and is its least clopen upper bound, proving completeness of the clopen algebra.",
+      "uses": [
+        "paper-9.3"
+      ],
+      "elementary": true,
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 9.4"
+      }
+    },
+    {
+      "step": 4,
+      "text": "Apply the converse of Proposition 9.2 to X, now known to have a clopen basis. A point x determines the ultrafilter of clopens containing x. Compactness makes the intersection of every ultrafilter of clopens nonempty, and Hausdorffness together with the clopen basis makes its point unique. Matching the clopen bases gives a homeomorphism X to Stone(Clopens X).",
+      "uses": [
+        "paper-9.2"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proof of Proposition 9.4"
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "rg -n -i \"complete.*Boolean.*ExtremallyDisconnected|closure.*iUnion.*clopen|Stonean.*complete\" lean/.lake/packages/mathlib/Mathlib",
+      "results": "Mathlib contains general Boolean-algebra, ultrafilter, clopen, Compact Hausdorff, ExtremallyDisconnected, and Stonean APIs, but no theorem matching the paper-level Stone duality for arbitrary Boolean algebras together with all interval and retraction consequences.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg and direct inspection (pinned Mathlib v4.35.0)",
+      "query": "Clopens CompleteBooleanAlgebra; Clopens IsLUB; complete clopen algebra; ExtremallyDisconnected; inf_iSup_eq",
+      "results": "Mathlib has the Boolean algebra TopologicalSpace.Clopens X, ExtremallyDisconnected, CompleteBooleanAlgebra, inf_iSup_eq, and the original-order least-upper-bound predicate IsLUB. No completeness theorem or CompleteBooleanAlgebra instance for Clopens of an extremally disconnected space was found, and no Stone-space representation formula for arbitrary Boolean algebras is packaged there. Completeness of the existing clopen algebra can be stated directly as forall S, exists U, IsLUB S U.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneCompleteness",
+    "declaration": "Paper.stoneCompleteness",
+    "statement": "theorem stoneCompleteness :\n    (∀ (C : Type u) [CompleteBooleanAlgebra C],\n      (∀ (ι : Type v) (b : ι → C),\n        Stone.basic (⨆ i, b i) = closure (⋃ i, Stone.basic (b i))) ∧\n      ExtremallyDisconnected (Stone C)) ∧\n    (∀ (X : Type w) [TopologicalSpace X] [CompactSpace X] [T2Space X]\n      [ExtremallyDisconnected X],\n      (∀ S : Set (TopologicalSpace.Clopens X),\n        ∃ U : TopologicalSpace.Clopens X, IsLUB S U) ∧\n      Nonempty (X ≃ₜ Stone (TopologicalSpace.Clopens X)))",
+    "proof_dependencies": [
+      "mathlib-complete-boolean-algebra",
+      "paper-2.13",
+      "paper-9.1",
+      "paper-9.2",
+      "paper-9.3"
+    ]
+  },
+  "formalization_notes": "Paper.stoneCompleteness has two independently quantified conjuncts. The forward conjunct covers every complete Boolean algebra C and every family indexed by an arbitrary Type v, asserting the closure formula and ExtremallyDisconnected (Stone C). The converse covers every topological X with CompactSpace, T2Space and ExtremallyDisconnected, asserts existence of IsLUB for every subset of the existing TopologicalSpace.Clopens X inclusion order, and asserts a homeomorphism X to Stone(Clopens X). This intrinsic completeness predicate is Definition 6.1 and avoids existentially selecting a potentially unrelated order structure on the clopen carrier. Complements supply infima. No Nonempty, Nontrivial, countability, or pre-existing clopen-basis assumption is added. Universe parameters u, v and w for algebra, index and space are independent. One named sorry, Paper.stoneCompleteness, is left for stage 3; the complete source proof is in its docstring. The original proof_deps omitted paper-9.2 despite its use in step 4; this is corrected, and the clopenness/representation uses in the forward proof are also recorded. Paper-9.2 is a proof dependency rather than a missing statement dependency; this theorem is stated using only the already defined Stone topology, standard Clopens, Homeomorph and IsLUB.",
+  "edge_cases": [
+    "An empty indexing type has supremum bottom and empty union with empty closure.",
+    "The one-element Boolean algebra is permitted: its Stone space and all its basic sets are empty.",
+    "Empty X is permitted and has the one-element clopen algebra, whose every subset has a least upper bound; its Stone space is empty.",
+    "The closure in the forward formula is essential for infinite unions; it cannot be replaced by the union itself.",
+    "The empty subset of the clopen algebra has bottom as its least upper bound, and its whole carrier has top as its least upper bound."
+  ],
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "tools/lean_file.sh lean/.sandbox/w026/s3-paper-9.4/StoneCompleteness.lean",
+    "note": "The completed module compiled successfully in the assigned sandbox. A separate #print axioms check reports exactly propext, Classical.choice, and Quot.sound."
+  }
+}

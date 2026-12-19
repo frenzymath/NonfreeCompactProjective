@@ -1,0 +1,116 @@
+{
+  "id": "paper-7.14-initial-origin-transfer",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Equation transfer for similar tuples retained from the initial stage",
+  "statement": "For a stage-code assignment with an initially ordinary representation and a root-preserving node inclusion reflecting finite tuple types, if every input of the first of two similar stage-code tuples is retained from the initial stage, every finite Boolean equation holds on the first tuple exactly when it holds on the second. Initial origins of the second tuple follow from similarity and need not be assumed.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.11",
+    "paper-3.20",
+    "paper-3.22",
+    "paper-7.6"
+  ],
+  "proof_deps": [
+    "paper-7.11-base-origin",
+    "paper-7.11-base-similarity",
+    "paper-7.14-dense-equation-transfer",
+    "paper-7.11"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Choose initial preimages of the first tuple. The retain and base_code equations identify its stage codes with Base wrappers of the chosen initial codes.",
+      "uses": [
+        "paper-7.11"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Shape equality from similarity forces each code of the second tuple to have the corresponding Base shape. initial_origin_of_base_shape supplies an initial preimage for each second-tuple entry. Retention identifies its codes with the corresponding Base wrappers too.",
+      "uses": [
+        "paper-7.11-base-origin",
+        "paper-7.11"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Apply the accepted stageCodeBase_similar_reflect to recover similarity of the two chosen initial code tuples, then apply the initial ordinary property to the two given terms.",
+      "uses": [
+        "paper-7.11-base-similarity",
+        "paper-3.22"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Rewrite both compared tuples as dense images of their initial representatives and use codeDenseMap_eval_eq_iff twice. This transports the initial equation equivalence to the arbitrary comparison stage.",
+      "uses": [
+        "paper-7.14-dense-equation-transfer"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "source_expansion",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 7.11 and the initial-origin case of Proposition 7.14",
+    "pages": [
+      49,
+      50,
+      52
+    ]
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of local Paper, DAG, and pinned Mathlib sources",
+      "query": "StageCodeAssignment.isOrdinary_of_base_surjective; initial-origin tuple transfer; Base similarity; literal tagged-sum qftp",
+      "results": "Reused the accepted StageOrigin, BaseSimilarity and literal-inclusion infrastructure. No existing declaration proves this tuple-by-tuple initial-origin implication. Generic constructor injectivity and the Mathlib symmetric-difference criterion supply the elementary algebra and syntax steps."
+    }
+  ],
+  "module": "Paper.Codes.InitialOriginTransfer",
+  "declaration": "Paper.StageCodeAssignment.equation_iff_of_initial_origin",
+  "lean": {
+    "module": "Paper.Codes.InitialOriginTransfer",
+    "declaration": "Paper.StageCodeAssignment.equation_iff_of_initial_origin",
+    "declarations": [
+      "Paper.StageCodeAssignment.equation_iff_of_initial_origin"
+    ],
+    "statement": "theorem equation_iff_of_initial_origin\n    {F : TestFamily.{u}} {C : InsertionChain F}\n    {L₀ : Set (Ordinal.{v})} {I₀ : Tree L₀}\n    {L : Set (Ordinal.{w})} {I : Tree L}\n    {P : StageCodeParameters.{u, w + 1, y} C I.Node} {A : CodeAlphabet.{x}}\n    {includeNode : I₀.Node → I.Node} {ζ δ : InsertionChainIndex F} {hζδ : ζ ≤ δ}\n    {initialCode : (C.stage ζ).dense → FiniteCode A I₀.Node}\n    (assignment : StageCodeAssignment C P A includeNode ζ δ hζδ initialCode)\n    (hroot : includeNode I₀.root = I.root)\n    (htypes : ∀ {n : ℕ} (a b : Fin n → I₀.Node),\n      Tree.qftp (includeNode ∘ a) = Tree.qftp (includeNode ∘ b) →\n        Tree.qftp a = Tree.qftp b)\n    (hinitial : CodeRepresentation.IsOrdinary\n      (fun a : (C.stage ζ).dense ↦ Code.finite (initialCode a)))\n    (β : InsertionChainIndex F) (hζβ : ζ ≤ β) (hβδ : β ≤ δ)\n    {n : ℕ} (a b : Fin n → (C.stage β).dense)\n    (hsim : CodeTupleSimilarFin\n      (fun i ↦ Code.finite (assignment.code β hζβ hβδ (a i)))\n      (fun i ↦ Code.finite (assignment.code β hζβ hβδ (b i))))\n    (ha : ∀ i, ∃ a₀ : (C.stage ζ).dense, C.codeDenseMap hζβ a₀ = a i)\n    (t t' : FiniteBooleanTerm n) :\n    t.eval a = t'.eval a ↔ t.eval b = t'.eval b",
+    "imports": [
+      "Paper.Codes.BaseSimilarity",
+      "Paper.Codes.StageBaseOrigin",
+      "Paper.Codes.DenseEquationTransfer"
+    ]
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w014/s3-paper-7.14-tree-transfer/compile.py Verification",
+    "compiler_gate": "Every Lean CLI invocation runs through tools/compile_slot.py, timeout 60, LEAN_NUM_THREADS=2.",
+    "result": "Passed. All new declarations have only propext, Classical.choice and Quot.sound; no new sorry. Combined imports include the concurrently accepted BaseSimilarity, StageBaseOrdinary and StationarySumInclusionTypes modules.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0
+  },
+  "edge_cases": [
+    "Empty tuples and constant Boolean terms",
+    "Repeated elements, pieces, nodes and code addresses",
+    "An arbitrary restart and any later comparison stage, including top",
+    "The base-only interval, zero insertions, and trivial Boolean algebras"
+  ],
+  "formalization_notes": "Every declaration in this new module is proved. No sorry or custom axiom is introduced. No accepted declaration or definition is changed. The source target retains its unchanged statement and its positive-marker induction remains a named postponed proof in Paper.tree_stage_codes_ordinary."
+}

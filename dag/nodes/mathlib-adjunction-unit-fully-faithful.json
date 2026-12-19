@@ -1,0 +1,26 @@
+{
+  "id": "mathlib-adjunction-unit-fully-faithful",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Fully faithful left adjoint from an invertible unit",
+  "statement": "For an adjunction L ⊣ R, if its unit is an isomorphism then the left adjoint L is fully faithful.",
+  "source": {
+    "document": "Mathlib",
+    "label": "CategoryTheory.Adjunction.FullyFaithful"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"fullyFaithfulLOfIsIsoUnit\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory",
+      "results": "Found Adjunction.fullyFaithfulLOfIsIsoUnit in Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean.",
+      "date": "2026-11-15",
+      "match": "Adjunction.fullyFaithfulLOfIsIsoUnit"
+    }
+  ],
+  "mathlib_match": {
+    "file": "Mathlib/CategoryTheory/Adjunction/FullyFaithful.lean",
+    "declaration": "CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit"
+  }
+}

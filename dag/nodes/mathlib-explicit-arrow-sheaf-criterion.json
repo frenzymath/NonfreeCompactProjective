@@ -1,0 +1,41 @@
+{
+  "id": "mathlib-explicit-arrow-sheaf-criterion",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "Explicit-arrow matching families, sheaf condition, and finite reindexing",
+  "statement": "For a type-valued presheaf P and a family of arrows q_i : U_i → U, the presieve of these arrows is a sheaf cover for P iff each explicit family m_i compatible under every pair of arrows with equal composites has a unique common restriction from U. Surjective reindexing leaves the arrow presieve unchanged; every finite index type is equivalent to Fin of its cardinality.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/CategoryTheory/Sites/IsSheafFor.lean",
+    "label": "Arrows.Compatible and isSheafFor_arrows_iff; Sieves/Presieve.lean, ofArrows_comp_eq_of_surjective; Data/Fintype/EquivFin.lean, Fintype.equivFin"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "shell rg and direct source inspection",
+      "query": "Arrows.Compatible; isSheafFor_arrows_iff; ofArrows_comp_eq_of_surjective; Fintype.equivFin",
+      "scope": "Mathlib/CategoryTheory/Sites/{IsSheafFor,Sieves/Presieve}.lean and Mathlib/Data/Fintype/EquivFin.lean; dag/nodes",
+      "results": "Found the explicit-family sheaf equivalence, exact surjective-reindexing equality, and finite-type equivalence. No existing node records them.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "declarations": [
+      "CategoryTheory.Presieve.Arrows.Compatible",
+      "CategoryTheory.Presieve.isSheafFor_arrows_iff",
+      "CategoryTheory.Presieve.ofArrows_comp_eq_of_surjective",
+      "Fintype.equivFin"
+    ],
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.IsSheafFor",
+      "Mathlib.CategoryTheory.Sites.Sieves.Presieve",
+      "Mathlib.Data.Fintype.EquivFin"
+    ],
+    "specialization": "Use arbitrary-universe finite index types and the bounded test-space category. Empty and repeated arrows are allowed."
+  },
+  "edge_cases": [
+    "The index can be empty.",
+    "Repeated arrows require matching of the corresponding sections."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "paper-8.2-quotient-recursion",
+  "kind": "statement",
+  "target": false,
+  "status": "stated",
+  "label": "Local simultaneous insertion and quotient recursion",
+  "statement": "Given an initial complete ccc stage S with dense algebra of size at most lambda, an initial homomorphism q0 into any nontrivial complete Q, factor maps iota_gamma, and a fixed injective turn reservation tau with tau(beta,xi)>=beta, construct an insertion chain beginning at S with compatible quotient maps extending q0, local successor factor lifts, stage-size bounds, and the local rule that each newly appearing positive element of quotient image zero is complemented at its reserved successor.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Local simultaneous insertion and quotient recursion",
+    "pages": [
+      60,
+      61,
+      62
+    ]
+  },
+  "stmt_deps": [
+    "paper-7.5",
+    "paper-7.6",
+    "paper-8.7-stage-indexing",
+    "mathlib-boolean-hom"
+  ],
+  "proof_deps": [
+    "paper-8.2-local-quotient-recursion",
+    "paper-8.2-local-kernel-point-killed",
+    "paper-8.7-history-kernel-recognition"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply exists_localQuotientRecursion to the explicit local kernelPoint rule. kernelPoint_killed discharges its killed-point hypothesis.",
+      "uses": [
+        "paper-8.2-local-quotient-recursion",
+        "paper-8.2-local-kernel-point-killed"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Retain its chain, initial identification, compatible quotients, factor lifts and size bounds. At a reserved turn use quotientHistory_kernelPoint_eq to identify its selected point with the transported positive killed new element. Taking complements turns the general local rule into the required scheduled rule.",
+      "uses": [
+        "paper-8.7-history-kernel-recognition"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "agent-expanded-source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Local simultaneous insertion and quotient recursion",
+    "pages": [
+      60,
+      61,
+      62
+    ],
+    "note": "Expands the indicated source construction with explicit transport and compatibility arguments."
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib, shared library, and DAG",
+      "query": "Local simultaneous insertion and quotient recursion; BooleanSubalgebra; BoundedLatticeHom; directed union; ccc; insertion parameters",
+      "results": "No duplicate paper-specific theorem was found. Reused the declarations listed in the proof dependencies and Mathlib BooleanSubalgebra.map/inclusion, bounded lattice homomorphisms, cardinal countability, and order isomorphism APIs.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "The fixed reservation is an input and may have unused turns.",
+    "The local rule is only triggered by positive kernel elements; other turns use insertion at one.",
+    "At a turn equal to a birth stage the current carrier and its new-element list already exist before the successor is chosen.",
+    "No map into Q is required to preserve infinite joins.",
+    "The initial dense algebra need only have size at most lambda, not be countable."
+  ],
+  "module": "Paper.BooleanAlgebra.ScheduledQuotientRecursion",
+  "declaration": "Paper.exists_scheduledQuotientRecursion",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.ScheduledQuotientRecursion",
+    "declaration": "Paper.exists_scheduledQuotientRecursion",
+    "declarations": [
+      "Paper.exists_scheduledQuotientRecursion"
+    ],
+    "statement": "theorem Paper.exists_scheduledQuotientRecursion (F : TestFamily.{u}) {Q : Type v} [CompleteBooleanAlgebra Q] [Nontrivial Q] (S : InsertionStage.{u}) (hSdense : IsOrderDense (S.dense : Set S.Carrier)) (hSccc : BooleanAlgebra.IsCCC S.Carrier) (hsize0 : Cardinal.mk S.dense ≤ F.lam) (q0 : BoundedLatticeHom S.Carrier Q) (iota : ∀ γ : F.Index, BoundedLatticeHom (F.G γ) Q) (τ : (F.Index × F.Index) ↪ F.Index) (hτ : ∀ β ξ : F.Index, β ≤ τ (β, ξ)) : ∃ K : InsertionChain F, K.initial = S ∧ ∃ e0 : S.Carrier ≃o (K.stage (InsertionChainIndex.zero F)).Carrier, ∃ q : ∀ α : InsertionChainIndex F, BoundedLatticeHom (K.stage α).Carrier Q, (∀ x, q (InsertionChainIndex.zero F) (e0 x) = q0 x) ∧ (∀ {α β : InsertionChainIndex F} (h : α ≤ β), (q β).comp (K.embedding h) = q α) ∧ (∀ γ : F.Index, ∃ g : BoundedLatticeHom (F.G γ) (K.stage (InsertionChainIndex.succ F γ)).Carrier, (q (InsertionChainIndex.succ F γ)).comp g = iota γ) ∧ ∃ hsize : ∀ β : F.Index, Cardinal.mk (K.stage (β : InsertionChainIndex F)).Carrier ≤ F.lam, ∀ (β : F.Index) (x : K.newElements β), let ξ := indexStageSubset F.lam (K.newElements β) (hsize β) x let γ := τ (β, ξ) let y := K.embedding (WithTop.coe_le_coe.mpr (hτ β ξ)) x.val ⊥ < y → q (γ : InsertionChainIndex F) y = ⊥ → (K.successor γ).parameters.element = yᶜ",
+    "imports": [
+      "Paper.BooleanAlgebra.InsertionChainWellFormed",
+      "Paper.BooleanAlgebra.LocalQuotientRecursion"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_file_compile": "Passed exact modules in import order through tools/compile_slot.py; recompiled ScheduledInsertionQuotient and Targets.BooleanRetractionObstruction in sandbox.",
+    "frozen_interface_changes": [],
+    "statement_unchanged": true,
+    "docstring_unchanged": true,
+    "remaining_local_sorry": "Paper.exists_localQuotientRecursion"
+  },
+  "formalization_notes": "The frozen theorem body now derives the scheduled rule from a general local-policy recursion. The local-history indexing, injective reservation, killed-point rule and exact recognition are fully proved with standard axioms. Factor nontriviality, Knaster and specified generation are fully proved; the complete successor package is proved relative to the existing insertion properties (whose compiled ccc and density constituents still carry sorryAx). The sole remaining new local proof hole is Paper.exists_localQuotientRecursion, in its own module and node with source and complete natural-language proof. Thus this delivery is a proof decomposition and partial mathematical progress, not completion of the transitive proof. No existing statement or data definition changed. InsertionChainWellFormed remains imported to preserve frozen public visibility; its constant idle-chain existence theorem is not used as a kernel-dependent recursion."
+}

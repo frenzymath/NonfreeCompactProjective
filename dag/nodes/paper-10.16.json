@@ -1,0 +1,98 @@
+{
+  "id": "paper-10.16",
+  "kind": "target",
+  "target": true,
+  "status": "proved",
+  "label": "Proposition 10.16",
+  "statement": "Restriction from a larger test site has a fully faithful left adjoint preserving colimits, free objects on smaller spaces, and kernels of split epimorphisms.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 (Passage to a larger test site)",
+    "location": "pp.71-73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.16-free-object"
+  ],
+  "proof_deps": [
+    "paper-10-bounded-comparison-witness"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10-bounded-comparison-witness"
+      ],
+      "text": "Apply the reusable comparison existence witness with the same cardinal and strong-limit hypotheses. Its proposition is verbatim the reviewed target proposition."
+    }
+  ],
+  "mathlib_search": [
+    {
+      "tool": "rg",
+      "query": "rg -n \"pointwiseLeftKanExtension|sheafificationAdjunction|fullyFaithfulLOfIsIsoUnit|leftAdjoint_preservesColimits\" lean/.lake/packages/mathlib/Mathlib/CategoryTheory",
+      "results": "Mathlib has the generic Kan-extension, sheafification, fully-faithful-adjunction, and colimit-preservation ingredients; the bounded test-site proposition is the paper-specific composite.",
+      "date": "2026-11-15",
+      "match": "Generic ingredients recorded in child nodes"
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the pinned local Mathlib and existing DAG",
+      "query": "lanAdjunction; restrictFullyFaithful; lanUnit; fullyFaithfulLOfIsIsoUnit; isLocallyInjective_whisker; isLocallyBijective_iff_isIso; finiteCoverTypeSheafCriterion",
+      "results": "Mathlib supplies the generic adjunction, unit, and local-isomorphism APIs, already represented by the reused leaves. No existing paper node states this coherent fully faithful adjunction at coefficient universe u+1: the older explicit boundedSiteExtension/Restriction interfaces fix coefficients at u. The new theorem constructs the required witnesses explicitly and does not assume their existence."
+    }
+  ],
+  "module": "Targets.PassageToLargerSite",
+  "declaration": "Paper.boundedSite_comparison_sameFunctor",
+  "lean": {
+    "module": "Targets.PassageToLargerSite",
+    "declaration": "Paper.boundedSite_comparison_sameFunctor",
+    "statement": "theorem Paper.boundedSite_comparison_sameFunctor\n    {κ κ' : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ') :\n    ∃ (L : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n      (R : Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n      (_adj : L ⊣ R)\n      (_hR : R ⋙ sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat ≅\n        sheafToPresheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat ⋙\n          (Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n            (boundedSiteInclusion hκκ'.le).op),\n      L.Full ∧ L.Faithful ∧ PreservesColimits L ∧\n        (∀ (X : TestSpaceCategory κ),\n          Nonempty (L.obj (freeCondensedAbelian hκ X) ≅\n            freeCondensedAbelian hκ' ((boundedSiteInclusion hκκ'.le).obj X))) ∧\n        (∀ {M N : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}}\n          (f : M ⟶ N) (_e : SplitEpi f),\n          PreservesLimit (parallelPair f 0) L)",
+    "imports": [
+      "Paper.CategoryTheory.BoundedSiteComparisonWitness",
+      "Paper.CategoryTheory.BoundedSiteFullyFaithful",
+      "Paper.CategoryTheory.SplitKernelPreservation",
+      "Paper.CategoryTheory.BoundedSiteLargeAdjunction",
+      "Paper.CategoryTheory.FreePreservation"
+    ]
+  },
+  "formalization_notes": [
+    "The target is bound to the fresh declaration Paper.boundedSite_comparison_sameFunctor, as authorized by fix-paper-10.16. All clauses concern one existential L, with coefficients AddCommGrpCat.{u+1} uniformly throughout.",
+    "R and its adjunction with L are existential conclusions, not assumptions. The complete natural isomorphism hR identifies R followed by the sheaf inclusion with precomposition by j.op, coherently on objects and all morphisms.",
+    "The free-object assertion is unconditional for the chosen L and every smaller X. No separate L′, R′, hypothetical adjunction, or unconnected evaluation family occurs in the repaired target.",
+    "The strict cardinal inequality and both uncountable strong-limit hypotheses are unchanged. No target conclusion is weakened; the previous incompatible two-universe formulation is replaced with the paper’s one-functor formulation.",
+    "The frozen legacy Paper.boundedSite_comparison keeps its exact original type and now has a complete proof. It remains available for compatibility but is no longer the declaration of this target node.",
+    "The old fixed-coefficient adjunction/full-faithfulness/preservation nodes remain unchanged. The repaired target uses the new coefficient-compatible adjunction helper, the existing u+1 free-preservation theorem, the standard colimit theorem and the generic split-kernel decomposition directly.",
+    "The removed legacy direct imports remain publicly reachable through retained imports. The two changed modules contain no sorry; all three declarations audited with only propext, Classical.choice and Quot.sound.",
+    "The semantic correction requires a fresh target review; the prior defect review is not a locked review of this declaration."
+  ],
+  "edge_cases": [
+    "κ = κ′ and κ = ℵ₀ remain excluded exactly by the source hypotheses; singular uncountable strong limits are allowed.",
+    "Every smaller X is quantified, including empty test spaces and spaces without an extremal-disconnectedness assumption.",
+    "Identity split epimorphisms and their zero kernels are included and checked using the same L as in the free-object assertion.",
+    "The kernel clause uses the actual parallelPair f 0 limiting cone, preserving the kernel inclusion and not merely its object.",
+    "No preservation of arbitrary nonsplit kernels is asserted."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w011/fix-paper-10.16/compile.py Paper/CategoryTheory/BoundedSiteLargeAdjunction.lean Targets/PassageToLargerSite.lean Verify.lean",
+    "result": "passed",
+    "compiler_gate": "Every Lean invocation runs through tools/compile_slot.py, with timeout 60 and LEAN_NUM_THREADS=2; all compilation artifacts are private to the assigned sandbox.",
+    "sorry_count": 0,
+    "sorries": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checks": [
+      "Both delivered Lean modules compile against the current library and the sandbox overlay.",
+      "The repaired target, its new comparison-adjunction helper, and the retained legacy theorem each have only the three permitted axioms.",
+      "Verify.lean extracts the free-object conclusion for every empty smaller test space from the repaired target.",
+      "The same extracted L preserves the kernel diagram of each identity split epimorphism.",
+      "The extracted hR identifies the entire restricted presheaf and satisfies naturality in each smaller-space morphism."
+    ],
+    "warnings": [
+      "Only the frozen legacy statement produces unused-binder warnings for adj, adj′ and hR′; no proof-hole warnings."
+    ]
+  },
+  "proof_status": "proved"
+}

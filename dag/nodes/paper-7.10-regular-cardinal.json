@@ -1,0 +1,88 @@
+{
+  "id": "paper-7.10-regular-cardinal",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "The stationary reduction argument for a regular index order",
+  "statement": "A continuous covering chain of ccc Boolean subalgebras indexed by a well-order of uncountable regular cardinal order has ccc union if each stage is regular in the union.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.10, pressing-down and final compatibility argument; Lemma 7.8",
+    "pages": [
+      47,
+      48
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "mathlib-boolean-subalgebra",
+    "mathlib-regular-cardinal-order",
+    "mathlib-ordinal-cofinality",
+    "mathlib-sets-and-functions"
+  ],
+  "proof_deps": [
+    "paper-7.8",
+    "paper-7.9",
+    "paper-7.10-limit-club",
+    "paper-7.10-countable-disjoint-cover",
+    "paper-2.18-ccc",
+    "paper-2.18-regular",
+    "mathlib-club"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Suppose `M` is an uncountable positive pairwise disjoint subset of `B`.\nFor every `i`, its intersection with `A i` is countable, by ccc of that stage.\nChoose `b_i ∈ M` outside `A i`. By regularity in `B`, choose a positive\nreduction `a_i ∈ A i` of `b_i`, using Lemma 7.8.\n\nThe nonzero limit indices form a club by `Paper.isClub_isSuccLimit`, and hence\nare stationary because the cofinality differs from `ℵ₀`. At each such index,\ncontinuity puts `a_i` in `A (f i)` for some `f i < i`. Extend `f` arbitrarily\noff the club and apply Lemma 7.9. There are an index `β` and a stationary set\n`S` of nonzero limits with `f i = β` for `i ∈ S`. All the reductions for `S`\nare positive elements of the ccc stage `A β`, and `β < i` on `S`.\n\nApply `exists_countable_disjoint_compatible_cover` inside `A β` to this set of\nreductions. It gives a countable pairwise disjoint set `D` of those reductions\nsuch that every reduction has positive meet with a member of `D`. For each\n`d ∈ D`, let `S_d` be the indices in `S` whose reduction meets `d` positively.\nThese sets cover `S`. The countable-union stationarity theorem gives some\n`d ∈ D` for which `S_d` is stationary. Choose `ξ ∈ S` with `d = a_ξ`.\n\nBy the covering hypothesis choose a stage `j` containing `b_ξ`. A strict tail\nabove `max ξ j` is club, so choose `η ∈ S_d` above that bound. Both reductions\nlie in `A β ⊆ A ξ` and have positive meet. Apply the reduction `a_ξ` to their\nmeet to get `e = a_ξ ⊓ a_η ⊓ b_ξ > 0`. Since `ξ < η` and `j < η`, all three\nfactors of `e` belong to `A η`; moreover `e ≤ a_η`. The reduction `a_η` gives\n`e ⊓ b_η > 0`. But `b_ξ` and `b_η` are distinct members of `M`: the former\nbelongs to `A η`, whereas the latter was chosen outside it. Their meet is zero,\ncontradicting the positive meet just obtained. Thus every antichain is countable.",
+      "uses": [
+        "paper-7.8",
+        "paper-7.9",
+        "paper-7.10-limit-club",
+        "paper-7.10-countable-disjoint-cover",
+        "paper-2.18-ccc",
+        "paper-2.18-regular",
+        "mathlib-club"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proof of Lemma 7.10",
+    "pages": [
+      48
+    ],
+    "note": "The paper uses omega_1. The same stationary reduction argument is expressed at arbitrary uncountable regular order cofinality. A countable maximal disjoint compatibility cover lets one select the second index above the stage of the first antichain element, avoiding a separate cofinality-greater-than-omega_1 branch."
+  },
+  "mathlib_match": null,
+  "mathlib_searches": [
+    {
+      "tool": "rg and source inspection",
+      "query": "continuous regular union ccc; exists_isStationary_preimage_singleton; isStationary_iUnion_iff_of_countable",
+      "results": "Fodor and the stationary countable-union theorem are in Cofinality.Club. No Boolean-algebra version of this reduction argument exists. The separately delivered limit-club and countable compatibility-cover results supply the two general auxiliary steps.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and pinned source inspection",
+      "query": "exists_isStationary_preimage_singleton; isStationary_iUnion_iff_of_countable; IsClub.isStationary; Order.one_lt_cof_iff",
+      "results": "Reused the pinned Mathlib club and stationary-set API directly. A closed tail is supplied inline to the stationary-set property; no additional auxiliary theorem is required.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "The index cofinality is strictly greater than aleph_0, which is needed for pressing down and countable-union stationarity.",
+    "Trivial Boolean algebras and empty antichains are allowed; the contradiction proof starts only from an uncountable antichain.",
+    "The regularity premise uses the actual inclusion of each stage into the union. The main theorem proves it without ccc or continuity before invoking this node."
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.RegularCardinalUnion",
+    "declaration": "Paper.BooleanAlgebra.isCCC_of_regular_cardinal_chain",
+    "statement": "theorem Paper.BooleanAlgebra.isCCC_of_regular_cardinal_chain {B : Type u} [BooleanAlgebra B]\n    {I : Type v} [LinearOrder I] [WellFoundedLT I] [IsRegularCardinalOrder I]\n    [Nonempty I] (hI : Cardinal.aleph0 < Order.cof I)\n    (A : I → BooleanSubalgebra B) (hmono : Monotone A)\n    (hccc : ∀ i, Paper.BooleanAlgebra.IsCCC (A i))\n    (hregular : ∀ i, Paper.BooleanAlgebra.IsRegularEmbedding (A i).subtype)\n    (hcontinuous : ∀ i : I, Order.IsSuccLimit i →\n      ∀ b ∈ A i, ∃ j : I, j < i ∧ b ∈ A j)\n    (hcover : ∀ b : B, ∃ i, b ∈ A i) : Paper.BooleanAlgebra.IsCCC B"
+  },
+  "formalization_notes": [
+    "The frozen theorem statement and its docstring are unchanged. The single sorry is replaced by a complete proof following the recorded stationary reduction argument.",
+    "All three imports are used: CountableDisjointCover for the countable compatibility cover, Reduction for the reductions, and LimitClub for stationarity of the nonzero limit indices. All recorded proof dependencies remain used; no new nodes or reusable helper declarations were needed.",
+    "Single-file compilation with SHEAF_GROUP=w021 tools/lean_file.sh passed in 2.1 seconds with no warnings. A separate sandbox copy with #print axioms also compiled in 2.1 seconds and reported only propext, Classical.choice and Quot.sound.",
+    "The earlier note about the stale w015 mirror is obsolete for this delivery: the proof and axiom check both compiled successfully against the submitted shared library."
+  ]
+}

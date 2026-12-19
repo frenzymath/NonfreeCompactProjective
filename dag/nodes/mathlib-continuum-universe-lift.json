@@ -1,0 +1,29 @@
+{
+  "id": "mathlib-continuum-universe-lift",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "The continuum is preserved by cardinal universe lifting",
+  "statement": "Lifting the continuum cardinal to another universe gives the continuum in the common universe.",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/SetTheory/Cardinal/Continuum.lean",
+    "label": "Cardinal.lift_continuum",
+    "line": 41
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of the accepted library, DAG and pinned Mathlib v4.35.0",
+      "query": "lift_continuum|lift_le_continuum",
+      "results": "Exact theorem. Existing continuum-arithmetic leaves record cardinal arithmetic, not this universe-transport equality.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.SetTheory.Cardinal.Continuum",
+    "declaration": "Cardinal.lift_continuum",
+    "match": "exact"
+  }
+}

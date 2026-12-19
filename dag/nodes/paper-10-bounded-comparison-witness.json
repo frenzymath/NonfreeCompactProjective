@@ -1,0 +1,88 @@
+{
+  "status": "proved",
+  "statement": "Restriction from a larger test site has a fully faithful left adjoint preserving colimits, free objects on smaller spaces, and kernels of split epimorphisms.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 10.16 (Passage to a larger test site)",
+    "location": "pp.71-73"
+  },
+  "stmt_deps": [
+    "paper-10.16-site-pair",
+    "paper-10.16-free-object"
+  ],
+  "proof_deps": [
+    "paper-10.16-large-adjunction",
+    "paper-10.16-free-preservation",
+    "mathlib-left-adjoint-colimits",
+    "paper-10.16-split-kernel"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "paper-10.16-large-adjunction"
+      ],
+      "text": "Choose the explicit comparison adjunction L ⊣ R at coefficient universe u+1. Its complete underlying-presheaf natural isomorphism makes R the actual restriction functor, and its invertible unit supplies full faithfulness of this same L."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "mathlib-left-adjoint-colimits"
+      ],
+      "text": "Apply Adjunction.leftAdjoint_preservesColimits to that adjunction, yielding PreservesColimits L."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.16-free-preservation"
+      ],
+      "text": "Apply the existing freeCondensedExtensionIso to these same L, R, adj and hR for each smaller test space X. This proves L.obj (freeCondensedAbelian hκ X) ≅ freeCondensedAbelian hκ′ (j.obj X) with no additional functor or adjunction hypotheses."
+    },
+    {
+      "step": 4,
+      "uses": [
+        "mathlib-left-adjoint-colimits",
+        "paper-10.16-split-kernel"
+      ],
+      "elementary": true,
+      "text": "For a split epimorphism f with its specified section e, the generic splitKernelBiconeIsBilimit f e expresses its source as kernel(f) ⊞ target(f). The adjunction gives preservation of zero morphisms and binary coproducts, hence binary biproducts. The mapped bilimit makes the mapped kernel inclusion a kernel of L.map f. Use isLimitMapConeForkEquiv′ and preservesLimit_of_preserves_limit_cone to obtain PreservesLimit (parallelPair f 0) L."
+    }
+  ],
+  "edge_cases": [
+    "κ = κ′ and κ = ℵ₀ remain excluded exactly by the source hypotheses; singular uncountable strong limits are allowed.",
+    "Every smaller X is quantified, including empty test spaces and spaces without an extremal-disconnectedness assumption.",
+    "Identity split epimorphisms and their zero kernels are included and checked using the same L as in the free-object assertion.",
+    "The kernel clause uses the actual parallelPair f 0 limiting cone, preserving the kernel inclusion and not merely its object.",
+    "No preservation of arbitrary nonsplit kernels is asserted."
+  ],
+  "id": "paper-10-bounded-comparison-witness",
+  "kind": "lemma",
+  "label": "Reusable bounded-site comparison existence witness",
+  "target": false,
+  "proof_status": "proved",
+  "module": "Paper.CategoryTheory.BoundedSiteComparisonWitness",
+  "declaration": "Paper.boundedSiteComparisonWitness_exists",
+  "lean": {
+    "module": "Paper.CategoryTheory.BoundedSiteComparisonWitness",
+    "declaration": "Paper.boundedSiteComparisonWitness_exists",
+    "statement": "theorem Paper.boundedSiteComparisonWitness_exists\n    {κ κ' : Cardinal.{u}}\n    (hκ : IsUncountableStrongLimit κ)\n    (hκ' : IsUncountableStrongLimit κ')\n    (hκκ' : κ < κ') :\n    ∃ (L : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1})\n      (R : Sheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat.{u+1} ⥤\n        Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1})\n      (_adj : L ⊣ R)\n      (_hR : R ⋙ sheafToPresheaf (generatedTopology κ hκ.1.le) AddCommGrpCat ≅\n        sheafToPresheaf (generatedTopology κ' hκ'.1.le) AddCommGrpCat ⋙\n          (Functor.whiskeringLeft _ _ AddCommGrpCat.{u+1}).obj\n            (boundedSiteInclusion hκκ'.le).op),\n      L.Full ∧ L.Faithful ∧ PreservesColimits L ∧\n        (∀ (X : TestSpaceCategory κ),\n          Nonempty (L.obj (freeCondensedAbelian hκ X) ≅\n            freeCondensedAbelian hκ' ((boundedSiteInclusion hκκ'.le).obj X))) ∧\n        (∀ {M N : Sheaf (generatedTopology κ hκ.1.le) AddCommGrpCat.{u+1}}\n          (f : M ⟶ N) (_e : SplitEpi f),\n          PreservesLimit (parallelPair f 0) L)",
+    "imports": [
+      "Paper.CategoryTheory.BoundedSiteLargeAdjunction",
+      "Paper.CategoryTheory.FreePreservation",
+      "Paper.CategoryTheory.SplitKernelPreservation"
+    ]
+  },
+  "verification": {
+    "scope": "sandbox preview; not accepted",
+    "command": "lean/.sandbox/w004/challenge-import-isolation-1794755102/preview/compile_preview.py",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "formalization_notes": [
+    "The implementation is the existing proof of corrected Proposition 10.16 extracted below Targets; no target module or target declaration is imported."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mathlib-first-order-syntax-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Cardinality bound for finite first-order bounded-formula syntax",
+  "statement": "For a language L and free-name type alpha, the cardinality of the disjoint union of L.BoundedFormula alpha n over finite bound contexts n is at most max(aleph0, lift |alpha| + lift L.card).",
+  "source": {
+    "document": "Mathlib/ModelTheory/Encoding.lean",
+    "label": "FirstOrder.Language.BoundedFormula.card_le"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formulas"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection",
+      "query": "BoundedFormula.card_le in Mathlib.ModelTheory.Encoding",
+      "results": "Exact general bound in Mathlib/ModelTheory/Encoding.lean, after BoundedFormula.encoding; it counts every finite bound context together."
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Encoding",
+    "declarations": [
+      "FirstOrder.Language.BoundedFormula.card_le"
+    ],
+    "specialization": "Inject ordinary formulas as bound-context zero, then bound the QF formula subtype and take its power set."
+  }
+}

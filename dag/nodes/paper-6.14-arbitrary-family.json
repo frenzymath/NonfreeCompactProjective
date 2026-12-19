@@ -1,0 +1,105 @@
+{
+  "id": "paper-6.14-arbitrary-family",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Knaster subfamilies with arbitrary index universes",
+  "statement": "Let L be a Knaster Boolean algebra and let f : J → L be an indexed family of nonzero elements, with J in an arbitrary universe. If J is uncountable, there is an uncountable set T of indices such that f(i) ∧ f(j) is nonzero for every pair of distinct indices in T.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.14, p. 41; the universe-independent family selection used in Lemma 7.2, p. 44",
+    "pages": [
+      41,
+      44
+    ]
+  },
+  "stmt_deps": [
+    "paper-6.14"
+  ],
+  "proof_deps": [
+    "paper-6.14",
+    "mathlib-countable-injection",
+    "mathlib-countable-set-unions"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let R be the range of f. If R is countable, assume that no compatible uncountable index set exists. Every fiber is then countable, since a fiber of a positive value is compatible. The countable union of these countable fibers is all of J, contrary to uncountability.",
+      "uses": [
+        "mathlib-countable-set-unions"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If R is uncountable, regard its subtype as an index type in the same universe as L and apply the Knaster hypothesis to its inclusion into L. Obtain an uncountable compatible set T of elements of R.",
+      "uses": [
+        "paper-6.14"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Pull the image of T in L back along f. If that pullback were countable, its f-image would be countable and would contain the image of T; injectivity of the inclusion R → L would make T countable. Thus the pullback is uncountable.",
+      "uses": [
+        "mathlib-countable-injection"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "For two distinct indices in the pullback, equal f-values have nonzero meet by positivity. For unequal f-values, their distinct representatives in T have nonzero meet by the Knaster selection. This proves pairwise compatibility of the pullback.",
+      "uses": [
+        "paper-6.14"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 6.14, p. 41; the universe-independent family selection used in Lemma 7.2, p. 44",
+    "pages": [
+      41,
+      44
+    ],
+    "note": "Elementary indexed-family argument extracted from the proof of Lemma 7.2; the complete argument is recorded here and in the theorem docstring."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the accepted library/DAG and pinned Mathlib v4.35.0",
+      "query": "Knaster; ccc; countable chain condition; uncountable positive indexed family; exists compatible pair; Set.countable_iUnion; countable image",
+      "results": "No theorem about the project Knaster or ccc predicates matches this indexed-family statement. Knaster matches in Mathlib concern fixed points. Reuse Set.countable_iUnion, Set.Countable.image, Set.countable_of_injective_of_countable_image and Function.Injective.countable."
+    }
+  ],
+  "mathlib_match": null,
+  "edge_cases": [
+    "No injectivity hypothesis is imposed on f; an uncountable repeated-value fiber is handled directly.",
+    "The index universe and carrier universe are independent; no omega-one or cardinal comparison is used.",
+    "A subsingleton algebra has no such positive family on an uncountable index type; the implication is vacuous."
+  ],
+  "module": "Paper.BooleanAlgebra.KnasterSubfamily",
+  "declaration": "Paper.IsKnaster.uncountable_subfamily",
+  "declarations": [
+    "Paper.IsKnaster.uncountable_subfamily"
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.KnasterSubfamily",
+    "declaration": "Paper.IsKnaster.uncountable_subfamily",
+    "statement": "theorem IsKnaster.uncountable_subfamily {L : Type v} [BooleanAlgebra L]\n    (hk : IsKnaster L) {J : Type w} (f : J → L)\n    (hpos : ∀ j, f j ≠ ⊥) (hJ : ¬ Countable J) :\n    ∃ T : Set J, ¬ T.Countable ∧ T.Pairwise (fun i j ↦ f i ⊓ f j ≠ ⊥)",
+    "imports": [
+      "Paper.BooleanAlgebra.Knaster"
+    ]
+  },
+  "verification": {
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module_compile": "Passed without warnings in the isolated sandbox cache, through tools/compile_slot.py, with the 60-second single-file limit.",
+    "axiom_check": "ImportedCheck.lean: exactly the three permitted axioms."
+  }
+}

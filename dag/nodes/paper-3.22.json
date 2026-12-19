@@ -1,0 +1,70 @@
+{
+  "id": "paper-3.22",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 3.22 (Ordinary representation)",
+  "statement": "An assignment c(x) of one code over J to every element x of a Boolean algebra C is an ordinary representation if any two finite tuples with similar code tuples satisfy exactly the same Boolean equations in corresponding entries. It is finite on a subalgebra A⊆C when c(x) is finite for every x∈A.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 3.22",
+    "place": "p. 19"
+  },
+  "stmt_deps": [
+    "paper-3.20",
+    "paper-2.8",
+    "paper-2.5",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and source inspection",
+      "query": "ordinary representation, finite/countable codes, similar tuples, quantifier-free code shapes in Mathlib",
+      "results": "No paper-specific ordinary-representation declaration exists in Mathlib. The project definitions CodeTupleSimilarFin, BooleanTerm and BooleanSubalgebra are reused.",
+      "date": "2026-11-15",
+      "mathlib_match": null
+    },
+    {
+      "tool": "rg and source inspection",
+      "query": "BooleanAlgebra and BooleanSubalgebra",
+      "results": "Mathlib.Order.BooleanAlgebra.Defs supplies BooleanAlgebra and Mathlib.Order.BooleanSubalgebra supplies BooleanSubalgebra; Paper.IsBooleanEmbedding is reused from Definition 2.5's Hom module as the stated dependency infrastructure.",
+      "date": "2026-11-15",
+      "mathlib_match": "BooleanAlgebra; BooleanSubalgebra"
+    }
+  ],
+  "lean": {
+    "module": "Paper.BooleanAlgebra.CodeRepresentation",
+    "declaration": "Paper.CodeRepresentation.IsOrdinary",
+    "declarations": [
+      "Paper.CodeRepresentation.Assignment",
+      "Paper.CodeRepresentation.IsOrdinary",
+      "Paper.CodeRepresentation.IsFiniteOnSubalgebra"
+    ],
+    "statement": "namespace Paper.CodeRepresentation\n\nuniverse u v w\n\n\nabbrev Assignment {L : Set (Ordinal.{u})} (I : Tree L)\n    (A : CodeAlphabet.{v}) (C : Type w) :=\n  C → Code A I.Node\n\n\ndef IsOrdinary {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (c : Assignment I A C) : Prop :=\n  ∀ {n : ℕ} (x y : Fin n → C),\n    CodeTupleSimilarFin (fun i ↦ c (x i)) (fun i ↦ c (y i)) →\n      ∀ (t t' : FiniteBooleanTerm n),\n        t.eval x = t'.eval x ↔ t.eval y = t'.eval y\n\n\ndef IsFiniteOnSubalgebra {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (c : Assignment I A C) (S : BooleanSubalgebra C) : Prop :=\n  ∀ x : C, x ∈ S → (c x).IsFinite\n\nend Paper.CodeRepresentation",
+    "imports": [
+      "Paper.BooleanAlgebra.Hom",
+      "Paper.BooleanAlgebra.FiniteTerms",
+      "Paper.Codes.Similarity"
+    ]
+  },
+  "formalization_notes": "The active binding now uses Paper.CodeRepresentation.IsOrdinary in the new module Paper.BooleanAlgebra.CodeRepresentation; Assignment and IsFiniteOnSubalgebra are its companion declarations. All frozen legacy declarations are preserved. The only syntax change is from the legacy Nat-indexed BooleanTerm n to the accepted FiniteBooleanTerm n = BooleanTerm (Fin n). Both syntaxes have exactly variables, bottom, top, complement, meet and join; a sandbox proof translates them in both directions, proves the translations inverse and evaluation-preserving, and proves the ordinary conditions equivalent for every assignment. The copied legacy syntax is namespaced only inside that verification artifact, not delivered. The assignment carrier, code alphabet, code tuple similarity, BooleanSubalgebra and finite-code predicate are identical. No Nontrivial, completeness or finiteness outside the specified subalgebra is assumed. There is no new term syntax or evaluation in the delivered module, no sorry and no hollow data. The earlier binding was unusable with Tree.Algebra because Terms and Presentation declared incompatible global constants; the new active binding imports FiniteTerms and combines with the presentation syntax. Consumers paper-7.15 and paper-7.17 are migrated in this delivery.",
+  "edge_cases": [
+    "For n=0 the only tuple is empty, while FiniteBooleanTerm 0 still contains bot, top and their finite combinations; all zero-variable equations are covered.",
+    "Tuple entries may repeat, and distinct entries may receive equal-valued codes or equal node parameters; no distinctness hypothesis is imposed.",
+    "The Boolean algebra C may be trivial; equation transfer remains a Prop and no Nontrivial instance is required.",
+    "Codes outside the selected BooleanSubalgebra may be countable; IsFiniteOnSubalgebra constrains exactly members of S.",
+    "The assignment may use any countable CodeAlphabet and any parameter tree I; no cardinality bound on C or I is added.",
+    "CodeTupleSimilarFin retains cross-position qftp tests, so equations can depend on parameters from different code entries."
+  ],
+  "module": "Paper.BooleanAlgebra.CodeRepresentation",
+  "declaration": "Paper.CodeRepresentation.IsOrdinary",
+  "lean_statement": "namespace Paper.CodeRepresentation\n\nuniverse u v w\n\n\nabbrev Assignment {L : Set (Ordinal.{u})} (I : Tree L)\n    (A : CodeAlphabet.{v}) (C : Type w) :=\n  C → Code A I.Node\n\n\ndef IsOrdinary {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (c : Assignment I A C) : Prop :=\n  ∀ {n : ℕ} (x y : Fin n → C),\n    CodeTupleSimilarFin (fun i ↦ c (x i)) (fun i ↦ c (y i)) →\n      ∀ (t t' : FiniteBooleanTerm n),\n        t.eval x = t'.eval x ↔ t.eval y = t'.eval y\n\n\ndef IsFiniteOnSubalgebra {L : Set (Ordinal.{u})} {I : Tree L}\n    {A : CodeAlphabet.{v}} {C : Type w} [BooleanAlgebra C]\n    (c : Assignment I A C) (S : BooleanSubalgebra C) : Prop :=\n  ∀ x : C, x ∈ S → (c x).IsFinite\n\nend Paper.CodeRepresentation",
+  "verification": {
+    "command": "python3 lean/.sandbox/w013/diagnose-s2-paper-3.29-5/preflight.py",
+    "result": "Each of the four new modules compiled separately under its actual module name in a private sandbox artifact tree, then the combined-import and syntax-equivalence checks passed.",
+    "sorry_declarations": [],
+    "axiom_check": "The three CodeRepresentation definitions and the sandbox syntax-equivalence theorem use only propext, Classical.choice and Quot.sound. The three stage-2 theorem proofs remain sorry; no new definition depends on sorryAx.",
+    "scope": "Single-file compiles with the project compile-slot gate and a 60-second limit. No whole-library build, Mathlib rebuild, submission or shared-library write was performed by the worker."
+  }
+}

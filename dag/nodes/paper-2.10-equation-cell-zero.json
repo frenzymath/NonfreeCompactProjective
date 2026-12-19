@@ -1,0 +1,101 @@
+{
+  "id": "paper-2.10-equation-cell-zero",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Boolean equations determined by zero signed cells",
+  "statement": "A finite Boolean equation holds at a tuple if and only if every signed cell on whose two-valued assignment its terms differ is zero. A finite term for each signed cell is also supplied with its evaluation identity.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 2.10, cell restriction and expansion argument, p. 6",
+    "pages": [
+      6
+    ]
+  },
+  "stmt_deps": [
+    "paper-2.8"
+  ],
+  "proof_deps": [
+    "paper-2.8",
+    "paper-2.10",
+    "paper-2.10-cell-restriction"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Build finiteCellTerm by recursively meeting the signed variable terms along an enumeration of the finite set of slots. Evaluation commutes with this list meet, and the list enumerates the same factors as finiteSignedCell, so the term evaluates to that cell. The empty list evaluates to top.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "If an equation holds, meet both sides with a signed cell. The cell restriction theorem makes each side either the cell or zero according to its bit value. Distinct bit values force the cell to be zero. No nonzero-cell assumption is required.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 3,
+      "text": "Conversely expand each term as the finite join of the cells where its bit value is true. A cell occurring on only one side has distinct bits and is zero by hypothesis. Each remaining joinand occurs on both sides, so prove both lattice inequalities. This includes empty tuples, repeated entries and trivial algebras.",
+      "uses": [
+        "paper-2.8",
+        "paper-2.10",
+        "paper-2.10-cell-restriction"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 2.10, cell restriction and expansion argument, p. 6",
+    "note": "The omitted elementary address, finite-fold, or reindexing calculation is written out in the proof steps."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the pinned Mathlib v4.35.0 and shared project sources, followed by single-file Lean checks",
+      "query": "finite code component similarity; Boolean equation cell zero test; finite infimum of indexed suprema",
+      "results": "No exact code-component similarity or finite Boolean equation zero-test helper exists. Mathlib provides iSup_inf_iSup and Finset.insertPiProdEquiv, but not this finite dependent-choice formula in CompleteBooleanAlgebra. iInf_iSup_eq needs the stronger CompletelyDistribLattice assumption and cannot be used here."
+    }
+  ],
+  "mathlib_match": null,
+  "lean": {
+    "module": "Paper.BooleanAlgebra.FiniteCellEquation",
+    "declaration": "Paper.finiteEquation_iff_cells_zero",
+    "declarations": [
+      "Paper.finiteCellTerm",
+      "Paper.finiteCellTerm_eval",
+      "Paper.finiteEquation_iff_cells_zero"
+    ],
+    "imports": [
+      "Paper.BooleanAlgebra.FiniteExpansion"
+    ],
+    "statement": "theorem finiteEquation_iff_cells_zero {B : Type*} [BooleanAlgebra B] {n : Nat}\n    (b : Fin n → B) (t t' : FiniteBooleanTerm n) :\n    t.eval b = t'.eval b ↔\n      ∀ ε : Fin n → Bool, t.eval ε ≠ t'.eval ε → finiteSignedCell b ε = ⊥",
+    "statements": {
+      "Paper.finiteCellTerm": "noncomputable def finiteCellTerm {n : Nat} (ε : Fin n → Bool) : FiniteBooleanTerm n",
+      "Paper.finiteCellTerm_eval": "theorem finiteCellTerm_eval {B : Type*} [BooleanAlgebra B] {n : Nat}\n    (b : Fin n → B) (ε : Fin n → Bool) :\n    (finiteCellTerm ε).eval b = finiteSignedCell b ε",
+      "Paper.finiteEquation_iff_cells_zero": "theorem finiteEquation_iff_cells_zero {B : Type*} [BooleanAlgebra B] {n : Nat}\n    (b : Fin n → B) (t t' : FiniteBooleanTerm n) :\n    t.eval b = t'.eval b ↔\n      ∀ ε : Fin n → Bool, t.eval ε ≠ t'.eval ε → finiteSignedCell b ε = ⊥"
+    }
+  },
+  "verification": {
+    "command": "python3 lean/.sandbox/w012/s3-paper-7.15/preflight.py",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "edge_cases": [
+    "Empty tuples give the top cell; the result holds in trivial Boolean algebras.",
+    "Repeated tuple entries and zero cells are allowed."
+  ]
+}

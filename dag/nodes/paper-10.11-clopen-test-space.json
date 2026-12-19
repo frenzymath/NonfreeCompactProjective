@@ -1,0 +1,85 @@
+{
+  "id": "paper-10.11-clopen-test-space",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Clopen subspaces as bounded test objects",
+  "statement": "For a compact Hausdorff test space X with cardinality strictly below κ and a clopen subset U of X, the induced subtype U is a compact Hausdorff test space at the same bound, and its subtype inclusion is a morphism U → X.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      68,
+      69
+    ],
+    "label": "Convention before Lemma 10.8 and branch domains in Definition 10.10"
+  },
+  "stmt_deps": [
+    "paper-10.1-test-space-category",
+    "mathlib-clopen-algebra"
+  ],
+  "proof_deps": [
+    "mathlib-compact-hausdorff"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-compact-hausdorff",
+        "mathlib-clopen-algebra"
+      ],
+      "text": "A clopen U is closed in compact X, so U is compact with its induced topology. Every subspace of Hausdorff X is Hausdorff. These standard Mathlib proofs supply the CompHaus object."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-test-space-category"
+      ],
+      "elementary": true,
+      "text": "Subtype.val is injective, hence Cardinal.mk U ≤ Cardinal.mk X by Cardinal.mk_le_of_injective. Transitivity with the strict test-space bound Cardinal.mk X < κ gives the strict bound on U."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "paper-10.1-test-space-category"
+      ],
+      "elementary": true,
+      "text": "Package the concrete map Subtype.val with continuous_subtype_val as a CompHaus morphism, then use ObjectProperty.homMk to regard it as a morphism of the full bounded subcategory. The domain points and topology remain literally the subtype."
+    }
+  ],
+  "module": "Paper.Topology.ClopenTestSpace",
+  "declaration": "Paper.clopenTestSpace",
+  "lean": {
+    "module": "Paper.Topology.ClopenTestSpace",
+    "declaration": "Paper.clopenTestSpace",
+    "declarations": [
+      "Paper.clopenTestSpace",
+      "Paper.clopenTestSpaceι"
+    ],
+    "statement": "def Paper.clopenTestSpace {κ : Cardinal.{u}} (X : Paper.TestSpaceCategory κ)\n    (U : TopologicalSpace.Clopens X.obj) : Paper.TestSpaceCategory κ := by\n  letI : CompactSpace U := isCompact_iff_compactSpace.mp U.isClosed.isCompact\n  refine ⟨CompHaus.of U, ?_⟩\n  exact (Cardinal.mk_le_of_injective Subtype.val_injective).trans_lt X.property\n\ndef Paper.clopenTestSpaceι {κ : Cardinal.{u}} (X : Paper.TestSpaceCategory κ)\n    (U : TopologicalSpace.Clopens X.obj) : Paper.clopenTestSpace X U ⟶ X :=\n  CategoryTheory.ObjectProperty.homMk\n    (CategoryTheory.ConcreteCategory.ofHom\n      (⟨Subtype.val, continuous_subtype_val⟩ :\n        C((Paper.clopenTestSpace X U).obj, X.obj)))"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "clopenTestSpace; Clopens; CompHaus.of; ObjectProperty.homMk; mk_le_of_injective",
+      "path": "lean/Paper; dag/nodes; Mathlib/Topology/{Sets/Closeds,Category/CompHaus/Basic}.lean; Mathlib/SetTheory/Cardinal/Order.lean",
+      "result": "No existing bounded clopen-subspace object was found. Reused the Mathlib Clopens structure and compact/Hausdorff/subtype-cardinality facts; only packaging into the fixed bounded full subcategory is paper-specific.",
+      "date": "2026-11-15"
+    }
+  ],
+  "edge_cases": [
+    "U can be empty or all of X; there is no nonemptiness assumption.",
+    "The construction is valid for arbitrary κ whenever the ambient bounded object exists; no strong-limit or regularity assumption is added.",
+    "The inclusion is definitionally the subtype map and the underlying space is the literal induced subtype."
+  ],
+  "formalization_notes": "Direct CompHaus/full-subcategory data; no new topology, cardinal bound, chosen homeomorphism, sorry, or axiom. This reusable helper is stated for the finite-branch definition.",
+  "verification": {
+    "command": "python3 lean/.sandbox/w010/s2-paper-10.11-finite-branch/preflight.py",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "edge_checks": "Sandbox examples verify definitional equality with the induced CompHaus subtype and pointwise equality of the inclusion with Subtype.val."
+  }
+}

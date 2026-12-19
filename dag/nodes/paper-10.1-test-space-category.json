@@ -1,0 +1,75 @@
+{
+  "id": "paper-10.1-test-space-category",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Bounded compact-Hausdorff test-space category",
+  "statement": "For the fixed κ, let Cκ be the full subcategory of CompHaus whose objects U satisfy Cardinal.mk U<κ. Its morphisms are exactly continuous maps between the underlying compact Hausdorff spaces. The object predicate is strict, includes the empty space and singleton, and is imposed on spaces only; no bound is imposed on later value groups.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "pages": [
+      65
+    ],
+    "label": "Definition 10.1, test spaces and morphisms"
+  },
+  "stmt_deps": [
+    "paper-10.1-strong-limit-cardinal",
+    "mathlib-compact-hausdorff",
+    "mathlib-continuous-map",
+    "mathlib-object-property-full-subcategory"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CompHaus; ObjectProperty.FullSubcategory; CompactSpace; T2Space; ContinuousMap",
+      "scope": "lean/.lake/packages/mathlib/Mathlib/Topology/Category/CompHaus and CategoryTheory/ObjectProperty",
+      "results": "CompHaus is the category of all compact Hausdorff spaces and its homs are continuous maps. ObjectProperty.FullSubcategory supplies the full subcategory construction. No existing declaration imposes the paper’s arbitrary strict cardinal predicate, so Cκ is paper-specific.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": null,
+  "construction": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-compact-hausdorff"
+      ],
+      "text": "Choose a universe in which the underlying spaces and κ are represented, and start with Mathlib’s CompHaus category of compact Hausdorff spaces."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10.1-strong-limit-cardinal"
+      ],
+      "text": "Define the object property U ↦ Cardinal.mk U<κ. Form the full subcategory of CompHaus on this property, so morphisms are unchanged continuous maps and identity/composition are inherited."
+    },
+    {
+      "step": 3,
+      "uses": [
+        "mathlib-continuous-map"
+      ],
+      "elementary": true,
+      "text": "The empty compact Hausdorff space and singleton satisfy the strict bound because κ is uncountable. The full-subcategory construction changes neither the spaces nor their continuous maps; it only restricts which objects are admitted."
+    }
+  ],
+  "edge_cases": [
+    "For a κ satisfying Paper.IsUncountableStrongLimit κ, the empty CompHaus object and the singleton CompHaus object have cardinalities 0 and 1, hence are admitted because 0 < ℵ₀ < κ and 1 < ℵ₀ < κ.",
+    "The inequality is strict, so spaces of cardinality exactly κ are excluded.",
+    "All admitted objects are compact Hausdorff by construction; extremal disconnectedness is not imposed.",
+    "No cardinality restriction is imposed on later coefficient groups or presheaf values."
+  ],
+  "module": "Paper.Topology.TestSpaceCategory",
+  "declaration": "Paper.BoundedTestSpace, Paper.TestSpaceCategory",
+  "lean": {
+    "module": "Paper.Topology.TestSpaceCategory",
+    "declaration": "Paper.BoundedTestSpace, Paper.TestSpaceCategory",
+    "statement": "def Paper.BoundedTestSpace (κ : Cardinal.{u}) :\n    CategoryTheory.ObjectProperty (CompHaus.{u}) :=\n  fun U => Cardinal.mk U < κ\n\nabbrev Paper.TestSpaceCategory (κ : Cardinal.{u}) :=\n  (Paper.BoundedTestSpace κ).FullSubcategory"
+  },
+  "formalization_notes": [
+    "The category is represented literally as Mathlib's full subcategory of CompHaus on the object predicate U ↦ Cardinal.mk U < κ. The predicate and category are universe-polymorphic in the same universe u, so no universe lift changes the cardinal bound.",
+    "ObjectProperty.FullSubcategory inherits the CompHaus category structure and has exactly the ambient homs. Since CompHaus homs are continuous maps, this gives precisely the paper's morphisms, with identity and composition inherited unchanged. The cardinal condition is imposed only on spaces; no value-group or presheaf bound is encoded.",
+    "The intended fixed cardinal is supplied separately with a proof of Paper.IsUncountableStrongLimit κ from Definition 10.1. The category definition itself takes the explicit κ only, allowing downstream constructions to carry that proof without duplicating category data. Added the exact Mathlib full-subcategory leaf to the statement dependencies because it supplies the construction.",
+    "The module imports Mathlib.CategoryTheory.ObjectProperty.FullSubcategory, Mathlib.Topology.Category.CompHaus.Basic, Mathlib.Topology.ContinuousMap.Defs, and Paper.SetTheory.StrongLimit. There are no theorem placeholders, sorry declarations, hollow definitions, or custom axioms."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "paper-7.13",
+  "kind": "statement",
+  "status": "proved",
+  "statement": "For one insertion of G below u, a Boolean term in old inputs and local generators a_n ∧ x_j is zero exactly when it is zero off all used pieces in the old algebra and every selected signed rectangle on each used piece has a zero old or copy entry.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 7.13 (Zero test at one insertion), §7.4, pp. 50–51"
+  },
+  "stmt_deps": [
+    "paper-7.1",
+    "paper-2.5",
+    "paper-2.15",
+    "paper-2.16",
+    "mathlib-boolean-algebra"
+  ],
+  "proof_deps": [
+    "paper-7.13-finite-cover",
+    "paper-7.3-coordinate",
+    "paper-2.7-term-restriction",
+    "paper-2.15-term-hom-compatibility",
+    "paper-2.10-interval-cell-zero",
+    "paper-7.13-meet-congruence",
+    "paper-7.13-meet-filter",
+    "paper-7.13-rectangle",
+    "paper-2.17-grouped-meet",
+    "mathlib-finset-inf-fold",
+    "mathlib-boolean-hom",
+    "mathlib-boolean-algebra"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Apply hom_zero_iff_finite_cover to the old homomorphism and the finite set L of used labels. This reduces the term zero test to its restrictions to the image of complement(v) and each used piece. The positive branch follows from bottom < p.element. The old map is injective by positiveInsertion_coordinates, and its inserted-factor map is a Boolean homomorphism into the relative interval with unit old(p.element).",
+      "uses": [
+        "paper-7.13-finite-cover",
+        "paper-7.3-coordinate",
+        "paper-7.1"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "Every new piece is below v, so its meet with complement(v) is zero. Consequently every new input vanishes off v. Use BooleanTerm.eval_inf_restrict and BooleanTerm.eval_hom to identify the off-piece value with old(T(z,0) meet complement(v)). The old map reflects zero by injectivity. This proves precisely the first conjunct.",
+      "uses": [
+        "paper-2.7-term-restriction",
+        "paper-2.15-term-hom-compatibility",
+        "paper-7.3-coordinate",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "For a fixed n, apply presentationTerm_inf_zero_iff_cells with q = old(a_n). A cell assigning a true bit to an input from another piece is zero by pairwise disjointness. Every other assignment is exactly Sum.elim sigma (fun j => if label(j)=n then tau(j) else false), and conversely each such forced assignment has this form. Thus the cell criterion quantifies precisely the signs in the stated test.",
+      "uses": [
+        "paper-2.10-interval-cell-zero",
+        "paper-7.1",
+        "mathlib-finset-inf-fold",
+        "mathlib-boolean-algebra"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 4,
+      "text": "Split the selected cell meet over Fin r plus Fin s using Finset.inf_disjSum. The old signed meet is old(oldCell), since old preserves complements and finite meets. For the new meet discard slots outside n with inf_finset_inf_filter. On a retained slot the two signs restrict to q meet inserted(g) and q meet inserted(complement(g)); the negative identity follows from the inserted relative-interval homomorphism and q <= old(p.element). Use inf_finset_inf_congr to replace each signed entry. Induction on the retained finite set gives q meet inf(inserted(g_j)) = q meet inserted(inf(g_j)), including the empty case because inserted(top)=old(p.element). The entire cell is old(a_n meet oldCell) meet inserted(gmeet).",
+      "uses": [
+        "paper-7.13-meet-filter",
+        "paper-7.13-meet-congruence",
+        "paper-7.3-coordinate",
+        "mathlib-finset-inf-fold",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 5,
+      "text": "The old entry a_n meet oldCell lies below p.element. Apply positiveInsertion_rectangle_zero_iff to separate it from gmeet. Preserve complements through each copy inclusion and apply coproduct_finset_inf_zero_iff to gmeet. The copy support and filtered entries are exactly those displayed in the theorem, after combining the two filter predicates. This proves the displayed disjunction for each selected cell. Combine both directions of the signed-cell test on each piece with the off-piece equivalence and the finite-cover equivalence.",
+      "uses": [
+        "paper-7.13-rectangle",
+        "paper-2.17-grouped-meet",
+        "paper-2.10-interval-cell-zero",
+        "paper-7.13-finite-cover",
+        "mathlib-boolean-hom"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_origin": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "§7.4, Lemma 7.13, pp. 50–51"
+  },
+  "mathlib_searches": [
+    {
+      "tool": "rg",
+      "query": "Boolean insertion zero test rectangle factors Mathlib",
+      "results": "No matching Mathlib theorem; the zero test is specific to the insertion construction and tree-algebra cell test.",
+      "date": "2026-11-15",
+      "match": null
+    },
+    {
+      "tool": "rg, direct source inspection and Lean LSP",
+      "query": "Boolean insertion zero tests; generic BooleanTerm cell-zero criterion; rectangle and completion APIs",
+      "results": "No Mathlib insertion theorem. Reused concrete insertion and coproduct data. Existing paper-2.10 is for the incompatible Fin-n syntax; a separate fully proved theorem adapts the same elementary argument to the existing generic syntax without any new definitions. The source confirms that paper-3.14 is used by Proposition 7.14, not Lemma 7.13.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg and direct inspection of the pinned Mathlib and existing project sources",
+      "query": "Finset inf/sup folds, generated dual inf_disjSum, finite infimum fibers and filters, BooleanTerm interval restriction, insertion rectangles and grouped copy meets",
+      "results": "Reused Finset.inf_disjSum, univ_disjSum_univ, inf_attach, inf_congr, inf_le, le_inf and map_finset_inf. No existing theorem for the new restriction/fiber identities or the paper-specific presentation/insertion statements was found. The already proved presentationTerm_zero_iff_cells, positiveInsertion_coordinates, binaryRectangleTest and rectangleTest supply the source results.",
+      "date": "2026-11-15"
+    }
+  ],
+  "label": "Lemma 7.13 (Zero test at one insertion)",
+  "lean": {
+    "module": "Paper.BooleanAlgebra.InsertionZeroTest",
+    "declaration": "Paper.insertion_zero_iff",
+    "statement": "theorem insertion_zero_iff {C E : Type u} [CompleteBooleanAlgebra C]\n    [BooleanAlgebra E] [Nontrivial E]\n    (copies : BooleanCoproductData.{0, u, u} (fun _ : ℕ ↦ E))\n    (p : BooleanInsertionParameters C copies.Carrier) (hupos : ⊥ < p.element)\n    {r s : ℕ} (t : BooleanTerm (Fin r ⊕ Fin s))\n    (z : Fin r → p.oldDense) (label : Fin s → p.labels)\n    (copy : Fin s → ℕ) (x : Fin s → E) :\n    let I := booleanInsertion p\n    let L : Finset p.labels := Finset.univ.image label\n    let v : C := L.sup p.pieces\n    t.eval (Sum.elim (fun i ↦ I.old (z i : C))\n      (fun j ↦ I.old (p.pieces (label j)) ⊓ I.inserted (copies.inclusion (copy j) (x j)))) =\n        (⊥ : I.Carrier) ↔\n      (t.eval (Sum.elim (fun i ↦ (z i : C)) (fun _ ↦ (⊥ : C))) ⊓ vᶜ = ⊥) ∧\n      (∀ n ∈ L, ∀ (σ : Fin r → Bool) (τ : Fin s → Bool),\n        t.eval (Sum.elim σ (fun j ↦ if label j = n then τ j else false)) = true →\n        (p.pieces n ⊓ Finset.univ.inf\n          (fun i ↦ if σ i then (z i : C) else (z i : C)ᶜ) = ⊥) ∨\n        ∃ m ∈ (Finset.univ.filter (fun j ↦ label j = n)).image copy,\n          (Finset.univ.filter (fun j ↦ label j = n ∧ copy j = m)).inf\n            (fun j ↦ if τ j then x j else (x j)ᶜ) = ⊥)",
+    "imports": [
+      "Mathlib.Data.Fintype.Sum",
+      "Paper.BooleanAlgebra.CoproductMeetZero",
+      "Paper.BooleanAlgebra.FiniteCoverZero",
+      "Paper.BooleanAlgebra.FiniteMeetCongruence",
+      "Paper.BooleanAlgebra.FiniteMeetFilter",
+      "Paper.BooleanAlgebra.InsertionCoordinates",
+      "Paper.BooleanAlgebra.InsertionRectangle",
+      "Paper.BooleanAlgebra.PresentationIntervalZero",
+      "Paper.BooleanAlgebra.PresentationMeetRestriction",
+      "Paper.BooleanAlgebra.TermHomCompatibility"
+    ]
+  },
+  "edge_cases": [
+    "No new slots: L is empty, v is bottom, the on-piece test is vacuous and the statement is the old zero test.",
+    "No old slots: the old entry is a_n, since the empty meet is top.",
+    "Repeated piece labels are removed only in L; repeated copy labels are grouped inside the same copy before applying the rectangle test.",
+    "A new slot equal to zero or to the unit of its copy is allowed, as are inconsistent signs on repeated inputs.",
+    "When v is top the off-piece interval is zero and its test is automatic.",
+    "All new sign lists are quantified, but signs outside the selected piece are ignored; every assignment to the remaining slots is an extension of this form.",
+    "The insertion element must be positive, as in the source. No extra positivity of any selected signed cell or independence of inputs in one copy is assumed."
+  ],
+  "formalization_notes": "The frozen insertion_zero_iff statement, universe and namespace commands, and docstrings are unchanged. Its sole sorry is replaced by a complete proof following Lemma 7.13. Ten independently reusable elementary lemmas are each supplied in a new module and DAG node. The proof reuses the established coordinate theorem for the old embedding and inserted relative-interval homomorphism, and the existing rectangle and signed-cell tests. The general finite-cover helper needs neither disjointness nor injectivity; disjointness is used only to eliminate other-piece inputs. Finset.inf_disjSum supplies the sum-indexed meet calculation. Direct proof dependencies on paper-2.17 and paper-6.1-completion are replaced by the proved rectangle helpers, retaining those dependencies transitively. The original seven direct imports are redundant through the new helper imports and are pruned; frozen_changes reports no interface changes and confirms public reachability. No pre-existing declaration or definition besides this theorem proof is changed. The proof handles empty old and new lists, repeated labels, zero/unit inputs, and a vanishing off-piece interval.",
+  "verification": {
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "statement_unchanged": true,
+    "docstrings_unchanged": true,
+    "frozen_interface_changes": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "python3 lean/.sandbox/w006/s3-paper-7.13/preflight.py",
+    "note": "All eleven production modules pass gated single-file compilation in an isolated sandbox overlay. Main module: 8.3 s; every file below the 60 s limit. #print axioms for the target and all ten helpers reports exactly the permitted three axioms. Read-only check_nodes and frozen_changes both return empty error/change lists. All production compiles are free of warnings and errors."
+  }
+}

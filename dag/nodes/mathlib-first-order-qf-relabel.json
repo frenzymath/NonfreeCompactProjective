@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-first-order-qf-relabel",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Relabeling preserves the quantifier-free predicate",
+  "statement": "For a language L, a bounded formula phi with free-name type alpha and m bound names, and a name map f : alpha -> beta disjoint-union Fin n, if phi is quantifier-free then its relabeling along f, with free-name type beta and n+m bound names, is quantifier-free. Taking n=0 and f to be the composition of the left injection with a map of free names gives the formula relabeling specialization.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Complexity.lean",
+    "label": "FirstOrder.Language.BoundedFormula.IsQF.relabel",
+    "location": "Mathlib/ModelTheory/Complexity.lean:96-98"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-quantifier-free"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Complexity",
+    "declaration": "FirstOrder.Language.BoundedFormula.IsQF.relabel",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and direct inspection of installed, pinned Mathlib source; current DAG searched by declaration and concept",
+      "query": "FirstOrder.Language.BoundedFormula.IsQF.relabel",
+      "results": "Exact declaration found and its signature and implementation inspected at Mathlib/ModelTheory/Complexity.lean:96-98. No existing DAG node represents this definition or theorem; the existing structure, quantifier-free predicate and formula-realization nodes are reused as dependencies."
+    }
+  ]
+}

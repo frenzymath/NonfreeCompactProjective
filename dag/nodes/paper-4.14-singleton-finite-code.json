@@ -1,0 +1,144 @@
+{
+  "id": "paper-4.14-singleton-finite-code",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Finite-list coding of realized singleton types over a cut",
+  "statement": "Fix gamma < lambda and theta <= beta <= lambda. There is a function code from all nodes of J_gamma to finite lists of nodes in its support cut J_gamma[beta] such that code(w)=code(w-prime) implies qftp(w/J_gamma[beta])=qftp(w-prime/J_gamma[beta]).",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, pp. 29–30, first-exit record and counting record",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11",
+    "paper-3.6"
+  ],
+  "proof_deps": [
+    "paper-4.11",
+    "paper-3.6",
+    "paper-4.14-first-exit",
+    "paper-4.14-first-exit-type-record",
+    "paper-4.11-cut-nat-embedding",
+    "paper-4.14-node-length-code",
+    "paper-4.14-length-code-recovery",
+    "paper-4.14-record-list-embedding"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "For every outside node apply the proved first-exit theorem, and choose a least-exit function k together with its witnesses. Apply the named first-exit type-record theorem to get three case labels and a finite list for every outside node.",
+      "uses": [
+        "paper-4.14-first-exit",
+        "paper-4.14-first-exit-type-record"
+      ]
+    },
+    {
+      "step": 2,
+      "text": "Use the natural-number embedding in the cut. The metadata type Nat*Nat*(Fin 3*Fin 3*Fin 3) is encodable; its first field is lengthCode, its second k, and the remaining fields the three cases. Absorb this metadata and the control list into one finite list using the generic record-list embedding.",
+      "uses": [
+        "paper-4.11-cut-nat-embedding",
+        "paper-4.14-node-length-code",
+        "paper-4.14-record-list-embedding"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "For an inside node use [e(0),w]; for an outside node prepend e(1) to its encoded metadata/list record. Distinct markers prevent an inside code from equaling an outside code.",
+      "uses": [
+        "paper-4.11-cut-nat-embedding"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Equality of two inside codes recovers the same underlying node and hence the same type.",
+      "uses": [
+        "paper-3.6"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Equality of outside codes, by injectivity of the list embedding, recovers equal length markers, exit indices, three case labels and lists. Length-marker recovery gives equal ordinal lengths. Apply the first-exit type-record theorem to conclude equality of singleton types.",
+      "uses": [
+        "paper-4.14-record-list-embedding",
+        "paper-4.14-length-code-recovery",
+        "paper-4.14-first-exit-type-record"
+      ]
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29–30, first-exit record and counting record",
+    "note": "The first-exit/type-recovery source argument is isolated in paper-4.14-first-exit-type-record and remains pending. First-exit existence, natural-number markers, length recovery, injective metadata packing and all inside/outside parsing are now implemented. A single natural marker packs the finite metadata rather than using six separate list slots; both encodings preserve the full record."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg over the accepted library, DAG and pinned Mathlib; direct source inspection",
+      "query": "scalarSupport restrictions, support restriction monotonicity, singleton named qftp, finite control, finite-list singleton type codes",
+      "results": "No matching restriction-support or finite-control theorem exists for the paper-specific RawNode, tagged support and qftp objects. Reused their existing definitions, construction_validity, support_shift, restriction_composition and atomic-type results. Mathlib supplies IsQF.relabel, Formula.realize_relabel, mk_list_eq_mk and mk_range_le; all four already have DAG leaves. Existing qftp_restrictions reindexes tuple slots while keeping parameters fixed, and does not directly move the distinguished tuple slot into the singleton parameter list."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and pinned Mathlib sources",
+      "query": "first exit; singleton type record; support_covered_by_restrictions; natEmbedding; Encodable.encode_injective; embeddings from metadata and lists to lists",
+      "results": "No existing theorem gives support coverage, least exit levels, natural length markers, or outside type recovery for Paper.RawNode. Reuse construction_validity, support_shift, support restriction monotonicity, restriction_composition, atomic-type equivalence, and the proved support-cut cardinality theorem. Mathlib supplies Infinite.natEmbedding, Cardinal.aleph0_le_mk_iff, and Encodable.encode_injective. No existing Mathlib embedding directly packages countable metadata and a list over an alphabet with a chosen natural-number embedding."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FiniteTypeCoding",
+  "declaration": "Paper.omittedTree_singleton_type_finite_code",
+  "lean": {
+    "module": "Paper.Tree.FiniteTypeCoding",
+    "declaration": "Paper.omittedTree_singleton_type_finite_code",
+    "declarations": [
+      "Paper.omittedTree_singleton_type_finite_code"
+    ],
+    "statement": "theorem Paper.omittedTree_singleton_type_finite_code (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u}) (hθ : (Cardinals.theta.{u}).ord ≤ β) (hβ : β ≤ (Cardinals.lam.{u}).ord) : ∃ code : (omittedStationaryTree γ).Node → List (omittedTreeCut γ β), ∀ w w', code w = code w' → Tree.qftpOver (fun _ : Unit ↦ w) (omittedTreeCut γ β) = Tree.qftpOver (fun _ : Unit ↦ w') (omittedTreeCut γ β)",
+    "imports": [
+      "Paper.FiniteRecordEncoding",
+      "Paper.Tree.CutNatEmbedding",
+      "Paper.Tree.FirstExitTypeRecord",
+      "Paper.Tree.LengthCode"
+    ]
+  },
+  "edge_cases": [
+    "beta=lambda is allowed: all nodes are inside and the code can retain the node.",
+    "An inside record has a different first marker from every outside record, independent of their lengths.",
+    "The record includes length, first exit and the three sibling case labels; the unlabelled control list alone is not claimed to determine the singleton type.",
+    "k=0 uses a surviving zero/one tag for q; larger siblings may cross blocks.",
+    "An absent larger cut sibling uses case (c) and appends no sibling name.",
+    "Repeated list entries are retained and do not impair the fixed-position parsing.",
+    "The source permits branches; L=0 separates them from every finite length."
+  ],
+  "verification": {
+    "method": "tools/lean_file.sh on the exact seven delivered source bodies in dependency order, removing only intra-delivery imports; #print axioms on all theorems",
+    "compile": "Exact seven-source Combined.lean passed tools/lean_file.sh in 1.8 seconds, with only the named pending theorem warning. Its axiom audit includes all delivered theorems. Independently importable helper files also passed standalone.",
+    "sorry_count": 0,
+    "sorry_declarations": [],
+    "pending_dependency": "Paper.omittedTree_first_exit_type_record is the sole remaining sorry in the delivery; the coding theorem inherits sorryAx from it.",
+    "axioms": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sha256": "e554f5758537cf8ffdd01f2024ba87e5947d6c9358bfe9a0eb10d9b087c2084e",
+    "static_checks": "Read-only accept.check_nodes passed; all dependencies exist and no DAG cycle. Candidate source scan found no declaration collision, duplicate statement or import cycle. All delivered Lean lines are at most 100 characters.",
+    "edge_checks": "The natural-number embedding was specialized at beta=lambda.ord and least-exit existence at beta=0, both successfully. Branch, terminal and root cases are checked by the proofs themselves."
+  },
+  "scope_note": "The original frozen statement and docstring are unchanged. The module now contains a complete Lean proof from a smaller pending theorem for outside first-exit record construction/recovery. Five helpers are proved without sorry and have their own modules and nodes. This is a partial mathematical delivery, not a claim that singleton coding has been established without sorryAx.",
+  "formalization_notes": [
+    "Only the original module and its own DAG node are changed. Existing definitions, target statements and theorem signatures remain frozen.",
+    "The main theorem has no local sorry. The new pending theorem carries the complete natural-language source proof and a matching DAG node; its atomic verification remains to be formalized.",
+    "The new support-coverage and first-exit theorems work for arbitrary beta. The marker embedding works for all beta>=theta.ord by including the proved theta.ord cut, so beta=lambda is covered without a cardinality assertion at lambda.",
+    "Legacy direct imports are publicly reachable through FirstExitTypeRecord. The main module now imports only FirstExitTypeRecord, CutNatEmbedding, LengthCode and FiniteRecordEncoding. The old atomic/normalization/support proof dependencies move to the core theorem, where they are required by the source argument; none is incorrectly declared globally unnecessary.",
+    "The source counting record is packed with Encodable.encode. This changes only the proof's witness, not the theorem or any definition already used by targets."
+  ]
+}

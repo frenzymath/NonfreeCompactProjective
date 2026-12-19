@@ -1,0 +1,36 @@
+{
+  "id": "mathlib-countable-set-unions",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Countable unions and biunions of countable sets are countable",
+  "statement": "If ι is a countable type and every set t i is countable, then ⋃ i, t i is countable. Equivalently, a countable set of indices and a countable set attached to each index have countable union (Set.Countable.biUnion).",
+  "source": {
+    "document": "lean/.lake/packages/mathlib/Mathlib/Data/Set/Countable.lean",
+    "label": "Set.countable_iUnion and Set.Countable.biUnion",
+    "line": 212,
+    "paper_use": "Proof of Lemma 6.17, p.42: the union of previously chosen finite supports and the union of countable occurrence fibers."
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct source inspection in local pinned Mathlib v4.35.0",
+      "query": "countable_iUnion|Countable.biUnion in Mathlib/Data/Set/Countable.lean",
+      "results": "Verified Set.countable_iUnion and the alias Set.Countable.biUnion, with exact statements for countable indexed unions and countable biunions.",
+      "date": "2026-11-15"
+    }
+  ],
+  "mathlib_match": {
+    "module": "Mathlib.Data.Set.Countable",
+    "declaration": "Set.countable_iUnion; Set.Countable.biUnion",
+    "match": "exact",
+    "statement": "(ht : ∀ i, (t i).Countable) [Countable ι] → (⋃ i, t i).Countable; and hs.Countable with ∀ a ∈ s, (t a ha).Countable implies (⋃ a ∈ s, t a ha).Countable.",
+    "specialization": "Use finite supports as countable sets for the previous-support union, and occurrence fibers Bx as the countable sets in the forbidden-index biunion."
+  },
+  "edge_cases": [
+    "The index type may be empty; the union is then empty and countable.",
+    "Finite sets are countable, so finite supports fit the theorem directly."
+  ]
+}

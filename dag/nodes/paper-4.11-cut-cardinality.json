@@ -1,0 +1,196 @@
+{
+  "id": "paper-4.11-cut-cardinality",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "Cardinality of a proper support cut",
+  "statement": "Use the paper's cardinals c = 2^aleph_0, theta = 2^c and lambda = theta^+. For every gamma < lambda and every ordinal beta with theta <= beta < lambda, the support cut J_gamma[beta] of Definition 4.11 has cardinality exactly theta.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Cardinality calculation following Definition 4.11",
+    "pages": [
+      27
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [
+    "paper-4.5",
+    "paper-3.3",
+    "paper-4.10",
+    "paper-4.11",
+    "paper-4.11-support-data",
+    "paper-4.11-tagged-sum-data",
+    "paper-4.11-support-shift",
+    "paper-4.11-bounded-support-cardinality",
+    "mathlib-cardinal-cantor",
+    "mathlib-cardinal-initial-ordinal",
+    "mathlib-ordinal-cardinality-below-successor",
+    "mathlib-cardinal-injection-bound",
+    "mathlib-infinite-cardinal-add-bound",
+    "mathlib-infinite-cardinal-product-bound"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Let kappa = lift(theta) and B = Iio(beta) in the actual node universe. Cardinal.card_le_iff applied to beta<lambda.ord gives beta.card<=theta, while Cardinal.ord_le applied to theta.ord<=beta gives the reverse inequality. Thus beta.card=theta and |B|=kappa. Cantor gives aleph_0<=theta, so 1<theta.ord<=beta; hence beta>0. Lift the countable-power identity of Lemma 4.5 to get kappa^aleph_0=kappa.",
+      "uses": [
+        "paper-4.5",
+        "mathlib-cardinal-cantor",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-ordinal-cardinality-below-successor"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 2,
+      "text": "Let R be all raw nodes over Iio(lambda.ord) whose unshifted scalar support is below beta. Apply the bounded-support count to B and kappa to obtain |R|<=kappa. This discards stationary and branch-increase restrictions only for an upper bound.",
+      "uses": [
+        "paper-4.11-bounded-support-cardinality"
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Let A be retained tags below beta, so the inclusion into B gives |A|<=kappa. Define the ambient realization F on Option(A*R) by F(none)=root and F(some(xi,v))=shift(xi,v). Every cut node has such a record: root is immediate; a nonroot carrier member has an original tag and source v by the carrier comprehension. Each scalar of insert(xi,support(v)) witnesses the existential support predicate directly, so cut membership bounds both the tag and all source scalars by beta.",
+      "uses": [
+        "paper-3.3",
+        "paper-4.11",
+        "paper-4.11-support-data",
+        "paper-4.11-tagged-sum-data",
+        "mathlib-cardinal-injection-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 4,
+      "text": "Choose one realizing record for each cut node. Equal chosen records have equal images under F, so the raw nodes, their tree-membership subtypes, and their cut-membership subtypes agree. This is an injection of the cut into Option(A*R). The cardinal formulas and infinite product and sum bounds give |cut| <= |A|*|R|+1 <= kappa.",
+      "uses": [
+        "mathlib-cardinal-injection-bound",
+        "mathlib-infinite-cardinal-add-bound",
+        "mathlib-infinite-cardinal-product-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 5,
+      "text": "Choose tag one when gamma has underlying ordinal zero, and tag zero otherwise. Then tag<theta.ord<=beta<lambda.ord and tag differs from gamma. For a in Iio(theta.ord), form the scalar-only terminal with unshifted scalar a. Every such finite node belongs to the stationary summand at the selected tag, and its literal shift is a member of the omitted tree.",
+      "uses": [
+        "paper-4.10",
+        "paper-4.11",
+        "paper-4.11-tagged-sum-data"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 6,
+      "text": "The support-shift theorem identifies this shifted node support with the tag inserted into the singleton {a}. Both entries are below beta, so it belongs to the cut. Equality of two resulting cut nodes gives equality of the scalar-only shifted terminals. Terminal-constructor injectivity followed by blockEmbedding.injective recovers the original scalar, hence the index a. Thus Iio(theta.ord) injects into the cut. Its cardinality is lift(theta).",
+      "uses": [
+        "paper-4.11-support-shift",
+        "paper-4.11-tagged-sum-data",
+        "mathlib-cardinal-initial-ordinal",
+        "mathlib-cardinal-injection-bound"
+      ],
+      "elementary": true
+    },
+    {
+      "step": 7,
+      "text": "Combine kappa<=|cut| from the scalar injection and |cut|<=kappa from the record injection by cardinal antisymmetry.",
+      "uses": [
+        "mathlib-cardinal-injection-bound"
+      ],
+      "elementary": true
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Final paragraph of section 4.2, following Definition 4.11, p. 27; Lemma 4.5, pp. 23-24",
+    "note": "Follows exactly the source tag/length/countable-label upper bound and one-surviving-block lower bound. The raw label count is extracted as a proved reusable module. Triple payloads retain their finite coordinate rather than flattening it. The upper bound uses carrier existence and the existential support graph directly; unique representation is unnecessary there. The lower bound uses support_shift for support and literal blockEmbedding injectivity for scalar recovery."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch",
+      "query": "The cardinality of a support cut in a tagged sum of trees of ordinal triples with countable branches is theta",
+      "results": "lean_leansearch returned unrelated Multiset.card_finsuppSum, DFinsupp.card_Iic and HahnSeries.cardSupp_mono. No theorem concerns this tagged tree or its support cuts."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and installed-source inspection",
+      "query": "tagged sum|qftp|cut|support in Mathlib/ModelTheory and the generic tree modules; power_aleph0 and mk_list in Mathlib/SetTheory/Cardinal",
+      "results": "No exact tree-cut count. Generic cardinal arithmetic and function/list cardinality lemmas are available, but combining them requires the explicit encoding of these nodes."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "lean_leansearch and direct inspection of the pinned Mathlib sources",
+      "query": "For an infinite cardinal kappa, an ordinal beta between kappa.ord and (Order.succ kappa).ord has cardinality kappa; for infinite kappa and nonzero mu <= kappa, (2^kappa)^mu = 2^kappa",
+      "results": "Found Cardinal.card_le_iff in SetTheory/Ordinal/Basic.lean for the upper cardinal bound. The exponent search returned Cardinal.power_eq_two_power and Cardinal.prod_eq_two_power, which do not directly package the selected theta's countable power. Reuse the existing paper-4.5 node rather than duplicating Lemma 4.5. Direct inspection verified Cardinal.power_def, Cardinal.mk_arrow, Cardinal.mk_nat and Cardinal.mk_le_of_injective for the encoding count."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg in the project library, DAG, and installed tree modules",
+      "query": "Cardinal.mk_arrow|Cardinal.mk_le_of_injective|Cardinal.card_le_iff in dag/nodes and lean/Paper; cut|support|scalar|triple|branch|tagged in Mathlib's Descriptive/Tree, Data/Tree/Basic and Order/SuccPred/Tree modules",
+      "results": "Reuse the existing mathlib-cardinal-function-space node for the function count. No existing DAG node matches the injection bound or the ordinal-cardinality-below-successor equivalence. No library or Mathlib theorem gives the support-cut count or the required tag-length-label injection. The existing paper-3.3, paper-4.10, paper-4.11 and construction-validity nodes supply the specific node shapes and tag recovery."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct inspection of the accepted library, DAG, and fixed Mathlib sources",
+      "query": "omittedTreeCut cardinality; cardinal cut; Cardinal.lift, mk_arrow, mk_uLift, mk_ord_toType, lift_power, card_le_iff and ord_le",
+      "results": "No existing cut-cardinality theorem exists. Reused the existing Definition 4.11 cut and support API and the existing cardinal formula leaves. Mathlib Cardinal.mk_arrow supports mixed universes; explicit ULift of the small ordinal alphabet and Cardinal.lift_power account for the actual Type (u+1) node subtype. Cardinal.card_le_iff and Cardinal.ord_le give exactly beta.card=theta from the two ordinal bound hypotheses."
+    },
+    {
+      "date": "2026-11-15",
+      "tool": "Lean LSP goal inspection and verification; shell rg and pinned-source inspection",
+      "query": "boundedSupport cardinality; raw-node counts; Cardinal.mul_le_of_le, power_nat_le, mk_arrow, mk_sum, mk_prod, mk_option; existing DAG cardinal leaves",
+      "results": "No existing theorem counts these bounded RawNode values. Reused function-space, injection, finite-power and sum-bound leaves. Cardinal.mul_le_of_le is the exact product-bound lemma at Arithmetic.lean:106 and has no existing DAG match. The LSP local-search backend lacks rg, so declaration searches used shell rg; LSP goals, diagnostics and axiom checks work."
+    }
+  ],
+  "mathlib_match": null,
+  "scope_note": "Stage 3 proves the exact frozen support-cut equality and extracts a proved generic bounded-raw-support cardinality bound. All delivered Lean files are sorry-free and both theorems use only the three allowed axioms.",
+  "edge_cases": [
+    "beta = theta is allowed: all scalars a < theta and either selected tag 0 or 1 still lie strictly below beta.",
+    "gamma = 0 uses tag 1; every other gamma, including gamma = 1, uses tag 0. No hypothesis gamma < beta is needed.",
+    "The root has no tag and receives its own encoding marker; it is not assigned a spurious summand.",
+    "A length-one node has zero triples, finite length marker 1 and payload beginning with its scalar. Branches have marker 0. Padding zeros never identify distinct finite lengths or a finite node with a branch.",
+    "All support inequalities concern unshifted labels. A shifted first-coordinate entry lambda*xi+a need not lie below beta.",
+    "For upper bounds all increasing-triple, branch-increase and stationary-supremum conditions may be forgotten; no new branches are asserted to belong to I_xi.",
+    "The strict hypothesis beta < lambda is necessary for this conclusion: at beta = lambda the cut is all of J_gamma and already has lambda distinct length-one nodes in one surviving block.",
+    "The lower hypothesis theta <= beta cannot simply be removed: at beta = 0 the cut contains just the root."
+  ],
+  "module": "Paper.Tree.SupportCutCardinality",
+  "declaration": "Paper.omittedTreeCut_cardinal",
+  "lean": {
+    "module": "Paper.Tree.SupportCutCardinality",
+    "declaration": "Paper.omittedTreeCut_cardinal",
+    "declarations": [
+      "Paper.omittedTreeCut_cardinal"
+    ],
+    "statement": "theorem Paper.omittedTreeCut_cardinal (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u})\n    (hθβ : (Cardinals.theta.{u}).ord ≤ β) (hβlam : β < (Cardinals.lam.{u}).ord) :\n    Cardinal.mk (omittedTreeCut γ β) = Cardinal.lift.{u + 1, u} Cardinals.theta.{u}",
+    "imports": [
+      "Paper.Tree.StationarySum",
+      "Paper.Tree.BoundedSupportCardinality"
+    ]
+  },
+  "formalization_notes": [
+    "The original theorem signature, lower and upper bounds, target semantics and docstring are unchanged. No target, existing definition or statement is modified.",
+    "All cardinal comparisons use the actual node universe Type(u+1). Iio(beta) already lives there and has cardinality lift(beta.card); the lower injection uses Iio(theta.ord) with cardinality lift(theta). No artificial smallness assumption or additional lift is needed.",
+    "Paper.RawNode.cardinal_boundedSupport_le is the only newly proved helper and has its own module and node. It counts root, finite terminals and branches by an injective sum of length, scalar and padded triple-sequence records.",
+    "The upper count chooses an arbitrary realizing record, whose realization recovers the cut node. It therefore needs only existence, not uniqueness of unshifted representations. Direct paper-4.11-construction-validity and main-level mathlib-cardinal-function-space dependencies are pruned; construction validity remains reached through support_shift and the existing data, and function-space counting is reached through the new helper.",
+    "Existing Paper.Tree.StationarySum remains necessary for the cut, summands and scalar-node membership. The new helper imports generic support data and cardinal arithmetic, without importing the stationary specialization.",
+    "No local sorry remains. During this worker run construction_validity was completed by its owner. Final LSP and compiler axiom checks for both delivered theorems list only propext, Classical.choice and Quot.sound."
+  ],
+  "verification": {
+    "single_file_compile": "The helper passes tools/lean_file.sh in 2.5 seconds. Combined.lean elaborates the exact two delivered declaration bodies against existing imports in 2.0 seconds with no warnings.",
+    "statement_checks": "Checks.lean passed in 2.7 seconds with no warnings. It specializes the theorem at beta=theta.ord for arbitrary gamma, checks an empty original label set and scalar-only singleton support, and prints exactly the three allowed axioms for both theorems.",
+    "lsp": "No errors or warnings in Combined.lean. Both declarations pass lean_verify.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "compilation_scope": "The new helper and importing module are checked by exact-source concatenation in the assigned sandbox. No compiled artifacts or source are installed in the shared library by the worker. Normal submit_frozen acceptance compiles the separate files in dependency order.",
+    "static_checks": "Both import_prune_check.py invocations passed; read-only accept.check_nodes passed with all dependencies existing and no cycle. Frozen interface_changes is empty. Both delivered source files have zero sorry/axiom declarations and all lines are at most 100 characters."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "paper-8.1-retraction",
+  "kind": "definition",
+  "status": "stated",
+  "label": "Definition 8.1 (Retraction)",
+  "statement": "Given a Boolean algebra B and a Boolean subalgebra D of B, a retraction onto D is a Boolean homomorphism p : B -> D such that p applied to the inclusion of each d in D equals d. The map need only preserve finite Boolean operations.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 8.1 (Retraction)",
+    "pages": [
+      58
+    ]
+  },
+  "stmt_deps": [
+    "mathlib-boolean-hom",
+    "mathlib-boolean-subalgebra"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_searches": [
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "BooleanSubalgebra.inclusion; BoundedLatticeHom.id; BoundedLatticeHom.comp",
+      "results": "The basic homomorphism and inclusion operations exist. The specialized retraction predicate is the equation p composed with D.subtype = id; no specialized predicate was found.",
+      "date": "2026-11-15"
+    },
+    {
+      "tool": "rg (local pinned Mathlib v4.35.0 sources)",
+      "query": "Retraction|retraction|IsRetraction|IsRetract in Mathlib/Order; BooleanSubalgebra.subtype; Function.LeftInverse",
+      "results": "No specialized Boolean retraction predicate in Mathlib/Order. Reuse BooleanSubalgebra, BoundedLatticeHom, and Function.LeftInverse for the exact defining condition.",
+      "date": "2026-11-15"
+    }
+  ],
+  "module": "Paper.BooleanRetraction",
+  "lean": {
+    "module": "Paper.BooleanRetraction",
+    "declaration": "Paper.IsBooleanRetraction",
+    "statement": "def Paper.IsBooleanRetraction {B : Type*} [BooleanAlgebra B] (D : BooleanSubalgebra B) (p : BoundedLatticeHom B D) : Prop := Function.LeftInverse p D.subtype"
+  },
+  "statement_notes": [
+    "The predicate unfolds to the exact condition forall d : D, p (D.subtype d) = d from Definition 8.1.",
+    "BoundedLatticeHom between Boolean algebras preserves finite Boolean operations and complement (map_compl'); neither p nor the inclusion is required to preserve arbitrary joins.",
+    "There is no completeness or nontriviality hypothesis. Both the full subalgebra and a trivial ambient Boolean algebra are allowed."
+  ],
+  "edge_cases": [
+    "For D equal to the full subalgebra, the canonical codomain restriction of the identity fixes every d, so is a retraction.",
+    "When B is subsingleton, D is subsingleton, and every bounded lattice homomorphism B -> D satisfies the condition.",
+    "The pointwise condition is equivalent to p.comp D.subtype = BoundedLatticeHom.id D and implies surjectivity onto D.",
+    "Surjectivity alone is not the condition: a nonidentity automorphism of the full subalgebra fails to fix all its elements."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "paper-9.2-representation",
+  "kind": "statement",
+  "status": "proved",
+  "label": "Stone compactness and Boolean representation by clopens",
+  "statement": "For every Boolean algebra B, the existing ultrafilter space Stone B is compact, Hausdorff and totally disconnected, and b ↦ [b] is an order isomorphism from B onto its clopen Boolean algebra.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Proposition 9.2 and its proof",
+    "pages": [
+      63,
+      64
+    ]
+  },
+  "stmt_deps": [
+    "paper-9.1",
+    "mathlib-boolean-hom",
+    "mathlib-clopen-algebra"
+  ],
+  "proof_deps": [
+    "paper-9.1",
+    "paper-2.13",
+    "mathlib-product-compactness",
+    "mathlib-closed-embedding-compactness",
+    "mathlib-compact-open-basis-finite-union",
+    "mathlib-hausdorff-closed-equalizer"
+  ],
+  "proof_source": {
+    "kind": "agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Proposition 9.2, pp. 63–64",
+    "note": "A Lean proof of the paper statement. Auxiliary routes are spelled out below; no assertion is postponed."
+  },
+  "proof": [
+    {
+      "step": 1,
+      "text": "Lemma 2.13 gives the unique Boolean character of each ultrafilter and an ultrafilter for every character. Membership therefore proves [0] = empty, [1] = whole space, [a meet b] = [a] intersection [b], [a join b] = [a] union [b], and [complement b] = complement [b]. The generators form a clopen basis.",
+      "uses": [
+        "paper-9.1",
+        "paper-2.13",
+        "mathlib-product-compactness",
+        "mathlib-closed-embedding-compactness",
+        "mathlib-compact-open-basis-finite-union",
+        "mathlib-hausdorff-closed-equalizer"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "text": "Embed Stone B into B → Bool by its characteristic homomorphisms. This map is injective because membership determines ultrafilters; it induces exactly the generating topology because the b coordinate true-fiber is [b]. Its image is exactly the functions preserving bottom, top, binary meet and binary join. The reverse inclusion follows by packaging the equations as a Boolean homomorphism and applying Lemma 2.13. Each equation is closed since evaluation is continuous and Bool is discrete Hausdorff. Their intersection is closed. Tychonoff compactness and closed-embedding compactness prove compactness. The same embedding into the Hausdorff totally disconnected product proves Hausdorffness and total disconnectedness.",
+      "uses": [
+        "paper-9.1",
+        "paper-2.13",
+        "mathlib-product-compactness",
+        "mathlib-closed-embedding-compactness",
+        "mathlib-compact-open-basis-finite-union",
+        "mathlib-hausdorff-closed-equalizer"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "text": "The basic-clopen homomorphism reflects order. If a is not below b, a meet complement b is nonzero; Lemma 2.13 provides an ultrafilter containing that element, hence in [a] but not [b]. For surjectivity, a clopen is compact and open, so the basis finite-union theorem represents it by a finite union of basic clopens. Binary union corresponds to join, and empty union to zero; therefore this is the basic clopen of a finite join. The resulting bijective homomorphism and reflected order give the stated canonical order isomorphism.",
+      "uses": [
+        "paper-9.1",
+        "paper-2.13",
+        "mathlib-product-compactness",
+        "mathlib-closed-embedding-compactness",
+        "mathlib-compact-open-basis-finite-union",
+        "mathlib-hausdorff-closed-equalizer"
+      ],
+      "source": {
+        "document": "literature/nonfree_tree_algebra_lecture.pdf",
+        "label": "Proposition 9.2 and its proof",
+        "pages": [
+          63,
+          64
+        ]
+      }
+    }
+  ],
+  "mathlib_searches": [
+    {
+      "tool": "rg and direct inspection of pinned Mathlib v4.35.0",
+      "query": "Stone compactness and Boolean representation by clopens; paper-9.1 paper-2.13 mathlib-product-compactness mathlib-closed-embedding-compactness mathlib-compact-open-basis-finite-union mathlib-hausdorff-closed-equalizer",
+      "results": "No existing arbitrary-Boolean-ultrafilter declaration matches this component. Existing objects and all exact Mathlib matches are reused through the recorded dependencies.",
+      "date": "2026-11-15",
+      "match": null
+    }
+  ],
+  "lean": {
+    "module": "Paper.Topology.StoneRepresentation",
+    "declaration": "Paper.Stone.representation",
+    "declarations": [
+      "Paper.Stone.exists_character",
+      "Paper.Stone.character",
+      "Paper.Stone.mem_character",
+      "Paper.Stone.exists_point",
+      "Paper.Stone.ofHom",
+      "Paper.Stone.mem_ofHom",
+      "Paper.Stone.ext",
+      "Paper.Stone.mem_basic",
+      "Paper.Stone.basic_bot",
+      "Paper.Stone.basic_top",
+      "Paper.Stone.basic_inf",
+      "Paper.Stone.basic_sup",
+      "Paper.Stone.basic_compl",
+      "Paper.Stone.isOpen_basic",
+      "Paper.Stone.isClopen_basic",
+      "Paper.Stone.isTopologicalBasis_basic",
+      "Paper.Stone.continuous_character",
+      "Paper.Stone.isEmbedding_character",
+      "Paper.Stone.isClosed_range_character",
+      "Paper.Stone.instCompactSpace",
+      "Paper.Stone.instT2Space",
+      "Paper.Stone.instTotallyDisconnectedSpace",
+      "Paper.Stone.basicHom",
+      "Paper.Stone.basic_subset_iff",
+      "Paper.Stone.basicHom_surjective",
+      "Paper.Stone.clopenOrderIso",
+      "Paper.Stone.representation"
+    ],
+    "statement": "theorem representation (B : Type*) [BooleanAlgebra B] :\n    CompactSpace (Stone B) ∧ T2Space (Stone B) ∧ TotallyDisconnectedSpace (Stone B) ∧\n      ∃ e : B ≃o Clopens (Stone B), ∀ b, (e b : Set (Stone B)) = basic b",
+    "imports": [
+      "Paper.Topology.Stone",
+      "Mathlib.Topology.Compactness.Bases"
+    ]
+  },
+  "formalization_notes": "The compactness proof is an explicit alternative to the paper cover argument: it uses the closed character subspace of a compact product. The statement and ultrafilter topology are unchanged. Character and ofHom choose data only from the proved Lemma 2.13, with membership theorems fixing the data uniquely. Empty/trivial cases are included without Nontrivial or Nonempty hypotheses. All supporting declarations are in this component module. There are no sorries, axioms or unproved data in it."
+}

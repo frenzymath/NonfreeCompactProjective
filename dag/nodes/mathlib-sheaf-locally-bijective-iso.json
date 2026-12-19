@@ -1,0 +1,35 @@
+{
+  "id": "mathlib-sheaf-locally-bijective-iso",
+  "kind": "statement",
+  "status": "mathlib",
+  "label": "A morphism of sheaves is invertible exactly when it is locally bijective",
+  "statement": "For sheaves valued in a concrete category A whose forgetful functor reflects isomorphisms and admits sheaf composition for the topology J, a morphism is an isomorphism if and only if its underlying presheaf morphism is both locally injective and locally surjective. Both local properties are stable under composition, and an invertible presheaf morphism has both properties.",
+  "source": {
+    "document": "Mathlib",
+    "label": "Mathlib.CategoryTheory.Sites.LocallyBijective; Mathlib.CategoryTheory.Sites.LocallyInjective; Mathlib.CategoryTheory.Sites.LocallySurjective"
+  },
+  "stmt_deps": [],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "modules": [
+      "Mathlib.CategoryTheory.Sites.LocallyBijective",
+      "Mathlib.CategoryTheory.Sites.LocallyInjective",
+      "Mathlib.CategoryTheory.Sites.LocallySurjective"
+    ],
+    "declarations": [
+      "CategoryTheory.Sheaf.isLocallyBijective_iff_isIso",
+      "CategoryTheory.Presheaf.isLocallyInjective_comp",
+      "CategoryTheory.Presheaf.isLocallySurjective_comp"
+    ]
+  },
+  "mathlib_search": [
+    {
+      "tool": "rg and direct source inspection",
+      "query": "CategoryTheory.Sheaf.isLocallyBijective_iff_isIso; CategoryTheory.Presheaf.isLocallyInjective_comp; CategoryTheory.Presheaf.isLocallySurjective_comp",
+      "scope": "Current DAG and Mathlib/CategoryTheory",
+      "results": "The sheaf criterion is the exact final step, with its auxiliary composition and invertible-map instances giving local bijectivity of the displayed composite. Small-model sheaf-composition transport supplies the forgetful-functor hypothesis for the bounded site.",
+      "date": "2026-11-15"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "paper-10.16-global-comparison-common-bound",
+  "kind": "statement",
+  "status": "proved",
+  "label": "A small family of bounds has a common larger strong-limit bound",
+  "statement": "For every initial cardinal κ and every family of cardinals bounds indexed by a type in the same universe, there is an uncountable strong-limit cardinal μ strictly above κ and every member of the family. The empty index type is included.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Definition 10.1 and the common-bound assembly paragraph of Section 10.5",
+    "pages": [
+      65,
+      66,
+      73
+    ]
+  },
+  "stmt_deps": [
+    "paper-10-global-category-larger-bound"
+  ],
+  "proof_deps": [
+    "mathlib-cardinal-le-sum"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "uses": [
+        "mathlib-cardinal-le-sum"
+      ],
+      "text": "The cardinal sum bounds each member of the family. Take its maximum with the prescribed initial bound."
+    },
+    {
+      "step": 2,
+      "uses": [
+        "paper-10-global-category-larger-bound"
+      ],
+      "text": "The existing power-set-iteration theorem gives an uncountable strong-limit cardinal strictly above this maximum. Transitivity gives the required strict inequalities."
+    }
+  ],
+  "complete_natural_language_proof": "Proof: Each member of the family is at most its cardinal sum. Apply the\npower-set-iteration existence theorem to the maximum of this sum and the\nprescribed initial bound. The resulting strict inequality dominates both\nthe initial bound and every member of the family. The empty index type is\nallowed, since the cardinal sum of an empty family is defined and the\npointwise conclusion is then vacuous.",
+  "proof_source": {
+    "kind": "written_by_agent",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "place": "Section 10.5, p. 73",
+    "expansion": "Makes the paper’s set-many-data bound precise using the cardinal sum and the already proved single-cardinal strong-limit construction."
+  },
+  "module": "Paper.SetTheory.FamilyStrongLimit",
+  "declaration": "Paper.exists_uncountableStrongLimit_gt_family",
+  "lean": {
+    "module": "Paper.SetTheory.FamilyStrongLimit",
+    "declaration": "Paper.exists_uncountableStrongLimit_gt_family",
+    "statement": "theorem exists_uncountableStrongLimit_gt_family (κ : Cardinal.{u})\n    {ι : Type u} (bounds : ι → Cardinal.{u}) :\n    ∃ μ : Cardinal.{u}, IsUncountableStrongLimit μ ∧ κ < μ ∧ ∀ i, bounds i < μ"
+  },
+  "declarations": [
+    "Paper.exists_uncountableStrongLimit_gt_family"
+  ],
+  "edge_cases": [
+    "The family may be empty.",
+    "All members and the prescribed initial bound are strictly below the resulting cardinal.",
+    "Only a small family in the cardinal universe is bounded; this makes no claim of a common bound for the type of all cardinals in that universe."
+  ],
+  "verification": {
+    "command": "python3 lean/.sandbox/w002/s2-paper-10.16-global-comparison/preflight.py Paper/SetTheory/FamilyStrongLimit.lean",
+    "result": "passed",
+    "sorry_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

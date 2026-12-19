@@ -1,0 +1,122 @@
+{
+  "id": "paper-4.14-first-exit-prefix-witness",
+  "kind": "statement",
+  "target": false,
+  "status": "proved",
+  "label": "A cut node names the prefix before a first exit",
+  "statement": "If w is outside J_gamma[beta] with theta.ord <= beta and every restriction before k is inside, a cut node q has length k+1 and the same raw prefix of length k as w. No upper bound on beta is required.",
+  "source": {
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "label": "Lemma 4.14, the first-exit record and mixed atomic checks",
+    "pages": [
+      29,
+      30
+    ]
+  },
+  "stmt_deps": [
+    "paper-4.11"
+  ],
+  "proof_deps": [
+    "paper-4.11",
+    "paper-4.10",
+    "paper-4.4-cardinals",
+    "paper-4.11-cut-closure",
+    "paper-4.14-first-exit-shape",
+    "paper-3.3-triple-length",
+    "paper-3.3-restrict-at-triple",
+    "paper-3.3-prefix-entry-ext",
+    "paper-4.11-construction-validity",
+    "paper-4.11-support-shift",
+    "paper-4.11-support-data",
+    "paper-4.11-restriction-commutation"
+  ],
+  "proof": [
+    {
+      "step": 1,
+      "text": "Cantor gives 1 < theta.ord <= beta. For k=0 select tag one if gamma is zero, otherwise zero. The tag is retained and below lambda, and its scalar-zero terminal has support {tag,0}, hence lies in the cut and has the required length and empty prefix.",
+      "uses": [
+        "paper-4.4-cardinals",
+        "paper-4.10",
+        "paper-4.11",
+        "paper-4.11-support-shift"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 2,
+      "text": "For k>0, first-exit shape excludes the root and gives length at least k+1. Display w as shift(xi,v). Shift length preservation gives the same lower bound on v, so each j<k is an actual triple. The inside restriction at j,m has support containing xi and its unshifted selected scalar. Thus xi and every entry of v.triplePrefix k lie below beta.",
+      "uses": [
+        "paper-4.14-first-exit-shape",
+        "paper-4.11-construction-validity",
+        "paper-3.3-triple-length",
+        "paper-3.3-restrict-at-triple",
+        "paper-4.11-restriction-commutation",
+        "paper-4.11-support-shift"
+      ],
+      "elementary": false
+    },
+    {
+      "step": 3,
+      "text": "Append unshifted scalar zero to v.triplePrefix k and shift it by xi. All finite terminals belong to every stationary summand. Its support is exactly the tag and the labels just bounded, together with zero, so it is a cut node. The prefix list has length k; the literal shift preserves length and all k entries. Entrywise prefix extensionality gives the required prefix equality.",
+      "uses": [
+        "paper-4.10",
+        "paper-4.11-support-data",
+        "paper-4.11-support-shift",
+        "paper-4.11-construction-validity",
+        "paper-3.3-prefix-entry-ext"
+      ],
+      "elementary": false
+    }
+  ],
+  "proof_source": {
+    "kind": "follows_source",
+    "document": "literature/nonfree_tree_algebra_lecture.pdf",
+    "location": "Lemma 4.14, pp. 29–30",
+    "note": "Complete natural-language proof in the declaration docstring; absent optional names are padded with the cut root to retain a fixed upper bound."
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "rg and direct source inspection of the project, DAG and pinned Mathlib; Lean LSP local search attempted",
+      "query": "first-exit prefix witness; support_shift; terminal_mem_stationaryTree; scalar support of restrictions; QF atomic formulas and Boolean closure; boundedFormula₂ realization; sibling cut records",
+      "results": "No existing declaration states either new helper. Reused firstExit_shape, inside_normalized_value_before_exit, exists_siblingCutRecord, restriction prefix/length/recovery APIs, support_shift and shift/restriction commutation. Mathlib provides List.ofFn/get membership and length, atomic quantifier-freeness, realization of Boolean operations, and scalar trichotomy. Lean LSP search reports rg missing from its server PATH; shell rg was used successfully."
+    }
+  ],
+  "mathlib_match": null,
+  "module": "Paper.Tree.FirstExitPrefixWitness",
+  "declaration": "Paper.omittedTree_first_exit_prefix_witness",
+  "lean": {
+    "module": "Paper.Tree.FirstExitPrefixWitness",
+    "declaration": "Paper.omittedTree_first_exit_prefix_witness",
+    "declarations": [
+      "Paper.omittedTree_first_exit_prefix_witness"
+    ],
+    "statement": "namespace Paper\n\nuniverse u\n\ntheorem omittedTree_first_exit_prefix_witness\n    (γ : (Cardinals.lam.{u}).ord.ToType) (β : Ordinal.{u})\n    (hθ : (Cardinals.theta.{u}).ord ≤ β)\n    (w : (omittedStationaryTree γ).Node) (hw : w ∉ omittedTreeCut γ β)\n    (k : ℕ) (hearlier : ∀ i < k, ∀ m : Fin 3, w.restrict i m ∈ omittedTreeCut γ β) :\n    ∃ q : omittedTreeCut γ β,\n      q.val.length = (k + 1 : ℕ) ∧ q.val.rawPrefix k = w.rawPrefix k\n\nend Paper",
+    "imports": [
+      "Paper.Tree.FirstExitShape",
+      "Paper.Tree.OmittedCutClosure",
+      "Paper.Tree.PrefixEntryExt",
+      "Paper.Tree.RestrictAtTriple",
+      "Paper.Tree.TripleLength"
+    ]
+  },
+  "edge_cases": [
+    "k=0 permits a retained block different from the block of w.",
+    "The exit may be the final scalar or an actual triple.",
+    "The bound beta may equal or exceed lambda.",
+    "No branch-supremum condition is imposed on the new finite node."
+  ],
+  "verification": {
+    "method": "Single-file dependency-ordered sandbox compilation via tools/compile_slot.py, 60-second limit and two Lean threads; separate CheckAxioms.lean; immediate mixed-definability caller recompiled against the candidate.",
+    "source_sha256": "85a70e55143fb594cffc8867521a280f40bff66bffb2379a9ec8dfee2becf7f6",
+    "local_sorry_count": 0,
+    "sorry_declarations": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile": "Passed. The unchanged hβ binder in the original theorem produces an unused-variable warning; there are no proof holes or errors.",
+    "boundary_checks": "The proofs cover k=0, finite scalar exits, branch exits, repeated names, absent larger cut siblings, infinite normalized values, prefix cutoff zero, and arbitrary restriction-closed cuts for the general helper."
+  }
+}

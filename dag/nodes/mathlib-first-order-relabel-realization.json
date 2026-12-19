@@ -1,0 +1,31 @@
+{
+  "id": "mathlib-first-order-relabel-realization",
+  "kind": "statement",
+  "target": false,
+  "status": "mathlib",
+  "label": "Realization commutes with relabeling free names",
+  "statement": "For a first-order language L, an L-structure M, a formula phi with free-name type alpha, a map g : alpha -> beta and an assignment v : beta -> M, (phi.relabel g).Realize v iff phi.Realize (v composed with g). No injectivity condition is imposed on g, so the result permits repeated, reordered, empty and infinitely many free names.",
+  "source": {
+    "document": "Mathlib/ModelTheory/Semantics.lean",
+    "label": "FirstOrder.Language.Formula.realize_relabel",
+    "location": "Mathlib/ModelTheory/Semantics.lean:580-583"
+  },
+  "stmt_deps": [
+    "mathlib-first-order-formula-realization"
+  ],
+  "proof_deps": [],
+  "proof": [],
+  "mathlib_match": {
+    "module": "Mathlib.ModelTheory.Semantics",
+    "declaration": "FirstOrder.Language.Formula.realize_relabel",
+    "match": "exact"
+  },
+  "mathlib_searches": [
+    {
+      "date": "2026-11-15",
+      "tool": "Shell rg and direct inspection of installed, pinned Mathlib source; current DAG searched by declaration and concept",
+      "query": "FirstOrder.Language.Formula.realize_relabel",
+      "results": "Exact declaration found and its signature and implementation inspected at Mathlib/ModelTheory/Semantics.lean:580-583. No existing DAG node represents this definition or theorem; the existing structure, quantifier-free predicate and formula-realization nodes are reused as dependencies."
+    }
+  ]
+}
